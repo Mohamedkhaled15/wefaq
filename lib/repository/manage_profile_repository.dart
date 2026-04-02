@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:wesall_app/models_response/others/common_response.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:wesall_app/helpers/aiz_api_request.dart';
 
 import '../app_config.dart';
 import '../helpers/main_helpers.dart';
@@ -31,7 +32,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/basic-info";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -95,7 +96,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/introduction";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -110,7 +111,7 @@ class ManageProfileRepository {
     var accessToken = getToken;
     var postBody = jsonEncode({"introduction": text});
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -127,7 +128,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/get-email";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -146,7 +147,7 @@ class ManageProfileRepository {
       "email": email,
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -163,7 +164,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/present/address";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -189,7 +190,7 @@ class ManageProfileRepository {
       "postal_code": postal_code
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -206,7 +207,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/astronomic";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -227,7 +228,7 @@ class ManageProfileRepository {
       "city_of_birth": city
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -244,7 +245,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/attitude-behavior";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -270,7 +271,7 @@ class ManageProfileRepository {
       "political_views": political_views,
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -287,7 +288,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/career";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -329,7 +330,7 @@ class ManageProfileRepository {
       "end": end
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -357,7 +358,7 @@ class ManageProfileRepository {
       "end": end,
     });
 
-    var response = await http.put(Uri.parse(baseUrl),
+    var response = await AizApi.put(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -376,7 +377,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/education";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -418,7 +419,7 @@ class ManageProfileRepository {
       "education_end": end
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -446,7 +447,7 @@ class ManageProfileRepository {
       "education_end": end,
     });
 
-    var response = await http.put(Uri.parse(baseUrl),
+    var response = await AizApi.put(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -463,7 +464,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/family-info";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -481,7 +482,7 @@ class ManageProfileRepository {
     var postBody =
         jsonEncode({"father": father, "mother": mother, "sibling": sibling});
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -498,7 +499,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/hobbies-interests";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -535,7 +536,7 @@ class ManageProfileRepository {
       "dress_styles": dress_styles
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -552,7 +553,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/language";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -574,7 +575,7 @@ class ManageProfileRepository {
       "known_languages": known_language,
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -591,7 +592,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/life-style";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -613,7 +614,7 @@ class ManageProfileRepository {
       "living_with": living_with
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -630,7 +631,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/partner-expectation";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -645,7 +646,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/permanent/address";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -673,7 +674,7 @@ class ManageProfileRepository {
       "postal_code": postal_code
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -692,7 +693,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/partner-expectation";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -754,7 +755,7 @@ class ManageProfileRepository {
       "pertner_complexion": complexion,
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -772,7 +773,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/physical-attributes";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -808,7 +809,7 @@ class ManageProfileRepository {
       "disability": disability
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -826,7 +827,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/residency-info";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -853,7 +854,7 @@ class ManageProfileRepository {
       "immigration_status": immigration_status,
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -871,7 +872,7 @@ class ManageProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/spiritual-background";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -904,7 +905,7 @@ class ManageProfileRepository {
       "community_value": community_value,
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",

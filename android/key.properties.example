@@ -1,0 +1,6 @@
+# Keystore properties for release builds
+# Copy this file to 'key.properties' and fill in the values
+storePassword=your_store_password
+keyPassword=your_key_password
+keyAlias=your_key_alias
+storeFile=your_keystore_file.jks
