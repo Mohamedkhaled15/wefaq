@@ -1,10 +1,47 @@
 {
   "project_info": {
     "project_number": "44495767535",
+    "firebase_url": "https://wesall-default-rtdb.europe-west1.firebasedatabase.app",
     "project_id": "wesall",
     "storage_bucket": "wesall.firebasestorage.app"
   },
   "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:44495767535:android:f2201bc5df59f6475f981a",
+        "android_client_info": {
+          "package_name": "com.elfenoun.alkhattba"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "44495767535-oivt108mf1b30fan0h9lseedbvjo1mtt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcT2tr3PSctnHXrP1Y-Klr-IFdcNNAnYI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "44495767535-oivt108mf1b30fan0h9lseedbvjo1mtt.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "44495767535-gpb80e58telmuvc1udv0btaffd7tl912.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.elfenoun.alkhattba"
+              }
+            }
+          ]
+        }
+      }
+    },
     {
       "client_info": {
         "mobilesdk_app_id": "1:44495767535:android:5fac5d3a4525cf595f981a",
@@ -30,6 +67,14 @@
           }
         },
         {
+          "client_id": "44495767535-uujd8rb48ptleo2no610oefoeg6d2tuq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.elfnon.wesallApp",
+            "certificate_hash": "79dfd2ba0ace8e5aaeb828cabfd1f3119b11b983"
+          }
+        },
+        {
           "client_id": "44495767535-oivt108mf1b30fan0h9lseedbvjo1mtt.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -47,10 +92,10 @@
               "client_type": 3
             },
             {
-              "client_id": "44495767535-qj984hk1tu8pp3j68q3vq83fdr2ck6bo.apps.googleusercontent.com",
+              "client_id": "44495767535-gpb80e58telmuvc1udv0btaffd7tl912.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.elfnon.wesallApp"
+                "bundle_id": "com.elfenoun.alkhattba"
               }
             }
           ]

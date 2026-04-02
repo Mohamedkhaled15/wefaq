@@ -9,24 +9,22 @@ plugins {
 
 android {
     namespace = "com.elfnon.wesallApp"
-    compileSdk = 35
+    compileSdk = 36
     ndkVersion = "29.0.14206865"
 
     compileOptions {
-        // Enable core library desugaring and use Java 21
         isCoreLibraryDesugaringEnabled = true
-        sourceCompatibility = JavaVersion.toVersion(21)
-        targetCompatibility = JavaVersion.toVersion(21)
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = "21"
+        jvmTarget = JavaVersion.VERSION_17.toString()
     }
-
     defaultConfig {
-        applicationId = "com.activeitzone.wesall_app.wesall_app"
+        applicationId = "com.elfnon.wesallApp"
         minSdk = flutter.minSdkVersion
-        targetSdk = 35
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
@@ -67,12 +65,9 @@ dependencies {
 
 
     // Updated Firebase dependencies
-    implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
-    implementation("com.google.firebase:firebase-messaging-ktx")
-    implementation("com.google.firebase:firebase-auth-ktx")
-    implementation("com.google.firebase:firebase-analytics-ktx")
-    implementation("com.google.firebase:firebase-firestore-ktx")
-
+    implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
+    implementation("androidx.multidex:multidex:2.0.1")
+    
     // Updated Google Play services auth
     implementation("com.google.android.gms:play-services-auth:20.7.0")
     // Facebook login

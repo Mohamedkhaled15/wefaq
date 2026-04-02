@@ -11,7 +11,7 @@ import 'package:wesall_app/screens/package/package_history.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_redux/flutter_redux.dart';
 import 'package:http/http.dart' as http;
-import 'package:phonepe_payment_sdk/phonepe_payment_sdk.dart';
+// import 'package:phonepe_payment_sdk/phonepe_payment_sdk.dart';
 
 import '../account/account.dart';
 
@@ -104,14 +104,14 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
         final String accessToken=data['accessToken'];
         final String merchantTransactionId=data['merchantTransactionId'];
 
-        bool isInitialized =
-        await PhonePePaymentSdk.init(_mode, merchantId, _appSchema, true);
-        if (isInitialized) {
-          log('PhonePe SDK Initialized for V2');
-          _startV2Transaction(token, orderId, merchantId, _appSchema,accessToken,merchantTransactionId);
-        } else {
-          showError("Failed to initialize PhonePe SDK for V2 payment.");
-        }
+        // bool isInitialized =
+        // await PhonePePaymentSdk.init(_mode, merchantId, _appSchema, true);
+        // if (isInitialized) {
+        //   log('PhonePe SDK Initialized for V2');
+        //   _startV2Transaction(token, orderId, merchantId, _appSchema,accessToken,merchantTransactionId);
+        // } else {
+        //   showError("Failed to initialize PhonePe SDK for V2 payment.");
+        // }
       } else {
         log("Failed to get token from server");
         showError("Could not start payment. Please try again.");
@@ -139,36 +139,36 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
       };
       String requestPayload = jsonEncode(payload);
 
-      Map<dynamic, dynamic>? response =
-      await PhonePePaymentSdk.startTransaction(requestPayload, appSchema);
+      // Map<dynamic, dynamic>? response =
+      // await PhonePePaymentSdk.startTransaction(requestPayload, appSchema);
 
-      if (response != null) {
-        String status = response['status'].toString();
+      // if (response != null) {
+      //   String status = response['status'].toString();
 
-        if (status == 'SUCCESS') {
-          log("V2 Payment Success: $response");
+      //   if (status == 'SUCCESS') {
+      //     log("V2 Payment Success: $response");
 
-          Map<String, dynamic> dataPayload = {
-            "merchantOrderId": orderId,
-            "accessToken": accessToken,
-            "merchantTransactionId": merchantTransactionId
-          };
+      //     Map<String, dynamic> dataPayload = {
+      //       "merchantOrderId": orderId,
+      //       "accessToken": accessToken,
+      //       "merchantTransactionId": merchantTransactionId
+      //     };
 
-          Map<String, dynamic> callbackPayload = {
-            "data": dataPayload
-          };
-          String jsonPayload = jsonEncode(callbackPayload);
-          String base64Payload = base64Encode(utf8.encode(jsonPayload));
-          await notifyServerOfSuccess(base64Payload);
-          navigateToSuccessScreen();
-        } else {
-          log("V2 Payment Failed: $response");
-          handlePaymentFailure();
-        }
-      } else {
-        log("V2 Payment Failed or Cancelled: No response from SDK.");
-        handlePaymentFailure();
-      }
+      //     Map<String, dynamic> callbackPayload = {
+      //       "data": dataPayload
+      //     };
+      //     String jsonPayload = jsonEncode(callbackPayload);
+      //     String base64Payload = base64Encode(utf8.encode(jsonPayload));
+      //     await notifyServerOfSuccess(base64Payload);
+      //     navigateToSuccessScreen();
+      //   } else {
+      //     log("V2 Payment Failed: $response");
+      //     handlePaymentFailure();
+      //   }
+      // } else {
+      //   log("V2 Payment Failed or Cancelled: No response from SDK.");
+      //   handlePaymentFailure();
+      // }
     } catch (e) {
       log("V2 Transaction Error: $e");
       handlePaymentFailure();
