@@ -30,18 +30,21 @@ class _EducationInfoState extends State<EducationInfo> {
               text: AppLocalizations.of(context)!.public_profile_Education_info,
             ).build(context),
             body: SafeArea(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: EdgeInsets.only(
-                      left: Const.kPaddingHorizontal,
-                      right: Const.kPaddingHorizontal,
+              child: Form(
+                key: formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.only(
+                        left: Const.kPaddingHorizontal,
+                        right: Const.kPaddingHorizontal,
+                      ),
+                      child: buildTitle(context, state),
                     ),
-                    child: buildTitle(context, state),
-                  ),
-                  Form(key: formKey, child: build_body(context, state)),
-                ],
+                    build_body(context, state),
+                  ],
+                ),
               ),
             ),
           ),

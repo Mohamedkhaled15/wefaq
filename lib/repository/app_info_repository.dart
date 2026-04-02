@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:wesall_app/helpers/aiz_api_request.dart';
 import 'package:wesall_app/models_response/others/token_update_response.dart';
-import 'package:http/http.dart' as http;
 
 import '../app_config.dart';
 import '../helpers/shared_pref.dart';
@@ -21,7 +21,7 @@ class AppInfoRepository {
     };
 
     try {
-      final response = await http.get(Uri.parse(baseUrl), headers: headers);
+      final response = await AizApi.get(Uri.parse(baseUrl), headers: headers);
 
       if (response.statusCode == 200) {
 
@@ -48,7 +48,7 @@ class AppInfoRepository {
   Future<AddonCheckResponse> fetchAddonCheck() async {
     var baseUrl = "${AppConfig.BASE_URL}/addon-check";
 
-    var response = await http.get(
+    var response = await AizApi.get(
       Uri.parse(baseUrl),
       headers: {
         "Accept": "application/json",
@@ -63,7 +63,7 @@ class AppInfoRepository {
   Future<StaticPageResponse> fetchStaticPage() async {
     var baseUrl = "${AppConfig.BASE_URL}/static-page";
 
-    var response = await http.get(
+    var response = await AizApi.get(
       Uri.parse(baseUrl),
       headers: {
         "Accept": "application/json",
@@ -83,7 +83,7 @@ class AppInfoRepository {
 
     var postBody = jsonEncode({"device_token": deviceToken});
 
-    var response = await http.post(
+    var response = await AizApi.post(
       Uri.parse(baseUrl),
       headers: {
         "Accept": "application/json",

@@ -47,12 +47,15 @@ class _CareerInfoState extends State<CareerInfo> {
                   right: Const.kPaddingHorizontal,
                   bottom: 10,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    buildTitle(context, state),
-                    Form(key: _formKey, child: build_body(context, state)),
-                  ],
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      buildTitle(context, state),
+                      build_body(context, state),
+                    ],
+                  ),
                 ),
               ),
             ),

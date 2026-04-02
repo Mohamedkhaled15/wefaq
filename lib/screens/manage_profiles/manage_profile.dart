@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/my_images.dart';
@@ -7,6 +8,7 @@ import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/main_helpers.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/models_response/common_models/ddown.dart';
 import 'package:wesall_app/redux/libs/drop_down/caste_middleware.dart';
 import 'package:wesall_app/redux/libs/drop_down/state_middleware.dart';
@@ -31,8 +33,6 @@ import 'package:wesall_app/screens/public_profile_expandable_cards/pp_hobbies_n_
 import 'package:wesall_app/screens/public_profile_expandable_cards/pp_introduction.dart';
 import 'package:wesall_app/screens/public_profile_expandable_cards/pp_permanent_address.dart';
 import 'package:wesall_app/screens/public_profile_expandable_cards/pp_physical_attri.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../components/navigation_button.dart';
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_get_middlewares.dart';
@@ -75,10 +75,7 @@ class _MyProfileState extends State<MyProfile> {
               {
                 OneContext().pop(),
                 store.dispatch(
-                  ShowMessageAction(
-                    msg: "Please verify your account",
-                    color: MyTheme.failure,
-                  ),
+                  ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure),
                 ),
               }
             else
@@ -107,10 +104,7 @@ class _MyProfileState extends State<MyProfile> {
           ],
       builder:
           (_, state) => DefaultTabController(
-            length:
-                settingIsActive("member_partner_expectation_section", "on")
-                    ? 2
-                    : 1,
+            length: settingIsActive("member_partner_expectation_section", "on") ? 2 : 1,
             child: Scaffold(
               body: Column(
                 children: [
@@ -119,10 +113,7 @@ class _MyProfileState extends State<MyProfile> {
                     child: TabBarView(
                       children: [
                         buildListViewSeperated(),
-                        if (settingIsActive(
-                          "member_partner_expectation_section",
-                          "on",
-                        ))
+                        if (settingIsActive("member_partner_expectation_section", "on"))
                           buildPartnerPreference(context, state),
                       ],
                     ),
@@ -140,24 +131,14 @@ class _MyProfileState extends State<MyProfile> {
         title: "About",
         subtitle: 'on behalf selfs',
         link:
-            store
-                        .state
-                        .manageProfileCombineState!
-                        .introductionState!
-                        .introData !=
-                    null
+            store.state.manageProfileCombineState!.introductionState!.introData != null
                 ? const Introduction()
                 : null,
         icon: 'assets/icon/icon_left_qoute.png',
         pp: PP_Information(),
         percentage:
             PercentageCalculator(
-              data:
-                  store
-                      .state
-                      .manageProfileCombineState!
-                      .introductionState!
-                      .introData,
+              data: store.state.manageProfileCombineState!.introductionState!.introData,
             ).getBasicPercentage(),
       ).getWidget(context),
       MyProfileListData(
@@ -167,12 +148,7 @@ class _MyProfileState extends State<MyProfile> {
         pp: PP_BasicInformation(),
         percentage:
             PercentageCalculator(
-              data:
-                  store
-                      .state
-                      .manageProfileCombineState!
-                      .basicInfoState!
-                      .basicInfo,
+              data: store.state.manageProfileCombineState!.basicInfoState!.basicInfo,
             ).getBasicPercentage(),
       ).getWidget(context),
       if (settingIsActive("member_present_address_section", "on"))
@@ -184,11 +160,7 @@ class _MyProfileState extends State<MyProfile> {
           percentage:
               PercentageCalculator(
                 data:
-                    store
-                        .state
-                        .manageProfileCombineState!
-                        .presentAddressState!
-                        .presentAddressData,
+                    store.state.manageProfileCombineState!.presentAddressState!.presentAddressData,
               ).getBasicPercentage(),
         ).getWidget(context),
       MyProfileListData(
@@ -198,12 +170,7 @@ class _MyProfileState extends State<MyProfile> {
         pp: PP_UserContactDetails(userid: store.state.authState!.userData!.id),
         percentage:
             PercentageCalculator(
-              data:
-                  store
-                      .state
-                      .manageProfileCombineState!
-                      .contactState!
-                      .contactData,
+              data: store.state.manageProfileCombineState!.contactState!.contactData,
             ).getBasicPercentage(),
       ).getWidget(context),
       if (settingIsActive("member_education_section", "on"))
@@ -214,8 +181,7 @@ class _MyProfileState extends State<MyProfile> {
           pp: PP_EducationInfo(),
           percentage:
               PercentageCalculator(
-                data:
-                    store.state.manageProfileCombineState!.educationState!.list,
+                data: store.state.manageProfileCombineState!.educationState!.list,
               ).getEducationPercentage(),
         ).getWidget(context),
       if (settingIsActive("member_career_section", "on"))
@@ -237,12 +203,7 @@ class _MyProfileState extends State<MyProfile> {
           pp: PP_PhysicalAttributes(),
           percentage:
               PercentageCalculator(
-                data:
-                    store
-                        .state
-                        .manageProfileCombineState!
-                        .physicalAttrState!
-                        .physicalAttrData,
+                data: store.state.manageProfileCombineState!.physicalAttrState!.physicalAttrData,
               ).getBasicPercentage(),
         ).getWidget(context),
       if (settingIsActive("member_language_section", "on"))
@@ -253,12 +214,7 @@ class _MyProfileState extends State<MyProfile> {
           pp: PP_Language(),
           percentage:
               PercentageCalculator(
-                data:
-                    store
-                        .state
-                        .manageProfileCombineState!
-                        .languageState!
-                        .languageGetResponse,
+                data: store.state.manageProfileCombineState!.languageState!.languageGetResponse,
               ).getPercentage(),
         ).getWidget(context),
       if (settingIsActive("member_hobbies_and_interests_section", "on"))
@@ -277,10 +233,7 @@ class _MyProfileState extends State<MyProfile> {
                         .hobbiesInterestData,
               ).getBasicPercentage(),
         ).getWidget(context),
-      if (settingIsActive(
-        "member_personal_attitude_and_behavior_section",
-        "on",
-      ))
+      if (settingIsActive("member_personal_attitude_and_behavior_section", "on"))
         MyProfileListData(
           title: "Personal Attitude & Behavior",
           link: PersonalAttitude(),
@@ -304,18 +257,10 @@ class _MyProfileState extends State<MyProfile> {
           pp: PP_ResidencyInfo(),
           percentage:
               PercentageCalculator(
-                data:
-                    store
-                        .state
-                        .manageProfileCombineState!
-                        .residencyState!
-                        .residencyGetResponse,
+                data: store.state.manageProfileCombineState!.residencyState!.residencyGetResponse,
               ).getPercentage(),
         ).getWidget(context),
-      if (settingIsActive(
-        "member_spiritual_and_social_background_section",
-        "on",
-      ))
+      if (settingIsActive("member_spiritual_and_social_background_section", "on"))
         MyProfileListData(
           title: "Spiritual & Social Background",
           link: SpiritualSocial(),
@@ -339,12 +284,7 @@ class _MyProfileState extends State<MyProfile> {
           pp: PP_LifeStyle(),
           percentage:
               PercentageCalculator(
-                data:
-                    store
-                        .state
-                        .manageProfileCombineState!
-                        .lifeStyleState!
-                        .lifeStyleGetResponse,
+                data: store.state.manageProfileCombineState!.lifeStyleState!.lifeStyleGetResponse,
               ).getPercentage(),
         ).getWidget(context),
       if (settingIsActive("member_astronomic_information_section", "on"))
@@ -355,12 +295,7 @@ class _MyProfileState extends State<MyProfile> {
           pp: PP_AstronomicInfo(),
           percentage:
               PercentageCalculator(
-                data:
-                    store
-                        .state
-                        .manageProfileCombineState!
-                        .astronomicState!
-                        .astronomicGetResponse,
+                data: store.state.manageProfileCombineState!.astronomicState!.astronomicGetResponse,
               ).getPercentage(),
         ).getWidget(context),
       if (settingIsActive("member_permanent_address_section", "on"))
@@ -387,12 +322,7 @@ class _MyProfileState extends State<MyProfile> {
           pp: PP_FamilyInfo(),
           percentage:
               PercentageCalculator(
-                data:
-                    store
-                        .state
-                        .manageProfileCombineState!
-                        .familyState!
-                        .familyData,
+                data: store.state.manageProfileCombineState!.familyState!.familyData,
               ).getBasicPercentage(),
         ).getWidget(context),
     ];
@@ -491,11 +421,7 @@ class _MyProfileState extends State<MyProfile> {
                                 .religion_val
                                 ?.id,
                         caste:
-                            state
-                                .manageProfileCombineState!
-                                .partnerExpectationState!
-                                .caste_val
-                                ?.id,
+                            state.manageProfileCombineState!.partnerExpectationState!.caste_val?.id,
                         subcaste:
                             state
                                 .manageProfileCombineState!
@@ -600,10 +526,7 @@ class _MyProfileState extends State<MyProfile> {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: const Alignment(0.8, 1),
-                      colors: [
-                        MyTheme.gradient_color_1,
-                        MyTheme.gradient_color_2,
-                      ],
+                      colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
                     ),
                     borderRadius: const BorderRadius.all(Radius.circular(6.0)),
                   ),
@@ -615,14 +538,10 @@ class _MyProfileState extends State<MyProfile> {
                                     .partner_expectation_save_changes ==
                                 false
                             ? Text(
-                              AppLocalizations.of(
-                                context,
-                              )!.save_change_btn_text,
+                              AppLocalizations.of(context)!.save_change_btn_text,
                               style: Styles.bold_white_14,
                             )
-                            : CircularProgressIndicator(
-                              color: MyTheme.storm_grey,
-                            ),
+                            : CircularProgressIndicator(color: MyTheme.storm_grey),
                   ),
                 ),
               ),
@@ -635,7 +554,6 @@ class _MyProfileState extends State<MyProfile> {
 
   Container buildGradientLayout(BuildContext context, AppState state) {
     return Container(
-      height: 250,
       decoration: BoxDecoration(
         // linear gradient
         gradient: LinearGradient(
@@ -651,7 +569,6 @@ class _MyProfileState extends State<MyProfile> {
       ),
       child: SafeArea(
         child: SizedBox(
-          height: 220,
           child: Padding(
             padding: const EdgeInsets.only(right: 20.0, left: 20.0, top: 10),
             child: Column(
@@ -677,8 +594,7 @@ class _MyProfileState extends State<MyProfile> {
                             height: 50,
                             width: 50,
                             child: MyImages.normalImage(
-                              state.accountState!.profileData?.memberPhoto! ??
-                                  "",
+                              state.accountState!.profileData?.memberPhoto! ?? "",
                             ),
                           ),
                         ),
@@ -731,24 +647,17 @@ class _MyProfileState extends State<MyProfile> {
                     Tab(
                       child: NavigationButton(
                         color:
-                            state.manageProfileCombineState!.selectedTabIndex ==
-                                    0
+                            state.manageProfileCombineState!.selectedTabIndex == 0
                                 ? MyTheme.gull_grey.withOpacity(0.2)
                                 : null,
                         text: 'Detailed profile',
                       ),
                     ),
-                    if (settingIsActive(
-                      "member_partner_expectation_section",
-                      "on",
-                    ))
+                    if (settingIsActive("member_partner_expectation_section", "on"))
                       Tab(
                         child: NavigationButton(
                           color:
-                              state
-                                          .manageProfileCombineState!
-                                          .selectedTabIndex ==
-                                      1
+                              state.manageProfileCombineState!.selectedTabIndex == 1
                                   ? MyTheme.gull_grey.withOpacity(0.2)
                                   : null,
                           text: 'Partner Preferences',
@@ -768,10 +677,7 @@ class _MyProfileState extends State<MyProfile> {
   Widget buildListViewSeperated() {
     return SingleChildScrollView(
       child: Padding(
-        padding: EdgeInsets.only(
-          right: Const.kPaddingHorizontal,
-          left: Const.kPaddingHorizontal,
-        ),
+        padding: EdgeInsets.only(right: Const.kPaddingHorizontal, left: Const.kPaddingHorizontal),
         child: ListView.separated(
           padding: const EdgeInsets.only(top: 10.0, bottom: 10.0),
           shrinkWrap: true,
@@ -808,9 +714,7 @@ class _MyProfileState extends State<MyProfile> {
                   .manageProfileCombineState!
                   .partnerExpectationState!
                   .general_requirement_controller,
-          decoration: InputStyle.inputDecoration_text_field(
-            hint: "General Requirement",
-          ),
+          decoration: InputStyle.inputDecoration_text_field(hint: "General Requirement"),
         ),
         const SizedBox(height: 20),
 
@@ -832,14 +736,8 @@ class _MyProfileState extends State<MyProfile> {
         TextFormField(
           keyboardType: TextInputType.number,
           controller:
-              store
-                  .state
-                  .manageProfileCombineState!
-                  .partnerExpectationState!
-                  .min_height_controller,
-          decoration: InputStyle.inputDecoration_text_field(
-            hint: "Min Height (In Feet)",
-          ),
+              store.state.manageProfileCombineState!.partnerExpectationState!.min_height_controller,
+          decoration: InputStyle.inputDecoration_text_field(hint: "Min Height (In Feet)"),
         ),
         Const.height20,
 
@@ -861,14 +759,8 @@ class _MyProfileState extends State<MyProfile> {
         TextFormField(
           keyboardType: TextInputType.number,
           controller:
-              store
-                  .state
-                  .manageProfileCombineState!
-                  .partnerExpectationState!
-                  .max_weight_controller,
-          decoration: InputStyle.inputDecoration_text_field(
-            hint: "Max weight (IN kg)",
-          ),
+              store.state.manageProfileCombineState!.partnerExpectationState!.max_weight_controller,
+          decoration: InputStyle.inputDecoration_text_field(hint: "Max weight (IN kg)"),
         ),
         const SizedBox(height: 20),
 
@@ -896,7 +788,8 @@ class _MyProfileState extends State<MyProfile> {
                 ),
                 height: 50,
                 padding: EdgeInsets.symmetric(horizontal: 10),
-                child: CommonWidget().buildDropdownButtonFormField(context,
+                child: CommonWidget().buildDropdownButtonFormField(
+                  context,
                   store
                       .state
                       .manageProfileCombineState!
@@ -904,9 +797,7 @@ class _MyProfileState extends State<MyProfile> {
                       .data!
                       .countryList!,
                   (value) {
-                    store.dispatch(
-                      PexResidencyCountryAddValueAction(value: value),
-                    );
+                    store.dispatch(PexResidencyCountryAddValueAction(value: value));
                   },
                   value:
                       state
@@ -924,9 +815,7 @@ class _MyProfileState extends State<MyProfile> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                AppLocalizations.of(
-                  context,
-                )!.advanced_search_screen_marital_status,
+                AppLocalizations.of(context)!.advanced_search_screen_marital_status,
                 style: Styles.bold_arsenic_12,
               ),
               const SizedBox(height: 5),
@@ -937,7 +826,8 @@ class _MyProfileState extends State<MyProfile> {
                 ),
                 height: 50,
                 padding: EdgeInsets.symmetric(horizontal: 10),
-                child: CommonWidget().buildDropdownButtonFormField(context,
+                child: CommonWidget().buildDropdownButtonFormField(
+                  context,
                   store
                       .state
                       .manageProfileCombineState!
@@ -945,15 +835,10 @@ class _MyProfileState extends State<MyProfile> {
                       .data!
                       .maritialStatus!,
                   (value) {
-                    store.dispatch(
-                      PexMaritalStatusAddValueAction(value: value),
-                    );
+                    store.dispatch(PexMaritalStatusAddValueAction(value: value));
                   },
                   value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .martial_status_val,
+                      state.manageProfileCombineState!.partnerExpectationState!.martial_status_val,
                 ),
               ),
             ],
@@ -971,9 +856,7 @@ class _MyProfileState extends State<MyProfile> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                AppLocalizations.of(
-                  context,
-                )!.manage_profile_children_acceptable,
+                AppLocalizations.of(context)!.manage_profile_children_acceptable,
                 style: Styles.bold_arsenic_12,
               ),
               const SizedBox(height: 5),
@@ -989,33 +872,23 @@ class _MyProfileState extends State<MyProfile> {
                   decoration: InputStyle.inputDecoration_text_field(
                     suffixIcon: Icon(Icons.keyboard_arrow_down),
                   ),
-                  value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .children_value,
+                  initialValue:
+                      state.manageProfileCombineState!.partnerExpectationState!.children_value,
                   items:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .commonYesNoList
+                      state.manageProfileCombineState!.partnerExpectationState!.commonYesNoList
                           .map<DropdownMenuItem<dynamic>>((e) {
                             return DropdownMenuItem<dynamic>(
                               value: e,
                               child: Text(
                                 e.value,
-                                style: Styles.regular_gull_grey_12.copyWith(
-                                  color: MyTheme.black,
-                                ),
+                                style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
                               ),
                             );
                           })
                           .toList(),
                   onChanged: (dynamic newValue) {
-                    state
-                        .manageProfileCombineState!
-                        .partnerExpectationState!
-                        .children_value = newValue;
+                    state.manageProfileCombineState!.partnerExpectationState!.children_value =
+                        newValue;
                   },
                 ),
               ),
@@ -1039,7 +912,8 @@ class _MyProfileState extends State<MyProfile> {
                 ),
                 height: 50,
                 padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: CommonWidget().buildDropdownButtonFormField(context,
+                child: CommonWidget().buildDropdownButtonFormField(
+                  context,
                   store
                       .state
                       .manageProfileCombineState!
@@ -1065,18 +939,9 @@ class _MyProfileState extends State<MyProfile> {
                         .isNotEmpty) {
                       store.dispatch(PexEmptySubCaste());
                     }
-                    store.dispatch(
-                      casteMiddleware(
-                        value.id,
-                        state: AppStates.partnerPreference,
-                      ),
-                    );
+                    store.dispatch(casteMiddleware(value.id, state: AppStates.partnerPreference));
                   },
-                  value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .religion_val,
+                  value: state.manageProfileCombineState!.partnerExpectationState!.religion_val,
                 ),
               ),
             ],
@@ -1103,29 +968,19 @@ class _MyProfileState extends State<MyProfile> {
                 child: DropdownButtonFormField<DDown>(
                   isExpanded: true,
                   iconSize: 0.0,
-                  value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .caste_val,
+                  initialValue: state.manageProfileCombineState!.partnerExpectationState!.caste_val,
                   decoration: InputStyle.inputDecoration_text_field(
                     hint: "Select one",
                     suffixIcon: const Icon(Icons.keyboard_arrow_down),
                   ),
                   items:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .casteResponse!
-                          .data!
+                      state.manageProfileCombineState!.partnerExpectationState!.casteResponse!.data!
                           .map<DropdownMenuItem<DDown>>((e) {
                             return DropdownMenuItem<DDown>(
                               value: e,
                               child: Text(
                                 e.name!,
-                                style: Styles.regular_gull_grey_12.copyWith(
-                                  color: MyTheme.black,
-                                ),
+                                style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
                               ),
                             );
                           })
@@ -1143,10 +998,7 @@ class _MyProfileState extends State<MyProfile> {
                     }
 
                     store.dispatch(
-                      subcasteMiddleware(
-                        newValue!.id,
-                        appStates: AppStates.partnerPreference,
-                      ),
+                      subcasteMiddleware(newValue!.id, appStates: AppStates.partnerPreference),
                     );
                   },
                 ),
@@ -1169,11 +1021,8 @@ class _MyProfileState extends State<MyProfile> {
                 child: DropdownButtonFormField<DDown>(
                   isExpanded: true,
                   iconSize: 0.0,
-                  value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .sub_caste_val,
+                  initialValue:
+                      state.manageProfileCombineState!.partnerExpectationState!.sub_caste_val,
                   decoration: InputStyle.inputDecoration_text_field(
                     hint: "Select one",
                     suffixIcon: const Icon(Icons.keyboard_arrow_down),
@@ -1189,9 +1038,7 @@ class _MyProfileState extends State<MyProfile> {
                               value: e,
                               child: Text(
                                 e.name!,
-                                style: Styles.regular_gull_grey_12.copyWith(
-                                  color: MyTheme.black,
-                                ),
+                                style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
                               ),
                             );
                           })
@@ -1227,23 +1074,14 @@ class _MyProfileState extends State<MyProfile> {
                 ),
                 height: 50,
                 padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: CommonWidget().buildDropdownButtonFormField(context,
-                  state
-                      .manageProfileCombineState!
-                      .profiledropdownResponseData!
-                      .data!
-                      .languageList!,
+                child: CommonWidget().buildDropdownButtonFormField(
+                  context,
+                  state.manageProfileCombineState!.profiledropdownResponseData!.data!.languageList!,
                   (value) {
-                    state
-                        .manageProfileCombineState!
-                        .partnerExpectationState!
-                        .language_value = value;
+                    state.manageProfileCombineState!.partnerExpectationState!.language_value =
+                        value;
                   },
-                  value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .language_value,
+                  value: state.manageProfileCombineState!.partnerExpectationState!.language_value,
                 ),
               ),
             ],
@@ -1266,34 +1104,24 @@ class _MyProfileState extends State<MyProfile> {
                   decoration: InputStyle.inputDecoration_text_field(
                     suffixIcon: Icon(Icons.keyboard_arrow_down),
                   ),
-                  value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .smoking_value,
+                  initialValue:
+                      state.manageProfileCombineState!.partnerExpectationState!.smoking_value,
                   items:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .commonYesNoList
+                      state.manageProfileCombineState!.partnerExpectationState!.commonYesNoList
                           .map<DropdownMenuItem<dynamic>>((e) {
                             return DropdownMenuItem<dynamic>(
                               value: e,
                               child: Text(
                                 e.value,
-                                style: Styles.regular_gull_grey_12.copyWith(
-                                  color: MyTheme.black,
-                                ),
+                                style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
                               ),
                             );
                           })
                           .toList(),
                   onChanged: (dynamic newValue) {
                     setState(() {
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .smoking_value = newValue;
+                      state.manageProfileCombineState!.partnerExpectationState!.smoking_value =
+                          newValue;
                     });
                   },
                 ),
@@ -1310,18 +1138,11 @@ class _MyProfileState extends State<MyProfile> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         /// education
-        Text(
-          AppLocalizations.of(context)!.manage_profile_education,
-          style: Styles.bold_arsenic_12,
-        ),
+        Text(AppLocalizations.of(context)!.manage_profile_education, style: Styles.bold_arsenic_12),
         const SizedBox(height: 5),
         TextFormField(
           controller:
-              store
-                  .state
-                  .manageProfileCombineState!
-                  .partnerExpectationState!
-                  .education_controller,
+              store.state.manageProfileCombineState!.partnerExpectationState!.education_controller,
           decoration: InputStyle.inputDecoration_text_field(hint: "Education"),
         ),
         const SizedBox(height: 20),
@@ -1341,11 +1162,7 @@ class _MyProfileState extends State<MyProfile> {
         const SizedBox(height: 5),
         TextFormField(
           controller:
-              store
-                  .state
-                  .manageProfileCombineState!
-                  .partnerExpectationState!
-                  .profession_controller,
+              store.state.manageProfileCombineState!.partnerExpectationState!.profession_controller,
           decoration: InputStyle.inputDecoration_text_field(hint: "Profession"),
         ),
         const SizedBox(height: 20),
@@ -1370,34 +1187,22 @@ class _MyProfileState extends State<MyProfile> {
             decoration: InputStyle.inputDecoration_text_field(
               suffixIcon: const Icon(Icons.keyboard_arrow_down),
             ),
-            value:
-                state
-                    .manageProfileCombineState!
-                    .partnerExpectationState!
-                    .drinking_value,
+            initialValue: state.manageProfileCombineState!.partnerExpectationState!.drinking_value,
             items:
-                state
-                    .manageProfileCombineState!
-                    .partnerExpectationState!
-                    .commonYesNoList
+                state.manageProfileCombineState!.partnerExpectationState!.commonYesNoList
                     .map<DropdownMenuItem<dynamic>>((e) {
                       return DropdownMenuItem<dynamic>(
                         value: e,
                         child: Text(
                           e.value,
-                          style: Styles.regular_gull_grey_12.copyWith(
-                            color: MyTheme.black,
-                          ),
+                          style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
                         ),
                       );
                     })
                     .toList(),
             onChanged: (dynamic newValue) {
               setState(() {
-                state
-                    .manageProfileCombineState!
-                    .partnerExpectationState!
-                    .drinking_value = newValue;
+                state.manageProfileCombineState!.partnerExpectationState!.drinking_value = newValue;
               });
             },
           ),
@@ -1426,34 +1231,24 @@ class _MyProfileState extends State<MyProfile> {
                   decoration: InputStyle.inputDecoration_text_field(
                     suffixIcon: Icon(Icons.keyboard_arrow_down),
                   ),
-                  value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .diet_value,
+                  initialValue:
+                      state.manageProfileCombineState!.partnerExpectationState!.diet_value,
                   items:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .commonYesNoList
+                      state.manageProfileCombineState!.partnerExpectationState!.commonYesNoList
                           .map<DropdownMenuItem<dynamic>>((e) {
                             return DropdownMenuItem<dynamic>(
                               value: e,
                               child: Text(
                                 e.value,
-                                style: Styles.regular_gull_grey_12.copyWith(
-                                  color: MyTheme.black,
-                                ),
+                                style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
                               ),
                             );
                           })
                           .toList(),
                   onChanged: (dynamic newValue) {
                     setState(() {
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .diet_value = newValue;
+                      state.manageProfileCombineState!.partnerExpectationState!.diet_value =
+                          newValue;
                     });
                   },
                 ),
@@ -1473,14 +1268,8 @@ class _MyProfileState extends State<MyProfile> {
               const SizedBox(height: 5),
               TextFormField(
                 controller:
-                    store
-                        .state
-                        .manageProfileCombineState!
-                        .partnerExpectationState!
-                        .body_controller,
-                decoration: InputStyle.inputDecoration_text_field(
-                  hint: "Body Type",
-                ),
+                    store.state.manageProfileCombineState!.partnerExpectationState!.body_controller,
+                decoration: InputStyle.inputDecoration_text_field(hint: "Body Type"),
               ),
             ],
           ),
@@ -1506,9 +1295,7 @@ class _MyProfileState extends State<MyProfile> {
                   .manageProfileCombineState!
                   .partnerExpectationState!
                   .personal_value_controller,
-          decoration: InputStyle.inputDecoration_text_field(
-            hint: "Personal Value",
-          ),
+          decoration: InputStyle.inputDecoration_text_field(hint: "Personal Value"),
         ),
         const SizedBox(height: 20),
       ],
@@ -1534,28 +1321,20 @@ class _MyProfileState extends State<MyProfile> {
                   padding: EdgeInsets.zero,
                   //isDense: false,
                   iconSize: 0.0,
-                  value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .manglik_val,
+                  initialValue:
+                      state.manageProfileCombineState!.partnerExpectationState!.manglik_val,
                   decoration: InputStyle.inputDecoration_text_field(
                     hint: "Select one",
                     suffixIcon: const Icon(Icons.keyboard_arrow_down),
                   ),
                   items:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .commonYesNoList
+                      state.manageProfileCombineState!.partnerExpectationState!.commonYesNoList
                           .map<DropdownMenuItem<dynamic>>((e) {
                             return DropdownMenuItem<dynamic>(
                               value: e,
                               child: Text(
                                 e.value,
-                                style: Styles.regular_gull_grey_12.copyWith(
-                                  color: MyTheme.black,
-                                ),
+                                style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
                               ),
                             );
                           })
@@ -1585,7 +1364,8 @@ class _MyProfileState extends State<MyProfile> {
                 ),
                 height: 50,
                 padding: EdgeInsets.symmetric(horizontal: 10),
-                child: CommonWidget().buildDropdownButtonFormField(context,
+                child: CommonWidget().buildDropdownButtonFormField(
+                  context,
                   store
                       .state
                       .manageProfileCombineState!
@@ -1594,9 +1374,7 @@ class _MyProfileState extends State<MyProfile> {
                       .countryList!,
                   (value) {
                     // pref_country_value = value.id;
-                    store.dispatch(
-                      PexPreferredCountryAddValueAction(value: value),
-                    );
+                    store.dispatch(PexPreferredCountryAddValueAction(value: value));
 
                     if (state
                         .manageProfileCombineState!
@@ -1606,18 +1384,10 @@ class _MyProfileState extends State<MyProfile> {
                         .isNotEmpty) {
                       store.dispatch(PexEmptyPreferredState());
                     }
-                    store.dispatch(
-                      stateMiddleware(
-                        value.id,
-                        state: AppStates.partnerPreference,
-                      ),
-                    );
+                    store.dispatch(stateMiddleware(value.id, state: AppStates.partnerPreference));
                   },
                   value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .preferred_country,
+                      state.manageProfileCombineState!.partnerExpectationState!.preferred_country,
                 ),
               ),
             ],
@@ -1649,37 +1419,26 @@ class _MyProfileState extends State<MyProfile> {
                 child: DropdownButtonFormField<DDown>(
                   isExpanded: true,
                   iconSize: 0.0,
-                  value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .preferred_state,
+                  initialValue:
+                      state.manageProfileCombineState!.partnerExpectationState!.preferred_state,
                   decoration: InputStyle.inputDecoration_text_field(
                     hint: "Select one",
                     suffixIcon: const Icon(Icons.keyboard_arrow_down),
                   ),
                   items:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .stateResponse!
-                          .data!
+                      state.manageProfileCombineState!.partnerExpectationState!.stateResponse!.data!
                           .map<DropdownMenuItem<DDown>>((e) {
                             return DropdownMenuItem<DDown>(
                               value: e,
                               child: Text(
                                 e.name!,
-                                style: Styles.regular_gull_grey_12.copyWith(
-                                  color: MyTheme.black,
-                                ),
+                                style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
                               ),
                             );
                           })
                           .toList(),
                   onChanged: (dynamic newValue) {
-                    store.dispatch(
-                      PexPreferredStateAddValueAction(value: newValue),
-                    );
+                    store.dispatch(PexPreferredStateAddValueAction(value: newValue));
                   },
                 ),
               ),
@@ -1703,7 +1462,8 @@ class _MyProfileState extends State<MyProfile> {
                 ),
                 height: 50,
                 padding: EdgeInsets.symmetric(horizontal: 10),
-                child: CommonWidget().buildDropdownButtonFormField(context,
+                child: CommonWidget().buildDropdownButtonFormField(
+                  context,
                   store
                       .state
                       .manageProfileCombineState!
@@ -1711,16 +1471,9 @@ class _MyProfileState extends State<MyProfile> {
                       .data!
                       .familyValueList!,
                   (value) {
-                    state
-                        .manageProfileCombineState!
-                        .partnerExpectationState!
-                        .family_value = value;
+                    state.manageProfileCombineState!.partnerExpectationState!.family_value = value;
                   },
-                  value:
-                      state
-                          .manageProfileCombineState!
-                          .partnerExpectationState!
-                          .family_value,
+                  value: state.manageProfileCombineState!.partnerExpectationState!.family_value,
                 ),
               ),
             ],
@@ -1742,11 +1495,7 @@ class _MyProfileState extends State<MyProfile> {
         const SizedBox(height: 5),
         TextFormField(
           controller:
-              store
-                  .state
-                  .manageProfileCombineState!
-                  .partnerExpectationState!
-                  .complexion_controller,
+              store.state.manageProfileCombineState!.partnerExpectationState!.complexion_controller,
           decoration: InputStyle.inputDecoration_text_field(hint: "Complexion"),
         ),
 

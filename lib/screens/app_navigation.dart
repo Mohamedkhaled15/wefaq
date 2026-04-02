@@ -1,7 +1,8 @@
-
+import 'package:flutter/material.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/helpers/connectivity_helper.dart';
 import 'package:wesall_app/helpers/get_context.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/redux/libs/common/common_states_middleware.dart';
 import 'package:wesall_app/redux/libs/drop_down/profile_dropdown_middleware.dart';
 import 'package:wesall_app/screens/account/account.dart';
@@ -11,8 +12,6 @@ import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/home_pages/explore/explore.dart';
 import 'package:wesall_app/screens/home_pages/home/home.dart';
 import 'package:wesall_app/screens/home_pages/home_without_login.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../helpers/push_notification_service.dart';
 import '../helpers/shared_pref.dart';
@@ -40,8 +39,7 @@ class _AppNavigationState extends State<AppNavigation> {
 
   void _initializeApp() {
     ConnectivityHelper().abortIfNotConnected(context, _onConnectivityChange);
-    final profileDropdownData =
-        store.state.manageProfileCombineState?.profiledropdownResponseData;
+    final profileDropdownData = store.state.manageProfileCombineState?.profiledropdownResponseData;
     if (profileDropdownData?.result != true) {
       store.dispatch(profiledropdownMiddleware());
     }
@@ -68,7 +66,7 @@ class _AppNavigationState extends State<AppNavigation> {
       child: Scaffold(
         body: _buildBody(),
         bottomNavigationBar: SizedBox(
-          height: 75,
+          // height: 75,
           child: BottomNavigationBar(
             type: BottomNavigationBarType.fixed,
             currentIndex: _currentIndex,
@@ -115,13 +113,11 @@ class _AppNavigationState extends State<AppNavigation> {
 
   Widget _buildBody() {
     if (_currentIndex == 0) {
-      return SharedPref().isLoggedIn ?  Home() : const HomeWithoutLogin();
+      return SharedPref().isLoggedIn ? Home() : const HomeWithoutLogin();
     } else if (_currentIndex == 1) {
-      return  Explore();
+      return Explore();
     } else if (_currentIndex == 2) {
-      return SharedPref().isLoggedIn
-          ? ChatList(backButtonAppearance: false)
-          : Login();
+      return SharedPref().isLoggedIn ? ChatList(backButtonAppearance: false) : Login();
     } else if (_currentIndex == 3) {
       return SharedPref().isLoggedIn ? const Account() : Login();
     }

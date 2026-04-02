@@ -79,6 +79,7 @@ dependencies:
   super_editor: ^0.3.0-dev.35
   appflowy_editor: ^6.1.0
   info_getter: ^1.0.0
+  pretty_http_logger: ^1.0.5
 
 
 

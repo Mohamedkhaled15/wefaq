@@ -32,15 +32,19 @@ android {
 
     // Load keystore properties
     val keystoreProperties = Properties().apply {
-        load(File(rootDir, "key.properties").inputStream())
+        val keyFile = File(rootDir, "key.properties")
+        if (keyFile.exists()) {
+            load(keyFile.inputStream())
+        }
     }
 
     signingConfigs {
         create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String
-            keyPassword = keystoreProperties["keyPassword"] as String
-            storeFile = file(keystoreProperties["storeFile"] as String)
-            storePassword = keystoreProperties["storePassword"] as String
+            keyAlias = (keystoreProperties["keyAlias"] as? String) ?: ""
+            keyPassword = (keystoreProperties["keyPassword"] as? String) ?: ""
+            val storeFilePath = (keystoreProperties["storeFile"] as? String)
+            storeFile = if (storeFilePath != null) file(storeFilePath) else null
+            storePassword = (keystoreProperties["storePassword"] as? String) ?: ""
         }
     }
 
