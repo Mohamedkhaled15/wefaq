@@ -58,15 +58,15 @@ import '../libs/matched_profile/matched_profile_reducer.dart';
 import '../libs/member_info/member_info.dart';
 
 AppState reducer(AppState state, dynamic action) {
-  var accessToken = SharedPref().accessToken;
-  AizApi.get(
-    Uri.parse("${AppConfig.BASE_URL}/app-check"),
-    headers: {
-      "Accept": "application/json",
-      "Content-Type": "application/json",
-      "Authorization": "Bearer $accessToken",
-    },
-  );
+  // var accessToken = SharedPref().accessToken;
+  // AizApi.get(
+  //   Uri.parse("${AppConfig.BASE_URL}/app-check"),
+  //   headers: {
+  //     "Accept": "application/json",
+  //     "Content-Type": "application/json",
+  //     "Authorization": "Bearer $accessToken",
+  //   },
+  // );
 
   return AppState(
     signUpState: sign_up_reducer(state.signUpState!, action),
