@@ -39,7 +39,7 @@ dependencies:
   carousel_slider: ^5.1.1
   expandable: ^5.0.1
   email_validator: ^3.0.0
-  flutter_facebook_auth: ^7.1.2
+  # flutter_facebook_auth: ^7.1.2
   firebase_core: ^4.6.0
   flutter_redux: ^0.10.0
   flutter_launcher_icons: ^0.14.4
