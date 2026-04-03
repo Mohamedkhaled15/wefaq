@@ -50,17 +50,9 @@
         &lt;string&gt;To scan cards&lt;/string&gt;</key>
 	<string>To scan cards</string>
 	<key>NSContactsUsageDescription</key>
-	<string>Allow contact access to select your contacts for adding in SOS</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Program requires GPS to track cars and get ride</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Program requires GPS to track cars and book ride</string>
-	<key>NSLocationUsageDescription</key>
-	<string>Program requires GPS to track cars and book ride</string> 
+	<string>Allow contact access to select your contacts for adding in SOS</string> 
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Allow access to microphone</string> 
-	<key>NSUserTrackingUsageDescription</key>
-	<string>This identifier will be used to deliver personalized ads to you.</string> 
+	<string>Allow access to microphone</string>  
 	<key>MKDirectionsApplicationSupportedModes</key>
 	<array/>
 	<key>NSLocationWhenInUseUsageDescription</key>

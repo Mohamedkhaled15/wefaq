@@ -1302,4 +1302,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deactivated_account_message =>
       'Your account is deactivated. Please reactivate it to use this feature.';
+
+  @override
+  String get pp_about => 'About';
+
+  @override
+  String pp_on_behalf(String name) {
+    return 'On Behalf $name';
+  }
+
+  @override
+  String get pp_basic_information => 'Basic Information';
+
+  @override
+  String get pp_contact_details => 'Contact Details';
+
+  @override
+  String get pp_present_address => 'Present Address';
+
+  @override
+  String get pp_education_details => 'Education Details';
+
+  @override
+  String get pp_career_details => 'Career Details';
+
+  @override
+  String get pp_physical_attributes => 'Physical Attributes';
+
+  @override
+  String get pp_language => 'Language';
+
+  @override
+  String get pp_hobbies_interest => 'Hobbies & Interest';
+
+  @override
+  String get pp_personal_attitude => 'Personal Attitude & Behavior';
+
+  @override
+  String get pp_residency_information => 'Residency Information';
+
+  @override
+  String get pp_spiritual_social => 'Spiritual & Social Background';
+
+  @override
+  String get pp_life_style => 'Life Style';
+
+  @override
+  String get pp_astronomic_information => 'Astronomic Information';
+
+  @override
+  String get pp_permanent_address => 'Permanent Address';
+
+  @override
+  String get pp_family_information => 'Family Information';
 }

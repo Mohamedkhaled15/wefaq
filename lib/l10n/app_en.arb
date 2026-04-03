@@ -432,5 +432,27 @@
 "menu_change_password": "Change Password",
 "menu_deactivate_account": "Deactivate Account",
 "menu_reactivate_account": "Reactivate Account",
-"deactivated_account_message": "Your account is deactivated. Please reactivate it to use this feature."
+"deactivated_account_message": "Your account is deactivated. Please reactivate it to use this feature.",
+"pp_about": "About",
+"pp_on_behalf": "On Behalf {name}",
+"@pp_on_behalf": {
+  "placeholders": {
+    "name": { "type": "String" }
+  }
+},
+"pp_basic_information": "Basic Information",
+"pp_contact_details": "Contact Details",
+"pp_present_address": "Present Address",
+"pp_education_details": "Education Details",
+"pp_career_details": "Career Details",
+"pp_physical_attributes": "Physical Attributes",
+"pp_language": "Language",
+"pp_hobbies_interest": "Hobbies & Interest",
+"pp_personal_attitude": "Personal Attitude & Behavior",
+"pp_residency_information": "Residency Information",
+"pp_spiritual_social": "Spiritual & Social Background",
+"pp_life_style": "Life Style",
+"pp_astronomic_information": "Astronomic Information",
+"pp_permanent_address": "Permanent Address",
+"pp_family_information": "Family Information"
 }

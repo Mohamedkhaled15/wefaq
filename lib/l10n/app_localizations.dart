@@ -2641,6 +2641,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account is deactivated. Please reactivate it to use this feature.'**
   String get deactivated_account_message;
+
+  /// No description provided for @pp_about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get pp_about;
+
+  /// No description provided for @pp_on_behalf.
+  ///
+  /// In en, this message translates to:
+  /// **'On Behalf {name}'**
+  String pp_on_behalf(String name);
+
+  /// No description provided for @pp_basic_information.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Information'**
+  String get pp_basic_information;
+
+  /// No description provided for @pp_contact_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Details'**
+  String get pp_contact_details;
+
+  /// No description provided for @pp_present_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Present Address'**
+  String get pp_present_address;
+
+  /// No description provided for @pp_education_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Education Details'**
+  String get pp_education_details;
+
+  /// No description provided for @pp_career_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Career Details'**
+  String get pp_career_details;
+
+  /// No description provided for @pp_physical_attributes.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical Attributes'**
+  String get pp_physical_attributes;
+
+  /// No description provided for @pp_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get pp_language;
+
+  /// No description provided for @pp_hobbies_interest.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies & Interest'**
+  String get pp_hobbies_interest;
+
+  /// No description provided for @pp_personal_attitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Attitude & Behavior'**
+  String get pp_personal_attitude;
+
+  /// No description provided for @pp_residency_information.
+  ///
+  /// In en, this message translates to:
+  /// **'Residency Information'**
+  String get pp_residency_information;
+
+  /// No description provided for @pp_spiritual_social.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiritual & Social Background'**
+  String get pp_spiritual_social;
+
+  /// No description provided for @pp_life_style.
+  ///
+  /// In en, this message translates to:
+  /// **'Life Style'**
+  String get pp_life_style;
+
+  /// No description provided for @pp_astronomic_information.
+  ///
+  /// In en, this message translates to:
+  /// **'Astronomic Information'**
+  String get pp_astronomic_information;
+
+  /// No description provided for @pp_permanent_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent Address'**
+  String get pp_permanent_address;
+
+  /// No description provided for @pp_family_information.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Information'**
+  String get pp_family_information;
 }
 
 class _AppLocalizationsDelegate

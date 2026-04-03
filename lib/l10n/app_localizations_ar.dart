@@ -1296,4 +1296,57 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get deactivated_account_message =>
       'حسابك معطّل. يرجى إعادة تفعيله لاستخدام هذه الميزة.';
+
+  @override
+  String get pp_about => 'نبذة عني';
+
+  @override
+  String pp_on_behalf(String name) {
+    return 'بالنيابة عن $name';
+  }
+
+  @override
+  String get pp_basic_information => 'المعلومات الأساسية';
+
+  @override
+  String get pp_contact_details => 'بيانات التواصل';
+
+  @override
+  String get pp_present_address => 'العنوان الحالي';
+
+  @override
+  String get pp_education_details => 'التفاصيل التعليمية';
+
+  @override
+  String get pp_career_details => 'التفاصيل المهنية';
+
+  @override
+  String get pp_physical_attributes => 'المواصفات الجسدية';
+
+  @override
+  String get pp_language => 'اللغات';
+
+  @override
+  String get pp_hobbies_interest => 'الهوايات والاهتمامات';
+
+  @override
+  String get pp_personal_attitude => 'الشخصية والسلوك';
+
+  @override
+  String get pp_residency_information => 'معلومات الإقامة';
+
+  @override
+  String get pp_spiritual_social => 'الخلفية الدينية والاجتماعية';
+
+  @override
+  String get pp_life_style => 'نمط الحياة';
+
+  @override
+  String get pp_astronomic_information => 'المعلومات الفلكية';
+
+  @override
+  String get pp_permanent_address => 'العنوان الدائم';
+
+  @override
+  String get pp_family_information => 'معلومات الأسرة';
 }
