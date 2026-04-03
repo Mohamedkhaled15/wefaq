@@ -27,7 +27,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.620463100599-ddb91en0ain1g4lim7ub25ced6lm6flr</string>
+				<string>com.googleusercontent.apps.44495767535-qj984hk1tu8pp3j68q3vq83fdr2ck6bo</string>
 				<string>fb7089952994378730</string>
 			</array>
 		</dict>
@@ -35,11 +35,11 @@
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FacebookAppID</key>
-    <string>7089952994378730</string>
+    <string>708995299437873011111</string>
     <key>FacebookClientToken</key>
-    <string>3770688046d5ad58236af7a74b75ee33</string>
+    <string>3770688046d5ad58236af7a74b75ee3311111</string>
     <key>FacebookDisplayName</key>
-    <string>Active Ecommerce</string>
+    <string>wesalplus</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>fbapi</string>
