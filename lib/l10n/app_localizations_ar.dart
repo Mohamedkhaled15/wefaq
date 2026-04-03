@@ -1229,4 +1229,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get a => '';
+
+  @override
+  String get grid_my_wallet => 'محفظتي';
+
+  @override
+  String get grid_messages => 'الرسائل';
+
+  @override
+  String get grid_profile_match => 'تطابق الملف الشخصي';
+
+  @override
+  String get grid_notifications => 'الإشعارات';
+
+  @override
+  String get grid_my_interest => 'اهتماماتي';
+
+  @override
+  String get grid_profile_picture_requests => 'طلبات عرض صورة الملف';
+
+  @override
+  String get grid_my_shortlist => 'قائمتي المختصرة';
+
+  @override
+  String get grid_ignore_list => 'قائمة التجاهل';
+
+  @override
+  String get grid_my_happy_story => 'قصتي السعيدة';
+
+  @override
+  String get grid_blogs => 'المدونات';
+
+  @override
+  String get grid_support_ticket => 'تذكرة الدعم';
+
+  @override
+  String get grid_referral => 'الإحالة';
+
+  @override
+  String get grid_referral_earnings => 'أرباح الإحالة';
+
+  @override
+  String get grid_referral_wallet => 'محفظة الإحالة';
+
+  @override
+  String get menu_faq => 'الأسئلة الشائعة';
+
+  @override
+  String get menu_logout => 'تسجيل الخروج';
+
+  @override
+  String get menu_contact_us => 'تواصل معنا';
+
+  @override
+  String get menu_delete_account => 'حذف الحساب';
+
+  @override
+  String get menu_change_password => 'تغيير كلمة المرور';
+
+  @override
+  String get menu_deactivate_account => 'تعطيل الحساب';
+
+  @override
+  String get menu_reactivate_account => 'إعادة تفعيل الحساب';
+
+  @override
+  String get deactivated_account_message =>
+      'حسابك معطّل. يرجى إعادة تفعيله لاستخدام هذه الميزة.';
 }

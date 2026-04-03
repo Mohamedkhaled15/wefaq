@@ -23,6 +23,7 @@ import 'package:wesall_app/screens/referral/referral_earnings.dart';
 import 'package:wesall_app/screens/referral/referral_earnings_wallet.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket.dart';
 import 'package:flutter/material.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 
 class GridItems {
   final List<GridSquareCard> _menuList = [];
@@ -35,12 +36,12 @@ class GridItems {
     return () {
       final context = OneContext().context!;
       bool isDeactivated = store.state.authState?.userData?.deactivated == 1;
-
+      final loc = AppLocalizations.of(context)!;
       if (isDeactivated && isRestricted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+           SnackBar(
             content: Text(
-                'Your account is deactivated. Please reactivate it to use this feature.',
+                loc.deactivated_account_message, 
             textAlign: TextAlign.center,),
             backgroundColor: Colors.red,
             duration: Duration(seconds: 1),
@@ -53,104 +54,104 @@ class GridItems {
   }
 
   void addMenu() {
+     final context = OneContext().context!;
+    final loc = AppLocalizations.of(context)!;
+
     _menuList.clear();
     _menuList.addAll([
       if (settingIsActive("wallet_system", "1"))
         GridSquareCard(
           onpressed: _handleNavigation(screen: MyWallet()),
           icon: "icon_wallet.png",
-          text: "My Wallet",
+          text: loc.grid_my_wallet,
         ),
       GridSquareCard(
-        onpressed:
-        _handleNavigation(screen: ChatList(backButtonAppearance: true)),
+        onpressed: _handleNavigation(screen: ChatList(backButtonAppearance: true)),
         icon: "icon_messages.png",
-        text: "Messages",
+        text: loc.grid_messages,
       ),
       GridSquareCard(
         onpressed: _handleNavigation(screen: MatchedProfileScreen()),
         icon: "icon_follow.png",
-        text: "Profile Match",
+        text: loc.grid_profile_match,
       ),
       GridSquareCard(
         onpressed: _handleNavigation(screen: const Notifications()),
         icon: "icon_notifications.png",
-        text: "Notifications",
+        text: loc.grid_notifications,
       ),
       GridSquareCard(
         onpressed: _handleNavigation(screen: const MyInterest()),
         icon: "icon_love.png",
-        text: "My Interest",
+        text: loc.grid_my_interest,
       ),
       if (settingIsActive("profile_picture_privacy", "only_me"))
         GridSquareCard(
           onpressed: _handleNavigation(screen: const PictureProfileViewRqst()),
           icon: "icon_picture_view.png",
-          text: "Profile Picture View Requests",
+          text: loc.grid_profile_picture_requests,
         ),
       if (settingIsActive("gallery_image_privacy", "only_me"))
         GridSquareCard(
           onpressed: _handleNavigation(screen: const GalleryProfileViewRqst()),
           icon: "icon_gallery_view.png",
-          text: LangText(
-            context: OneContext().context,
-          ).getLocal().gallery_picture_screen_appbar_title,
+           text: loc.gallery_picture_screen_appbar_title,
         ),
       GridSquareCard(
         onpressed: _handleNavigation(screen: const MyShortlist()),
         icon: "icon_shortlist.png",
-        text: "My Shortlist",
+        text: loc.grid_my_shortlist,
       ),
       GridSquareCard(
         onpressed: _handleNavigation(screen: const Ignore()),
         icon: "icon_ignore.png",
-        text: "Ignore list",
+        text: loc.grid_ignore_list,
       ),
-
       GridSquareCard(
         onpressed: _handleNavigation(
           screen: const MyHappyStories(),
           middleware: PackageCheckMiddleware(
-            context: OneContext().context!,
+            context: context,
             user: store.state.authState!.userData,
           ),
           isRestricted: false,
         ),
         icon: "icon_happy_s.png",
-        text: "My happy story",
+        text: loc.grid_my_happy_story,
       ),
       if (settingIsActive("show_blog_section", "on"))
         GridSquareCard(
           onpressed: _handleNavigation(screen: const BlogPage()),
           icon: "icon_blogs.png",
-          text: "Blogs",
+          text: loc.grid_blogs,
         ),
       if (store.state.addonState!.data!.supportTickets!)
         GridSquareCard(
           onpressed: _handleNavigation(screen: const SupportTicket()),
           icon: "icon_support.png",
-          text: "Support Ticket",
+          text: loc.grid_support_ticket,
         ),
       if (store.state.addonState!.data!.referralSystem!)
         GridSquareCard(
           onpressed: _handleNavigation(screen: const Referral()),
           icon: "icon_referral_user.png",
-          text: "Referral",
+          text: loc.grid_referral,
         ),
       if (store.state.addonState!.data!.referralSystem!)
         GridSquareCard(
           onpressed: _handleNavigation(screen: const RefferalEarnings()),
           icon: "icon_referral_earnings.png",
-          text: "Ref.. Earnings",
+          text: loc.grid_referral_earnings,
         ),
       if (store.state.addonState!.data!.referralSystem!)
         GridSquareCard(
           onpressed: _handleNavigation(screen: const ReferralEarningsWallet()),
           icon: "icon_referral_wallet.png",
-          text: "Ref.. Wallet",
+          text: loc.grid_referral_wallet,
         ),
     ]);
   }
+
 
   List<GridSquareCard> get gridMenuItems => _menuList;
 }
