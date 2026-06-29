@@ -1,31 +1,43 @@
 import 'package:flutter/material.dart';
 
 class MyTheme {
-  static const Color app_accent_color = Color.fromRGBO(253, 48, 110, 1);
+  // ═══════════════════════════════════════
+  // اللون الرئيسي — بنفسجي داكن
+  // ═══════════════════════════════════════
+  static const Color app_accent_color = Color(0xFF3D235D);
 
-// progress bar color
-  static Color light_sea_green = Color.fromRGBO(23, 184, 168, 1);
-  static Color green = Color.fromRGBO(2, 135, 7, 1);
-  static Color medium_sea_green = Color.fromRGBO(65, 172, 103, 1);
+  // ═══════════════════════════════════════
+  // Gradient — بنفسجي داكن إلى كرزي
+  // ═══════════════════════════════════════
+  static Color gradient_color_1 = const Color(0xFF3D235D);
+  static Color gradient_color_2 = const Color(0xFFB62233);
 
-  static const Color white = Color.fromRGBO(255, 255, 255, 1);
-  static const Color black = Color.fromRGBO(0, 0, 0, 1);
-  static Color solitude = Color.fromRGBO(245, 246, 247, 1);
-  static Color zircon = Color.fromRGBO(225, 227, 230, 1);
-  static Color very_light_grey = Color.fromRGBO(206, 206, 206, 1);
-  static Color light_grey = Color.fromRGBO(209, 209, 209, 1);
-  static Color gull_grey = Color.fromRGBO(170, 175, 179, 1);
-  static Color silver = Color.fromRGBO(188, 185, 185, 1);
-  static Color storm_grey = Color.fromRGBO(115, 122, 128, 1);
-  static Color arsenic = Color.fromRGBO(62, 67, 77, 1);
+  // ═══════════════════════════════════════
+  // ألوان الحالات
+  // ═══════════════════════════════════════
+  static Color success            = const Color(0xFF41AC67);
+  static Color failure            = const Color(0xFFD94D4B);
+  static Color real_review        = const Color(0xFFFF6B6B);
+  static Color icon_premium_color = const Color(0xFFBF9B00); 
 
-// const color goes below here
-  static Color real_review = Color.fromRGBO(253, 101, 91, 1);
-  static Color icon_premium_color = Color.fromRGBO(255, 153, 0, 1);
+  // ═══════════════════════════════════════
+  // Progress bar
+  // ═══════════════════════════════════════
+  static Color light_sea_green  = const Color(0xFF17B8A8);
+  static Color green            = const Color(0xFF028707);
+  static Color medium_sea_green = const Color(0xFF41AC67);
 
-  static Color success = Color.fromRGBO(133, 181, 103, 1);
-  static Color failure = Color.fromRGBO(217, 77, 75, 1);
-
-  static Color gradient_color_1 = Color.fromRGBO(253, 48, 110, 1);
-  static Color gradient_color_2 = Color.fromRGBO(255, 87, 65, 1);
+  // ═══════════════════════════════════════
+  // ألوان محايدة — مشتقة من البنفسجي الداكن
+  // ═══════════════════════════════════════
+  static const Color white      = Color(0xFFFFFFFF);
+  static const Color black      = Color(0xFF000000);
+  static Color solitude         = const Color(0xFFF5F0FA); 
+  static Color zircon           = const Color(0xFFE8DDEF);
+  static Color very_light_grey  = const Color(0xFFD5C8E2);
+  static Color light_grey       = const Color(0xFFC4B0D4);
+  static Color gull_grey        = const Color(0xFF9B85AE);
+  static Color silver           = const Color(0xFF8B7099);
+  static Color storm_grey       = const Color(0xFF5A3D6E);
+  static Color arsenic          = const Color(0xFF3D235D);  
 }

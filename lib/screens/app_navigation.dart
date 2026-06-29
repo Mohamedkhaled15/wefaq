@@ -3,6 +3,7 @@ import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/helpers/connectivity_helper.dart';
 import 'package:wesall_app/helpers/get_context.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/middleware/app_check_middleware.dart';
 import 'package:wesall_app/redux/libs/common/common_states_middleware.dart';
 import 'package:wesall_app/redux/libs/drop_down/profile_dropdown_middleware.dart';
 import 'package:wesall_app/screens/account/account.dart';
@@ -32,6 +33,7 @@ class _AppNavigationState extends State<AppNavigation> {
     super.initState();
     SystemHelper.context = context;
     _initializeApp();
+    store.dispatch(appCheckMiddleware());
     Future.delayed(const Duration(milliseconds: 1), () async {
       await PushNotificationService().initNotifications();
     });

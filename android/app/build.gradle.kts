@@ -80,8 +80,7 @@ dependencies {
     
     // Updated Google Play services auth
     implementation("com.google.android.gms:play-services-auth:20.7.0")
-    // Facebook login
-    implementation("com.facebook.android:facebook-login:16.3.0")
+    
     // Enable core library desugaring
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // AndroidX Core

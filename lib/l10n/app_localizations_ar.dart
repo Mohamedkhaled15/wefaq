@@ -1229,4 +1229,124 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get a => '';
+
+  @override
+  String get grid_my_wallet => 'محفظتي';
+
+  @override
+  String get grid_messages => 'الرسائل';
+
+  @override
+  String get grid_profile_match => 'تطابق الملف الشخصي';
+
+  @override
+  String get grid_notifications => 'الإشعارات';
+
+  @override
+  String get grid_my_interest => 'اهتماماتي';
+
+  @override
+  String get grid_profile_picture_requests => 'طلبات عرض صورة الملف';
+
+  @override
+  String get grid_my_shortlist => 'قائمتي المختصرة';
+
+  @override
+  String get grid_ignore_list => 'قائمة التجاهل';
+
+  @override
+  String get grid_my_happy_story => 'قصتي السعيدة';
+
+  @override
+  String get grid_blogs => 'المدونات';
+
+  @override
+  String get grid_support_ticket => 'تذكرة الدعم';
+
+  @override
+  String get grid_referral => 'الإحالة';
+
+  @override
+  String get grid_referral_earnings => 'أرباح الإحالة';
+
+  @override
+  String get grid_referral_wallet => 'محفظة الإحالة';
+
+  @override
+  String get menu_faq => 'الأسئلة الشائعة';
+
+  @override
+  String get menu_logout => 'تسجيل الخروج';
+
+  @override
+  String get menu_contact_us => 'تواصل معنا';
+
+  @override
+  String get menu_delete_account => 'حذف الحساب';
+
+  @override
+  String get menu_change_password => 'تغيير كلمة المرور';
+
+  @override
+  String get menu_deactivate_account => 'تعطيل الحساب';
+
+  @override
+  String get menu_reactivate_account => 'إعادة تفعيل الحساب';
+
+  @override
+  String get deactivated_account_message =>
+      'حسابك معطّل. يرجى إعادة تفعيله لاستخدام هذه الميزة.';
+
+  @override
+  String get pp_about => 'نبذة عني';
+
+  @override
+  String pp_on_behalf(String name) {
+    return 'بالنيابة عن $name';
+  }
+
+  @override
+  String get pp_basic_information => 'المعلومات الأساسية';
+
+  @override
+  String get pp_contact_details => 'بيانات التواصل';
+
+  @override
+  String get pp_present_address => 'العنوان الحالي';
+
+  @override
+  String get pp_education_details => 'التفاصيل التعليمية';
+
+  @override
+  String get pp_career_details => 'التفاصيل المهنية';
+
+  @override
+  String get pp_physical_attributes => 'المواصفات الجسدية';
+
+  @override
+  String get pp_language => 'اللغات';
+
+  @override
+  String get pp_hobbies_interest => 'الهوايات والاهتمامات';
+
+  @override
+  String get pp_personal_attitude => 'الشخصية والسلوك';
+
+  @override
+  String get pp_residency_information => 'معلومات الإقامة';
+
+  @override
+  String get pp_spiritual_social => 'الخلفية الدينية والاجتماعية';
+
+  @override
+  String get pp_life_style => 'نمط الحياة';
+
+  @override
+  String get pp_astronomic_information => 'المعلومات الفلكية';
+
+  @override
+  String get pp_permanent_address => 'العنوان الدائم';
+
+  @override
+  String get pp_family_information => 'معلومات الأسرة';
 }

@@ -50,19 +50,23 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBO3tNdfCY8xuP0e5s3agDCt0vBO_iaOno',
-    appId: '1:230487143429:android:783f30cf04a4e0baaf986c',
-    messagingSenderId: '230487143429',
-    projectId: 'reword-fb707',
-    storageBucket: 'reword-fb707.firebasestorage.app',
+    apiKey: 'AIzaSyDcT2tr3PSctnHXrP1Y-Klr-IFdcNNAnYI',
+    appId: '1:44495767535:android:5fac5d3a4525cf595f981a',
+    messagingSenderId: '44495767535',
+    projectId: 'wesall',
+    databaseURL: 'https://wesall-default-rtdb.europe-west1.firebasedatabase.app',
+    storageBucket: 'wesall.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDFDHdcXjhwMy79eTqfJO3gF0gHg3Y_Rl0',
-    appId: '1:230487143429:ios:c6a14d063ab8ed51af986c',
-    messagingSenderId: '230487143429',
-    projectId: 'reword-fb707',
-    storageBucket: 'reword-fb707.firebasestorage.app',
+    apiKey: 'AIzaSyARBo0o52m0hv-7EgfYZVEOWi12UywrM-s',
+    appId: '1:44495767535:ios:79234ce90e36fc2d5f981a',
+    messagingSenderId: '44495767535',
+    projectId: 'wesall',
+    databaseURL: 'https://wesall-default-rtdb.europe-west1.firebasedatabase.app',
+    storageBucket: 'wesall.firebasestorage.app',
+    androidClientId: '44495767535-ea7s9u5bnrue0s0523kk4tgoq6laeioa.apps.googleusercontent.com',
+    iosClientId: '44495767535-qj984hk1tu8pp3j68q3vq83fdr2ck6bo.apps.googleusercontent.com',
     iosBundleId: 'com.elfnon.wesallApp',
   );
 }

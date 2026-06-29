@@ -70,17 +70,30 @@ class _AccountState extends State<Account> {
             store.dispatch(profiledropdownMiddleware()),
           ],
       builder: (_, state) {
+        final loc = AppLocalizations.of(context)!;
         bool isUserDeactivated = state.authState?.userData?.deactivated == 0;
 
         List<MyMenuItem> myMenuItems = [
-          MyMenuItem('FAQ'),
-          MyMenuItem('Logout'),
-          MyMenuItem('Contact Us'),
-          MyMenuItem('Delete account'),
-          MyMenuItem('Change Password'),
+          MyMenuItem(title: loc.menu_faq, actionKey: 'faq'),
+          MyMenuItem(title: loc.menu_logout, actionKey: 'logout'),
+          MyMenuItem(title: loc.menu_contact_us, actionKey: 'contact_us'),
+          MyMenuItem(
+            title: loc.menu_delete_account,
+            actionKey: 'delete_account',
+          ),
+          MyMenuItem(
+            title: loc.menu_change_password,
+            actionKey: 'change_password',
+          ),
           isUserDeactivated
-              ? MyMenuItem('Deactivate Account')
-              : MyMenuItem('Reactivate Account'),
+              ? MyMenuItem(
+                title: loc.menu_deactivate_account,
+                actionKey: 'deactivate_account',
+              )
+              : MyMenuItem(
+                title: loc.menu_reactivate_account,
+                actionKey: 'reactivate_account',
+              ),
         ];
 
         return Scaffold(
@@ -140,9 +153,9 @@ class _AccountState extends State<Account> {
     final isDeactivated = state.authState?.userData?.deactivated == 1;
     void showDeactivatedMessage() {
       ScaffoldMessenger.of(mainContext).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Your account is deactivated. Please reactivate it to use this feature.',
+            AppLocalizations.of(mainContext)!.deactivated_account_message,
             textAlign: TextAlign.center,
           ),
           backgroundColor: Colors.red,
@@ -217,15 +230,14 @@ class _AccountState extends State<Account> {
                         size: 20,
                       ),
                       onSelected: (value) async {
-                        final selectedAction =
-                            value.title.toString().toLowerCase();
-                        // These actions are allowed even when deactivated
+                        final selectedAction = value.actionKey;
+                        final loc = AppLocalizations.of(context)!;
                         final allowedActions = [
                           'logout',
-                          'contact us',
-                          'delete account',
-                          'reactivate account',
-                          'deactivate account',
+                          'contact_us',
+                          'delete_account',
+                          'reactivate_account',
+                          'deactivate_account',
                         ];
                         if (isDeactivated &&
                             !allowedActions.contains(selectedAction)) {
@@ -234,36 +246,36 @@ class _AccountState extends State<Account> {
                         }
 
                         switch (selectedAction) {
-                          case 'contact us':
+                          case 'contact_us':
                             NavigatorPush.push(mainContext, const ContactUs());
                             break;
                           case 'faq':
                             NavigatorPush.push(
                               mainContext,
                               CommonPrivacyAndTerms(
-                                title: "Frequently Asked Questions (FAQ)",
+                                title: loc.menu_faq,
                                 content: state.staticPageState!.faq,
                               ),
                             );
                             break;
-                          case 'change password':
+                          case 'change_password':
                             NavigatorPush.push(mainContext, ChangePassword());
                             break;
-                          case 'reactivate account':
+                          case 'reactivate_account':
                             await _dialogBuilder(
                               mainContext,
                               state,
                               isDeactivating: false,
                             );
                             break;
-                          case 'deactivate account':
+                          case 'deactivate_account':
                             await _dialogBuilder(
                               mainContext,
                               state,
                               isDeactivating: true,
                             );
                             break;
-                          case 'delete account':
+                          case 'delete_account':
                             accountDeletion(state);
                             break;
                           case 'logout':
@@ -806,6 +818,7 @@ class _AccountState extends State<Account> {
 
 class MyMenuItem {
   final String title;
+  final String actionKey;
 
-  MyMenuItem(this.title);
+  MyMenuItem({required this.title, required this.actionKey});
 }

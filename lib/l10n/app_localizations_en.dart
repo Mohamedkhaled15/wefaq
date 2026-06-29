@@ -1235,4 +1235,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a => '';
+
+  @override
+  String get grid_my_wallet => 'My Wallet';
+
+  @override
+  String get grid_messages => 'Messages';
+
+  @override
+  String get grid_profile_match => 'Profile Match';
+
+  @override
+  String get grid_notifications => 'Notifications';
+
+  @override
+  String get grid_my_interest => 'My Interest';
+
+  @override
+  String get grid_profile_picture_requests => 'Profile Picture View Requests';
+
+  @override
+  String get grid_my_shortlist => 'My Shortlist';
+
+  @override
+  String get grid_ignore_list => 'Ignore List';
+
+  @override
+  String get grid_my_happy_story => 'My Happy Story';
+
+  @override
+  String get grid_blogs => 'Blogs';
+
+  @override
+  String get grid_support_ticket => 'Support Ticket';
+
+  @override
+  String get grid_referral => 'Referral';
+
+  @override
+  String get grid_referral_earnings => 'Ref.. Earnings';
+
+  @override
+  String get grid_referral_wallet => 'Ref.. Wallet';
+
+  @override
+  String get menu_faq => 'FAQ';
+
+  @override
+  String get menu_logout => 'Logout';
+
+  @override
+  String get menu_contact_us => 'Contact Us';
+
+  @override
+  String get menu_delete_account => 'Delete Account';
+
+  @override
+  String get menu_change_password => 'Change Password';
+
+  @override
+  String get menu_deactivate_account => 'Deactivate Account';
+
+  @override
+  String get menu_reactivate_account => 'Reactivate Account';
+
+  @override
+  String get deactivated_account_message =>
+      'Your account is deactivated. Please reactivate it to use this feature.';
+
+  @override
+  String get pp_about => 'About';
+
+  @override
+  String pp_on_behalf(String name) {
+    return 'On Behalf $name';
+  }
+
+  @override
+  String get pp_basic_information => 'Basic Information';
+
+  @override
+  String get pp_contact_details => 'Contact Details';
+
+  @override
+  String get pp_present_address => 'Present Address';
+
+  @override
+  String get pp_education_details => 'Education Details';
+
+  @override
+  String get pp_career_details => 'Career Details';
+
+  @override
+  String get pp_physical_attributes => 'Physical Attributes';
+
+  @override
+  String get pp_language => 'Language';
+
+  @override
+  String get pp_hobbies_interest => 'Hobbies & Interest';
+
+  @override
+  String get pp_personal_attitude => 'Personal Attitude & Behavior';
+
+  @override
+  String get pp_residency_information => 'Residency Information';
+
+  @override
+  String get pp_spiritual_social => 'Spiritual & Social Background';
+
+  @override
+  String get pp_life_style => 'Life Style';
+
+  @override
+  String get pp_astronomic_information => 'Astronomic Information';
+
+  @override
+  String get pp_permanent_address => 'Permanent Address';
+
+  @override
+  String get pp_family_information => 'Family Information';
 }

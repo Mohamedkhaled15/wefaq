@@ -2509,6 +2509,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **''**
   String get a;
+
+  /// No description provided for @grid_my_wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'My Wallet'**
+  String get grid_my_wallet;
+
+  /// No description provided for @grid_messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get grid_messages;
+
+  /// No description provided for @grid_profile_match.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Match'**
+  String get grid_profile_match;
+
+  /// No description provided for @grid_notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get grid_notifications;
+
+  /// No description provided for @grid_my_interest.
+  ///
+  /// In en, this message translates to:
+  /// **'My Interest'**
+  String get grid_my_interest;
+
+  /// No description provided for @grid_profile_picture_requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Picture View Requests'**
+  String get grid_profile_picture_requests;
+
+  /// No description provided for @grid_my_shortlist.
+  ///
+  /// In en, this message translates to:
+  /// **'My Shortlist'**
+  String get grid_my_shortlist;
+
+  /// No description provided for @grid_ignore_list.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore List'**
+  String get grid_ignore_list;
+
+  /// No description provided for @grid_my_happy_story.
+  ///
+  /// In en, this message translates to:
+  /// **'My Happy Story'**
+  String get grid_my_happy_story;
+
+  /// No description provided for @grid_blogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Blogs'**
+  String get grid_blogs;
+
+  /// No description provided for @grid_support_ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Ticket'**
+  String get grid_support_ticket;
+
+  /// No description provided for @grid_referral.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral'**
+  String get grid_referral;
+
+  /// No description provided for @grid_referral_earnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ref.. Earnings'**
+  String get grid_referral_earnings;
+
+  /// No description provided for @grid_referral_wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ref.. Wallet'**
+  String get grid_referral_wallet;
+
+  /// No description provided for @menu_faq.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ'**
+  String get menu_faq;
+
+  /// No description provided for @menu_logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get menu_logout;
+
+  /// No description provided for @menu_contact_us.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get menu_contact_us;
+
+  /// No description provided for @menu_delete_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get menu_delete_account;
+
+  /// No description provided for @menu_change_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get menu_change_password;
+
+  /// No description provided for @menu_deactivate_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate Account'**
+  String get menu_deactivate_account;
+
+  /// No description provided for @menu_reactivate_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate Account'**
+  String get menu_reactivate_account;
+
+  /// No description provided for @deactivated_account_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is deactivated. Please reactivate it to use this feature.'**
+  String get deactivated_account_message;
+
+  /// No description provided for @pp_about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get pp_about;
+
+  /// No description provided for @pp_on_behalf.
+  ///
+  /// In en, this message translates to:
+  /// **'On Behalf {name}'**
+  String pp_on_behalf(String name);
+
+  /// No description provided for @pp_basic_information.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Information'**
+  String get pp_basic_information;
+
+  /// No description provided for @pp_contact_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Details'**
+  String get pp_contact_details;
+
+  /// No description provided for @pp_present_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Present Address'**
+  String get pp_present_address;
+
+  /// No description provided for @pp_education_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Education Details'**
+  String get pp_education_details;
+
+  /// No description provided for @pp_career_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Career Details'**
+  String get pp_career_details;
+
+  /// No description provided for @pp_physical_attributes.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical Attributes'**
+  String get pp_physical_attributes;
+
+  /// No description provided for @pp_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get pp_language;
+
+  /// No description provided for @pp_hobbies_interest.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies & Interest'**
+  String get pp_hobbies_interest;
+
+  /// No description provided for @pp_personal_attitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Attitude & Behavior'**
+  String get pp_personal_attitude;
+
+  /// No description provided for @pp_residency_information.
+  ///
+  /// In en, this message translates to:
+  /// **'Residency Information'**
+  String get pp_residency_information;
+
+  /// No description provided for @pp_spiritual_social.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiritual & Social Background'**
+  String get pp_spiritual_social;
+
+  /// No description provided for @pp_life_style.
+  ///
+  /// In en, this message translates to:
+  /// **'Life Style'**
+  String get pp_life_style;
+
+  /// No description provided for @pp_astronomic_information.
+  ///
+  /// In en, this message translates to:
+  /// **'Astronomic Information'**
+  String get pp_astronomic_information;
+
+  /// No description provided for @pp_permanent_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent Address'**
+  String get pp_permanent_address;
+
+  /// No description provided for @pp_family_information.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Information'**
+  String get pp_family_information;
 }
 
 class _AppLocalizationsDelegate
