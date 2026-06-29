@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
+import 'package:info_getter/info_getter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
@@ -12,9 +15,6 @@ import 'package:wesall_app/redux/libs/feature/feature_check_middleware.dart';
 import 'package:wesall_app/screens/app_navigation.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/startup_pages/landing_page/landing_page.dart';
-import 'package:flutter/material.dart';
-import 'package:info_getter/info_getter.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/shared_pref.dart';
 
@@ -43,7 +43,6 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _fetchAppVersion() async {
-
     final String? version = await InfoGetter.getAppVersion();
 
     if (mounted) {
@@ -53,16 +52,14 @@ class _SplashScreenState extends State<SplashScreen> {
     }
   }
 
-  startTimer() async {
+  Future<Timer> startTimer() async {
     prefs = await SharedPreferences.getInstance();
     store.dispatch(authMiddleware());
     var duration = const Duration(seconds: 3);
     return Timer(duration, onBoardingPage);
   }
 
-  onBoardingPage() {
-
-
+  void onBoardingPage() {
     if (SharedPref().isLoggedIn) {
       NavigatorPush.push(context, const AppNavigation());
     } else {
@@ -78,65 +75,47 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return StoreConnector<AppState, AppState>(
       converter: (store) => store.state,
-      builder: (_, state) => Scaffold(
-        body: Container(
-          width: DeviceInfo(context).width,
-          height: DeviceInfo(context).height,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: const Alignment(0.8, 1),
-              colors: [
-                MyTheme.gradient_color_1,
-                MyTheme.gradient_color_2,
-              ],
-            ),
-          ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+      builder:
+          (_, state) => Scaffold(
+            body: Container(
+              width: DeviceInfo(context).width,
+              height: DeviceInfo(context).height,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: const Alignment(0.8, 1),
+                  colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
+                ),
+              ),
+              child: Stack(
+                alignment: Alignment.center,
                 children: [
-                  SizedBox(
-                    height: 72,
-                    width: 85,
-                    child: Image.asset(
-                      'assets/logo/app_logo.png',
-                      color: Colors.white,
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        height: 72,
+                        width: 85,
+                        child: Image.asset('assets/logo/app_logo.png', color: Colors.white),
+                      ),
+                      const SizedBox(height: 17),
+                      Text(AppConfig.app_name, style: Styles.medium_white_22),
+                    ],
+                  ),
+                  Positioned(
+                    bottom: 116,
+                    child: Column(
+                      children: [
+                        Text('v $_appVersion', style: Styles.medium_white_12),
+                        const SizedBox(height: 6),
+                        Text(AppConfig.copyright_text, style: Styles.regular_light_grey_12),
+                      ],
                     ),
-                  ),
-                  const SizedBox(
-                    height: 17,
-                  ),
-                  Text(
-                    AppConfig.app_name,
-                    style: Styles.medium_white_22,
                   ),
                 ],
               ),
-              Positioned(
-                bottom: 116,
-                child: Column(
-                  children: [
-                    Text(
-                      'v $_appVersion',
-                      style: Styles.medium_white_12,
-                    ),
-                    const SizedBox(
-                      height: 6,
-                    ),
-                    Text(
-                      AppConfig.copyright_text,
-                      style: Styles.regular_light_grey_12,
-                    ),
-                  ],
-                ),
-              )
-            ],
+            ),
           ),
-        ),
-      ),
     );
   }
 }

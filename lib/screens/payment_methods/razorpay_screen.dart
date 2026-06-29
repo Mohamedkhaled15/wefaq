@@ -1,14 +1,14 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
+import 'package:one_context/one_context.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/wallet/my_wallet.dart';
 import 'package:wesall_app/screens/package/package_history.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:one_context/one_context.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../helpers/main_helpers.dart';
 import '../../main.dart';
@@ -80,7 +80,7 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
   }
 
   Future<void> initializeAccessToken() async {
-    accessToken = await getToken;
+    accessToken = getToken;
 
     if (accessToken == null) {
       print("Access Token is still null after fetch");
@@ -88,13 +88,7 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
     }
   }
 
-  razorpay() {
-
-    if (initialUrl == null) {
-      print("Initial URL is null");
-      return;
-    }
-
+  void razorpay() {
     print("Loading URL: $initialUrl");
 
     _webViewController.loadRequest(
@@ -109,14 +103,8 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
 
   void getData() async {
     String rawData =
-        await _webViewController.runJavaScriptReturningResult(
-              "document.body.innerText",
-            )
-            as String;
-    rawData = rawData
-        .replaceAll("\\\"", "\"")
-        .replaceAll("\"{", "{")
-        .replaceAll("}\"", "}");
+        await _webViewController.runJavaScriptReturningResult("document.body.innerText") as String;
+    rawData = rawData.replaceAll("\\\"", "\"").replaceAll("\"{", "{").replaceAll("}\"", "}");
 
     try {
       Map<String, dynamic> responseJSON = jsonDecode(rawData);
@@ -143,9 +131,7 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
       store.dispatch(accountMiddleware());
 
       OneContext().navigator.push(
-        MaterialPageRoute(
-          builder: (context) => PackageHistory(from_package: true),
-        ),
+        MaterialPageRoute(builder: (context) => PackageHistory(from_package: true)),
       );
     }
   }

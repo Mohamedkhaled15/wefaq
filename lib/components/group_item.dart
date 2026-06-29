@@ -8,8 +8,7 @@ class GroupItem extends StatelessWidget {
 
   final String? hintText;
   final String? helperText;
-  final int?
-      minLines;
+  final int? minLines;
   final keyboardType;
   final int? maxLines;
   final TextEditingController? controller;
@@ -32,10 +31,7 @@ class GroupItem extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "$name ${isMandatory! ? "*" : ""}",
-          style: Styles.bold_app_accent_12,
-        ),
+        Text("$name ${isMandatory! ? "*" : ""}", style: Styles.bold_app_accent_12),
         itemSpacer(height: 8.0),
         TextField(
           controller: controller,
@@ -55,14 +51,10 @@ class GroupItem extends StatelessWidget {
               borderSide: BorderSide.none,
               borderRadius: BorderRadius.circular(12),
             ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(
-                color: MyTheme.app_accent_color,
-              ),
+              borderSide: const BorderSide(color: MyTheme.app_accent_color),
             ),
           ),
         ),
@@ -70,7 +62,7 @@ class GroupItem extends StatelessWidget {
     );
   }
 
-  itemSpacer({height = 10.0}) {
+  SizedBox itemSpacer({height = 10.0}) {
     return SizedBox(height: height);
   }
 }

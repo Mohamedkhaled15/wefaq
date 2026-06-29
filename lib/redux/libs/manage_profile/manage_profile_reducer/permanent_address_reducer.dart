@@ -42,8 +42,7 @@ class PAddCountryValueAction {
 }
 
 ///--------------------#############@#$*&^%$#@
-PermanentAddressState? permanent_address_reducer(
-    PermanentAddressState? state, dynamic action) {
+PermanentAddressState? permanent_address_reducer(PermanentAddressState? state, dynamic action) {
   if (action is IsLoading) {
     return is_loading_toggler(state!, action);
   }
@@ -71,15 +70,19 @@ PermanentAddressState? permanent_address_reducer(
   return state;
 }
 
-permanent_get_response(
-    PermanentAddressState state, PermanentGetResponse action) {
+PermanentAddressState permanent_get_response(
+  PermanentAddressState state,
+  PermanentGetResponse action,
+) {
   state.permanentGetResponse!.result = action.result;
   state.permanentGetResponse!.data = action.data;
   return state;
 }
 
-state_response(
-    PermanentAddressState state, PermanentAddressStateListAction action) {
+PermanentAddressState state_response(
+  PermanentAddressState state,
+  PermanentAddressStateListAction action,
+) {
   state.stateResponse!.data!.addAll(action.data!);
   if (state.stateResponse!.data!.isNotEmpty) {
     state.selected_state = state.stateResponse!.data!.first;
@@ -89,14 +92,15 @@ state_response(
         state.selected_state = element;
       }
     }
-    store.dispatch(
-        cityMiddleware(state.selected_state!.id, AppStates.permanentAddress));
+    store.dispatch(cityMiddleware(state.selected_state!.id, AppStates.permanentAddress));
   }
   return state;
 }
 
-city_responose(
-    PermanentAddressState state, PermanentAddressCityListAction action) {
+PermanentAddressState city_responose(
+  PermanentAddressState state,
+  PermanentAddressCityListAction action,
+) {
   state.cityResponse!.data!.addAll(action.data!);
   if (state.cityResponse!.data!.isNotEmpty) {
     state.selected_city = state.cityResponse!.data!.first;
@@ -110,25 +114,27 @@ city_responose(
   return state;
 }
 
-permanent_address_save_changes_toggler(
-    PermanentAddressState state, PermanentAddressSaveChanges action) {
+PermanentAddressState permanent_address_save_changes_toggler(
+  PermanentAddressState state,
+  PermanentAddressSaveChanges action,
+) {
   state.permanent_address_save_changes = !state.permanent_address_save_changes!;
   return state;
 }
 
-is_loading_toggler(PermanentAddressState state, IsLoading action) {
+PermanentAddressState is_loading_toggler(PermanentAddressState state, IsLoading action) {
   state.is_loading = !state.is_loading!;
   return state;
 }
 
-state_list_clear(PermanentAddressState state, PEmptyStateValueAction action) {
+PermanentAddressState state_list_clear(PermanentAddressState state, PEmptyStateValueAction action) {
   state.stateResponse!.data!.clear();
   // state.state_val = null;
   state.selected_state = null;
   return state;
 }
 
-city_list_clear(PermanentAddressState state, PEmptyCityValueAction action) {
+PermanentAddressState city_list_clear(PermanentAddressState state, PEmptyCityValueAction action) {
   state.cityResponse!.data!.clear();
   // state.city_val = null;
   state.selected_city = null;

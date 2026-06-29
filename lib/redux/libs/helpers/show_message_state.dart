@@ -17,21 +17,20 @@ class ShowMessageAction {
   ShowMessageAction({this.msg, this.color});
 }
 
-ShowMessageState? show_message_reducer(
-    ShowMessageState? state, dynamic action) {
+void show_message_reducer(ShowMessageState? state, dynamic action) {
   if (action is ShowMessageAction) {
-    return show_message(state, action);
+    show_message(state, action);
   }
-  return state;
 }
 
-show_message(ShowMessageState? state, dynamic action) {
+void show_message(ShowMessageState? state, dynamic action) {
   OneContext().showSnackBar(
-    builder: (_) => SnackBar(
-      duration: const Duration(seconds: 2),
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: action.color,
-      content: Text(action.msg!),
-    ),
+    builder:
+        (_) => SnackBar(
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: action.color,
+          content: Text(action.msg!),
+        ),
   );
 }

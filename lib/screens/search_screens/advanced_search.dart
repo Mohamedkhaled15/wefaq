@@ -1,9 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/redux/libs/drop_down/caste_middleware.dart';
 import 'package:wesall_app/redux/libs/drop_down/city_middleware.dart';
 import 'package:wesall_app/redux/libs/drop_down/state_middleware.dart';
@@ -11,8 +13,6 @@ import 'package:wesall_app/redux/libs/drop_down/sub_caste_middleware.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/search_screens/search_middleware.dart';
 import 'package:wesall_app/screens/search_screens/show_basic_search.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import 'search_action.dart';
 
@@ -191,7 +191,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
     );
   }
 
-  buildAgeFromTo(BuildContext context) {
+  Row buildAgeFromTo(BuildContext context) {
     final responsiveHeight = MediaQuery.of(context).size.height;
     final responsiveWidth = MediaQuery.of(context).size.width;
     return Row(
@@ -235,7 +235,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
     );
   }
 
-  buildMemberId(BuildContext context) {
+  Row buildMemberId(BuildContext context) {
     final responsiveHeight = MediaQuery.of(context).size.height;
     final responsiveWidth = MediaQuery.of(context).size.width;
     return Row(
@@ -260,7 +260,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
     );
   }
 
-  buildMaritalReligion(BuildContext context, AppState state) {
+  Row buildMaritalReligion(BuildContext context, AppState state) {
     final responsiveHeight = MediaQuery.of(context).size.height;
     final responsiveWidth = MediaQuery.of(context).size.width;
     return Row(
@@ -351,7 +351,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
     );
   }
 
-  buildCasteSubCaste(BuildContext context, AppState state) {
+  Row buildCasteSubCaste(BuildContext context, AppState state) {
     final responsiveHeight = MediaQuery.of(context).size.height;
     final responsiveWidth = MediaQuery.of(context).size.width;
     return Row(
@@ -375,7 +375,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
                   iconSize: 0.0,
-                  value: state.basicSearchState!.caste_value,
+                  initialValue: state.basicSearchState!.caste_value,
                   decoration: InputDecoration(
                     hintText: "Select One",
                     isDense: true,
@@ -439,7 +439,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
                   iconSize: 0.0,
-                  value: state.basicSearchState!.sub_caste_value,
+                  initialValue: state.basicSearchState!.sub_caste_value,
                   decoration: InputDecoration(
                     hintText: "Select One",
                     isDense: true,
@@ -479,7 +479,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
     );
   }
 
-  buildCountry(BuildContext context, AppState state) {
+  Row buildCountry(BuildContext context, AppState state) {
     final responsiveHeight = MediaQuery.of(context).size.height;
     final responsiveWidth = MediaQuery.of(context).size.width;
     return Row(
@@ -543,7 +543,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
     );
   }
 
-  buildStateCity(BuildContext context, AppState state) {
+  Row buildStateCity(BuildContext context, AppState state) {
     final responsiveHeight = MediaQuery.of(context).size.height;
     final responsiveWidth = MediaQuery.of(context).size.width;
     return Row(
@@ -567,7 +567,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
                   iconSize: 0.0,
-                  value: state.basicSearchState!.state_value,
+                  initialValue: state.basicSearchState!.state_value,
                   decoration: InputDecoration(
                     hintText: "Select One",
                     isDense: true,
@@ -646,7 +646,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                     ),
                     // helperText: 'Helper text',
                   ),
-                  value: state.basicSearchState!.city_value,
+                  initialValue: state.basicSearchState!.city_value,
                   items:
                       state.basicSearchState!.cityResponse!.data!
                           .map<DropdownMenuItem<dynamic>>((e) {
@@ -671,7 +671,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
     );
   }
 
-  buildMinMaxHeight(BuildContext context) {
+  Row buildMinMaxHeight(BuildContext context) {
     final responsiveHeight = MediaQuery.of(context).size.height;
     final responsiveWidth = MediaQuery.of(context).size.width;
     return Row(
@@ -715,7 +715,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
     );
   }
 
-  buildMemberType(BuildContext context) {
+  Column buildMemberType(BuildContext context) {
     final responsiveHeight = MediaQuery.of(context).size.height;
     final responsiveWidth = MediaQuery.of(context).size.width;
     return Column(

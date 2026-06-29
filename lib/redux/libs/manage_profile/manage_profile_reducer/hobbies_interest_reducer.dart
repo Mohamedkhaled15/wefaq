@@ -8,8 +8,7 @@ import '../manage_profile_middleware/manage_profile_update_middlewares.dart';
 
 class HobbiesInterestLoader {}
 
-HobbiesInterestState? hobbies_interest_reducer(
-    HobbiesInterestState? state, dynamic action) {
+HobbiesInterestState? hobbies_interest_reducer(HobbiesInterestState? state, dynamic action) {
   if (action is HobbiesInterestLoader) {
     state!.isLoading = !state.isLoading!;
     return state;
@@ -45,7 +44,7 @@ HobbiesInterestState? hobbies_interest_reducer(
   return state;
 }
 
-setHobbiesInterest(HobbiesInterestState? state) {
+void setHobbiesInterest(HobbiesInterestState? state) {
   state!.hobbiesController!.text = state.hobbiesInterestData!.hobbies!;
   state.interestsController!.text = state.hobbiesInterestData!.interests!;
   state.musicController!.text = state.hobbiesInterestData!.music!;
@@ -53,8 +52,7 @@ setHobbiesInterest(HobbiesInterestState? state) {
   state.moviesController!.text = state.hobbiesInterestData!.movies!;
   state.tvShowController!.text = state.hobbiesInterestData!.tvShows!;
   state.sportsController!.text = state.hobbiesInterestData!.sports!;
-  state.fitnessActivitiesController!.text =
-      state.hobbiesInterestData!.fitnessActivities!;
+  state.fitnessActivitiesController!.text = state.hobbiesInterestData!.fitnessActivities!;
   state.cuisinesController!.text = state.hobbiesInterestData!.cuisines!;
   state.dressStylesController!.text = state.hobbiesInterestData!.dressStyles!;
 }

@@ -1,9 +1,9 @@
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/const/const.dart';
+import 'package:wesall_app/helpers/aiz_api_request.dart';
 import 'package:wesall_app/models_response/notifications_get_response.dart';
 import 'package:wesall_app/models_response/others/common_response.dart';
 import 'package:wesall_app/screens/startup_pages/splash_screen.dart';
-import 'package:http/http.dart' as http;
 
 class NotificationRepository {
   Future<NotificationsGetResponse> fetchNotification({page = 1}) async {
@@ -11,11 +11,14 @@ class NotificationRepository {
       var baseUrl = "${AppConfig.BASE_URL}/member/notifications?page=$page";
       var accessToken = prefs.getString(Const.accessToken);
 
-      var response = await http.get(Uri.parse(baseUrl), headers: {
-        "Accept": "application/json",
-        "Content-Type": "application/json",
-        "Authorization": "Bearer $accessToken"
-      });
+      var response = await AizApi.get(
+        Uri.parse(baseUrl),
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer $accessToken",
+        },
+      );
       return notificationsGetResponseFromJson(response.body);
     } catch (e) {
       rethrow;
@@ -27,11 +30,14 @@ class NotificationRepository {
     var accessToken = prefs.getString(Const.accessToken);
 
     try {
-      var response = await http.get(Uri.parse(baseUrl), headers: {
-        "Accept": "application/json",
-        "Content-Type": "application/json",
-        "Authorization": "Bearer $accessToken"
-      });
+      var response = await AizApi.get(
+        Uri.parse(baseUrl),
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer $accessToken",
+        },
+      );
 
       var data = commonResponseFromJson(response.body);
       return data;

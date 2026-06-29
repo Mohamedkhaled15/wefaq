@@ -1,16 +1,15 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/basic_form_widget.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
-import 'package:wesall_app/const/const.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/models_response/common_models/ddown.dart';
 import 'package:wesall_app/redux/libs/drop_down/city_middleware.dart';
 import 'package:wesall_app/redux/libs/drop_down/state_middleware.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/present_address_reducer.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_update_middlewares.dart';
 
@@ -234,7 +233,7 @@ class _PresentAddressState extends State<PresentAddress> {
                 color: MyTheme.gull_grey,
               ),
             ),
-            value:
+            initialValue:
                 state
                     .manageProfileCombineState!
                     .presentAddressState!
@@ -315,7 +314,7 @@ class _PresentAddressState extends State<PresentAddress> {
               ),
               // helperText: 'Helper text',
             ),
-            value:
+            initialValue:
                 state
                     .manageProfileCombineState!
                     .presentAddressState!
@@ -391,7 +390,7 @@ class _PresentAddressState extends State<PresentAddress> {
               ),
               // helperText: 'Helper text',
             ),
-            value:
+            initialValue:
                 state
                     .manageProfileCombineState!
                     .presentAddressState!

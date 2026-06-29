@@ -1,12 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/education_reducer.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_delete_middlewares.dart';
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_update_middlewares.dart';
@@ -90,9 +90,7 @@ class EducationCard extends StatelessWidget {
                     const SizedBox(height: 5),
                     SizedBox(
                       child: TextFormField(
-                        decoration: InputStyle.inputDecoration_text_field(
-                          hint: degreeHint,
-                        ),
+                        decoration: InputStyle.inputDecoration_text_field(hint: degreeHint),
                         controller: degreeController,
                       ),
                     ),
@@ -112,9 +110,7 @@ class EducationCard extends StatelessWidget {
                     const SizedBox(height: 5),
                     SizedBox(
                       child: TextFormField(
-                        decoration: InputStyle.inputDecoration_text_field(
-                          hint: instituteHint,
-                        ),
+                        decoration: InputStyle.inputDecoration_text_field(hint: instituteHint),
                         controller: instituteController,
                       ),
                     ),
@@ -139,9 +135,7 @@ class EducationCard extends StatelessWidget {
                     SizedBox(
                       child: TextFormField(
                         keyboardType: TextInputType.number,
-                        decoration: InputStyle.inputDecoration_text_field(
-                          hint: startHint,
-                        ),
+                        decoration: InputStyle.inputDecoration_text_field(hint: startHint),
                         controller: startController,
                       ),
                     ),
@@ -162,9 +156,7 @@ class EducationCard extends StatelessWidget {
                     SizedBox(
                       child: TextFormField(
                         keyboardType: TextInputType.number,
-                        decoration: InputStyle.inputDecoration_text_field(
-                          hint: endHint,
-                        ),
+                        decoration: InputStyle.inputDecoration_text_field(hint: endHint),
                         controller: endController,
                       ),
                     ),
@@ -183,11 +175,9 @@ class EducationCard extends StatelessWidget {
                     Switch(
                       value: status!,
                       onChanged: (value) {
-                        store.dispatch(
-                          EducationStatusAction(status: value, id: listId),
-                        );
+                        store.dispatch(EducationStatusAction(status: value, id: listId));
                       },
-                      activeColor: Colors.green,
+                      activeThumbColor: Colors.green,
                       activeTrackColor: MyTheme.zircon,
                       inactiveThumbColor: Colors.white,
                       inactiveTrackColor: MyTheme.zircon,
@@ -217,11 +207,7 @@ class EducationCard extends StatelessWidget {
                     child: Center(
                       child:
                           isDelete! && delIndex == index
-                              ? Center(
-                                child: CircularProgressIndicator(
-                                  color: MyTheme.storm_grey,
-                                ),
-                              )
+                              ? Center(child: CircularProgressIndicator(color: MyTheme.storm_grey))
                               : Text("Delete", style: Styles.bold_arsenic_14),
                     ),
                   ),
@@ -259,25 +245,16 @@ class EducationCard extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment(0.8, 1),
-                        colors: [
-                          MyTheme.gradient_color_1,
-                          MyTheme.gradient_color_2,
-                        ],
+                        colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
                       ),
                       borderRadius: BorderRadius.all(Radius.circular(6.0)),
                     ),
                     child: Center(
                       child:
                           updateChanges! && educationStateIndex == index
-                              ? Center(
-                                child: CircularProgressIndicator(
-                                  color: MyTheme.storm_grey,
-                                ),
-                              )
+                              ? Center(child: CircularProgressIndicator(color: MyTheme.storm_grey))
                               : Text(
-                                AppLocalizations.of(
-                                  context,
-                                )!.save_change_btn_text,
+                                AppLocalizations.of(context)!.save_change_btn_text,
                                 style: Styles.bold_white_14,
                               ),
                     ),

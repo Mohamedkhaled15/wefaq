@@ -1,16 +1,15 @@
-
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
-import '../../helpers/main_helpers.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
-import 'package:wesall_app/redux/libs/helpers/show_message_state.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/package/package_middlewares.dart';
 import 'package:wesall_app/screens/payment_methods/payment.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
+
+import '../../helpers/main_helpers.dart';
 
 class PremiumPlans extends StatefulWidget {
   const PremiumPlans({super.key});
@@ -28,18 +27,16 @@ class _PremiumPlansState extends State<PremiumPlans> {
         store.dispatch(Reset.packageList);
         store.dispatch(packageListMiddleware());
       },
-      builder: (_, PremiumPlansViewModel vm) => Scaffold(
-        appBar: CommonAppBar(
-          text: AppLocalizations.of(context)!.premium_plans_appbar_title,
-        ).build(context),
-        body: vm.fetch!
-            ? Center(
-          child: CircularProgressIndicator(
-            color: MyTheme.storm_grey,
+      builder:
+          (_, PremiumPlansViewModel vm) => Scaffold(
+            appBar: CommonAppBar(
+              text: AppLocalizations.of(context)!.premium_plans_appbar_title,
+            ).build(context),
+            body:
+                vm.fetch!
+                    ? Center(child: CircularProgressIndicator(color: MyTheme.storm_grey))
+                    : buildBody(context, vm),
           ),
-        )
-            : buildBody(context, vm),
-      ),
     );
   }
 
@@ -62,11 +59,10 @@ class _PremiumPlansState extends State<PremiumPlans> {
 
   Widget buildPackageLists(BuildContext context, PremiumPlansViewModel vm) {
     return Expanded(
-      child: vm.list!.isEmpty
-          ? Center(
-        child: Text(AppLocalizations.of(context)!.common_no_data),
-      )
-          : buildListView(vm),
+      child:
+          vm.list!.isEmpty
+              ? Center(child: Text(AppLocalizations.of(context)!.common_no_data))
+              : buildListView(vm),
     );
   }
 
@@ -76,8 +72,7 @@ class _PremiumPlansState extends State<PremiumPlans> {
       shrinkWrap: true,
       scrollDirection: Axis.horizontal,
       itemCount: vm.list!.length,
-      separatorBuilder: (BuildContext context, int index) =>
-      const SizedBox(width: 20),
+      separatorBuilder: (BuildContext context, int index) => const SizedBox(width: 20),
       itemBuilder: (BuildContext context, int index) {
         return Column(
           mainAxisSize: MainAxisSize.min,
@@ -89,24 +84,14 @@ class _PremiumPlansState extends State<PremiumPlans> {
                 boxShadow: [CommonWidget.box_shadow()],
               ),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 28,
-                  vertical: 15,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 15),
                 child: Column(
                   children: [
                     vm.list![index].image == null
                         ? const SizedBox(height: 40, width: 40)
-                        : Image.network(
-                      vm.list![index].image,
-                      height: 40,
-                      width: 40,
-                    ),
+                        : Image.network(vm.list![index].image, height: 40, width: 40),
                     const SizedBox(height: 10.0),
-                    Text(
-                      vm.list![index].name,
-                      style: Styles.regular_arsenic_14,
-                    ),
+                    Text(vm.list![index].name, style: Styles.regular_arsenic_14),
                     const SizedBox(height: 10.0),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -166,9 +151,10 @@ class _PremiumPlansState extends State<PremiumPlans> {
                         ),
                         Text(
                           '\u2713 ${AppLocalizations.of(context)!.premium_plans_show_profile_match}',
-                          style: vm.list![index].autoProfileMatch == 1
-                              ? Styles.regular_arsenic_14
-                              : Styles.regular_arsenic_14_line_through,
+                          style:
+                              vm.list![index].autoProfileMatch == 1
+                                  ? Styles.regular_arsenic_14
+                                  : Styles.regular_arsenic_14_line_through,
                         ),
                         const SizedBox(height: 15.0),
                         Text(
@@ -215,23 +201,18 @@ class _PremiumPlansState extends State<PremiumPlans> {
                           }
                         }
                       },
-                      style: vm.list![index].packageId == 1
-                          ? ButtonStyle(
-                        backgroundColor: MaterialStateProperty.all(
-                          MyTheme.gull_grey,
-                        ),
-                      )
-                          : ButtonStyle(
-                        backgroundColor: MaterialStateProperty.all(
-                          MyTheme.app_accent_color,
-                        ),
-                      ),
-                      child: vm.list![index].packageId == 1
-                          ? Text(
-                        "Purchase",
-                        style: Styles.bold_white_14_line_through,
-                      )
-                          : Text('Purchase', style: Styles.bold_white_14),
+                      style:
+                          vm.list![index].packageId == 1
+                              ? ButtonStyle(
+                                backgroundColor: WidgetStateProperty.all(MyTheme.gull_grey),
+                              )
+                              : ButtonStyle(
+                                backgroundColor: WidgetStateProperty.all(MyTheme.app_accent_color),
+                              ),
+                      child:
+                          vm.list![index].packageId == 1
+                              ? Text("Purchase", style: Styles.bold_white_14_line_through)
+                              : Text('Purchase', style: Styles.bold_white_14),
                     ),
                   ],
                 ),
@@ -278,15 +259,12 @@ class PremiumPlansViewModel {
     this.isDeactivated,
   });
 
-  static fromStore(Store<AppState> store) {
+  static PremiumPlansViewModel fromStore(Store<AppState> store) {
     return PremiumPlansViewModel(
       list: store.state.premiumPlansState!.premiumList,
       fetch: store.state.premiumPlansState!.isFetching,
       galleryImagePrivacy: settingIsActive("gallery_image_privacy", "only_me"),
-      pictureImagePrivacy: settingIsActive(
-        "profile_picture_privacy",
-        "only_me",
-      ),
+      pictureImagePrivacy: settingIsActive("profile_picture_privacy", "only_me"),
       currency_code: getSettingValue("system_default_currency"),
       isDeactivated: store.state.authState?.userData?.deactivated == 1,
     );

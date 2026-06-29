@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:http/http.dart' as http;
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/helpers/aiz_api_request.dart';

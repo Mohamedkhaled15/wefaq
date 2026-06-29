@@ -1,13 +1,13 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/gallery_extended_box.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/gallery/gallery_image_middleware.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import '../../../components/full_screen_image_viewer.dart';
 import 'gallery_image_reducer.dart';
@@ -291,7 +291,7 @@ class _MyGalleryState extends State<MyGallery> {
     }
   }
 
-  browseImageDialog() async {
+  Future<dynamic> browseImageDialog() async {
     print('browse image dialog');
     return OneContext().showDialog(
       builder:

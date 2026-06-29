@@ -1,7 +1,6 @@
-import 'package:wesall_app/redux/app/app_state.dart';
-import 'package:wesall_app/screens/core.dart';
 import 'package:flutter/material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
 class PP_Information extends StatelessWidget {
   const PP_Information({super.key});
@@ -13,14 +12,8 @@ class PP_Information extends StatelessWidget {
       builder:
           (_, state) =>
               state.publicProfileState!.intro != null
-                  ? Container(
-                    child: Text(
-                      '${state.publicProfileState!.intro.introduction ?? ''}',
-                    ),
-                  )
-                  : Center(
-                    child: Text(AppLocalizations.of(context)!.common_no_data),
-                  ),
+                  ? Container(child: Text('${state.publicProfileState!.intro.introduction ?? ''}'))
+                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
     );
   }
 }

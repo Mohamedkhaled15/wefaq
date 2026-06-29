@@ -1,14 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/enums/enums.dart';
 import 'package:wesall_app/screens/user_pages/public_profile_action.dart';
 import 'package:wesall_app/screens/user_pages/public_profile_state.dart';
-import 'package:flutter/material.dart';
 
 import '../../components/full_screen_image_viewer.dart';
 
 class PublicProfileLoader {}
 
-PublicProfileState? public_profile_reducer(
-    PublicProfileState? state, dynamic action) {
+PublicProfileState? public_profile_reducer(PublicProfileState? state, dynamic action) {
   if (action is PublicProfileStoreAction) {
     return store(state!, action);
   }
@@ -24,8 +23,8 @@ PublicProfileState? public_profile_reducer(
     Navigator.push(
       action.contextPayload!,
       MaterialPageRoute(
-        builder: (context) => FullScreenImageViewer(
-            state!.photogallery![action.indexPayload].imagePath),
+        builder:
+            (context) => FullScreenImageViewer(state!.photogallery![action.indexPayload].imagePath),
       ),
     );
   }
@@ -33,7 +32,7 @@ PublicProfileState? public_profile_reducer(
   return state;
 }
 
-store(PublicProfileState state, PublicProfileStoreAction action) {
+PublicProfileState store(PublicProfileState state, PublicProfileStoreAction action) {
   print(action);
   state.isFetching = false;
   state.intro = action.data.intoduction;

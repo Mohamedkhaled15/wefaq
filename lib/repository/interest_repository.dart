@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:wesall_app/app_config.dart';
+import 'package:wesall_app/helpers/aiz_api_request.dart';
 import 'package:wesall_app/models_response/interest/interest_request_response.dart';
 import 'package:wesall_app/models_response/interest/my_interest_response.dart';
 import 'package:wesall_app/models_response/others/common_response.dart';
-import 'package:http/http.dart' as http;
 
 import '../helpers/main_helpers.dart';
 
@@ -13,11 +13,14 @@ class InterestRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/my-interests?page=$page";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
-      "Accept": "application/json",
-      "Content-Type": "application/json",
-      "Authorization": "Bearer $accessToken",
-    });
+    var response = await AizApi.get(
+      Uri.parse(baseUrl),
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $accessToken",
+      },
+    );
 
     var data = myInterestResponseFromJson(response.body);
 
@@ -29,11 +32,14 @@ class InterestRepository {
 
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
-      "Accept": "application/json",
-      "Content-Type": "application/json",
-      "Authorization": "Bearer $accessToken",
-    });
+    var response = await AizApi.get(
+      Uri.parse(baseUrl),
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $accessToken",
+      },
+    );
 
     var data = interestRequestResponseFromJson(response.body);
 
@@ -46,13 +52,15 @@ class InterestRepository {
     var postBody = jsonEncode({"user_id": userId});
 
     try {
-      var response = await http.post(Uri.parse(baseUrl),
-          headers: {
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-            "Authorization": "Bearer $accessToken",
-          },
-          body: postBody);
+      var response = await AizApi.post(
+        Uri.parse(baseUrl),
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer $accessToken",
+        },
+        body: postBody,
+      );
 
       var data = commonResponseFromJson(response.body);
       return data;
@@ -68,32 +76,36 @@ class InterestRepository {
     var accessToken = getToken;
     var postBody = jsonEncode({"interest_id": userId});
 
-    var response = await http.post(Uri.parse(baseUrl),
-        headers: {
-          "Accept": "application/json",
-          "Content-Type": "application/json",
-          "Authorization": "Bearer $accessToken",
-        },
-        body: postBody);
+    var response = await AizApi.post(
+      Uri.parse(baseUrl),
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $accessToken",
+      },
+      body: postBody,
+    );
 
     var data = commonResponseFromJson(response.body);
     return data;
   }
 
-// reject interest requests
+  // reject interest requests
 
   Future<CommonResponse> reject_interest_requests({userId}) async {
     var baseUrl = "${AppConfig.BASE_URL}/member/interest-reject";
     var accessToken = getToken;
     var postBody = jsonEncode({"interest_id": userId});
 
-    var response = await http.post(Uri.parse(baseUrl),
-        headers: {
-          "Accept": "application/json",
-          "Content-Type": "application/json",
-          "Authorization": "Bearer $accessToken",
-        },
-        body: postBody);
+    var response = await AizApi.post(
+      Uri.parse(baseUrl),
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $accessToken",
+      },
+      body: postBody,
+    );
 
     var data = commonResponseFromJson(response.body);
     return data;

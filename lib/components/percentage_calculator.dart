@@ -5,12 +5,12 @@ class PercentageCalculator {
 
   PercentageCalculator({this.data});
 
-  getPercentage() {
+  dynamic getPercentage() {
     dynamic map = data;
 
     Map jsonData = map.toJson();
-    var percentage;
-    int completed;
+    double percentage = 0.0;
+    int completed = 0;
     Map? finalData;
 
     jsonData.forEach((key, value) {
@@ -34,9 +34,9 @@ class PercentageCalculator {
     return percentage;
   }
 
-  getBasicPercentage() {
-    var percentage;
-    int completed;
+  dynamic getBasicPercentage() {
+    double percentage = 0.0;
+    int completed = 0;
     Map? jsonData;
 
     if (data == null) {
@@ -60,7 +60,7 @@ class PercentageCalculator {
     return percentage;
   }
 
-  getEducationPercentage() {
+  double getEducationPercentage() {
     double percentage;
 
     if (store.state.manageProfileCombineState!.educationState!.list.isEmpty) {
@@ -68,24 +68,23 @@ class PercentageCalculator {
     } else {
       percentage =
           (store.state.manageProfileCombineState!.educationState!.list.length /
-                  store.state.manageProfileCombineState!.educationState!.list
-                      .length) *
-              100 /
-              100;
+              store.state.manageProfileCombineState!.educationState!.list.length) *
+          100 /
+          100;
       var twodec = percentage.toStringAsFixed(2);
       percentage = double.parse(twodec);
     }
     return percentage;
   }
 
-  getCareerPercentage() {
+  double getCareerPercentage() {
     double percentage;
 
     if (store.state.manageProfileCombineState!.careerState!.list.isEmpty) {
       percentage = 0.0;
     } else {
-      percentage = (store
-                  .state.manageProfileCombineState!.careerState!.list.length /
+      percentage =
+          (store.state.manageProfileCombineState!.careerState!.list.length /
               store.state.manageProfileCombineState!.careerState!.list.length) *
           100 /
           100;

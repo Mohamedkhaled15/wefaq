@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -12,7 +11,7 @@ class Captcha extends StatefulWidget {
   Function? handleCaptcha;
   bool isIOS;
 
-  Captcha(this.callback, {this.handleCaptcha, this.isIOS = false});
+  Captcha(this.callback, {super.key, this.handleCaptcha, this.isIOS = false});
 
   @override
   State<StatefulWidget> createState() {
@@ -21,14 +20,13 @@ class Captcha extends StatefulWidget {
 }
 
 class CaptchaState extends State<Captcha> {
-  WebViewController _webViewController = WebViewController();
+  final WebViewController _webViewController = WebViewController();
   double zoomValue = 2;
 
   Future<void> _onLoadFlutterAssetExample(
-      WebViewController controller, BuildContext context) async {
-
-  }
-
+    WebViewController controller,
+    BuildContext context,
+  ) async {}
 
   @override
   initState() {
@@ -40,7 +38,7 @@ class CaptchaState extends State<Captcha> {
     super.initState();
   }
 
-  google_recaptcha() {
+  void google_recaptcha() {
     _webViewController
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0x00000000))
@@ -58,7 +56,6 @@ class CaptchaState extends State<Captcha> {
             onMessageReceived: (JavaScriptMessage message) {
               bool value = message.message == "true";
               widget.handleCaptcha!(value);
-
             },
           );
       });
@@ -76,9 +73,7 @@ class CaptchaState extends State<Captcha> {
     return SizedBox(
       width: DeviceInfo(context).width,
       height: 150,
-      child: WebViewWidget(
-        controller: _webViewController,
-      ),
+      child: WebViewWidget(controller: _webViewController),
     );
   }
 
@@ -119,8 +114,8 @@ class CaptchaState extends State<Captcha> {
   </head>
   <body>
     <div id="wrap">
-	
-	<iframe id="scaled-frame" src="${url}/google-recaptcha" allowfullscreen></iframe>
+
+	<iframe id="scaled-frame" src="$url/google-recaptcha" allowfullscreen></iframe>
     </div>
   </body>
 </html>

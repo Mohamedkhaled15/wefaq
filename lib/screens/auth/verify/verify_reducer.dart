@@ -33,7 +33,7 @@ UserVerifyState? userVerifyReducer(UserVerifyState state, dynamic action) {
   return state;
 }
 
-storeForm(UserVerifyState state, VerifyFormStoreAction action) {
+UserVerifyState storeForm(UserVerifyState state, VerifyFormStoreAction action) {
   // print('store form of the user verification form');
   state.formList = [];
 
@@ -50,40 +50,52 @@ storeForm(UserVerifyState state, VerifyFormStoreAction action) {
       );
     } else if (action.payload![i].type == "file") {
       File? value;
-      state.formList!.add(VerificationModel<File?>(
+      state.formList!.add(
+        VerificationModel<File?>(
           key: "element_$i",
           type: action.payload![i].type,
           title: action.payload![i].label,
-          data: value));
+          data: value,
+        ),
+      );
     } else if (action.payload![i].type == "select") {
       String? value;
       var options = jsonDecode(action.payload![i].options!);
 
-      state.formList!.add(VerificationModel<String?>(
+      state.formList!.add(
+        VerificationModel<String?>(
           key: "element_$i",
           type: action.payload![i].type,
           title: action.payload![i].label,
           data: value,
-          options: options));
+          options: options,
+        ),
+      );
     } else if (action.payload![i].type == "multi_select") {
       List<String> value = [];
       var options = jsonDecode(action.payload![i].options!);
-      state.formList!.add(VerificationModel<List<String>?>(
+      state.formList!.add(
+        VerificationModel<List<String>?>(
           key: "element_$i",
           type: action.payload![i].type,
           title: action.payload![i].label,
           data: value,
-          options: options));
+          options: options,
+        ),
+      );
     } else if (action.payload![i].type == "radio") {
       var options = jsonDecode(action.payload![i].options!);
 
       String? value = options.first;
-      state.formList!.add(VerificationModel<String?>(
+      state.formList!.add(
+        VerificationModel<String?>(
           key: "element_$i",
           type: action.payload![i].type,
           title: action.payload![i].label,
           data: value,
-          options: options));
+          options: options,
+        ),
+      );
     }
   }
 

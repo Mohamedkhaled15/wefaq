@@ -14,7 +14,7 @@ class BasicInfoState {
   TextEditingController? phoneController = TextEditingController();
 
   final _formKey = GlobalKey<FormState>();
-  get formKey => _formKey;
+  GlobalKey<FormState> get formKey => _formKey;
 
   //for image uploading
   ImagePicker picker = ImagePicker();
@@ -41,10 +41,10 @@ class BasicInfoState {
   });
 
   BasicInfoState.initialState()
-      : isloading = false,
-        f_nameController = TextEditingController(text: ''),
-        l_nameController = TextEditingController(text: ''),
-        no_childController = TextEditingController(text: ''),
-        phoneController = TextEditingController(text: ''),
-        date = DateTime.now();
+    : isloading = false,
+      f_nameController = TextEditingController(text: ''),
+      l_nameController = TextEditingController(text: ''),
+      no_childController = TextEditingController(text: ''),
+      phoneController = TextEditingController(text: ''),
+      date = DateTime.now();
 }

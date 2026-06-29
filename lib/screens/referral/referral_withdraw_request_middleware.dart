@@ -1,10 +1,10 @@
+import 'package:redux/redux.dart';
+import 'package:redux_thunk/redux_thunk.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/main.dart';
 import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/repository/referral_repository.dart';
 import 'package:wesall_app/screens/referral/referral_withdraw_request_history_middleware.dart';
-import 'package:redux/redux.dart';
-import 'package:redux_thunk/redux_thunk.dart';
 
 import '../../enums/enums.dart';
 import '../../redux/libs/helpers/show_message_state.dart';
@@ -28,7 +28,7 @@ ThunkAction<AppState> referralWithdrawRequestMiddleware(
   };
 }
 
-fetch() {
+void fetch() {
   store.dispatch(Reset.referralHistoryRequestList);
   store.dispatch(referralWithdrawRequestHistoryMiddleware());
   store.dispatch(walletBalanceMiddleware());

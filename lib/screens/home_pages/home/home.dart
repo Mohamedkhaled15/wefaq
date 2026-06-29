@@ -1,19 +1,18 @@
 
 import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:wesall_app/app_config.dart';
-import 'package:wesall_app/const/const.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
 import 'package:wesall_app/middleware/profile_view_middleware.dart';
-import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/redux/libs/auth/auth_middleware.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/user_pages/user_public_profile.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:one_context/one_context.dart';
+
 import '../../../components/common_widget.dart';
 import '../../../components/container_with_icon.dart';
 import '../../../components/custom_popup.dart';
@@ -40,7 +39,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  onRefresh() {
+  void onRefresh() {
     store.dispatch(accountMiddleware());
     store.dispatch(homeMiddleware());
   }
@@ -260,13 +259,13 @@ class _HomeState extends State<Home> {
             );
           },
           style: ButtonStyle(
-            backgroundColor: MaterialStateProperty.all<Color>(
+            backgroundColor: WidgetStateProperty.all<Color>(
               Colors.white.withOpacity(0.1),
             ),
-            shape: MaterialStateProperty.all(
+            shape: WidgetStateProperty.all(
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.0)),
             ),
-            side: MaterialStateProperty.all(
+            side: WidgetStateProperty.all(
               const BorderSide(color: Colors.white),
             ),
           ),
@@ -734,7 +733,7 @@ class HomeViewModel {
     this.goToPrev,
   });
 
-  static fromStore(Store<AppState> store) {
+  static HomeViewModel fromStore(Store<AppState> store) {
     bool isLoading = store.state.accountState?.profileData == null;
 
     return HomeViewModel(

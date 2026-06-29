@@ -39,7 +39,7 @@ ForgetPasswordState? forgetpassword_reducer(
   return state;
 }
 
-loader(ForgetPasswordState state, FpLoader action) {
+ForgetPasswordState loader(ForgetPasswordState state, FpLoader action) {
   state.fp_loader = !state.fp_loader!;
   return state;
 }

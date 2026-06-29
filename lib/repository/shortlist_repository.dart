@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/models_response/others/common_response.dart';
 import 'package:wesall_app/models_response/shortlist/shortlist_response.dart';
-import 'package:http/http.dart' as http;
+import 'package:wesall_app/helpers/aiz_api_request.dart';
 
 import '../helpers/main_helpers.dart';
 
@@ -13,7 +13,7 @@ class ShortlistRepository {
       var baseUrl = "${AppConfig.BASE_URL}/member/my-shortlists?page=$page";
       var accessToken = getToken;
 
-      var response = await http.get(Uri.parse(baseUrl), headers: {
+      var response = await AizApi.get(Uri.parse(baseUrl), headers: {
         "Accept": "application/json",
         "Content-Type": "application/json",
         "Authorization": "Bearer $accessToken"
@@ -28,7 +28,7 @@ class ShortlistRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/add-to-shortlist";
     var accessToken = getToken;
     var postBody = jsonEncode({"user_id": userId});
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -45,7 +45,7 @@ class ShortlistRepository {
     var accessToken = getToken;
 
     var postBody = jsonEncode({"user_id": user.userId});
-    var response = await http.post(Uri.parse(baseUrl),
+    var response = await AizApi.post(Uri.parse(baseUrl),
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",

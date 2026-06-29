@@ -1,12 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/common_input.dart';
-import 'package:wesall_app/const/const.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
-import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_update_middlewares.dart';
 
@@ -20,12 +19,9 @@ class ContactDetails extends StatefulWidget {
 class _ContactDetailsState extends State<ContactDetails> {
   final _formKey = GlobalKey<FormState>();
 
-  static var email =
-      store.state.manageProfileCombineState!.contactState!.contactData!.email;
+  static var email = store.state.manageProfileCombineState!.contactState!.contactData!.email;
 
-  final TextEditingController _emailController = TextEditingController(
-    text: email,
-  );
+  final TextEditingController _emailController = TextEditingController(text: email);
 
   @override
   Widget build(BuildContext context) {
@@ -34,8 +30,7 @@ class _ContactDetailsState extends State<ContactDetails> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBarManageProfile(
-              text:
-                  AppLocalizations.of(context)!.public_profile_contact_details,
+              text: AppLocalizations.of(context)!.public_profile_contact_details,
             ).build(context),
             body: SafeArea(
               child: Padding(
@@ -50,7 +45,7 @@ class _ContactDetailsState extends State<ContactDetails> {
     );
   }
 
-  build_title(BuildContext context, AppState state) {
+  Column build_title(BuildContext context, AppState state) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -63,7 +58,7 @@ class _ContactDetailsState extends State<ContactDetails> {
     );
   }
 
-  build_email(BuildContext context, AppState state) {
+  Column build_email(BuildContext context, AppState state) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -84,9 +79,7 @@ class _ContactDetailsState extends State<ContactDetails> {
             return null;
           },
           controller: _emailController,
-          decoration: InputStyle.inputDecoration_text_field(
-            hint: "Email address",
-          ),
+          decoration: InputStyle.inputDecoration_text_field(hint: "Email address"),
         ),
         SizedBox(height: 40),
       ],
@@ -122,17 +115,12 @@ class _ContactDetailsState extends State<ContactDetails> {
               ),
               child: Center(
                 child:
-                    state.manageProfileCombineState!.contactState!.cdsave ==
-                            false
+                    state.manageProfileCombineState!.contactState!.cdsave == false
                         ? Text(
                           AppLocalizations.of(context)!.save_change_btn_text,
                           style: Styles.bold_white_14,
                         )
-                        : Center(
-                          child: CircularProgressIndicator(
-                            color: MyTheme.storm_grey,
-                          ),
-                        ),
+                        : Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
               ),
             ),
           ),

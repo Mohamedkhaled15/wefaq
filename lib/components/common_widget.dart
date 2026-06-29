@@ -1,10 +1,10 @@
+import 'package:flutter/material.dart';
+import 'package:one_context/one_context.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
-import 'package:wesall_app/models_response/common_models/ddown.dart';
-import 'package:flutter/material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:one_context/one_context.dart';
+import 'package:wesall_app/models_response/common_models/ddown.dart';
 
 class CommonWidget {
   static InkWell social_button({
@@ -39,7 +39,6 @@ class CommonWidget {
     );
   }
 
-
   static Widget manage_profile_update_box({required context, text}) {
     return Container(
       height: 45,
@@ -62,23 +61,21 @@ class CommonWidget {
   }
 
   DropdownButtonFormField<DDown> buildDropdownButtonFormField(
-      BuildContext context,
-      List<DDown> list,
-      dynamic f, {
-        dynamic value,
-      }) {
+    BuildContext context,
+    List<DDown> list,
+    dynamic f, {
+    dynamic value,
+  }) {
     final screenWidth = MediaQuery.of(context).size.width;
 
     return DropdownButtonFormField<DDown>(
-      value: value,
+      initialValue: value,
       isExpanded: true,
       iconSize: 0.0,
       decoration: InputDecoration(
         hintText: "Select one",
         isDense: true,
-        hintStyle: Styles.regular_gull_grey_12.copyWith(
-          fontSize: screenWidth * 0.035,
-        ),
+        hintStyle: Styles.regular_gull_grey_12.copyWith(fontSize: screenWidth * 0.035),
         border: const OutlineInputBorder(borderSide: BorderSide.none),
         suffixIcon: Icon(
           Icons.keyboard_arrow_down,
@@ -86,18 +83,19 @@ class CommonWidget {
           size: screenWidth * 0.06,
         ),
       ),
-      items: list.map<DropdownMenuItem<DDown>>((e) {
-        return DropdownMenuItem<DDown>(
-          value: e,
-          child: Text(
-            e.name!,
-            style: Styles.regular_gull_grey_12.copyWith(
-              color: MyTheme.black,
-              fontSize: screenWidth * 0.035,
-            ),
-          ),
-        );
-      }).toList(),
+      items:
+          list.map<DropdownMenuItem<DDown>>((e) {
+            return DropdownMenuItem<DDown>(
+              value: e,
+              child: Text(
+                e.name!,
+                style: Styles.regular_gull_grey_12.copyWith(
+                  color: MyTheme.black,
+                  fontSize: screenWidth * 0.035,
+                ),
+              ),
+            );
+          }).toList(),
       onChanged: (DDown? newValue) {
         f(newValue);
       },
@@ -110,7 +108,7 @@ class CommonWidget {
     dynamic onchange,
   ) {
     return DropdownButtonFormField<DDown>(
-      value: value,
+      initialValue: value,
       isExpanded: true,
       iconSize: 0.0,
       decoration: InputDecoration(
@@ -126,9 +124,7 @@ class CommonWidget {
               value: e,
               child: Text(
                 e.name!,
-                style: Styles.regular_gull_grey_12.copyWith(
-                  color: MyTheme.black,
-                ),
+                style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
               ),
             );
           }).toList(),
@@ -157,10 +153,7 @@ class CommonWidget {
     child: CircularProgressIndicator(color: MyTheme.storm_grey),
   );
 
-  static Widget divider = Divider(
-    thickness: 1,
-    color: Colors.white.withOpacity(0.50),
-  );
+  static Widget divider = Divider(thickness: 1, color: Colors.white.withOpacity(0.50));
 
   static Widget dialogCrossBtn = IconButton(
     padding: EdgeInsets.zero,

@@ -1,10 +1,10 @@
 import 'dart:io';
 
-import 'package:wesall_app/screens/my_dashboard_pages/gallery/gallery_image_action.dart';
-import 'package:wesall_app/screens/my_dashboard_pages/gallery/gallery_image_state.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:wesall_app/screens/my_dashboard_pages/gallery/gallery_image_action.dart';
+import 'package:wesall_app/screens/my_dashboard_pages/gallery/gallery_image_state.dart';
 
 import '../../core.dart';
 import 'gallery_image_middleware.dart';
@@ -46,7 +46,7 @@ GalleryImageState? gallery_image_reducer(GalleryImageState? state, action) {
   return state;
 }
 
-set(setState, state, action) {
+void set(setState, state, action) {
   setState(() {
     state.imgName = action.imageName;
   });

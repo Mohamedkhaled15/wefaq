@@ -1,14 +1,14 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/helpers/aiz_route.dart';
 import 'package:wesall_app/helpers/device_info.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/middleware/profile_view_middleware.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/shortlist/shortlist_action.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/shortlist/shortlist_middleware.dart';
 import 'package:wesall_app/screens/user_pages/user_public_profile.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../../components/shortlist_card.dart';
 import '../../../const/my_theme.dart';
@@ -101,9 +101,7 @@ class _MyShortlistState extends State<MyShortlist> {
                     itemCount: state.shortlistState!.shortlistData!.length + 1,
                     separatorBuilder:
                         (BuildContext context, int index) =>
-                            state.shortlistState!.shortlistData![index] == null
-                                ? Const.heightShrink
-                                : Const.height15,
+                            Const.height15,
                     itemBuilder: (BuildContext context, int index) {
                       if (index < state.shortlistState!.shortlistData!.length) {
                         return GestureDetector(

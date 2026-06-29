@@ -1,18 +1,18 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_summernote/flutter_summernote.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/happy_story/my_happy_stories/get_happy_story_middleware.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:flutter_summernote/flutter_summernote.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../components/group_item_with_child.dart';
 import 'post_happy_story_middleware.dart';
@@ -121,7 +121,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
     }
   }
 
-  send() async {
+  Future<void> send() async {
     if (!_formKey.currentState!.validate()) {
 
     } else {
@@ -244,7 +244,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
 
   Widget buildHappyStoriesFormContainer(
     BuildContext context,
-    f_key,
+    fKey,
     AppState state,
   ) {
     return Column(
@@ -277,7 +277,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
 
         /// photos upload
         GroupItemWithChild(
-          title: AppLocalizations.of(context)!.happy_stories_form_photos+ '*',
+          title: '${AppLocalizations.of(context)!.happy_stories_form_photos}*',
           child: InkWell(
             onTap: () {
               getImage();
@@ -353,7 +353,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
                 ),
                 // helperText: 'Helper text',
               ),
-              value: video_provider_value,
+              initialValue: video_provider_value,
               items:
                   video_provider.map<DropdownMenuItem<dynamic>>((e) {
                     return DropdownMenuItem<dynamic>(value: e, child: Text(e));
@@ -435,7 +435,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
     );
   }
 
-  buildGroupItem({
+  Column buildGroupItem({
     String? title,
     TextEditingController? controller,
     String? hint,

@@ -1,6 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/screens/auth/signin/signin_action.dart';
 import 'package:wesall_app/screens/auth/signin/signin_state.dart';
-import 'package:flutter/material.dart';
 
 import '../../core.dart';
 import 'signin_middleware.dart';
@@ -18,8 +18,7 @@ SignInState? sign_in_reducer(SignInState? state, dynamic action) {
       state!.isPhone = !state.isPhone!;
     });
 
-    print(
-        'get setting values: ${store.state.addonState!.data?.otpSystem ?? false}');
+    print('get setting values: ${store.state.addonState!.data?.otpSystem ?? false}');
     print(state!.isPhone);
     return state;
   }
@@ -40,11 +39,12 @@ SignInState? sign_in_reducer(SignInState? state, dynamic action) {
     }
     bool isOtp = store.state.addonState!.data?.otpSystem ?? false;
 
-    var emailOrPhone = isOtp
-        ? state.isPhone!
-            ? state.phoneNumber
-            : state.emailController!.text
-        : state.emailController!.text;
+    var emailOrPhone =
+        isOtp
+            ? state.isPhone!
+                ? state.phoneNumber
+                : state.emailController!.text
+            : state.emailController!.text;
 
     state.passwordErrorText = '';
     state.emailErrorText = '';
@@ -118,7 +118,7 @@ class LoginRequest {
 
 class ClearAction {}
 
-loader(SignInState? state, SignInAction action) {
+SignInState loader(SignInState? state, SignInAction action) {
   if (action.from == "custom") {
     state!.isCustomLogin = !state.isCustomLogin!;
   } else {

@@ -74,10 +74,7 @@ class CheckVerifyAction {
   var route;
   bool? willPop;
 
-  CheckVerifyAction({
-    this.route,
-    this.willPop = true,
-  });
+  CheckVerifyAction({this.route, this.willPop = true});
 
   @override
   String toString() {
@@ -121,16 +118,19 @@ ThunkAction<AppState> getFormDataAction() {
   };
 }
 
-getFormData() async {
+Future<List<VerificationFormResponse>> getFormData() async {
   try {
     var baseUrl = "${AppConfig.BASE_URL}/member/verification_form";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
-      "Accept": "application/json",
-      "Content-Type": "application/json",
-      "Authorization": "Bearer $accessToken"
-    });
+    var response = await http.get(
+      Uri.parse(baseUrl),
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $accessToken",
+      },
+    );
     return verificationFormResponseFromJson(response.body);
   } catch (e) {
     rethrow;
@@ -149,16 +149,19 @@ ThunkAction<AppState> getUserIsApproveAction() {
   };
 }
 
-getResponse() async {
+Future<IsApprovedResponse> getResponse() async {
   try {
     var baseUrl = "${AppConfig.BASE_URL}/member/is-approved";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
-      "Accept": "application/json",
-      "Content-Type": "application/json",
-      "Authorization": "Bearer $accessToken"
-    });
+    var response = await http.get(
+      Uri.parse(baseUrl),
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $accessToken",
+      },
+    );
 
     return isApprovedResponseFromJson(response.body);
   } catch (e) {
@@ -169,18 +172,13 @@ getResponse() async {
 ThunkAction<AppState> getVerifyImageAction(index) {
   return (Store<AppState> store) async {
     try {
-      final image = await store
-          .state.manageProfileCombineState!.basicInfoState!.picker
-          .pickImage(source: ImageSource.gallery);
+      final image = await store.state.manageProfileCombineState!.basicInfoState!.picker.pickImage(
+        source: ImageSource.gallery,
+      );
       if (image == null) return;
       final tmpImage = File(image.path);
 
-      store.dispatch(
-        SetFileAction(
-          index: index,
-          payload: tmpImage,
-        ),
-      );
+      store.dispatch(SetFileAction(index: index, payload: tmpImage));
     } on PlatformException catch (e) {
       print("Failed to pick Image: $e");
     }

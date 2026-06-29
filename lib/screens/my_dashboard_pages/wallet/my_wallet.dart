@@ -1,15 +1,15 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/account/account.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/wallet/wallet_balance_middleware.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/wallet/wallet_history_middleware.dart';
 import 'package:wesall_app/screens/payment_methods/payment.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../../components/recharge_wallet_card.dart';
 import '../../../components/wallet_history_card.dart';
@@ -26,7 +26,7 @@ class MyWallet extends StatefulWidget {
 class _MyWalletState extends State<MyWallet> {
   ScrollController scrollController = ScrollController();
 
-  refresh() async {
+  Future<void> refresh() async {
     {
       store.dispatch(Reset.myWallet);
       store.dispatch(walletHistoryMiddleware());

@@ -255,7 +255,7 @@ class ChangePasswordViewModel {
     this.changepasswordmiddleware,
   });
 
-  static fromStore(Store<AppState> store) {
+  static ChangePasswordViewModel fromStore(Store<AppState> store) {
     return ChangePasswordViewModel(
       oldPasswordController:
           store.state.changePasswordState!.oldPasswordController,

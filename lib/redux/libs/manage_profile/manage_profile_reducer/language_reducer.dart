@@ -4,7 +4,7 @@ import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/langu
 
 class LanguageLoader {}
 
-class UpdateKnowLanguage{
+class UpdateKnowLanguage {
   List<DDown> data;
 
   UpdateKnowLanguage(this.data);
@@ -19,8 +19,8 @@ class GetLanguageListAction {
 }
 
 LanguageState? language_reducer(LanguageState? state, dynamic action) {
-  if(action is UpdateKnowLanguage){
-    return state?.update(selectedKnowLanguage:action.data);
+  if (action is UpdateKnowLanguage) {
+    return state?.update(selectedKnowLanguage: action.data);
   }
   if (action is LanguageLoader) {
     return language_loader(state!, action);
@@ -34,18 +34,18 @@ LanguageState? language_reducer(LanguageState? state, dynamic action) {
   return state;
 }
 
-language_get_response(LanguageState state, LanguageGetResponse action) {
+LanguageState language_get_response(LanguageState state, LanguageGetResponse action) {
   state.languageGetResponse!.data = action.data;
   state.languageGetResponse!.result = action.result;
   return state;
 }
 
-language_loader(LanguageState state, LanguageLoader action) {
+LanguageState language_loader(LanguageState state, LanguageLoader action) {
   state.isloading = !state.isloading!;
   return state;
 }
 
-language_save_changes_loader(LanguageState state, LanguageSaveChanges action) {
+LanguageState language_save_changes_loader(LanguageState state, LanguageSaveChanges action) {
   state.saveChangesLoader = !state.saveChangesLoader!;
   return state;
 }

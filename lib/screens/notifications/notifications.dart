@@ -1,11 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/notifications/notification_get_middleware.dart';
 import 'package:wesall_app/screens/notifications/notification_read_middleware.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../components/notificationListCard.dart';
 
@@ -24,19 +24,13 @@ class _NotificationsState extends State<Notifications> {
     super.initState();
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(
-        ShowMessageAction(
-          msg: "Please verify your account",
-          color: MyTheme.failure,
-        ),
-      );
+      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
     } else {
       store.dispatch(Reset.notification);
       store.dispatch(notificationGetMiddleware());
     }
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent ==
-          scrollController.offset) {
+      if (scrollController.position.maxScrollExtent == scrollController.offset) {
         if (store.state.notificationState!.hasMore!) {
           store.dispatch(notificationGetMiddleware());
         }
@@ -84,9 +78,7 @@ class _NotificationsState extends State<Notifications> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 controller: scrollController,
                 itemCount: vm.listofdata.length + 1,
-                separatorBuilder:
-                    (BuildContext context, int index) =>
-                        const SizedBox(height: 14),
+                separatorBuilder: (BuildContext context, int index) => const SizedBox(height: 14),
                 itemBuilder: (BuildContext context, int index) {
                   if (index == vm.listofdata.length) {
                     return Padding(
@@ -94,9 +86,7 @@ class _NotificationsState extends State<Notifications> {
                       child: Center(
                         child:
                             vm.hasMore
-                                ? CircularProgressIndicator(
-                                  color: MyTheme.storm_grey,
-                                )
+                                ? CircularProgressIndicator(color: MyTheme.storm_grey)
                                 : const Text('No more data'),
                       ),
                     );
@@ -169,7 +159,7 @@ class _ViewModel {
 
   _ViewModel({this.hasMore, this.listofdata, this.error, this.isFetching});
 
-  static fromStore(Store<AppState> store) {
+  static _ViewModel fromStore(Store<AppState> store) {
     return _ViewModel(
       listofdata: store.state.notificationState!.notification_list,
       error: store.state.notificationState!.error,

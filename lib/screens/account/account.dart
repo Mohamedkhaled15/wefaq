@@ -49,7 +49,7 @@ class _AccountState extends State<Account> {
   bool? isReferral = store.state.addonState?.data?.referralSystem ?? false;
   var _menuList;
 
-  fetchMenu() {
+  void fetchMenu() {
     var obj = GridItems();
     obj.addMenu();
     _menuList = obj.gridMenuItems;
@@ -639,7 +639,7 @@ class _AccountState extends State<Account> {
     );
   }
 
-  accountDeletion(AppState state) {
+  Future<dynamic> accountDeletion(AppState state) {
     return OneContext().showDialog(
       builder: (BuildContext context) {
         return AlertDialog(
@@ -747,13 +747,13 @@ class _AccountState extends State<Account> {
                           }
                         },
                         style: ButtonStyle(
-                          fixedSize: MaterialStateProperty.all(
+                          fixedSize: WidgetStateProperty.all(
                             const Size(90.0, 45.0),
                           ),
-                          overlayColor: MaterialStateProperty.all(
+                          overlayColor: WidgetStateProperty.all(
                             MyTheme.app_accent_color,
                           ),
-                          shape: MaterialStateProperty.all(
+                          shape: WidgetStateProperty.all(
                             const RoundedRectangleBorder(
                               borderRadius: BorderRadius.all(
                                 Radius.circular(12.0),
@@ -773,13 +773,13 @@ class _AccountState extends State<Account> {
                         Navigator.of(context).pop();
                       },
                       style: ButtonStyle(
-                        fixedSize: MaterialStateProperty.all(
+                        fixedSize: WidgetStateProperty.all(
                           const Size(90.0, 45.0),
                         ),
-                        overlayColor: MaterialStateProperty.all(
+                        overlayColor: WidgetStateProperty.all(
                           MyTheme.app_accent_color,
                         ),
-                        shape: MaterialStateProperty.all(
+                        shape: WidgetStateProperty.all(
                           const RoundedRectangleBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(12.0),

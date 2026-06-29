@@ -16,11 +16,11 @@ class PresentAddressState {
   DDown? selected_city;
   DDown? selected_country;
 
-  save_chagnes_toogler() {
+  void save_chagnes_toogler() {
     saveChangesLoader = !saveChangesLoader!;
   }
 
-  page_loader_toogler() {
+  void page_loader_toogler() {
     isLoading = !isLoading!;
   }
 
@@ -32,8 +32,8 @@ class PresentAddressState {
   });
 
   PresentAddressState.initialState()
-      : stateResponse = StateResponse.initialState(),
-        cityResponse = CityResponse.initialState(),
-        saveChangesLoader = false,
-        isLoading = false;
+    : stateResponse = StateResponse.initialState(),
+      cityResponse = CityResponse.initialState(),
+      saveChangesLoader = false,
+      isLoading = false;
 }

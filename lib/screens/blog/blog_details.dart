@@ -27,10 +27,7 @@ class _BlogDetailsState extends State<BlogDetails> {
         text: AppLocalizations.of(context)!.blog_details_screen_appbar_title,
       ).build(context),
       body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: Const.kPaddingHorizontal,
-          vertical: 10.0,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal, vertical: 10.0),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +50,7 @@ class _BlogDetailsState extends State<BlogDetails> {
               Html(
                 shrinkWrap: true,
                 data: widget.blog.description,
-                onLinkTap: (url, _, __) async {
+                onLinkTap: (url, _, _) async {
                   // print(url);
                   if (await canLaunchUrl(Uri.parse(url!))) {
                     await launchUrl(Uri.parse(url));

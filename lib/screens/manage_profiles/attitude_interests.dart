@@ -1,13 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/basic_form_widget.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/common_widget.dart';
-import 'package:wesall_app/const/const.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
-import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
 class PersonalAttitude extends StatefulWidget {
   const PersonalAttitude({super.key});
@@ -23,10 +22,7 @@ class _PersonalAttitudeState extends State<PersonalAttitude> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBarManageProfile(
-              text:
-                  AppLocalizations.of(
-                    context,
-                  )!.public_profile_personal_attri_behavior,
+              text: AppLocalizations.of(context)!.public_profile_personal_attri_behavior,
             ).build(context),
             body: SingleChildScrollView(
               child: SafeArea(
@@ -38,11 +34,7 @@ class _PersonalAttitudeState extends State<PersonalAttitude> {
                   child: Column(
                     children: [
                       Form(
-                        key:
-                            state
-                                .manageProfileCombineState!
-                                .attributeBehaviorState!
-                                .formKey,
+                        key: state.manageProfileCombineState!.attributeBehaviorState!.formKey,
                         child: Column(children: [buildBody(context, state)]),
                       ),
                     ],
@@ -59,9 +51,7 @@ class _PersonalAttitudeState extends State<PersonalAttitude> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          AppLocalizations.of(
-            context,
-          )!.public_profile_your_personal_attri_behavior,
+          AppLocalizations.of(context)!.public_profile_your_personal_attri_behavior,
           style: Styles.bold_app_accent_14,
         ),
         Const.height25,
@@ -69,22 +59,14 @@ class _PersonalAttitudeState extends State<PersonalAttitude> {
           text: AppLocalizations.of(context)!.public_profile_affection,
           hint: "Tender Attachment",
           style: Styles.bold_arsenic_12,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .attributeBehaviorState!
-                  .affectionController,
+          controller: state.manageProfileCombineState!.attributeBehaviorState!.affectionController,
         ),
         Const.height20,
         BasicFormWidget(
           text: AppLocalizations.of(context)!.public_profile_humor,
           hint: "Incongruity, Slapstick",
           style: Styles.bold_arsenic_12,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .attributeBehaviorState!
-                  .humorController,
+          controller: state.manageProfileCombineState!.attributeBehaviorState!.humorController,
         ),
         Const.height20,
         BasicFormWidget(
@@ -92,10 +74,7 @@ class _PersonalAttitudeState extends State<PersonalAttitude> {
           hint: "Interested",
           style: Styles.bold_arsenic_12,
           controller:
-              state
-                  .manageProfileCombineState!
-                  .attributeBehaviorState!
-                  .religiousServiceController,
+              state.manageProfileCombineState!.attributeBehaviorState!.religiousServiceController,
         ),
         Const.height20,
         BasicFormWidget(
@@ -103,10 +82,7 @@ class _PersonalAttitudeState extends State<PersonalAttitude> {
           hint: "Not Interested",
           style: Styles.bold_arsenic_12,
           controller:
-              state
-                  .manageProfileCombineState!
-                  .attributeBehaviorState!
-                  .politicalViewsController,
+              state.manageProfileCombineState!.attributeBehaviorState!.politicalViewsController,
         ),
         Const.height20,
         InkWell(
@@ -124,11 +100,7 @@ class _PersonalAttitudeState extends State<PersonalAttitude> {
             ),
             child: Center(
               child:
-                  state
-                              .manageProfileCombineState!
-                              .attributeBehaviorState!
-                              .isLoading ==
-                          false
+                  state.manageProfileCombineState!.attributeBehaviorState!.isLoading == false
                       ? Text(
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,

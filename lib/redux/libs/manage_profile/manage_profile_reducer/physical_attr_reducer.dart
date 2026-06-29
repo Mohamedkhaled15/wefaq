@@ -8,8 +8,7 @@ import '../manage_profile_middleware/manage_profile_update_middlewares.dart';
 
 class PhysicalAttrLoader {}
 
-PhysicalAttrState? physical_attr_reducer(
-    PhysicalAttrState? state, dynamic action) {
+PhysicalAttrState? physical_attr_reducer(PhysicalAttrState? state, dynamic action) {
   if (action is PhysicalAttrLoader) {
     state!.isLoading = !state.isLoading!;
     return state;
@@ -43,18 +42,15 @@ PhysicalAttrState? physical_attr_reducer(
   return state;
 }
 
-setPhysicalAttr(PhysicalAttrState? state) {
+void setPhysicalAttr(PhysicalAttrState? state) {
   state!.heightController!.text = state.physicalAttrData!.height!.toString();
   state.weightController!.text = state.physicalAttrData!.weight!.toString();
   state.eyeColorController!.text = state.physicalAttrData!.eyeColor!.toString();
-  state.hairColorController!.text =
-      state.physicalAttrData!.hairColor!.toString();
-  state.complexionController!.text =
-      state.physicalAttrData!.complexion!.toString();
+  state.hairColorController!.text = state.physicalAttrData!.hairColor!.toString();
+  state.complexionController!.text = state.physicalAttrData!.complexion!.toString();
   state.bodyTypeController!.text = state.physicalAttrData!.bodyType!.toString();
   state.bodyArtController!.text = state.physicalAttrData!.bodyArt!.toString();
-  state.disabilityController!.text =
-      state.physicalAttrData!.disability!.toString();
+  state.disabilityController!.text = state.physicalAttrData!.disability!.toString();
   state.bloodController!.text = state.physicalAttrData!.bloodGroup!.toString();
 }
 

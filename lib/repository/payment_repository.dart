@@ -2,12 +2,10 @@ import 'dart:convert';
 
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/models_response/payments/payment_types_response.dart';
-import 'package:wesall_app/redux/libs/helpers/show_message_state.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/helpers/aiz_api_request.dart';
 import 'package:http/http.dart' as http;
 
 import '../helpers/main_helpers.dart';
-import '../main.dart';
 import '../models_response/others/common_response.dart';
 
 class PaymentRepository {
@@ -16,7 +14,7 @@ class PaymentRepository {
   Future<PaymentTypesResponse> fetchPaymentTypes() async {
     var baseUrl = "${AppConfig.BASE_URL}/payment-types";
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
+    var response = await AizApi.get(Uri.parse(baseUrl), headers: {
       "Accept": "application/json",
       "Content-Type": "application/json",
       "Authorization": "Bearer $accessToken"
@@ -45,7 +43,7 @@ class PaymentRepository {
     Uri url = Uri.parse(
         "${AppConfig.BASE_URL}/paypal/payment/pay?payment_method=$payment_method&amount=$amount&payment_type=$payment_type&user_id=$userId&package_id=                                                                                                                             $package_id");
 
-    final response = await http.post(url,
+    final response = await AizApi.post(url,
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -74,7 +72,7 @@ class PaymentRepository {
     Uri url = Uri.parse(
         "${AppConfig.BASE_URL}/pay-with-instamojo?payment_method=$payment_method&amount=$amount&payment_type=$payment_type&user_id=$userId&package_id=$package_id                                                                                                                             $package_id");
 
-    final response = await http.post(url,
+    final response = await AizApi.post(url,
         headers: {
           "Accept": "application/json",
           "Content-Type": "application/json",

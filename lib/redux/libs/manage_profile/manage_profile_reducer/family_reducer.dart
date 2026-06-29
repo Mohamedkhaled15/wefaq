@@ -40,7 +40,7 @@ FamilyState? family_reducer(FamilyState? state, dynamic action) {
   return state;
 }
 
-setFamily(FamilyState? state) {
+void setFamily(FamilyState? state) {
   state!.fatherController!.text = state.familyData!.father!;
   state.motherController!.text = state.familyData!.mother!;
   state.siblingController!.text = state.familyData!.sibling!;

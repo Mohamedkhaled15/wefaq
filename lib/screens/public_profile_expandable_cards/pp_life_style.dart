@@ -1,8 +1,7 @@
-import 'package:wesall_app/redux/app/app_state.dart';
-import 'package:wesall_app/screens/core.dart';
 import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/const/style.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
 class PP_LifeStyle extends StatelessWidget {
   const PP_LifeStyle({super.key});
@@ -18,56 +17,38 @@ class PP_LifeStyle extends StatelessWidget {
                     children: [
                       buildRow(
                         context: context,
-                        localization_text:
-                            AppLocalizations.of(context)!.manage_profile_diet,
-                        data:
-                            "${state.publicProfileState!.lifestyle.diet ?? ''}",
+                        localization_text: AppLocalizations.of(context)!.manage_profile_diet,
+                        data: "${state.publicProfileState!.lifestyle.diet ?? ''}",
                       ),
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
-                        localization_text:
-                            AppLocalizations.of(context)!.manage_profile_smoke,
-                        data:
-                            "${state.publicProfileState!.lifestyle.smoke ?? ''}",
+                        localization_text: AppLocalizations.of(context)!.manage_profile_smoke,
+                        data: "${state.publicProfileState!.lifestyle.smoke ?? ''}",
                       ),
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
-                        localization_text:
-                            AppLocalizations.of(context)!.manage_profile_drink,
-                        data:
-                            "${state.publicProfileState!.lifestyle.drink ?? ''}",
+                        localization_text: AppLocalizations.of(context)!.manage_profile_drink,
+                        data: "${state.publicProfileState!.lifestyle.drink ?? ''}",
                       ),
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
-                        localization_text:
-                            AppLocalizations.of(
-                              context,
-                            )!.manage_profile_living_with,
-                        data:
-                            "${state.publicProfileState!.lifestyle.livingWith ?? ''}",
+                        localization_text: AppLocalizations.of(context)!.manage_profile_living_with,
+                        data: "${state.publicProfileState!.lifestyle.livingWith ?? ''}",
                       ),
                     ],
                   )
-                  : Center(
-                    child: Text(AppLocalizations.of(context)!.common_no_data),
-                  ),
+                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
     );
   }
 
-  Row buildRow({
-    BuildContext? context,
-    required localization_text,
-    required data,
-  }) {
+  Row buildRow({BuildContext? context, required localization_text, required data}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(
-          child: Text(localization_text, style: Styles.regular_gull_grey_12),
-        ),
+        Expanded(child: Text(localization_text, style: Styles.regular_gull_grey_12)),
         Expanded(child: Text(data)),
       ],
     );

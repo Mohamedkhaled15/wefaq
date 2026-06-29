@@ -1,12 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/name_date_row.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/repository/contact_view_repository.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 class PP_UserContactDetails extends StatelessWidget {
   var userid;
@@ -160,7 +160,7 @@ class UserContactViewModel {
     this.contactView,
   });
 
-  static fromStore(Store<AppState> store) {
+  static UserContactViewModel fromStore(Store<AppState> store) {
     return UserContactViewModel(
       contact: store.state.publicProfileState!.contact,
       isviewed: store.state.publicProfileState!.viewContactCheck,

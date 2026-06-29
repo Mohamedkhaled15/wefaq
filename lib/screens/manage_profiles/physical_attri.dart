@@ -1,13 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/basic_form_widget.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/common_widget.dart';
-import 'package:wesall_app/const/const.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
-import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
 class PhysicalAtrributes extends StatefulWidget {
   const PhysicalAtrributes({super.key});
@@ -36,11 +35,7 @@ class _PhysicalAtrributesState extends State<PhysicalAtrributes> {
                   child: Column(
                     children: [
                       Form(
-                        key:
-                            state
-                                .manageProfileCombineState!
-                                .physicalAttrState!
-                                .formKey,
+                        key: state.manageProfileCombineState!.physicalAttrState!.formKey,
                         child: Column(children: [buildBody(context, state)]),
                       ),
                     ],
@@ -64,11 +59,7 @@ class _PhysicalAtrributesState extends State<PhysicalAtrributes> {
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_height,
           style: Styles.bold_arsenic_12,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .physicalAttrState!
-                  .heightController,
+          controller: state.manageProfileCombineState!.physicalAttrState!.heightController,
           keyboard_type: TextInputType.number,
           hint: "5.3",
           validator: (value) {
@@ -83,11 +74,7 @@ class _PhysicalAtrributesState extends State<PhysicalAtrributes> {
           text: AppLocalizations.of(context)!.manage_profile_weight,
           style: Styles.bold_arsenic_12,
           keyboard_type: TextInputType.number,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .physicalAttrState!
-                  .weightController,
+          controller: state.manageProfileCombineState!.physicalAttrState!.weightController,
           hint: "112.6 pounds (51.2 kilograms",
           validator: (value) {
             if (value == null || value.isEmpty) {
@@ -100,11 +87,7 @@ class _PhysicalAtrributesState extends State<PhysicalAtrributes> {
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_eye_color,
           style: Styles.bold_arsenic_12,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .physicalAttrState!
-                  .eyeColorController,
+          controller: state.manageProfileCombineState!.physicalAttrState!.eyeColorController,
           hint: "Blue",
           validator: (value) {
             if (value == null || value.isEmpty) {
@@ -117,11 +100,7 @@ class _PhysicalAtrributesState extends State<PhysicalAtrributes> {
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_hair_color,
           style: Styles.bold_arsenic_12,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .physicalAttrState!
-                  .hairColorController,
+          controller: state.manageProfileCombineState!.physicalAttrState!.hairColorController,
           hint: "Black",
           validator: (value) {
             if (value == null || value.isEmpty) {
@@ -134,11 +113,7 @@ class _PhysicalAtrributesState extends State<PhysicalAtrributes> {
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_complexion,
           style: Styles.bold_arsenic_12,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .physicalAttrState!
-                  .complexionController,
+          controller: state.manageProfileCombineState!.physicalAttrState!.complexionController,
           hint: "Olive skin",
           validator: (value) {
             if (value == null || value.isEmpty) {
@@ -151,11 +126,7 @@ class _PhysicalAtrributesState extends State<PhysicalAtrributes> {
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_body_type,
           style: Styles.bold_arsenic_12,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .physicalAttrState!
-                  .bodyTypeController,
+          controller: state.manageProfileCombineState!.physicalAttrState!.bodyTypeController,
           hint: "Medium",
           validator: (value) {
             if (value == null || value.isEmpty) {
@@ -168,11 +139,7 @@ class _PhysicalAtrributesState extends State<PhysicalAtrributes> {
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_body_art,
           style: Styles.bold_arsenic_12,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .physicalAttrState!
-                  .bodyArtController,
+          controller: state.manageProfileCombineState!.physicalAttrState!.bodyArtController,
           hint: "Body piercing",
           validator: (value) {
             if (value == null || value.isEmpty) {
@@ -185,22 +152,14 @@ class _PhysicalAtrributesState extends State<PhysicalAtrributes> {
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_disability,
           style: Styles.bold_arsenic_12,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .physicalAttrState!
-                  .disabilityController,
+          controller: state.manageProfileCombineState!.physicalAttrState!.disabilityController,
           hint: "No",
         ),
         Const.height20,
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_blood_group,
           style: Styles.bold_arsenic_12,
-          controller:
-              state
-                  .manageProfileCombineState!
-                  .physicalAttrState!
-                  .bloodController,
+          controller: state.manageProfileCombineState!.physicalAttrState!.bloodController,
           hint: "A+",
           validator: (value) {
             if (value == null || value.isEmpty) {
@@ -228,11 +187,7 @@ class _PhysicalAtrributesState extends State<PhysicalAtrributes> {
             ),
             child: Center(
               child:
-                  state
-                              .manageProfileCombineState!
-                              .physicalAttrState!
-                              .isLoading ==
-                          false
+                  state.manageProfileCombineState!.physicalAttrState!.isLoading == false
                       ? Text(
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,

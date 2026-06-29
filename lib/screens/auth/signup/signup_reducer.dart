@@ -1,8 +1,7 @@
-
-import 'package:wesall_app/redux/libs/helpers/show_message_state.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:wesall_app/screens/auth/signup/signup_action.dart';
 import 'package:wesall_app/screens/auth/signup/signup_state.dart';
-import 'package:flutter/cupertino.dart';
+
 import '../../../helpers/data_time_format.dart';
 import '../../core.dart';
 import 'signup_middleware.dart';
@@ -10,27 +9,24 @@ import 'signup_middleware.dart';
 SignUpState sign_up_reducer(SignUpState state, dynamic action) {
   if (action is SignupReset) {
     return state.copyWith(
-        firstNameController: "",
-        lastNameController: "",
-        emailController: "",
-        passwordController: "",
-        phoneNumber: "",
-        confirmPasswordController: "",
-        checkBox: false,
-        isCodeSent: false,
-        isVerified: false,
-        isSendingCode: false,
-        isVerifyingCode: false,
-        verificationCodeController: TextEditingController(text: ""));
+      firstNameController: "",
+      lastNameController: "",
+      emailController: "",
+      passwordController: "",
+      phoneNumber: "",
+      confirmPasswordController: "",
+      checkBox: false,
+      isCodeSent: false,
+      isVerified: false,
+      isSendingCode: false,
+      isVerifyingCode: false,
+      verificationCodeController: TextEditingController(text: ""),
+    );
   }
 
   if (action is SignUpRequestAction) {
     if (state.checkBox == false) {
-      store.dispatch(
-        ShowMessageAction(
-          msg: 'Agree to terms and condition!',
-        ),
-      );
+      store.dispatch(ShowMessageAction(msg: 'Agree to terms and condition!'));
       return state;
     }
     if (!state.signUpFormKey.currentState!.validate()) {
@@ -48,8 +44,7 @@ SignUpState sign_up_reducer(SignUpState state, dynamic action) {
 
     var emailOrPhoneText = isPhone ? "phone" : "email";
 
-    var emailOrPhoneValue =
-    isPhone ? action.phoneNumber?.phoneNumber : state.emailController!.text;
+    var emailOrPhoneValue = isPhone ? action.phoneNumber?.phoneNumber : state.emailController!.text;
 
     if (emailOrPhoneValue == null || emailOrPhoneValue.isEmpty) {
       store.dispatch(ShowMessageAction(msg: 'Email or Phone cannot be empty!'));
@@ -122,6 +117,6 @@ SignUpState sign_up_reducer(SignUpState state, dynamic action) {
   return state;
 }
 
-loader(SignUpState state, SignUpAction action) {
+SignUpState loader(SignUpState state, SignUpAction action) {
   return state.copyWith(isLoading: !state.isLoading!);
 }

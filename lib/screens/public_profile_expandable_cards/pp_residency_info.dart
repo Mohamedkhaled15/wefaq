@@ -1,8 +1,7 @@
-import 'package:wesall_app/redux/app/app_state.dart';
-import 'package:wesall_app/screens/core.dart';
 import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/const/style.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
 class PP_ResidencyInfo extends StatelessWidget {
   const PP_ResidencyInfo({super.key});

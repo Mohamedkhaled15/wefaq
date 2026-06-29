@@ -1,4 +1,4 @@
-import 'package:http/http.dart' as http;
+import 'package:wesall_app/helpers/aiz_api_request.dart';
 
 import '../app_config.dart';
 import '../helpers/main_helpers.dart';
@@ -9,11 +9,14 @@ class MatchedProfileRepository {
     var baseUrl = "${AppConfig.BASE_URL}/member/matched-profile";
     var accessToken = getToken;
 
-    var response = await http.get(Uri.parse(baseUrl), headers: {
-      "Accept": "application/json",
-      "Content-Type": "application/json",
-      "Authorization": "Bearer $accessToken",
-    });
+    var response = await AizApi.get(
+      Uri.parse(baseUrl),
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $accessToken",
+      },
+    );
 
     var data = matchedProfileResponseFromJson(response.body);
 

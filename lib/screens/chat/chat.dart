@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/my_images.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
@@ -9,7 +10,6 @@ import 'package:wesall_app/middleware/profile_view_middleware.dart';
 import 'package:wesall_app/screens/chat/chat_reply_middleware.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/user_pages/user_public_profile.dart';
-import 'package:flutter/material.dart';
 
 import '../../models_response/chat/chat_details_response.dart';
 import 'chat_details_middleware.dart';
@@ -32,7 +32,7 @@ class _ChatState extends State<Chat> {
   var myId = store.state.authState!.userData!.id!;
   late Timer timer;
 
-  fetchAll() {
+  void fetchAll() {
     store.dispatch(Reset.chatDetailsList);
     store.dispatch(chatDetailsMiddleware(chatId: widget.chatId));
   }

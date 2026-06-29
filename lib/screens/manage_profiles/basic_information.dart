@@ -1,19 +1,18 @@
-
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:wesall_app/components/basic_form_widget.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/group_item_with_child.dart';
-import 'package:wesall_app/const/const.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/main_helpers.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/models_response/common_models/ddown.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:intl/intl.dart';
+
 import '../../redux/libs/manage_profile/manage_profile_reducer/basic_info_reducer.dart';
 
 class BasicInformation extends StatefulWidget {
@@ -28,19 +27,20 @@ class _BasicInformationState extends State<BasicInformation> {
   Widget build(BuildContext context) {
     return StoreConnector<AppState, AppState>(
       converter: (store) => store.state,
-      builder: (_, state) => Scaffold(
-        appBar: CommonAppBarManageProfile(
-          text: AppLocalizations.of(context)!.manage_profile_basic_info,
-        ).build(context),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            child: Form(
-              key: state.manageProfileCombineState!.basicInfoState!.formKey,
-              child: build_body(context, state),
+      builder:
+          (_, state) => Scaffold(
+            appBar: CommonAppBarManageProfile(
+              text: AppLocalizations.of(context)!.manage_profile_basic_info,
+            ).build(context),
+            body: SafeArea(
+              child: SingleChildScrollView(
+                child: Form(
+                  key: state.manageProfileCombineState!.basicInfoState!.formKey,
+                  child: build_body(context, state),
+                ),
+              ),
             ),
           ),
-        ),
-      ),
     );
   }
 
@@ -55,18 +55,14 @@ class _BasicInformationState extends State<BasicInformation> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            AppLocalizations.of(context)!.introduction,
-            style: Styles.bold_app_accent_14,
-          ),
+          Text(AppLocalizations.of(context)!.introduction, style: Styles.bold_app_accent_14),
           Const.height25,
 
           //first name
           BasicFormWidget(
             text: AppLocalizations.of(context)!.manage_profile_f_name,
             style: Styles.bold_arsenic_12,
-            controller:
-            state.manageProfileCombineState!.basicInfoState!.f_nameController,
+            controller: state.manageProfileCombineState!.basicInfoState!.f_nameController,
             hint: "Sara B.",
             validator: (val) {
               if (val == null || val.isEmpty) {
@@ -81,8 +77,7 @@ class _BasicInformationState extends State<BasicInformation> {
           BasicFormWidget(
             text: AppLocalizations.of(context)!.manage_profile_l_name,
             style: Styles.bold_arsenic_12,
-            controller:
-            state.manageProfileCombineState!.basicInfoState!.l_nameController,
+            controller: state.manageProfileCombineState!.basicInfoState!.l_nameController,
             hint: "Dron",
             validator: (val) {
               if (val == null || val.isEmpty) {
@@ -116,26 +111,22 @@ class _BasicInformationState extends State<BasicInformation> {
                   isDense: true,
                   hintStyle: Styles.regular_arsenic_12,
                   border: const OutlineInputBorder(borderSide: BorderSide.none),
-                  suffixIcon: Icon(
-                    Icons.keyboard_arrow_down,
-                    color: MyTheme.gull_grey,
-                  ),
+                  suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
                   // helperText: 'Helper text',
                 ),
-                value:
-                state.manageProfileCombineState!.basicInfoState!.gendervalue,
-                items: state
-                    .manageProfileCombineState!.basicInfoState!.gender_items
-                    .map<DropdownMenuItem<dynamic>>((e) {
-                  return DropdownMenuItem<dynamic>(
-                    value: e,
-                    child: Text(e, style: Styles.regular_arsenic_14),
-                  );
-                }).toList(),
+                initialValue: state.manageProfileCombineState!.basicInfoState!.gendervalue,
+                items:
+                    state.manageProfileCombineState!.basicInfoState!.gender_items
+                        .map<DropdownMenuItem<dynamic>>((e) {
+                          return DropdownMenuItem<dynamic>(
+                            value: e,
+                            child: Text(e, style: Styles.regular_arsenic_14),
+                          );
+                        })
+                        .toList(),
                 onChanged: (dynamic newValue) {
                   setState(() {
-                    state.manageProfileCombineState!.basicInfoState!
-                        .gendervalue = newValue;
+                    state.manageProfileCombineState!.basicInfoState!.gendervalue = newValue;
                   });
                 },
               ),
@@ -149,40 +140,31 @@ class _BasicInformationState extends State<BasicInformation> {
             child: TextButton(
               style: TextButton.styleFrom(
                 backgroundColor: MyTheme.solitude,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
               onPressed: () async {
                 // Get the selected gender from the state
-                String? selectedGender = state
-                    .manageProfileCombineState!.basicInfoState!.gendervalue;
+                String? selectedGender =
+                    state.manageProfileCombineState!.basicInfoState!.gendervalue;
 
                 // Show a message if gender is not selected
                 if (selectedGender == null || selectedGender.isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text('Please select a gender first.')),
-                  );
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(const SnackBar(content: Text('Please select a gender first.')));
                   return;
                 }
-
 
                 String minAgeString = '0';
                 if (selectedGender == 'Male') {
                   minAgeString =
-                      state.systemSettingState?.settingResponse?.data?[
-                      'male_min_age'] ??
-                          '0';
+                      state.systemSettingState?.settingResponse?.data?['male_min_age'] ?? '0';
                 } else if (selectedGender == 'Female') {
                   minAgeString =
-                      state.systemSettingState?.settingResponse?.data?[
-                      'female_min_age'] ??
-                          '0';
+                      state.systemSettingState?.settingResponse?.data?['female_min_age'] ?? '0';
                 }
 
                 final int minimumAge = int.tryParse(minAgeString) ?? 0;
-
 
                 final DateTime lastSelectableDate = DateTime(
                   DateTime.now().year - minimumAge,
@@ -190,15 +172,11 @@ class _BasicInformationState extends State<BasicInformation> {
                   DateTime.now().day,
                 );
 
-
-                DateTime initialDate =
-                    state.manageProfileCombineState!.basicInfoState!.date;
-
+                DateTime initialDate = state.manageProfileCombineState!.basicInfoState!.date;
 
                 if (initialDate.isAfter(lastSelectableDate)) {
                   initialDate = lastSelectableDate;
                 }
-
 
                 DateTime? newDate = await showDatePicker(
                   context: context,
@@ -208,7 +186,6 @@ class _BasicInformationState extends State<BasicInformation> {
                 );
 
                 if (newDate == null) return;
-
 
                 store.dispatch(SetBasicDate(payload: newDate));
               },
@@ -222,9 +199,7 @@ class _BasicInformationState extends State<BasicInformation> {
                       child: Text(
                         DateFormat('y-MM-dd').format(
                           DateTime.parse(
-                            state
-                                .manageProfileCombineState!.basicInfoState!.date
-                                .toString(),
+                            state.manageProfileCombineState!.basicInfoState!.date.toString(),
                           ),
                         ),
                         style: Styles.regular_arsenic_14,
@@ -242,8 +217,7 @@ class _BasicInformationState extends State<BasicInformation> {
           BasicFormWidget(
             text: AppLocalizations.of(context)!.manage_profile_phone_num,
             style: Styles.bold_arsenic_12,
-            controller:
-            state.manageProfileCombineState!.basicInfoState!.phoneController,
+            controller: state.manageProfileCombineState!.basicInfoState!.phoneController,
             hint: "320-243-2537",
             validator: (val) {
               if (val == null || val.isEmpty) {
@@ -272,27 +246,24 @@ class _BasicInformationState extends State<BasicInformation> {
                   isDense: true,
                   hintStyle: Styles.regular_gull_grey_12,
                   border: const OutlineInputBorder(borderSide: BorderSide.none),
-                  suffixIcon: Icon(
-                    Icons.keyboard_arrow_down,
-                    color: MyTheme.gull_grey,
-                  ),
+                  suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
                 ),
-                value: state
-                    .manageProfileCombineState!.basicInfoState!.on_behalves_value,
-                items: state.manageProfileCombineState!.profiledropdownResponseData!
-                    .data!.onbehalfList!
-                    .map<DropdownMenuItem<DDown>>((e) {
-                  return DropdownMenuItem<DDown>(
-                    value: e,
-                    child: Text(
-                      e.name!,
-                      style: Styles.regular_arsenic_14,
-                    ),
-                  );
-                }).toList(),
+                initialValue: state.manageProfileCombineState!.basicInfoState!.on_behalves_value,
+                items:
+                    state
+                        .manageProfileCombineState!
+                        .profiledropdownResponseData!
+                        .data!
+                        .onbehalfList!
+                        .map<DropdownMenuItem<DDown>>((e) {
+                          return DropdownMenuItem<DDown>(
+                            value: e,
+                            child: Text(e.name!, style: Styles.regular_arsenic_14),
+                          );
+                        })
+                        .toList(),
                 onChanged: (DDown? newValue) {
-                  state.manageProfileCombineState!.basicInfoState!
-                      .on_behalves_value = newValue;
+                  state.manageProfileCombineState!.basicInfoState!.on_behalves_value = newValue;
                 },
               ),
             ),
@@ -301,9 +272,7 @@ class _BasicInformationState extends State<BasicInformation> {
 
           //marital status
           GroupItemWithChild(
-            title: AppLocalizations.of(
-              context,
-            )!.advanced_search_screen_marital_status,
+            title: AppLocalizations.of(context)!.advanced_search_screen_marital_status,
             child: Container(
               height: 50,
               decoration: BoxDecoration(
@@ -319,27 +288,24 @@ class _BasicInformationState extends State<BasicInformation> {
                   isDense: true,
                   hintStyle: Styles.regular_gull_grey_12,
                   border: const OutlineInputBorder(borderSide: BorderSide.none),
-                  suffixIcon: Icon(
-                    Icons.keyboard_arrow_down,
-                    color: MyTheme.gull_grey,
-                  ),
+                  suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
                 ),
-                value: state
-                    .manageProfileCombineState!.basicInfoState!.marital_status_value,
-                items: state.manageProfileCombineState!.profiledropdownResponseData!
-                    .data!.maritialStatus!
-                    .map<DropdownMenuItem<DDown>>((e) {
-                  return DropdownMenuItem<DDown>(
-                    value: e,
-                    child: Text(
-                      e.name!,
-                      style: Styles.regular_arsenic_14,
-                    ),
-                  );
-                }).toList(),
+                initialValue: state.manageProfileCombineState!.basicInfoState!.marital_status_value,
+                items:
+                    state
+                        .manageProfileCombineState!
+                        .profiledropdownResponseData!
+                        .data!
+                        .maritialStatus!
+                        .map<DropdownMenuItem<DDown>>((e) {
+                          return DropdownMenuItem<DDown>(
+                            value: e,
+                            child: Text(e.name!, style: Styles.regular_arsenic_14),
+                          );
+                        })
+                        .toList(),
                 onChanged: (dynamic newValue) {
-                  state.manageProfileCombineState!.basicInfoState!
-                      .marital_status_value = newValue;
+                  state.manageProfileCombineState!.basicInfoState!.marital_status_value = newValue;
                 },
               ),
             ),
@@ -350,8 +316,7 @@ class _BasicInformationState extends State<BasicInformation> {
           BasicFormWidget(
             text: AppLocalizations.of(context)!.manage_profile_number_of_child,
             style: Styles.bold_arsenic_12,
-            controller: state
-                .manageProfileCombineState!.basicInfoState!.no_childController,
+            controller: state.manageProfileCombineState!.basicInfoState!.no_childController,
             hint: "No of children",
             validator: (val) {
               if (val == null || val.isEmpty) {
@@ -374,9 +339,8 @@ class _BasicInformationState extends State<BasicInformation> {
                 TextFormField(
                   readOnly: true,
                   decoration: InputStyle.inputDecoration_text_field(
-                    hint: state.manageProfileCombineState!.basicInfoState!
-                        .imageName ??
-                        "Choose file",
+                    hint:
+                        state.manageProfileCombineState!.basicInfoState!.imageName ?? "Choose file",
                   ),
                 ),
                 Positioned(
@@ -385,10 +349,7 @@ class _BasicInformationState extends State<BasicInformation> {
                     width: 100,
                     child: TextButton(
                       style: ButtonStyle(
-                        backgroundColor:
-                        WidgetStateProperty.all<Color>(
-                          MyTheme.white,
-                        ),
+                        backgroundColor: WidgetStateProperty.all<Color>(MyTheme.white),
                         shape: WidgetStateProperty.all(
                           const RoundedRectangleBorder(
                             borderRadius: BorderRadius.only(
@@ -398,12 +359,8 @@ class _BasicInformationState extends State<BasicInformation> {
                           ),
                         ),
                       ),
-                      onPressed: () =>
-                          store.dispatch(getBasicGalleryImageAction()),
-                      child: Text(
-                        'Browse',
-                        style: Styles.regular_storm_grey_12,
-                      ),
+                      onPressed: () => store.dispatch(getBasicGalleryImageAction()),
+                      child: Text('Browse', style: Styles.regular_storm_grey_12),
                     ),
                   ),
                 ),
@@ -427,14 +384,13 @@ class _BasicInformationState extends State<BasicInformation> {
                 borderRadius: const BorderRadius.all(Radius.circular(6.0)),
               ),
               child: Center(
-                child: state.manageProfileCombineState!.basicInfoState!
-                    .isloading ==
-                    false
-                    ? Text(
-                  AppLocalizations.of(context)!.save_change_btn_text,
-                  style: Styles.bold_white_14,
-                )
-                    : CommonWidget.circularIndicator,
+                child:
+                    state.manageProfileCombineState!.basicInfoState!.isloading == false
+                        ? Text(
+                          AppLocalizations.of(context)!.save_change_btn_text,
+                          style: Styles.bold_white_14,
+                        )
+                        : CommonWidget.circularIndicator,
               ),
             ),
           ),

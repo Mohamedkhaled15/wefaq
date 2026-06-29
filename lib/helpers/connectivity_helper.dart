@@ -1,9 +1,9 @@
-import 'package:wesall_app/screens/others/offline/offline.dart';
-import 'package:flutter/material.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/material.dart';
+import 'package:wesall_app/screens/others/offline/offline.dart';
 
 class ConnectivityHelper {
-  checkInternetConnection() async {
+  Future<bool> checkInternetConnection() async {
     var connectivityResult = await (Connectivity().checkConnectivity());
     bool connected = true;
     if (connectivityResult == ConnectivityResult.none) {
@@ -17,11 +17,16 @@ class ConnectivityHelper {
     return connected;
   }
 
-  abortIfNotConnected(context, onPop) async {
+  Future<void> abortIfNotConnected(context, onPop) async {
     if (await checkInternetConnection() == false) {
-      Navigator.push(context, MaterialPageRoute(builder: (context) {
-        return Offline();
-      })).then((value) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) {
+            return Offline();
+          },
+        ),
+      ).then((value) {
         onPop(value);
       });
     }

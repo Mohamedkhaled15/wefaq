@@ -40,15 +40,15 @@ class PushNotificationService {
     final fCMToken = await _fcm.getToken();
 
     await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
 
     if (fCMToken != null) {
       if (SharedPref().isLoggedIn) {
         // update device token
-        var deviceTokenUpdateResponse = await AppInfoRepository()
-            .getDeviceTokenUpdateResponse(deviceToken: fCMToken);
+        var deviceTokenUpdateResponse = await AppInfoRepository().getDeviceTokenUpdateResponse(
+          deviceToken: fCMToken,
+        );
       }
     }
 
@@ -60,7 +60,8 @@ class PushNotificationService {
           FlutterLocalNotificationsPlugin();
 
       var initializationSettingsAndroid = AndroidInitializationSettings(
-          '@mipmap/ic_launcher'); // <- default icon name is @mipmap/ic_launcher
+        '@mipmap/ic_launcher',
+      ); // <- default icon name is @mipmap/ic_launcher
 
       final DarwinInitializationSettings initializationSettingsDarwin =
           DarwinInitializationSettings();
@@ -71,16 +72,14 @@ class PushNotificationService {
       );
 
       @pragma('vm:entry-point')
-      void onDidReceiveNotificationResponse(
-          NotificationResponse notificationResponse) async {
-        await _handleMessage(event);
+      void onDidReceiveNotificationResponse(NotificationResponse notificationResponse) async {
+        _handleMessage(event);
       }
 
       flutterLocalNotificationsPlugin.initialize(
         initializationSettings,
         onDidReceiveNotificationResponse: onDidReceiveNotificationResponse,
-        onDidReceiveBackgroundNotificationResponse:
-            onDidReceiveNotificationResponse,
+        onDidReceiveBackgroundNotificationResponse: onDidReceiveNotificationResponse,
       );
 
       if (notification != null && android != null) {
@@ -104,34 +103,39 @@ class PushNotificationService {
 
     // on message open app
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
-      await _handleMessage(message);
+      _handleMessage(message);
     });
   }
 }
 
-_handleMessage(RemoteMessage message) {
+void _handleMessage(RemoteMessage message) {
   // print("in handle message");
   if (SharedPref().isLoggedIn == false) {
     OneContext().showDialog(
-        // barrierDismissible: false,
-        builder: (context) => AlertDialog(
-              title: const Text("You are not logged in"),
-              content: const Text("Please log in"),
-              actions: [
-                TextButton(
-                    child: const Text('close'),
-                    onPressed: () => OneContext().popDialog()),
-                TextButton(
-                    child: const Text('Login'),
-                    onPressed: () {
-                      // Navigator.of(context).pop();
-                      OneContext().popDialog();
-                      OneContext().push(MaterialPageRoute(builder: (_) {
+      // barrierDismissible: false,
+      builder:
+          (context) => AlertDialog(
+            title: const Text("You are not logged in"),
+            content: const Text("Please log in"),
+            actions: [
+              TextButton(child: const Text('close'), onPressed: () => OneContext().popDialog()),
+              TextButton(
+                child: const Text('Login'),
+                onPressed: () {
+                  // Navigator.of(context).pop();
+                  OneContext().popDialog();
+                  OneContext().push(
+                    MaterialPageRoute(
+                      builder: (_) {
                         return Login();
-                      }));
-                    }),
-              ],
-            ));
+                      },
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+    );
     return;
   }
   switch (message.data['route']) {
@@ -153,8 +157,10 @@ _handleMessage(RemoteMessage message) {
     case 'accept_profile_picture_view_request':
     case 'accept_gallery_image_view_request':
     case 'reject_gallery_image_view_request':
-      NavigatorPush.push(OneContext().context,
-          UserPublicProfile(userId: message.data['notify_by']!));
+      NavigatorPush.push(
+        OneContext().context,
+        UserPublicProfile(userId: message.data['notify_by']!),
+      );
 
       break;
   }

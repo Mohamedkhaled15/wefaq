@@ -114,39 +114,27 @@
 //       };
 // }*/
 
-
 import 'dart:convert';
 import 'package:wesall_app/models_response/common_models/member_data.dart';
-import 'package:wesall_app/models_response/gallery_picture_view_request_get_response.dart';
 
-HomeResponse homeResponseFromJson(String str) =>
-    HomeResponse.fromJson(json.decode(str));
+HomeResponse homeResponseFromJson(String str) => HomeResponse.fromJson(json.decode(str));
 
 String homeResponseToJson(HomeResponse data) => json.encode(data.toJson());
 
 class HomeResponse {
-  HomeResponse({
-    this.data,
-    this.result,
-  });
+  HomeResponse({this.data, this.result});
 
   List<MemberData>? data;
   bool? result;
 
   factory HomeResponse.fromJson(Map<String, dynamic> json) {
     if (json["data"] == null || json["data"] is! List) {
-      return HomeResponse(
-        data: [],
-        result: json["result"],
-      );
+      return HomeResponse(data: [], result: json["result"]);
     }
-    var safeData = (json["data"] as List<dynamic>)
-        .where((item) => item != null)
-        .toList();
+    var safeData = (json["data"] as List<dynamic>).where((item) => item != null).toList();
 
     return HomeResponse(
-      data: List<MemberData>.from(
-          safeData.map((x) => MemberData.fromJson(x))),
+      data: List<MemberData>.from(safeData.map((x) => MemberData.fromJson(x))),
       result: json["result"],
     );
   }

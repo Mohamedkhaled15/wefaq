@@ -20,24 +20,25 @@ class SpiritualSocialState {
   DDown? sub_caste_val;
   DDown? family_val;
 
-  set_sloader() {
+  void set_sloader() {
     isloading = !isloading!;
   }
 
-  set_sp_save_change() {
+  void set_sp_save_change() {
     spSaveChanges = !spSaveChanges!;
   }
 
-  SpiritualSocialState(
-      {this.spiritualSocialGetResponse,
-      this.isloading,
-      this.spSaveChanges,
-      this.casteResponse,
-      this.subcasteResponse});
+  SpiritualSocialState({
+    this.spiritualSocialGetResponse,
+    this.isloading,
+    this.spSaveChanges,
+    this.casteResponse,
+    this.subcasteResponse,
+  });
   SpiritualSocialState.initialState()
-      : isloading = false,
-        spSaveChanges = false,
-        spiritualSocialGetResponse = SpiritualSocialGetResponse.initialState(),
-        casteResponse = CasteResponse.initialState(),
-        subcasteResponse = SubcasteResponse.initialState();
+    : isloading = false,
+      spSaveChanges = false,
+      spiritualSocialGetResponse = SpiritualSocialGetResponse.initialState(),
+      casteResponse = CasteResponse.initialState(),
+      subcasteResponse = SubcasteResponse.initialState();
 }

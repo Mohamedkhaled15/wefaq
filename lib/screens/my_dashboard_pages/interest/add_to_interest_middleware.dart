@@ -1,9 +1,9 @@
-import 'package:wesall_app/app_config.dart';
-import 'package:wesall_app/models_response/shortlist/shortlist_response.dart';
-import 'package:wesall_app/redux/app/app_state.dart';
-import 'package:http/http.dart' as http;
 import 'package:redux/redux.dart';
 import 'package:redux_thunk/redux_thunk.dart';
+import 'package:wesall_app/app_config.dart';
+import 'package:wesall_app/helpers/aiz_api_request.dart';
+import 'package:wesall_app/models_response/shortlist/shortlist_response.dart';
+import 'package:wesall_app/redux/app/app_state.dart';
 
 import '../../../helpers/main_helpers.dart';
 
@@ -13,7 +13,7 @@ ThunkAction<AppState> add_to_interest_middleware() {
     var accessToken = getToken!;
 
     try {
-      var response = await http.get(Uri.parse(baseUrl), headers: {
+      var response = await AizApi.get(Uri.parse(baseUrl), headers: {
         "Accept": "application/json",
         "Content-Type": "application/json",
         "Authorization": "Bearer $accessToken",

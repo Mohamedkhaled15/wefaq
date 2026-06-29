@@ -1,14 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/group_item_with_child.dart';
-import 'package:wesall_app/const/const.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
-import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
 class FamilyInformation extends StatefulWidget {
   const FamilyInformation({super.key});
@@ -57,8 +56,7 @@ class _FamilyInformationState extends State<FamilyInformation> {
         GroupItemWithChild(
           title: AppLocalizations.of(context)!.manage_profile_father,
           child: TextFormField(
-            controller:
-                state.manageProfileCombineState!.familyState!.fatherController!,
+            controller: state.manageProfileCombineState!.familyState!.fatherController!,
             validator: (val) {
               if (val == null || val.isEmpty) {
                 return "This field is required";
@@ -72,8 +70,7 @@ class _FamilyInformationState extends State<FamilyInformation> {
         GroupItemWithChild(
           title: AppLocalizations.of(context)!.manage_profile_mother,
           child: TextFormField(
-            controller:
-                state.manageProfileCombineState!.familyState!.motherController!,
+            controller: state.manageProfileCombineState!.familyState!.motherController!,
             validator: (val) {
               if (val == null || val.isEmpty) {
                 return "This field is required";
@@ -93,11 +90,7 @@ class _FamilyInformationState extends State<FamilyInformation> {
               }
               return null;
             },
-            controller:
-                state
-                    .manageProfileCombineState!
-                    .familyState!
-                    .siblingController!,
+            controller: state.manageProfileCombineState!.familyState!.siblingController!,
             decoration: InputStyle.inputDecoration_text_field(hint: "Siblings"),
           ),
         ),
@@ -117,8 +110,7 @@ class _FamilyInformationState extends State<FamilyInformation> {
             ),
             child: Center(
               child:
-                  state.manageProfileCombineState!.familyState!.pageloader ==
-                          false
+                  state.manageProfileCombineState!.familyState!.pageloader == false
                       ? Text(
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,

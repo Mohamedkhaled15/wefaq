@@ -20,12 +20,12 @@ class StaticPageState {
   });
 
   StaticPageState.initialState()
-      : isFetching = true,
-        staticPageList = [],
-        faq = '',
-        privacyPolicy = '',
-        termsAndCondition = '',
-        error = '';
+    : isFetching = true,
+      staticPageList = [],
+      faq = '',
+      privacyPolicy = '',
+      termsAndCondition = '',
+      error = '';
 }
 
 StaticPageState? staticPageReducer(StaticPageState? state, dynamic action) {
@@ -42,9 +42,8 @@ StaticPageState? staticPageReducer(StaticPageState? state, dynamic action) {
   return state;
 }
 
-setFaq(StaticPageState state, dynamic action) {
-  state.privacyPolicy =
-      state.staticPageList![state.staticPageList!.length - 2].content;
+StaticPageState setFaq(StaticPageState state, dynamic action) {
+  state.privacyPolicy = state.staticPageList![state.staticPageList!.length - 2].content;
   state.termsAndCondition = state.staticPageList!.first.content;
   state.faq = state.staticPageList!.last.content;
 

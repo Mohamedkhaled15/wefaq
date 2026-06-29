@@ -1,16 +1,17 @@
-
 import 'dart:convert';
 import 'dart:developer';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_redux/flutter_redux.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
+import 'package:wesall_app/helpers/aiz_api_request.dart';
 import 'package:wesall_app/helpers/shared_pref.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/wallet/my_wallet.dart';
 import 'package:wesall_app/screens/package/package_history.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_redux/flutter_redux.dart';
-import 'package:http/http.dart' as http;
+
 // import 'package:phonepe_payment_sdk/phonepe_payment_sdk.dart';
 
 import '../account/account.dart';
@@ -45,16 +46,14 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
       _fetchCredentialsAndInitiatePayment();
     });
   }
-//Get Createdtials from Backend
+
+  //Get Createdtials from Backend
   Future<void> _fetchCredentialsAndInitiatePayment() async {
     var accessToken = SharedPref().accessToken;
     try {
-      final response = await http.get(
+      final response = await AizApi.get(
         Uri.parse("${AppConfig.BASE_URL}/phonepe-credentials"),
-        headers: {
-          "Accept": "application/json",
-          "Authorization": "Bearer $accessToken",
-        },
+        headers: {"Accept": "application/json", "Authorization": "Bearer $accessToken"},
       );
 
       if (response.statusCode == 200) {
@@ -74,7 +73,8 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
       showError("A network error occurred while fetching credentials.");
     }
   }
-//Get token from backend
+
+  //Get token from backend
   Future<void> _initiateV2Payment(Map<String, dynamic> credentials) async {
     String merchantId = credentials["client_id"];
     _mode = credentials["mode"] ?? "SANDBOX";
@@ -82,7 +82,7 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
     var accessToken = SharedPref().accessToken;
 
     try {
-      final response = await http.post(
+      final response = await AizApi.post(
         Uri.parse("${AppConfig.BASE_URL}/pay-with-phonepe"),
         headers: {
           "Accept": "application/json",
@@ -93,7 +93,7 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
           "user_id": store.state.authState?.userData?.id?.toString() ?? "0",
           "payment_type": widget.payment_type,
           "amount": widget.amount,
-          "package_id":widget.package_id
+          "package_id": widget.package_id,
         }),
       );
 
@@ -101,8 +101,8 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
         final data = json.decode(response.body);
         final String token = data['token'];
         final String orderId = data['orderId'];
-        final String accessToken=data['accessToken'];
-        final String merchantTransactionId=data['merchantTransactionId'];
+        final String accessToken = data['accessToken'];
+        final String merchantTransactionId = data['merchantTransactionId'];
 
         // bool isInitialized =
         // await PhonePePaymentSdk.init(_mode, merchantId, _appSchema, true);
@@ -121,21 +121,22 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
       showError("An error occurred. Please try again.");
     }
   }
+
   //Start Transection
   void _startV2Transaction(
-      String token,
-      String orderId,
-      String merchantId,
-      String appSchema,
-      String accessToken,
-      String merchantTransactionId,
-      ) async {
+    String token,
+    String orderId,
+    String merchantId,
+    String appSchema,
+    String accessToken,
+    String merchantTransactionId,
+  ) async {
     try {
       Map<String, dynamic> payload = {
         "orderId": orderId,
         "merchantId": merchantId,
         "token": token,
-        "paymentMode": {"type": "PAY_PAGE"}
+        "paymentMode": {"type": "PAY_PAGE"},
       };
       String requestPayload = jsonEncode(payload);
 
@@ -174,11 +175,12 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
       handlePaymentFailure();
     }
   }
-//notify the payment status
+
+  //notify the payment status
   Future<void> notifyServerOfSuccess(String encodedPayload) async {
     var accessToken = SharedPref().accessToken;
     try {
-      final response = await http.post(
+      final response = await AizApi.post(
         Uri.parse("${AppConfig.BASE_URL}/phonepe/callbackUrl"),
         headers: {
           "Accept": "application/json",
@@ -197,6 +199,7 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
       log("Error notifying server via callback: $e");
     }
   }
+
   void navigateToSuccessScreen() {
     if (!mounted) return;
 
@@ -204,74 +207,72 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => const Account()),
-            (route) => false,
+        (route) => false,
       );
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => MyWallet(from_wallet: true)),
-      );
+      Navigator.push(context, MaterialPageRoute(builder: (context) => MyWallet(from_wallet: true)));
     } else if (widget.payment_type == "package_payment") {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => const Account()),
-            (route) => false,
+        (route) => false,
       );
       Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (context) => PackageHistory(from_package: true),
-        ),
+        MaterialPageRoute(builder: (context) => PackageHistory(from_package: true)),
       );
-
     } else {
       Navigator.pop(context, true);
     }
   }
+
   void handlePaymentFailure() {
     if (!mounted) return;
     Navigator.pop(context);
   }
+
   void showError(String message) {
     if (!mounted) return;
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (_) => AlertDialog(
-        title: const Text("Payment Error"),
-        content: Text(message),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              Navigator.of(context).pop();
-            },
-            child: const Text("Close"),
+      builder:
+          (_) => AlertDialog(
+            title: const Text("Payment Error"),
+            content: Text(message),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  Navigator.of(context).pop();
+                },
+                child: const Text("Close"),
+              ),
+            ],
           ),
-        ],
-      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return StoreConnector<AppState, AppState>(
-        converter: (store) => store.state,
-        builder: (_, state) {
-          return Scaffold(
-            appBar: CommonAppBar(
-              text: AppLocalizations.of(context)!.phonepe_screen_title,
-            ).build(context),
-            body: const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircularProgressIndicator(),
-                  SizedBox(height: 20),
-                  Text("Initiating Payment..."),
-                ],
-              ),
+      converter: (store) => store.state,
+      builder: (_, state) {
+        return Scaffold(
+          appBar: CommonAppBar(
+            text: AppLocalizations.of(context)!.phonepe_screen_title,
+          ).build(context),
+          body: const Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircularProgressIndicator(),
+                SizedBox(height: 20),
+                Text("Initiating Payment..."),
+              ],
             ),
-          );
-        });
+          ),
+        );
+      },
+    );
   }
 }
