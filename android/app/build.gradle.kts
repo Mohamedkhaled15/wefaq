@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.elfnon.wesallApp"
+    namespace = "com.elfnon.methaq"
     compileSdk = 36
     ndkVersion = "29.0.14206865"
 
@@ -22,7 +22,7 @@ android {
         jvmTarget = JavaVersion.VERSION_17.toString()
     }
     defaultConfig {
-        applicationId = "com.elfnon.wesallApp"
+        applicationId = "com.elfnon.methaq"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = flutter.versionCode
