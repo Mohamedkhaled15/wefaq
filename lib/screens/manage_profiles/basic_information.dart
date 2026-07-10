@@ -330,6 +330,19 @@ class _BasicInformationState extends State<BasicInformation> {
           ),
           Const.height20,
 
+          //mahr amount
+          BasicFormWidget(
+            text: "المهر (Mahr Amount)",
+            style: Styles.bold_arsenic_12,
+            controller: state.manageProfileCombineState!.basicInfoState!.mahrAmountController,
+            hint: "e.g. 5000",
+            keyboard_type: TextInputType.number,
+            validator: (val) {
+              return null;
+            },
+          ),
+          Const.height20,
+
           //photo
           GroupItemWithChild(
             title: AppLocalizations.of(context)!.manage_profile_photo,

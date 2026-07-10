@@ -40,6 +40,7 @@ BasicInfoState? basic_info_reducer(BasicInfoState? state, dynamic action) {
           onbehalf: state.on_behalves_value?.id,
           m_status: state.marital_status_value?.id,
           noofChild: state.no_childController!.text,
+          mahrAmount: state.mahrAmountController!.text,
           photo: state.image,
         ),
       );
@@ -91,6 +92,8 @@ void setBasicInfo(BasicInfoState state) {
   state.l_nameController!.text = state.basicInfo!.lastName!;
 
   state.no_childController!.text = state.basicInfo!.noOfChildren!.toString();
+
+  state.mahrAmountController!.text = state.basicInfo!.mahrAmount?.toString() ?? '';
 
   state.phoneController!.text = state.basicInfo!.phone!;
 

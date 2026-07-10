@@ -1044,6 +1044,72 @@ class AppLocalizationsAr extends AppLocalizations {
   String get support_ticket_details => 'التفاصيل';
 
   @override
+  String get consultations => 'الاستشارات';
+
+  @override
+  String get consultation_book => 'حجز استشارة';
+
+  @override
+  String get consultation_my_bookings => 'استشاراتي';
+
+  @override
+  String get consultation_type => 'نوع الجلسة';
+
+  @override
+  String get consultation_text => 'نصي';
+
+  @override
+  String get consultation_audio => 'صوتي';
+
+  @override
+  String get consultation_video => 'فيديو';
+
+  @override
+  String get consultation_date => 'التاريخ';
+
+  @override
+  String get consultation_time => 'الوقت';
+
+  @override
+  String get consultation_problem => 'وصف المشكلة';
+
+  @override
+  String get consultation_status_pending => 'قيد الانتظار';
+
+  @override
+  String get consultation_status_approved => 'تمت الموافقة';
+
+  @override
+  String get consultation_status_in_progress => 'قيد التنفيذ';
+
+  @override
+  String get consultation_status_completed => 'مكتملة';
+
+  @override
+  String get consultation_status_cancelled => 'ملغية';
+
+  @override
+  String get consultation_rating => 'التقييم';
+
+  @override
+  String get consultation_review => 'المراجعة';
+
+  @override
+  String get consultation_send_message => 'إرسال رسالة';
+
+  @override
+  String get consultation_cancel => 'إلغاء الاستشارة';
+
+  @override
+  String get consultant_price => 'السعر';
+
+  @override
+  String get consultant_experience => 'الخبرة';
+
+  @override
+  String get consultant_verified => 'موثق';
+
+  @override
   String get ignore_screen_ignore_members => 'الأعضاء المتجاهَلون';
 
   @override

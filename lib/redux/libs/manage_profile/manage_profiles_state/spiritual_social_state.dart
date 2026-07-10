@@ -19,6 +19,14 @@ class SpiritualSocialState {
   DDown? caste_val;
   DDown? sub_caste_val;
   DDown? family_val;
+  String? religiousLevel;
+  List<String> religiousLevelItems = [
+    'Practicing',
+    'Not Practicing',
+    'Moderate',
+    'Very Religious',
+    'Just Starting',
+  ];
 
   void set_sloader() {
     isloading = !isloading!;

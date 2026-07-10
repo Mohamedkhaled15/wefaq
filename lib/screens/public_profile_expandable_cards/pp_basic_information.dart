@@ -99,6 +99,15 @@ class PP_BasicInformation extends StatelessWidget {
                         data:
                             "${state.publicProfileState!.basic.maritialStatus ?? ''}",
                       ),
+                      SizedBox(height: 10),
+                      buildRow(
+                        context: context,
+                        localization_text: "المهر (Mahr)",
+                        data:
+                            state.publicProfileState!.basic.mahrAmount != null
+                                ? "${state.publicProfileState!.basic.mahrAmount} ${state.publicProfileState!.basic.mahrCurrency ?? 'SAR'}"
+                                : "-",
+                      ),
                     ],
                   )
                   : Center(

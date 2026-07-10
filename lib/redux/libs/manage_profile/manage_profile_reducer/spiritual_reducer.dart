@@ -47,6 +47,10 @@ SpiritualSocialState? spiritual_reducer(SpiritualSocialState? state, dynamic act
     return add_family_value(state!, action);
   }
 
+  if (action is AddReligiousLevelAction) {
+    return add_religious_level(state!, action);
+  }
+
   if (action is EmptyCasteAction) {
     return caste_list_clear(state!, action);
   }
@@ -78,6 +82,11 @@ SpiritualSocialState add_religion_value(SpiritualSocialState state, AddReligionV
 
 SpiritualSocialState add_family_value(SpiritualSocialState state, AddFamilyValueAction action) {
   state.family_val = action.value;
+  return state;
+}
+
+SpiritualSocialState add_religious_level(SpiritualSocialState state, AddReligiousLevelAction action) {
+  state.religiousLevel = action.value;
   return state;
 }
 
@@ -170,4 +179,10 @@ class AddFamilyValueAction {
   var value;
 
   AddFamilyValueAction({this.value});
+}
+
+class AddReligiousLevelAction {
+  var value;
+
+  AddReligiousLevelAction({this.value});
 }

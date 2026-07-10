@@ -41,6 +41,7 @@ class Data {
     this.personalValue,
     this.familyValueId,
     this.communityValue,
+    this.religiousLevel,
   });
 
   String? religionId;
@@ -50,6 +51,7 @@ class Data {
   dynamic personalValue;
   String? familyValueId;
   dynamic communityValue;
+  dynamic religiousLevel;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         religionId: json["religion_id"],
@@ -59,6 +61,7 @@ class Data {
         personalValue: json["personal_value"],
         familyValueId: json["family_value_id"],
         communityValue: json["community_value"],
+        religiousLevel: json["religious_level"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -69,6 +72,7 @@ class Data {
         "personal_value": personalValue,
         "family_value_id": familyValueId,
         "community_value": communityValue,
+        "religious_level": religiousLevel,
       };
 
   Data.initialState()
@@ -78,5 +82,6 @@ class Data {
         ethnicity = '',
         personalValue = '',
         familyValueId = '',
-        communityValue = '';
+        communityValue = '',
+        religiousLevel = '';
 }

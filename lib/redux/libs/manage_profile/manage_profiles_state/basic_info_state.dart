@@ -10,6 +10,7 @@ class BasicInfoState {
   TextEditingController? f_nameController = TextEditingController();
   TextEditingController? l_nameController = TextEditingController();
   TextEditingController? no_childController = TextEditingController();
+  TextEditingController? mahrAmountController = TextEditingController();
 
   TextEditingController? phoneController = TextEditingController();
 
@@ -36,6 +37,7 @@ class BasicInfoState {
     this.f_nameController,
     this.l_nameController,
     this.no_childController,
+    this.mahrAmountController,
     this.phoneController,
     required this.date,
   });
@@ -45,6 +47,7 @@ class BasicInfoState {
       f_nameController = TextEditingController(text: ''),
       l_nameController = TextEditingController(text: ''),
       no_childController = TextEditingController(text: ''),
+      mahrAmountController = TextEditingController(text: ''),
       phoneController = TextEditingController(text: ''),
       date = DateTime.now();
 }
