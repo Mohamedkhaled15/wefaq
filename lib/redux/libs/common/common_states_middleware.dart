@@ -6,7 +6,7 @@ import 'package:redux_thunk/redux_thunk.dart';
 
 ThunkAction<AppState> commonStateCountryMiddleware() {
   return (Store<AppState> store) async {
-      var data = await CountryRepository().getCountry();
-      store.dispatch(AddCountries(data.data??[]));
+    var data = await CountryRepository().getCountry();
+    store.dispatch(AddCountries(data.data ?? []));
   };
 }

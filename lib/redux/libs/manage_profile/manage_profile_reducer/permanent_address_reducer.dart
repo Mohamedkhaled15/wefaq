@@ -42,7 +42,10 @@ class PAddCountryValueAction {
 }
 
 ///--------------------#############@#$*&^%$#@
-PermanentAddressState? permanent_address_reducer(PermanentAddressState? state, dynamic action) {
+PermanentAddressState? permanent_address_reducer(
+  PermanentAddressState? state,
+  dynamic action,
+) {
   if (action is IsLoading) {
     return is_loading_toggler(state!, action);
   }
@@ -92,7 +95,9 @@ PermanentAddressState state_response(
         state.selected_state = element;
       }
     }
-    store.dispatch(cityMiddleware(state.selected_state!.id, AppStates.permanentAddress));
+    store.dispatch(
+      cityMiddleware(state.selected_state!.id, AppStates.permanentAddress),
+    );
   }
   return state;
 }
@@ -122,19 +127,28 @@ PermanentAddressState permanent_address_save_changes_toggler(
   return state;
 }
 
-PermanentAddressState is_loading_toggler(PermanentAddressState state, IsLoading action) {
+PermanentAddressState is_loading_toggler(
+  PermanentAddressState state,
+  IsLoading action,
+) {
   state.is_loading = !state.is_loading!;
   return state;
 }
 
-PermanentAddressState state_list_clear(PermanentAddressState state, PEmptyStateValueAction action) {
+PermanentAddressState state_list_clear(
+  PermanentAddressState state,
+  PEmptyStateValueAction action,
+) {
   state.stateResponse!.data!.clear();
   // state.state_val = null;
   state.selected_state = null;
   return state;
 }
 
-PermanentAddressState city_list_clear(PermanentAddressState state, PEmptyCityValueAction action) {
+PermanentAddressState city_list_clear(
+  PermanentAddressState state,
+  PEmptyCityValueAction action,
+) {
   state.cityResponse!.data!.clear();
   // state.city_val = null;
   state.selected_city = null;

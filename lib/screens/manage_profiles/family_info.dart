@@ -56,7 +56,8 @@ class _FamilyInformationState extends State<FamilyInformation> {
         GroupItemWithChild(
           title: AppLocalizations.of(context)!.manage_profile_father,
           child: TextFormField(
-            controller: state.manageProfileCombineState!.familyState!.fatherController!,
+            controller:
+                state.manageProfileCombineState!.familyState!.fatherController!,
             validator: (val) {
               if (val == null || val.isEmpty) {
                 return "This field is required";
@@ -70,7 +71,8 @@ class _FamilyInformationState extends State<FamilyInformation> {
         GroupItemWithChild(
           title: AppLocalizations.of(context)!.manage_profile_mother,
           child: TextFormField(
-            controller: state.manageProfileCombineState!.familyState!.motherController!,
+            controller:
+                state.manageProfileCombineState!.familyState!.motherController!,
             validator: (val) {
               if (val == null || val.isEmpty) {
                 return "This field is required";
@@ -90,7 +92,11 @@ class _FamilyInformationState extends State<FamilyInformation> {
               }
               return null;
             },
-            controller: state.manageProfileCombineState!.familyState!.siblingController!,
+            controller:
+                state
+                    .manageProfileCombineState!
+                    .familyState!
+                    .siblingController!,
             decoration: InputStyle.inputDecoration_text_field(hint: "Siblings"),
           ),
         ),
@@ -110,7 +116,8 @@ class _FamilyInformationState extends State<FamilyInformation> {
             ),
             child: Center(
               child:
-                  state.manageProfileCombineState!.familyState!.pageloader == false
+                  state.manageProfileCombineState!.familyState!.pageloader ==
+                          false
                       ? Text(
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,

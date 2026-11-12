@@ -10,7 +10,7 @@ plugins {
 android {
     namespace = "com.elfnon.wesallApp"
     compileSdk = 36
-    ndkVersion = "29.0.14206865"
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
@@ -18,9 +18,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
     defaultConfig {
         applicationId = "com.elfnon.wesallApp"
         minSdk = flutter.minSdkVersion
@@ -54,7 +51,10 @@ android {
             if (releaseSigningConfig.storeFile?.exists() == true) {
                 signingConfig = releaseSigningConfig
             } else {
-                println("WARNING: Release signing configuration or keystore file not found. Falling back to debug signing configuration.")
+                // Only surface this when a release build is actually requested.
+                if (gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }) {
+                    logger.warn("Release signing configuration or keystore file not found. Falling back to debug signing configuration.")
+                }
                 signingConfig = signingConfigs.getByName("debug")
             }
             isMinifyEnabled = true
@@ -69,6 +69,12 @@ android {
 
 flutter {
     source = "../.."
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
 }
 
 dependencies {

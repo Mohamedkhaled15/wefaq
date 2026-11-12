@@ -18,7 +18,11 @@ import 'forgetPassword/forgetpassword_middleware.dart';
 class NewPassword extends StatefulWidget {
   final String sendBy;
   final String emailOrPhone;
-  const NewPassword({super.key, required this.sendBy, required this.emailOrPhone});
+  const NewPassword({
+    super.key,
+    required this.sendBy,
+    required this.emailOrPhone,
+  });
 
   @override
   State<NewPassword> createState() => _NewPasswordState();
@@ -35,19 +39,32 @@ class _NewPasswordState extends State<NewPassword> {
       visibility = true;
       setState(() {});
       return false;
-    } else if (store.state.resetPasswordState!.passwordController!.text.length <= 7) {
+    } else if (store
+            .state
+            .resetPasswordState!
+            .passwordController!
+            .text
+            .length <=
+        7) {
       passwordErrorText = "Password should be 8 Characters long";
       visibility = true;
 
       setState(() {});
 
       return false;
-    } else if (store.state.resetPasswordState!.confirmPasswordController!.text.isEmpty) {
+    } else if (store
+        .state
+        .resetPasswordState!
+        .confirmPasswordController!
+        .text
+        .isEmpty) {
       confirmPasswordErrorText = "Please enter confirm password";
       setState(() {});
       return false;
-    } else if (store.state.resetPasswordState!.passwordController!.text.toString() !=
-        store.state.resetPasswordState!.confirmPasswordController!.text.toString()) {
+    } else if (store.state.resetPasswordState!.passwordController!.text
+            .toString() !=
+        store.state.resetPasswordState!.confirmPasswordController!.text
+            .toString()) {
       confirmPasswordErrorText = "Password don't match";
       setState(() {});
       return false;
@@ -69,7 +86,8 @@ class _NewPasswordState extends State<NewPassword> {
         sendBy: widget.sendBy,
         opt: store.state.resetPasswordState!.verifyController!.text,
         password: store.state.resetPasswordState!.passwordController!.text,
-        confirm_password: store.state.resetPasswordState!.confirmPasswordController!.text,
+        confirm_password:
+            store.state.resetPasswordState!.confirmPasswordController!.text,
         context: context,
       ),
     );
@@ -139,11 +157,18 @@ class _NewPasswordState extends State<NewPassword> {
                             Const.height5,
                             // password field
                             GroupItemWithChild(
-                              title: AppLocalizations.of(context)!.common_password_text,
+                              title:
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.common_password_text,
                               style: Styles.bold_app_accent_12,
                               child: TextField(
-                                obscureText: state.resetPasswordState!.passwordObscure!,
-                                controller: state.resetPasswordState!.passwordController,
+                                obscureText:
+                                    state.resetPasswordState!.passwordObscure!,
+                                controller:
+                                    state
+                                        .resetPasswordState!
+                                        .passwordController,
                                 onTap: () {
                                   passwordErrorText = '';
                                   visibility = false;
@@ -155,7 +180,9 @@ class _NewPasswordState extends State<NewPassword> {
                                     padding: EdgeInsets.zero,
                                     constraints: const BoxConstraints(),
                                     onPressed: () {
-                                      store.dispatch(ResetPasswordActions.passwordObscure);
+                                      store.dispatch(
+                                        ResetPasswordActions.passwordObscure,
+                                      );
                                     },
                                     icon: Icon(
                                       state.resetPasswordState!.passwordObscure!
@@ -193,7 +220,9 @@ class _NewPasswordState extends State<NewPassword> {
                             SizedBox(
                               width: DeviceInfo(context).width,
                               child: Text(
-                                AppLocalizations.of(context)!.common_screen_8_or_more_char,
+                                AppLocalizations.of(
+                                  context,
+                                )!.common_screen_8_or_more_char,
                                 style: Styles.regular_gull_grey_10,
                                 textAlign: TextAlign.right,
                               ),
@@ -202,11 +231,20 @@ class _NewPasswordState extends State<NewPassword> {
 
                             // confirm password field
                             GroupItemWithChild(
-                              title: AppLocalizations.of(context)!.common_screen_confim_password,
+                              title:
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.common_screen_confim_password,
                               style: Styles.bold_app_accent_12,
                               child: TextField(
-                                obscureText: state.resetPasswordState!.confirmPasswordObscure!,
-                                controller: state.resetPasswordState!.confirmPasswordController,
+                                obscureText:
+                                    state
+                                        .resetPasswordState!
+                                        .confirmPasswordObscure!,
+                                controller:
+                                    state
+                                        .resetPasswordState!
+                                        .confirmPasswordController,
                                 onTap: () {
                                   confirmPasswordErrorText = '';
                                   setState(() {});
@@ -217,10 +255,15 @@ class _NewPasswordState extends State<NewPassword> {
                                     padding: EdgeInsets.zero,
                                     constraints: const BoxConstraints(),
                                     onPressed: () {
-                                      store.dispatch(ResetPasswordActions.confirmPasswordObscure);
+                                      store.dispatch(
+                                        ResetPasswordActions
+                                            .confirmPasswordObscure,
+                                      );
                                     },
                                     icon: Icon(
-                                      state.resetPasswordState!.confirmPasswordObscure!
+                                      state
+                                              .resetPasswordState!
+                                              .confirmPasswordObscure!
                                           ? Icons.visibility_off
                                           : Icons.visibility,
                                     ),
@@ -235,7 +278,10 @@ class _NewPasswordState extends State<NewPassword> {
                               width: DeviceInfo(context).width,
                               child: Text(
                                 confirmPasswordErrorText!,
-                                style: TextStyle(color: MyTheme.failure, fontSize: 11),
+                                style: TextStyle(
+                                  color: MyTheme.failure,
+                                  fontSize: 11,
+                                ),
                                 textAlign: TextAlign.left,
                               ),
                             ),
@@ -249,10 +295,14 @@ class _NewPasswordState extends State<NewPassword> {
                                 text:
                                     state.resetPasswordState!.rp_loader == false
                                         ? Text(
-                                          AppLocalizations.of(context)!.common_confirm,
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.common_confirm,
                                           style: Styles.bold_white_14,
                                         )
-                                        : CircularProgressIndicator(color: MyTheme.storm_grey),
+                                        : CircularProgressIndicator(
+                                          color: MyTheme.storm_grey,
+                                        ),
                               ),
                             ),
 
@@ -264,7 +314,10 @@ class _NewPasswordState extends State<NewPassword> {
                                 // timer text
                                 Text(
                                   "Don't receive code? $secondsRemaining",
-                                  style: TextStyle(color: MyTheme.storm_grey, fontSize: 14),
+                                  style: TextStyle(
+                                    color: MyTheme.storm_grey,
+                                    fontSize: 14,
+                                  ),
                                 ),
 
                                 // resend button
@@ -345,7 +398,11 @@ class _NewPasswordState extends State<NewPassword> {
       child: Column(
         children: [
           const SizedBox(height: 78),
-          const ImageIcon(AssetImage('assets/logo/app_logo.png'), size: 93, color: MyTheme.white),
+          const ImageIcon(
+            AssetImage('assets/logo/app_logo.png'),
+            size: 93,
+            color: MyTheme.white,
+          ),
           Text(
             AppLocalizations.of(context)!.new_password_screen_title,
             style: Styles.bold_white_22,

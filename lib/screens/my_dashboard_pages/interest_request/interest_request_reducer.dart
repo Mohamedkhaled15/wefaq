@@ -5,10 +5,15 @@ import 'package:wesall_app/screens/my_dashboard_pages/interest_request/interest_
 import 'package:wesall_app/screens/my_dashboard_pages/interest_request/interest_request_state.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/interest_request/reject_interest_middleware.dart';
 
-InterestRequestState? interest_request_reducer(InterestRequestState? state, dynamic action) {
+InterestRequestState? interest_request_reducer(
+  InterestRequestState? state,
+  dynamic action,
+) {
   if (action is RemoveItem) {
     state!.interestRequestList!.remove(action.item);
-    store.dispatch(rejectInterestMiddleware(ctx: action.context, userId: action.item.id));
+    store.dispatch(
+      rejectInterestMiddleware(ctx: action.context, userId: action.item.id),
+    );
     return state;
   }
   if (action == AcceptRejectActions.accept) {

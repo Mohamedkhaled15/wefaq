@@ -35,33 +35,31 @@ class ChatListWidget extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => Chat(
-              chatId: chatId,
-              userId: userId,
-              name: name,
-              picture: photo,
-            ),
+            builder:
+                (context) => Chat(
+                  chatId: chatId,
+                  userId: userId,
+                  name: name,
+                  picture: photo,
+                ),
           ),
         );
       },
       child: Container(
-        margin: EdgeInsets.symmetric(
-          horizontal: Const.kPaddingHorizontal,
-        ),
+        margin: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
         height: 70,
         decoration: BoxDecoration(
           color: MyTheme.white,
-          borderRadius: const BorderRadius.all(
-            Radius.circular(12.0),
-          ),
+          borderRadius: const BorderRadius.all(Radius.circular(12.0)),
           boxShadow: [CommonWidget.box_shadow()],
         ),
         child: Padding(
           padding: EdgeInsets.only(
-              left: 14.0,
-              top: Const.kPaddingVertical,
-              bottom: Const.kPaddingVertical,
-              right: 14.0),
+            left: 14.0,
+            top: Const.kPaddingVertical,
+            bottom: Const.kPaddingVertical,
+            right: 14.0,
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -84,45 +82,40 @@ class ChatListWidget extends StatelessWidget {
                           height: 10,
                           width: 10,
                           decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: active == 0
-                                  ? Colors.red[400]
-                                  : Colors.green[400]),
+                            shape: BoxShape.circle,
+                            color:
+                                active == 0
+                                    ? Colors.red[400]
+                                    : Colors.green[400],
+                          ),
                         ),
-                      )
+                      ),
                     ],
                   ),
-                  const SizedBox(
-                    width: 10,
-                  ),
+                  const SizedBox(width: 10),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       /// name and message
                       Row(
                         children: [
-                          Text(
-                            name,
-                            style: Styles.bold_arsenic_16,
-                          ),
-                          const SizedBox(
-                            width: 10,
-                          ),
+                          Text(name, style: Styles.bold_arsenic_16),
+                          const SizedBox(width: 10),
                           SizedBox(
                             height: 24,
                             child: Image.network(packageImage),
-                          )
+                          ),
                         ],
                       ),
-                      const SizedBox(
-                        height: 5,
-                      ),
+                      const SizedBox(height: 5),
                       SizedBox(
                         width: 200,
-                        child: Text(lastMessage ?? "",
-                            maxLines: 1,
-                            style: Styles.regular_gull_grey_12,
-                            overflow: TextOverflow.ellipsis),
+                        child: Text(
+                          lastMessage ?? "",
+                          maxLines: 1,
+                          style: Styles.regular_gull_grey_12,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),
@@ -131,23 +124,25 @@ class ChatListWidget extends StatelessWidget {
               unseenMessageCount == 0
                   ? const Text('')
                   : Container(
-                      height: 20,
-                      width: 22,
-                      decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(32.0),
-                          ),
-                          color: MyTheme.zircon),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 7, vertical: 3),
-                        child: Text(
-                          unseenMessageCount.toString(),
-                          style:
-                              const TextStyle(color: MyTheme.app_accent_color),
-                        ),
+                    height: 20,
+                    width: 22,
+                    decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(32.0),
                       ),
-                    )
+                      color: MyTheme.zircon,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 3,
+                      ),
+                      child: Text(
+                        unseenMessageCount.toString(),
+                        style: const TextStyle(color: MyTheme.app_accent_color),
+                      ),
+                    ),
+                  ),
             ],
           ),
         ),

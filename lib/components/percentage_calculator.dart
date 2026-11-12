@@ -68,7 +68,12 @@ class PercentageCalculator {
     } else {
       percentage =
           (store.state.manageProfileCombineState!.educationState!.list.length /
-              store.state.manageProfileCombineState!.educationState!.list.length) *
+              store
+                  .state
+                  .manageProfileCombineState!
+                  .educationState!
+                  .list
+                  .length) *
           100 /
           100;
       var twodec = percentage.toStringAsFixed(2);

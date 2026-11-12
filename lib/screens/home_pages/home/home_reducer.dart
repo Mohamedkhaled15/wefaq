@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:redux/redux.dart';
 import 'package:wesall_app/main.dart';
@@ -15,7 +14,6 @@ final homeReducer = combineReducers<HomeState>([
   TypedReducer<HomeState, GoNextPage>(_goNextPage).call,
   TypedReducer<HomeState, GoPrevPage>(_goPrevPage).call,
 ]);
-
 
 HomeState _homeFetching(HomeState state, HomeFetchingAction action) {
   state.isFetching = true;

@@ -9,7 +9,10 @@ class FeatureRepository {
 
     var response = await http.get(
       Uri.parse(baseUrl),
-      headers: {"Accept": "application/json", "Content-Type": "application/json"},
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      },
     );
     var data = systemSettingResponseFromJson(response.body);
     // print('SystemSettingResponse---${response.body}');

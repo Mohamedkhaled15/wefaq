@@ -15,9 +15,12 @@ ThunkAction<AppState> eudcationDeleteMiddleware({dynamic id}) {
 
     try {
       var data = await ManageProfileRepository().educationDelete(id: id);
-      store.dispatch(ShowMessageAction(
+      store.dispatch(
+        ShowMessageAction(
           msg: data.message,
-          color: data.result == true ? MyTheme.success : MyTheme.failure));
+          color: data.result == true ? MyTheme.success : MyTheme.failure,
+        ),
+      );
 
       store.dispatch(educationGetMiddleware());
     } catch (e) {
@@ -37,9 +40,12 @@ ThunkAction<AppState> careerDeleteMiddleware({dynamic id}) {
 
       store.dispatch(careerGetMiddleware());
 
-      store.dispatch(ShowMessageAction(
+      store.dispatch(
+        ShowMessageAction(
           msg: data.message,
-          color: data.result == true ? MyTheme.success : MyTheme.failure));
+          color: data.result == true ? MyTheme.success : MyTheme.failure,
+        ),
+      );
     } catch (e) {
       print("error ${e.toString()}");
       return;

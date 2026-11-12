@@ -123,7 +123,6 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
 
   Future<void> send() async {
     if (!_formKey.currentState!.validate()) {
-
     } else {
       store.dispatch(
         happystorystoreMiddleware(

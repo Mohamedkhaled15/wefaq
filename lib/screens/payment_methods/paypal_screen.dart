@@ -89,7 +89,9 @@ class _PaypalScreenState extends State<PaypalScreen> {
     ));
 
     if (paypalUrlResponse.keys.toList()[0] == false) {
-      store.dispatch(ShowMessageAction(msg: paypalUrlResponse.keys.toList()[2]));
+      store.dispatch(
+        ShowMessageAction(msg: paypalUrlResponse.keys.toList()[2]),
+      );
 
       Navigator.of(context).pop();
       return;
@@ -103,40 +105,48 @@ class _PaypalScreenState extends State<PaypalScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(text: AppLocalizations.of(context)!.paypal_screen_title).build(context),
+      appBar: CommonAppBar(
+        text: AppLocalizations.of(context)!.paypal_screen_title,
+      ).build(context),
       body: buildBody(),
     );
   }
 
   void getData() {
-    _webViewController.runJavaScriptReturningResult("document.body.innerText").then((data) {
-      var decodedJSON = jsonDecode(data as String);
-      Map<String, dynamic> responseJSON = jsonDecode(decodedJSON);
-      if (responseJSON["result"] == false) {
-        store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
-        Navigator.pop(context);
-      } else if (responseJSON["result"] == true) {
-        store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
-        if (widget.payment_type == "wallet_payment") {
-          OneContext().navigator.push(
-            MaterialPageRoute(builder: (context) => MyWallet(from_wallet: true)),
-          );
-        }
-        if (widget.payment_type == "package_payment") {
-          store.dispatch(accountMiddleware());
+    _webViewController
+        .runJavaScriptReturningResult("document.body.innerText")
+        .then((data) {
+          var decodedJSON = jsonDecode(data as String);
+          Map<String, dynamic> responseJSON = jsonDecode(decodedJSON);
+          if (responseJSON["result"] == false) {
+            store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
+            Navigator.pop(context);
+          } else if (responseJSON["result"] == true) {
+            store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
+            if (widget.payment_type == "wallet_payment") {
+              OneContext().navigator.push(
+                MaterialPageRoute(
+                  builder: (context) => MyWallet(from_wallet: true),
+                ),
+              );
+            }
+            if (widget.payment_type == "package_payment") {
+              store.dispatch(accountMiddleware());
 
-          // OneContext().navigator.push(
-          //       MaterialPageRoute(
-          //         builder: (context) => PackageHistory(
-          //           from_package: true,
-          //         ),
-          //       ),
-          //     );
+              // OneContext().navigator.push(
+              //       MaterialPageRoute(
+              //         builder: (context) => PackageHistory(
+              //           from_package: true,
+              //         ),
+              //       ),
+              //     );
 
-          NavigatorPush.push_replace(page: PackageHistory(from_package: true));
-        }
-      }
-    });
+              NavigatorPush.push_replace(
+                page: PackageHistory(from_package: true),
+              );
+            }
+          }
+        });
   }
 
   Widget buildBody() {

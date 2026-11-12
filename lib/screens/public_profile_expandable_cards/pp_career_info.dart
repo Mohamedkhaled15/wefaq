@@ -20,33 +20,57 @@ class PP_CareerInfo extends StatelessWidget {
                     reverse: true,
                     itemCount: state.publicProfileState!.career.length,
                     separatorBuilder:
-                        (BuildContext context, int index) => const Divider(thickness: 2),
+                        (BuildContext context, int index) =>
+                            const Divider(thickness: 2),
                     itemBuilder: (BuildContext context, int index) {
                       return Column(
                         children: [
                           buildRow(
                             context: context,
                             localization_text:
-                                AppLocalizations.of(context)!.public_profile_designation,
-                            data: state.publicProfileState!.career[index].designation ?? '',
+                                AppLocalizations.of(
+                                  context,
+                                )!.public_profile_designation,
+                            data:
+                                state
+                                    .publicProfileState!
+                                    .career[index]
+                                    .designation ??
+                                '',
                           ),
                           SizedBox(height: 10),
                           buildRow(
                             context: context,
-                            localization_text: AppLocalizations.of(context)!.public_profile_company,
-                            data: state.publicProfileState!.career[index].company ?? '',
+                            localization_text:
+                                AppLocalizations.of(
+                                  context,
+                                )!.public_profile_company,
+                            data:
+                                state
+                                    .publicProfileState!
+                                    .career[index]
+                                    .company ??
+                                '',
                           ),
                           SizedBox(height: 10),
                           buildRow(
                             context: context,
-                            localization_text: AppLocalizations.of(context)!.public_profile_start,
-                            data: "${state.publicProfileState!.career[index].start ?? ''}",
+                            localization_text:
+                                AppLocalizations.of(
+                                  context,
+                                )!.public_profile_start,
+                            data:
+                                "${state.publicProfileState!.career[index].start ?? ''}",
                           ),
                           SizedBox(height: 10),
                           buildRow(
                             context: context,
-                            localization_text: AppLocalizations.of(context)!.public_profile_end,
-                            data: "${state.publicProfileState!.career[index].end ?? ''}",
+                            localization_text:
+                                AppLocalizations.of(
+                                  context,
+                                )!.public_profile_end,
+                            data:
+                                "${state.publicProfileState!.career[index].end ?? ''}",
                           ),
                           SizedBox(height: 10),
                           buildRow(
@@ -61,15 +85,23 @@ class PP_CareerInfo extends StatelessWidget {
                       );
                     },
                   )
-                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
+                  : Center(
+                    child: Text(AppLocalizations.of(context)!.common_no_data),
+                  ),
     );
   }
 
-  Row buildRow({BuildContext? context, required localization_text, required data}) {
+  Row buildRow({
+    BuildContext? context,
+    required localization_text,
+    required data,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(child: Text(localization_text, style: Styles.regular_gull_grey_12)),
+        Expanded(
+          child: Text(localization_text, style: Styles.regular_gull_grey_12),
+        ),
         Expanded(child: Text(data)),
       ],
     );

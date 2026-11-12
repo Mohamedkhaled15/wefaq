@@ -11,9 +11,12 @@ ThunkAction<AppState> contactUsMiddleware({postBody, context}) {
     try {
       var data = await ContactUsRepository().sendHelp(postBody: postBody);
 
-      store.dispatch(ShowMessageAction(
+      store.dispatch(
+        ShowMessageAction(
           msg: data.message,
-          color: data.result == true ? MyTheme.success : MyTheme.failure));
+          color: data.result == true ? MyTheme.success : MyTheme.failure,
+        ),
+      );
       if (data.result) {
         store.state.contactUsState!.nameController!.clear();
         store.state.contactUsState!.emailController!.clear();

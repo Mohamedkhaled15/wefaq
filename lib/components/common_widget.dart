@@ -75,7 +75,9 @@ class CommonWidget {
       decoration: InputDecoration(
         hintText: "Select one",
         isDense: true,
-        hintStyle: Styles.regular_gull_grey_12.copyWith(fontSize: screenWidth * 0.035),
+        hintStyle: Styles.regular_gull_grey_12.copyWith(
+          fontSize: screenWidth * 0.035,
+        ),
         border: const OutlineInputBorder(borderSide: BorderSide.none),
         suffixIcon: Icon(
           Icons.keyboard_arrow_down,
@@ -124,7 +126,9 @@ class CommonWidget {
               value: e,
               child: Text(
                 e.name!,
-                style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
+                style: Styles.regular_gull_grey_12.copyWith(
+                  color: MyTheme.black,
+                ),
               ),
             );
           }).toList(),
@@ -153,7 +157,10 @@ class CommonWidget {
     child: CircularProgressIndicator(color: MyTheme.storm_grey),
   );
 
-  static Widget divider = Divider(thickness: 1, color: Colors.white.withOpacity(0.50));
+  static Widget divider = Divider(
+    thickness: 1,
+    color: Colors.white.withOpacity(0.50),
+  );
 
   static Widget dialogCrossBtn = IconButton(
     padding: EdgeInsets.zero,

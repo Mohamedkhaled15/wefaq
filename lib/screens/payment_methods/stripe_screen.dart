@@ -82,37 +82,47 @@ class _StripeScreenState extends State<StripeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(text: AppLocalizations.of(context)!.stripe_screen_title).build(context),
+      appBar: CommonAppBar(
+        text: AppLocalizations.of(context)!.stripe_screen_title,
+      ).build(context),
       body: buildBody(),
     );
   }
 
   void getData() {
-    _webViewController.runJavaScriptReturningResult("document.body.innerText").then((data) {
-      var decodedJSON = jsonDecode(data as String);
-      Map<String, dynamic> responseJSON = jsonDecode(decodedJSON);
-      //print(data.toString());
-      if (responseJSON["result"] == false) {
-        store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
+    _webViewController
+        .runJavaScriptReturningResult("document.body.innerText")
+        .then((data) {
+          var decodedJSON = jsonDecode(data as String);
+          Map<String, dynamic> responseJSON = jsonDecode(decodedJSON);
+          //print(data.toString());
+          if (responseJSON["result"] == false) {
+            store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
 
-        Navigator.pop(context);
-      } else if (responseJSON["result"] == true) {
-        store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
+            Navigator.pop(context);
+          } else if (responseJSON["result"] == true) {
+            store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
 
-        if (widget.payment_type == "wallet_payment") {
-          NavigatorPush.push_remove_untill(page: MyWallet(from_wallet: true));
-          OneContext().navigator.push(
-            MaterialPageRoute(builder: (context) => MyWallet(from_wallet: true)),
-          );
-        } else if (widget.payment_type == "package_payment") {
-          store.dispatch(accountMiddleware());
+            if (widget.payment_type == "wallet_payment") {
+              NavigatorPush.push_remove_untill(
+                page: MyWallet(from_wallet: true),
+              );
+              OneContext().navigator.push(
+                MaterialPageRoute(
+                  builder: (context) => MyWallet(from_wallet: true),
+                ),
+              );
+            } else if (widget.payment_type == "package_payment") {
+              store.dispatch(accountMiddleware());
 
-          OneContext().navigator.push(
-            MaterialPageRoute(builder: (context) => PackageHistory(from_package: true)),
-          );
-        }
-      }
-    });
+              OneContext().navigator.push(
+                MaterialPageRoute(
+                  builder: (context) => PackageHistory(from_package: true),
+                ),
+              );
+            }
+          }
+        });
   }
 
   Widget buildBody() {

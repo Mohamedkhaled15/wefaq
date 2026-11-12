@@ -18,7 +18,9 @@ SignInState? sign_in_reducer(SignInState? state, dynamic action) {
       state!.isPhone = !state.isPhone!;
     });
 
-    print('get setting values: ${store.state.addonState!.data?.otpSystem ?? false}');
+    print(
+      'get setting values: ${store.state.addonState!.data?.otpSystem ?? false}',
+    );
     print(state!.isPhone);
     return state;
   }

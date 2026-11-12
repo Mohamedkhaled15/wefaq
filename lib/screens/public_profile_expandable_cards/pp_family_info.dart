@@ -17,32 +17,45 @@ class PP_FamilyInfo extends StatelessWidget {
                     children: [
                       buildRow(
                         context: context,
-                        localization_text: AppLocalizations.of(context)!.manage_profile_father,
+                        localization_text:
+                            AppLocalizations.of(context)!.manage_profile_father,
                         data: state.publicProfileState!.families.father ?? '',
                       ),
                       const SizedBox(height: 10),
                       buildRow(
                         context: context,
-                        localization_text: AppLocalizations.of(context)!.manage_profile_mother,
+                        localization_text:
+                            AppLocalizations.of(context)!.manage_profile_mother,
                         data: state.publicProfileState!.families.mother ?? '',
                       ),
                       const SizedBox(height: 10),
                       buildRow(
                         context: context,
-                        localization_text: AppLocalizations.of(context)!.manage_profile_sibling,
+                        localization_text:
+                            AppLocalizations.of(
+                              context,
+                            )!.manage_profile_sibling,
                         data: state.publicProfileState!.families.sibling ?? '',
                       ),
                     ],
                   )
-                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
+                  : Center(
+                    child: Text(AppLocalizations.of(context)!.common_no_data),
+                  ),
     );
   }
 
-  Row buildRow({BuildContext? context, required localization_text, required data}) {
+  Row buildRow({
+    BuildContext? context,
+    required localization_text,
+    required data,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(child: Text(localization_text, style: Styles.regular_gull_grey_12)),
+        Expanded(
+          child: Text(localization_text, style: Styles.regular_gull_grey_12),
+        ),
         Expanded(child: Text(data)),
       ],
     );

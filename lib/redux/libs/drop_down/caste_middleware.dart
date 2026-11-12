@@ -6,13 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:redux/redux.dart';
 import 'package:redux_thunk/redux_thunk.dart';
 
-ThunkAction<AppState> casteMiddleware(religion,
-    {AppStates state = AppStates.manageProfile}) {
+ThunkAction<AppState> casteMiddleware(
+  religion, {
+  AppStates state = AppStates.manageProfile,
+}) {
   return (Store<AppState> store) async {
     try {
-      var data = await DropDownRepository().fetchCaste(
-        religion,
-      );
+      var data = await DropDownRepository().fetchCaste(religion);
 
       if (state == AppStates.partnerPreference) {
         store.dispatch(CasteResponseForPartnerPref(data: data.data));

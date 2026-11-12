@@ -12,13 +12,9 @@ ThunkAction<AppState> subcasteMiddleware(caste, {AppStates? appStates}) {
     try {
       var data = await DropDownRepository().fetchSubCaste(caste);
       if (appStates == AppStates.partnerPreference) {
-        store.dispatch(PartnerPrefSubCasteResponse(
-          data: data.data,
-        ));
+        store.dispatch(PartnerPrefSubCasteResponse(data: data.data));
       } else {
-        store.dispatch(SubcasteResponse(
-          data: data.data,
-        ));
+        store.dispatch(SubcasteResponse(data: data.data));
       }
     } catch (e) {
       debugPrint(e.toString());

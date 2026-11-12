@@ -28,13 +28,19 @@ class _PictureProfileViewRqstState extends State<PictureProfileViewRqst> {
 
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
     } else {
       store.dispatch(PictureProfileReset());
       store.dispatch(getProfilePictureViewRequestMiddleware());
     }
     _xcrollController.addListener(() {
-      if (_xcrollController.position.maxScrollExtent == _xcrollController.offset) {
+      if (_xcrollController.position.maxScrollExtent ==
+          _xcrollController.offset) {
         var page = store.state.pictureProfileViewState!.page += 1;
 
         store.dispatch(getProfilePictureViewRequestMiddleware(page: page));
@@ -57,7 +63,10 @@ class _PictureProfileViewRqstState extends State<PictureProfileViewRqst> {
         if (prev!.status == PictureProfileStatus.failure) {
           OneContext().showDialog(
             builder: (context) {
-              return AlertDialog(title: const Text('Error'), content: Text(current.error));
+              return AlertDialog(
+                title: const Text('Error'),
+                content: Text(current.error),
+              );
             },
           );
         }
@@ -66,7 +75,10 @@ class _PictureProfileViewRqstState extends State<PictureProfileViewRqst> {
       builder:
           (_, _ViewModel vm) => Scaffold(
             appBar: CommonAppBar(
-              text: AppLocalizations.of(context)!.profile_picture_screen_appbar_title,
+              text:
+                  AppLocalizations.of(
+                    context,
+                  )!.profile_picture_screen_appbar_title,
             ).build(context),
             body: RefreshIndicator(
               onRefresh: () async {
@@ -85,7 +97,10 @@ class _PictureProfileViewRqstState extends State<PictureProfileViewRqst> {
 
   Widget body(BuildContext maincontext, _ViewModel vm) {
     if (vm.showLoading) {
-      return SizedBox(height: DeviceInfo(context).height, child: CommonWidget.circularIndicator);
+      return SizedBox(
+        height: DeviceInfo(context).height,
+        child: CommonWidget.circularIndicator,
+      );
     }
     return SizedBox(
       height: DeviceInfo(context).height,
@@ -99,7 +114,9 @@ class _PictureProfileViewRqstState extends State<PictureProfileViewRqst> {
                 itemCount: vm.listofdata.length + 1,
                 separatorBuilder:
                     (BuildContext context, int index) =>
-                        vm.listofdata[index] == null ? Const.heightShrink : Const.height15,
+                        vm.listofdata[index] == null
+                            ? Const.heightShrink
+                            : Const.height15,
                 itemBuilder: (BuildContext context, int index) {
                   if (index == vm.listofdata.length && !vm.noMoreData) {
                     return SizedBox(
@@ -143,7 +160,13 @@ class _ViewModel {
   var showLoading;
   var noMoreData;
 
-  _ViewModel({this.noMoreData, this.showLoading, this.listofdata, this.status, this.error});
+  _ViewModel({
+    this.noMoreData,
+    this.showLoading,
+    this.listofdata,
+    this.status,
+    this.error,
+  });
 
   @override
   String toString() {

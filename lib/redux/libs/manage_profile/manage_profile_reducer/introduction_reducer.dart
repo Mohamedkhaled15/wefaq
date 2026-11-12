@@ -21,9 +21,7 @@ IntroductionState? introduction_reducer(IntroductionState? state, action) {
     FocusManager.instance.primaryFocus?.unfocus();
 
     if (state!.formKey.currentState!.validate()) {
-      store.dispatch(
-        introUpdateMiddleware(text: state.textController!.text),
-      );
+      store.dispatch(introUpdateMiddleware(text: state.textController!.text));
     }
   }
   return state;

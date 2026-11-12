@@ -3,7 +3,9 @@ import 'package:wesall_app/screens/auth/change_password/change_password_state.da
 enum obscure { oldpass, newpass, confirmpass }
 
 ChangePasswordState? change_password_reducer(
-    ChangePasswordState? state, dynamic action) {
+  ChangePasswordState? state,
+  dynamic action,
+) {
   if (action is CpLoader) {
     return loader(state!, action);
   }

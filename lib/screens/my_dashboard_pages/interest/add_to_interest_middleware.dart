@@ -13,18 +13,18 @@ ThunkAction<AppState> add_to_interest_middleware() {
     var accessToken = getToken!;
 
     try {
-      var response = await AizApi.get(Uri.parse(baseUrl), headers: {
-        "Accept": "application/json",
-        "Content-Type": "application/json",
-        "Authorization": "Bearer $accessToken",
-      });
+      var response = await AizApi.get(
+        Uri.parse(baseUrl),
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer $accessToken",
+        },
+      );
 
       var data = shortlistResponseFromJson(response.body);
       // print(data.result);
-      store.dispatch(ShortlistResponse(
-        result: data.result,
-        data: data.data,
-      ));
+      store.dispatch(ShortlistResponse(result: data.result, data: data.data));
     } catch (e) {
       //debugPrint(e);
       return;

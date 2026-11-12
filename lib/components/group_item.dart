@@ -31,7 +31,10 @@ class GroupItem extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("$name ${isMandatory! ? "*" : ""}", style: Styles.bold_app_accent_12),
+        Text(
+          "$name ${isMandatory! ? "*" : ""}",
+          style: Styles.bold_app_accent_12,
+        ),
         itemSpacer(height: 8.0),
         TextField(
           controller: controller,

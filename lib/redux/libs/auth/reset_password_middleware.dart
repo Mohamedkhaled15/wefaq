@@ -28,24 +28,16 @@ ThunkAction<AppState> resetPasswordMiddleware({
 
       if (data.result) {
         store.dispatch(
-          ShowMessageAction(
-            msg: data.message,
-            color: MyTheme.success,
-          ),
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
         );
 
         Navigator.pushReplacement<void, void>(
           context,
-          MaterialPageRoute<void>(
-            builder: (BuildContext context) => Login(),
-          ),
+          MaterialPageRoute<void>(builder: (BuildContext context) => Login()),
         );
       } else {
         store.dispatch(
-          ShowMessageAction(
-            msg: data.message,
-            color: MyTheme.failure,
-          ),
+          ShowMessageAction(msg: data.message, color: MyTheme.failure),
         );
       }
     } catch (e) {

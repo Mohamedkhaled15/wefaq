@@ -15,7 +15,12 @@ class LifeStyleState {
 
   LifeStyleState({this.isLoading, this.saveChanges, this.lifeStyleGetResponse});
 
-  LifeStyleState update({lifeStyleUpdateResponse, isLoading, saveChanges, lifeStyleGetResponse}) {
+  LifeStyleState update({
+    lifeStyleUpdateResponse,
+    isLoading,
+    saveChanges,
+    lifeStyleGetResponse,
+  }) {
     return LifeStyleState(
       lifeStyleGetResponse: lifeStyleGetResponse ?? this.lifeStyleGetResponse,
       isLoading: isLoading ?? this.isLoading,

@@ -471,12 +471,17 @@ class CustomPopUp {
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                   onPressed: () => Navigator.pop(context, false),
-                  icon: Image.asset('assets/icon/icon_cross.png', height: 16, width: 16),
+                  icon: Image.asset(
+                    'assets/icon/icon_cross.png',
+                    height: 16,
+                    width: 16,
+                  ),
                 ),
               ],
             ),
             content: StoreConnector<AppState, CustomPopUpViewModel>(
-              converter: (store) => CustomPopUpViewModel.fromStore(context, store),
+              converter:
+                  (store) => CustomPopUpViewModel.fromStore(context, store),
               builder:
                   (_, CustomPopUpViewModel vm) => SingleChildScrollView(
                     child: StatefulBuilder(
@@ -506,19 +511,25 @@ class CustomPopUp {
                                       ? InternationalPhoneNumberInput(
                                         onInputChanged: (PhoneNumber number) {
                                           store.dispatch(
-                                            SetPhoneNumberAction(payload: number.phoneNumber),
+                                            SetPhoneNumberAction(
+                                              payload: number.phoneNumber,
+                                            ),
                                           );
                                         },
                                         spaceBetweenSelectorAndTextField: 0,
-                                        countries: store.state.commonState!.countriesToString(),
+                                        countries:
+                                            store.state.commonState!
+                                                .countriesToString(),
                                         // textFieldController: _email,
                                         selectorConfig: const SelectorConfig(
-                                          selectorType: PhoneInputSelectorType.DIALOG,
+                                          selectorType:
+                                              PhoneInputSelectorType.DIALOG,
                                         ),
                                         // inputBorder: InputBorder.none,
-                                        inputDecoration: InputStyle.inputDecoration_text_field(
-                                          hint: "01XXX XXX XXX",
-                                        ),
+                                        inputDecoration:
+                                            InputStyle.inputDecoration_text_field(
+                                              hint: "01XXX XXX XXX",
+                                            ),
                                       )
                                       : TextFormField(
                                         controller: _email,
@@ -529,16 +540,19 @@ class CustomPopUp {
                                           }
 
                                           // using regular expression
-                                          if (!RegExp(r'\S+@\S+\.\S+').hasMatch(value)) {
+                                          if (!RegExp(
+                                            r'\S+@\S+\.\S+',
+                                          ).hasMatch(value)) {
                                             return "Please enter a valid email address";
                                           }
 
                                           // the email is valid
                                           return null;
                                         },
-                                        decoration: InputStyle.inputDecoration_text_field(
-                                          hint: "johndoe@example.com",
-                                        ),
+                                        decoration:
+                                            InputStyle.inputDecoration_text_field(
+                                              hint: "johndoe@example.com",
+                                            ),
                                       )
                                   : TextFormField(
                                     controller: _email,
@@ -549,16 +563,19 @@ class CustomPopUp {
                                       }
 
                                       // using regular expression
-                                      if (!RegExp(r'\S+@\S+\.\S+').hasMatch(value)) {
+                                      if (!RegExp(
+                                        r'\S+@\S+\.\S+',
+                                      ).hasMatch(value)) {
                                         return "Please enter a valid email address";
                                       }
 
                                       // the email is valid
                                       return null;
                                     },
-                                    decoration: InputStyle.inputDecoration_text_field(
-                                      hint: "johndoe@example.com",
-                                    ),
+                                    decoration:
+                                        InputStyle.inputDecoration_text_field(
+                                          hint: "johndoe@example.com",
+                                        ),
                                   ),
                               itemSpacer(5, 0),
                               if (vm.isOtpSystem!)
@@ -582,16 +599,21 @@ class CustomPopUp {
                                               : AppLocalizations.of(
                                                 context,
                                               )!.common_screen_use_phone
-                                          : AppLocalizations.of(context)!.common_screen_use_email,
+                                          : AppLocalizations.of(
+                                            context,
+                                          )!.common_screen_use_email,
                                       textAlign: TextAlign.right,
-                                      style: Styles.italic_app_accent_10_underline,
+                                      style:
+                                          Styles.italic_app_accent_10_underline,
                                     ),
                                   ),
                                 ),
                               itemSpacer(5, 0),
 
                               Text(
-                                AppLocalizations.of(context)!.common_password_text,
+                                AppLocalizations.of(
+                                  context,
+                                )!.common_password_text,
                                 style: Styles.bold_app_accent_12,
                               ),
                               itemSpacer(5, 0),
@@ -611,9 +633,12 @@ class CustomPopUp {
                                 decoration: InputStyle.inputDecoratio_password(
                                   hint: ". . . . . . . .",
                                   suffixIcon: GestureDetector(
-                                    onTap: () => store.dispatch(IsObscureAction()),
+                                    onTap:
+                                        () => store.dispatch(IsObscureAction()),
                                     child: Icon(
-                                      vm.isObscure! ? Icons.visibility_off : Icons.visibility,
+                                      vm.isObscure!
+                                          ? Icons.visibility_off
+                                          : Icons.visibility,
                                     ),
                                   ),
                                 ),
@@ -625,14 +650,20 @@ class CustomPopUp {
                                 onTap: () {
                                   Navigator.push(
                                     context,
-                                    MaterialPageRoute(builder: (context) => const ForgetPassword()),
+                                    MaterialPageRoute(
+                                      builder:
+                                          (context) => const ForgetPassword(),
+                                    ),
                                   );
                                 },
                                 child: SizedBox(
                                   width: DeviceInfo(context).width,
                                   child: Text(
-                                    AppLocalizations.of(context)!.login_screen_forget_password,
-                                    style: Styles.italic_app_accent_10_underline,
+                                    AppLocalizations.of(
+                                      context,
+                                    )!.login_screen_forget_password,
+                                    style:
+                                        Styles.italic_app_accent_10_underline,
                                     textAlign: TextAlign.right,
                                   ),
                                 ),
@@ -647,13 +678,19 @@ class CustomPopUp {
                                   } else {
                                     vm.login!(
                                       context: mainContext,
-                                      email: vm.valueChanger! ? vm.phoneNumber : _email.text,
+                                      email:
+                                          vm.valueChanger!
+                                              ? vm.phoneNumber
+                                              : _email.text,
                                       password: _password.text,
                                     );
 
-                                    Future.delayed(const Duration(seconds: 1), () {
-                                      Navigator.pop(context);
-                                    });
+                                    Future.delayed(
+                                      const Duration(seconds: 1),
+                                      () {
+                                        Navigator.pop(context);
+                                      },
+                                    );
                                     // Navigator.pop(context);
                                   }
                                 },
@@ -661,10 +698,14 @@ class CustomPopUp {
                                   text:
                                       !vm.isLogin!
                                           ? Text(
-                                            AppLocalizations.of(context)!.login_button_text,
+                                            AppLocalizations.of(
+                                              context,
+                                            )!.login_button_text,
                                             style: Styles.bold_white_14,
                                           )
-                                          : CircularProgressIndicator(color: MyTheme.storm_grey),
+                                          : CircularProgressIndicator(
+                                            color: MyTheme.storm_grey,
+                                          ),
                                 ),
                               ),
 
@@ -695,7 +736,10 @@ class CustomPopUp {
             ),
             InkWell(
               onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => SignUp()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => SignUp()),
+                );
               },
               child: Text(
                 ' ${AppLocalizations.of(context)!.login_screen_signup}',
@@ -723,7 +767,10 @@ class CustomPopUp {
     );
   }
 
-  Widget buildSocialLoginContainer(BuildContext context, CustomPopUpViewModel vm) {
+  Widget buildSocialLoginContainer(
+    BuildContext context,
+    CustomPopUpViewModel vm,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -801,28 +848,54 @@ class CustomPopUpViewModel {
     this.isLogin,
   });
 
-  static CustomPopUpViewModel fromStore(BuildContext context, Store<AppState> store) {
-    bool isOtpSystemAvailable = store.state.addonState?.data?.otpSystem ?? false;
+  static CustomPopUpViewModel fromStore(
+    BuildContext context,
+    Store<AppState> store,
+  ) {
+    bool isOtpSystemAvailable =
+        store.state.addonState?.data?.otpSystem ?? false;
 
     return CustomPopUpViewModel(
       context,
       isGoogle:
-          store.state.systemSettingState?.settingResponse?.data?['google_login_activation'] == "1",
+          store
+              .state
+              .systemSettingState
+              ?.settingResponse
+              ?.data?['google_login_activation'] ==
+          "1",
       isFacebook:
-          store.state.systemSettingState?.settingResponse?.data?['facebook_login_activation'] ==
+          store
+              .state
+              .systemSettingState
+              ?.settingResponse
+              ?.data?['facebook_login_activation'] ==
           "1",
       isTwitter:
-          store.state.systemSettingState?.settingResponse?.data?['twitter_login_activation'] == "1",
-      valueChanger: isOtpSystemAvailable ? store.state.signInState?.isPhone : false,
+          store
+              .state
+              .systemSettingState
+              ?.settingResponse
+              ?.data?['twitter_login_activation'] ==
+          "1",
+      valueChanger:
+          isOtpSystemAvailable ? store.state.signInState?.isPhone : false,
       isOtpSystem: isOtpSystemAvailable,
-      phoneNumber: isOtpSystemAvailable ? store.state.signInState?.phoneNumber : null,
+      phoneNumber:
+          isOtpSystemAvailable ? store.state.signInState?.phoneNumber : null,
       isObscure: store.state.signInState?.isObscure,
       isLogin: store.state.signInState?.isCustomLogin,
       // function
       login:
-          ({dynamic context, dynamic email, dynamic password}) => store.dispatch(
-            signInMiddleware(context: context, email: email, password: password, from: "custom"),
-          ),
+          ({dynamic context, dynamic email, dynamic password}) =>
+              store.dispatch(
+                signInMiddleware(
+                  context: context,
+                  email: email,
+                  password: password,
+                  from: "custom",
+                ),
+              ),
     );
   }
 }

@@ -1,43 +1,38 @@
 import 'package:flutter/material.dart';
 
+import '../core/theme/app_colors.dart';
+
+/// Legacy palette bridge.
+///
+/// The Redux screens still read colors from `MyTheme`; every value now maps to
+/// the Wefaq design tokens so both UI trees stay on the same brand.
 class MyTheme {
-  // ═══════════════════════════════════════
-  // اللون الرئيسي — بنفسجي داكن
-  // ═══════════════════════════════════════
-  static const Color app_accent_color = Color(0xFF3D235D);
+  // Brand
+  static const Color app_accent_color = AppColors.primary;
 
-  // ═══════════════════════════════════════
-  // Gradient — بنفسجي داكن إلى كرزي
-  // ═══════════════════════════════════════
-  static Color gradient_color_1 = const Color(0xFF3D235D);
-  static Color gradient_color_2 = const Color(0xFFB62233);
+  static Color gradient_color_1 = AppColors.primary;
+  static Color gradient_color_2 = AppColors.accent;
 
-  // ═══════════════════════════════════════
-  // ألوان الحالات
-  // ═══════════════════════════════════════
-  static Color success            = const Color(0xFF41AC67);
-  static Color failure            = const Color(0xFFD94D4B);
-  static Color real_review        = const Color(0xFFFF6B6B);
-  static Color icon_premium_color = const Color(0xFFBF9B00); 
+  // Status
+  static Color success = AppColors.success;
+  static Color failure = AppColors.error;
+  static Color real_review = AppColors.error;
+  static Color icon_premium_color = AppColors.premium;
 
-  // ═══════════════════════════════════════
-  // Progress bar
-  // ═══════════════════════════════════════
-  static Color light_sea_green  = const Color(0xFF17B8A8);
-  static Color green            = const Color(0xFF028707);
-  static Color medium_sea_green = const Color(0xFF41AC67);
+  // Progress
+  static Color light_sea_green = AppColors.info;
+  static Color green = AppColors.success;
+  static Color medium_sea_green = AppColors.success;
 
-  // ═══════════════════════════════════════
-  // ألوان محايدة — مشتقة من البنفسجي الداكن
-  // ═══════════════════════════════════════
-  static const Color white      = Color(0xFFFFFFFF);
-  static const Color black      = Color(0xFF000000);
-  static Color solitude         = const Color(0xFFF5F0FA); 
-  static Color zircon           = const Color(0xFFE8DDEF);
-  static Color very_light_grey  = const Color(0xFFD5C8E2);
-  static Color light_grey       = const Color(0xFFC4B0D4);
-  static Color gull_grey        = const Color(0xFF9B85AE);
-  static Color silver           = const Color(0xFF8B7099);
-  static Color storm_grey       = const Color(0xFF5A3D6E);
-  static Color arsenic          = const Color(0xFF3D235D);  
+  // Neutrals
+  static const Color white = AppColors.white;
+  static const Color black = AppColors.black;
+  static Color solitude = AppColors.solitude;
+  static Color zircon = AppColors.zircon;
+  static Color very_light_grey = AppColors.lightGrey;
+  static Color light_grey = AppColors.lightGrey;
+  static Color gull_grey = AppColors.gullGrey;
+  static Color silver = AppColors.stormGrey;
+  static Color storm_grey = AppColors.stormGrey;
+  static Color arsenic = AppColors.arsenic;
 }

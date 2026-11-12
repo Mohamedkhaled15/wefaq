@@ -44,7 +44,8 @@ SignUpState sign_up_reducer(SignUpState state, dynamic action) {
 
     var emailOrPhoneText = isPhone ? "phone" : "email";
 
-    var emailOrPhoneValue = isPhone ? action.phoneNumber?.phoneNumber : state.emailController!.text;
+    var emailOrPhoneValue =
+        isPhone ? action.phoneNumber?.phoneNumber : state.emailController!.text;
 
     if (emailOrPhoneValue == null || emailOrPhoneValue.isEmpty) {
       store.dispatch(ShowMessageAction(msg: 'Email or Phone cannot be empty!'));

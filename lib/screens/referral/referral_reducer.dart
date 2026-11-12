@@ -34,7 +34,10 @@ ReferralState? referral_reducer(ReferralState? state, dynamic action) {
   return state;
 }
 
-ReferralState referral_code_store(ReferralState state, ReferralCodeStoreAction action) {
+ReferralState referral_code_store(
+  ReferralState state,
+  ReferralCodeStoreAction action,
+) {
   state.referralCode = action.payload!.data!.referralCode;
   return state;
 }

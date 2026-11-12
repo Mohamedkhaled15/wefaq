@@ -21,7 +21,7 @@ class PublicProfileState {
   var astrologies;
   var families;
   var partner;
-  bool profilePicRequest=false;
+  bool profilePicRequest = false;
   List? photogallery = [];
   var profilematch;
   var contact;
@@ -30,9 +30,9 @@ class PublicProfileState {
   var viewContactCheck;
 
   PublicProfileState.initialState()
-      : isFetching = true,
-        error = '',
-        photogallery = [];
+    : isFetching = true,
+      error = '',
+      photogallery = [];
 
   PublicProfileState({
     this.loadingContext,
@@ -58,6 +58,6 @@ class PublicProfileState {
     this.partner,
     this.photogallery,
     this.profilematch,
-   required this.profilePicRequest,
+    required this.profilePicRequest,
   });
 }

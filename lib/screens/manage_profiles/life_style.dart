@@ -25,11 +25,25 @@ class _LifeStyleState extends State<LifeStyle> {
     return StoreConnector<AppState, AppState>(
       converter: (store) => store.state,
       onInit: (store) {
-        if (store.state.manageProfileCombineState!.lifeStyleState!.lifeStyleGetResponse!.result !=
+        if (store
+                    .state
+                    .manageProfileCombineState!
+                    .lifeStyleState!
+                    .lifeStyleGetResponse!
+                    .result !=
                 null &&
-            store.state.manageProfileCombineState!.lifeStyleState!.lifeStyleGetResponse!.result!) {
-          store.state.manageProfileCombineState!.lifeStyleState!.living_withController.text =
-              (store
+            store
+                .state
+                .manageProfileCombineState!
+                .lifeStyleState!
+                .lifeStyleGetResponse!
+                .result!) {
+          store
+              .state
+              .manageProfileCombineState!
+              .lifeStyleState!
+              .living_withController
+              .text = (store
                   .state
                   .manageProfileCombineState
                   ?.lifeStyleState
@@ -66,10 +80,14 @@ class _LifeStyleState extends State<LifeStyle> {
       },
       builder:
           (_, state) =>
-              state.manageProfileCombineState!.lifeStyleState!.isLoading == false
+              state.manageProfileCombineState!.lifeStyleState!.isLoading ==
+                      false
                   ? Scaffold(
                     appBar: CommonAppBarManageProfile(
-                      text: AppLocalizations.of(context)!.public_profile_life_style,
+                      text:
+                          AppLocalizations.of(
+                            context,
+                          )!.public_profile_life_style,
                     ).build(context),
                     body: SafeArea(
                       child: Padding(
@@ -78,12 +96,17 @@ class _LifeStyleState extends State<LifeStyle> {
                           vertical: Const.kPaddingVertical,
                         ),
                         child: SingleChildScrollView(
-                          child: Form(key: _formKey, child: build_body(context, state)),
+                          child: Form(
+                            key: _formKey,
+                            child: build_body(context, state),
+                          ),
                         ),
                       ),
                     ),
                   )
-                  : Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
+                  : Center(
+                    child: CircularProgressIndicator(color: MyTheme.storm_grey),
+                  ),
     );
   }
 
@@ -104,7 +127,10 @@ class _LifeStyleState extends State<LifeStyle> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context)!.manage_profile_diet, style: Styles.bold_arsenic_12),
+        Text(
+          AppLocalizations.of(context)!.manage_profile_diet,
+          style: Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -126,19 +152,34 @@ class _LifeStyleState extends State<LifeStyle> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
               // helperText: 'Helper text',
             ),
-            initialValue: store.state.manageProfileCombineState!.lifeStyleState!.diet_value,
+            initialValue:
+                store
+                    .state
+                    .manageProfileCombineState!
+                    .lifeStyleState!
+                    .diet_value,
             items:
                 store.state.manageProfileCombineState!.lifeStyleState!.items
                     .map<DropdownMenuItem<dynamic>>((e) {
-                      return DropdownMenuItem<dynamic>(value: e, child: Text(capitalize(e)));
+                      return DropdownMenuItem<dynamic>(
+                        value: e,
+                        child: Text(capitalize(e)),
+                      );
                     })
                     .toList(),
             onChanged: (dynamic newValue) {
               setState(() {
-                store.state.manageProfileCombineState!.lifeStyleState!.diet_value = newValue;
+                store
+                    .state
+                    .manageProfileCombineState!
+                    .lifeStyleState!
+                    .diet_value = newValue;
               });
             },
           ),
@@ -152,7 +193,10 @@ class _LifeStyleState extends State<LifeStyle> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context)!.manage_profile_drink, style: Styles.bold_arsenic_12),
+        Text(
+          AppLocalizations.of(context)!.manage_profile_drink,
+          style: Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -174,19 +218,34 @@ class _LifeStyleState extends State<LifeStyle> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
               // helperText: 'Helper text',
             ),
-            initialValue: store.state.manageProfileCombineState!.lifeStyleState!.drink_value,
+            initialValue:
+                store
+                    .state
+                    .manageProfileCombineState!
+                    .lifeStyleState!
+                    .drink_value,
             items:
                 store.state.manageProfileCombineState!.lifeStyleState!.items
                     .map<DropdownMenuItem<dynamic>>((e) {
-                      return DropdownMenuItem<dynamic>(value: e, child: Text(capitalize(e)));
+                      return DropdownMenuItem<dynamic>(
+                        value: e,
+                        child: Text(capitalize(e)),
+                      );
                     })
                     .toList(),
             onChanged: (dynamic newValue) {
               setState(() {
-                store.state.manageProfileCombineState!.lifeStyleState!.drink_value = newValue;
+                store
+                    .state
+                    .manageProfileCombineState!
+                    .lifeStyleState!
+                    .drink_value = newValue;
               });
             },
           ),
@@ -200,7 +259,10 @@ class _LifeStyleState extends State<LifeStyle> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context)!.manage_profile_smoke, style: Styles.bold_arsenic_12),
+        Text(
+          AppLocalizations.of(context)!.manage_profile_smoke,
+          style: Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -222,19 +284,34 @@ class _LifeStyleState extends State<LifeStyle> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
               // helperText: 'Helper text',
             ),
-            initialValue: store.state.manageProfileCombineState!.lifeStyleState!.smoke_value,
+            initialValue:
+                store
+                    .state
+                    .manageProfileCombineState!
+                    .lifeStyleState!
+                    .smoke_value,
             items:
                 store.state.manageProfileCombineState!.lifeStyleState!.items
                     .map<DropdownMenuItem<dynamic>>((e) {
-                      return DropdownMenuItem<dynamic>(value: e, child: Text(capitalize(e)));
+                      return DropdownMenuItem<dynamic>(
+                        value: e,
+                        child: Text(capitalize(e)),
+                      );
                     })
                     .toList(),
             onChanged: (dynamic newValue) {
               setState(() {
-                store.state.manageProfileCombineState!.lifeStyleState!.smoke_value = newValue;
+                store
+                    .state
+                    .manageProfileCombineState!
+                    .lifeStyleState!
+                    .smoke_value = newValue;
               });
             },
           ),
@@ -254,7 +331,11 @@ class _LifeStyleState extends State<LifeStyle> {
         ),
         const SizedBox(height: 5),
         TextFormField(
-          controller: state.manageProfileCombineState!.lifeStyleState!.living_withController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .lifeStyleState!
+                  .living_withController,
           decoration: InputStyle.inputDecoration_text_field(hint: "Parents"),
         ),
         const SizedBox(height: 40),
@@ -277,17 +358,57 @@ class _LifeStyleState extends State<LifeStyle> {
               if (!_formKey.currentState!.validate()) {
                 // store.dispatch(ShowMessageAction(msg: "Form's not validated!"));
               } else {
-                store.state.manageProfileCombineState!.lifeStyleState!.diet_value == "yes" ? 1 : 2;
-                store.state.manageProfileCombineState!.lifeStyleState!.drink_value == "yes" ? 1 : 2;
-                store.state.manageProfileCombineState!.lifeStyleState!.smoke_value == "yes" ? 1 : 2;
+                store
+                            .state
+                            .manageProfileCombineState!
+                            .lifeStyleState!
+                            .diet_value ==
+                        "yes"
+                    ? 1
+                    : 2;
+                store
+                            .state
+                            .manageProfileCombineState!
+                            .lifeStyleState!
+                            .drink_value ==
+                        "yes"
+                    ? 1
+                    : 2;
+                store
+                            .state
+                            .manageProfileCombineState!
+                            .lifeStyleState!
+                            .smoke_value ==
+                        "yes"
+                    ? 1
+                    : 2;
 
                 store.dispatch(
                   life_style_update_Middleware(
-                    diet: store.state.manageProfileCombineState!.lifeStyleState!.diet_value,
-                    drink: store.state.manageProfileCombineState!.lifeStyleState!.drink_value,
-                    smoke: store.state.manageProfileCombineState!.lifeStyleState!.smoke_value,
+                    diet:
+                        store
+                            .state
+                            .manageProfileCombineState!
+                            .lifeStyleState!
+                            .diet_value,
+                    drink:
+                        store
+                            .state
+                            .manageProfileCombineState!
+                            .lifeStyleState!
+                            .drink_value,
+                    smoke:
+                        store
+                            .state
+                            .manageProfileCombineState!
+                            .lifeStyleState!
+                            .smoke_value,
                     living_with:
-                        state.manageProfileCombineState!.lifeStyleState!.living_withController.text,
+                        state
+                            .manageProfileCombineState!
+                            .lifeStyleState!
+                            .living_withController
+                            .text,
                   ),
                 );
               }
@@ -305,12 +426,20 @@ class _LifeStyleState extends State<LifeStyle> {
               ),
               child: Center(
                 child:
-                    state.manageProfileCombineState!.lifeStyleState!.saveChanges == false
+                    state
+                                .manageProfileCombineState!
+                                .lifeStyleState!
+                                .saveChanges ==
+                            false
                         ? Text(
                           AppLocalizations.of(context)!.save_change_btn_text,
                           style: Styles.bold_white_14,
                         )
-                        : Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
+                        : Center(
+                          child: CircularProgressIndicator(
+                            color: MyTheme.storm_grey,
+                          ),
+                        ),
               ),
             ),
           ),

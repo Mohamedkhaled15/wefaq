@@ -7,7 +7,10 @@ import '../../components/full_screen_image_viewer.dart';
 
 class PublicProfileLoader {}
 
-PublicProfileState? public_profile_reducer(PublicProfileState? state, dynamic action) {
+PublicProfileState? public_profile_reducer(
+  PublicProfileState? state,
+  dynamic action,
+) {
   if (action is PublicProfileStoreAction) {
     return store(state!, action);
   }
@@ -24,7 +27,9 @@ PublicProfileState? public_profile_reducer(PublicProfileState? state, dynamic ac
       action.contextPayload!,
       MaterialPageRoute(
         builder:
-            (context) => FullScreenImageViewer(state!.photogallery![action.indexPayload].imagePath),
+            (context) => FullScreenImageViewer(
+              state!.photogallery![action.indexPayload].imagePath,
+            ),
       ),
     );
   }
@@ -32,7 +37,10 @@ PublicProfileState? public_profile_reducer(PublicProfileState? state, dynamic ac
   return state;
 }
 
-PublicProfileState store(PublicProfileState state, PublicProfileStoreAction action) {
+PublicProfileState store(
+  PublicProfileState state,
+  PublicProfileStoreAction action,
+) {
   print(action);
   state.isFetching = false;
   state.intro = action.data.intoduction;

@@ -1,0 +1,152 @@
+import 'package:dio/dio.dart';
+
+import '../../../../core/network/api_client.dart';
+import '../../../../core/network/api_endpoints.dart';
+import '../../../../core/network/api_response.dart';
+import '../../../../core/utils/safe_json_ext.dart';
+import '../../domain/entities/password_reset_channel.dart';
+import '../models/auth_session_model.dart';
+import '../models/auth_user_model.dart';
+
+abstract interface class AuthRemoteDataSource {
+  Future<AuthSessionModel> signIn({
+    required String emailOrPhone,
+    required String password,
+  });
+
+  Future<AuthUserModel> currentUser();
+
+  Future<void> signOut();
+
+  Future<String> requestPasswordReset({
+    required PasswordResetChannel channel,
+    required String emailOrPhone,
+  });
+
+  Future<String> resetPassword({
+    required PasswordResetChannel channel,
+    required String emailOrPhone,
+    required String code,
+    required String password,
+    required String passwordConfirmation,
+  });
+}
+
+class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
+  AuthRemoteDataSourceImpl(this._client);
+
+  final ApiClient _client;
+
+  @override
+  Future<AuthSessionModel> signIn({
+    required String emailOrPhone,
+    required String password,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _client.post<Map<String, dynamic>>(
+      ApiEndpoints.signIn,
+      data: {
+        'email_or_phone': emailOrPhone,
+        'password': password,
+        'identity_matrix': ApiEndpoints.identityMatrix,
+      },
+      cancelToken: cancelToken,
+    );
+
+    final json = _payload(response.data, response.statusCode);
+    if (!json.getBool(['result', 'success'])) {
+      throw ApiBusinessException(
+        message: json.getNullableString(['message', 'error']),
+        statusCode: response.statusCode,
+      );
+    }
+
+    final session = AuthSessionModel.fromJson(json);
+    if (session.accessToken.isEmpty) {
+      throw ApiBusinessException(
+        message: json.getNullableString(['message']),
+        statusCode: response.statusCode,
+      );
+    }
+    return session;
+  }
+
+  @override
+  Future<AuthUserModel> currentUser() async {
+    final response = await _client.get<Map<String, dynamic>>(
+      ApiEndpoints.userByToken,
+    );
+    final json = _payload(response.data, response.statusCode);
+    if (json.containsKey('result') && !json.getBool(['result'])) {
+      throw ApiBusinessException(
+        message: json.getNullableString(['message', 'error']),
+        statusCode: response.statusCode,
+      );
+    }
+    return AuthUserModel.fromJson(json);
+  }
+
+  @override
+  Future<void> signOut() async {
+    await _client.post<Map<String, dynamic>>(ApiEndpoints.logout);
+  }
+
+  @override
+  Future<String> requestPasswordReset({
+    required PasswordResetChannel channel,
+    required String emailOrPhone,
+  }) async {
+    final response = await _client.post<Map<String, dynamic>>(
+      ApiEndpoints.forgotPassword,
+      data: {'send_code_by': channel.apiValue, 'email_or_phone': emailOrPhone},
+    );
+
+    final json = _payload(response.data, response.statusCode);
+    _ensureSuccess(json, response.statusCode);
+    return json.getNullableString(['message', 'msg']) ?? '';
+  }
+
+  @override
+  Future<String> resetPassword({
+    required PasswordResetChannel channel,
+    required String emailOrPhone,
+    required String code,
+    required String password,
+    required String passwordConfirmation,
+  }) async {
+    final response = await _client.post<Map<String, dynamic>>(
+      ApiEndpoints.resetPassword,
+      data: {
+        'send_code_by': channel.apiValue,
+        'email_or_phone': emailOrPhone,
+        'verification_code': code,
+        'password': password,
+        'password_confirmation': passwordConfirmation,
+      },
+    );
+
+    final json = _payload(response.data, response.statusCode);
+    _ensureSuccess(json, response.statusCode);
+    return json.getNullableString(['message', 'msg']) ?? '';
+  }
+
+  Map<String, dynamic> _payload(Map<String, dynamic>? data, int? statusCode) {
+    if (data == null) {
+      throw ApiBusinessException(statusCode: statusCode);
+    }
+    return Map<String, dynamic>.from(data);
+  }
+
+  /// Aiz-style endpoints report business failures with HTTP 200 + `result`.
+  void _ensureSuccess(Map<String, dynamic> json, int? statusCode) {
+    final hasResultFlag =
+        json.containsKey('result') || json.containsKey('success');
+    if (hasResultFlag && !json.getBool(['result', 'success'])) {
+      throw ApiBusinessException(
+        message: json.getNullableString(['message', 'error']),
+        statusCode: statusCode,
+        errors: json.getMap(['errors']),
+      );
+    }
+  }
+}

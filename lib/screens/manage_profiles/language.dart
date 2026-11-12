@@ -29,7 +29,8 @@ class _LanguageState extends State<Language> {
   void setInitData(LanguageState data) {
     data.saveChangesLoader = false;
     List<DDown> knownLanguage = [];
-    if (data.languageGetResponse!.result != null && data.languageGetResponse!.result!) {
+    if (data.languageGetResponse!.result != null &&
+        data.languageGetResponse!.result!) {
       data.selectedKnowLanguage.clear();
       for (var element
           in store
@@ -48,9 +49,12 @@ class _LanguageState extends State<Language> {
         }
       }
       if (knownLanguage.isNotEmpty) {
-        store.state.manageProfileCombineState!.languageState!.selectedKnowLanguage.addAll(
-          knownLanguage,
-        );
+        store
+            .state
+            .manageProfileCombineState!
+            .languageState!
+            .selectedKnowLanguage
+            .addAll(knownLanguage);
       }
     }
   }
@@ -58,7 +62,8 @@ class _LanguageState extends State<Language> {
   @override
   Widget build(BuildContext context) {
     return StoreConnector<AppState, LanguageState?>(
-      converter: (state) => store.state.manageProfileCombineState?.languageState,
+      converter:
+          (state) => store.state.manageProfileCombineState?.languageState,
       onInit:
           (store) => [
             setProfileDropdownValues(),
@@ -102,7 +107,12 @@ class _LanguageState extends State<Language> {
           padding: EdgeInsets.symmetric(horizontal: 10),
           child: CommonWidget().buildDropdownButtonFormField(
             context,
-            store.state.manageProfileCombineState!.profiledropdownResponseData!.data!.languageList!,
+            store
+                .state
+                .manageProfileCombineState!
+                .profiledropdownResponseData!
+                .data!
+                .languageList!,
             (value) {
               state.selectedMotherTongue = value;
             },
@@ -131,7 +141,11 @@ class _LanguageState extends State<Language> {
           height: 50,
           padding: const EdgeInsets.symmetric(horizontal: 10),
           child: DropDownMultiSelect<DDown>(
-            icon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey, size: 20.0),
+            icon: Icon(
+              Icons.keyboard_arrow_down,
+              color: MyTheme.gull_grey,
+              size: 20.0,
+            ),
             decoration: const InputDecoration(
               border: OutlineInputBorder(borderSide: BorderSide.none),
             ),
@@ -153,12 +167,16 @@ class _LanguageState extends State<Language> {
                           if (onChanged != null) {
                             if (onChanged) {
                               state?.selectedKnowLanguage.add(data);
-                              store.dispatch(UpdateKnowLanguage(state!.selectedKnowLanguage));
+                              store.dispatch(
+                                UpdateKnowLanguage(state!.selectedKnowLanguage),
+                              );
                             } else {
                               state?.selectedKnowLanguage.remove(data);
                             }
                           }
-                          store.dispatch(UpdateKnowLanguage(state!.selectedKnowLanguage));
+                          store.dispatch(
+                            UpdateKnowLanguage(state!.selectedKnowLanguage),
+                          );
                           snapshot(() {});
                         },
                       ),
@@ -170,7 +188,10 @@ class _LanguageState extends State<Language> {
             },
             childBuilder: (list) {
               return Row(
-                children: List.generate(list.length, (index) => Text("${list[index].name} " ?? "")),
+                children: List.generate(
+                  list.length,
+                  (index) => Text("${list[index].name} " ?? ""),
+                ),
               );
             },
             selectedValues: state?.selectedKnowLanguage ?? [],
@@ -248,7 +269,9 @@ class _LanguageState extends State<Language> {
         ),
         child:
             state!.saveChangesLoader!
-                ? Center(child: CircularProgressIndicator(color: MyTheme.storm_grey))
+                ? Center(
+                  child: CircularProgressIndicator(color: MyTheme.storm_grey),
+                )
                 : Center(
                   child: Text(
                     AppLocalizations.of(context)!.save_change_btn_text,

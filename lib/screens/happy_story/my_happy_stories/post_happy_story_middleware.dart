@@ -49,8 +49,12 @@ ThunkAction<AppState> happystorystoreMiddleware({
     store.dispatch(happyStoryCheckMiddleware());
 
     if (response.statusCode == 200) {
-      store.dispatch(ShowMessageAction(
-          msg: "Information Successfully saved!", color: MyTheme.success));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Information Successfully saved!",
+          color: MyTheme.success,
+        ),
+      );
     } else {
       var message = await response.stream.bytesToString();
       var errors = jsonDecode(message)['message'];

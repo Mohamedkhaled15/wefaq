@@ -103,8 +103,14 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
 
   void getData() async {
     String rawData =
-        await _webViewController.runJavaScriptReturningResult("document.body.innerText") as String;
-    rawData = rawData.replaceAll("\\\"", "\"").replaceAll("\"{", "{").replaceAll("}\"", "}");
+        await _webViewController.runJavaScriptReturningResult(
+              "document.body.innerText",
+            )
+            as String;
+    rawData = rawData
+        .replaceAll("\\\"", "\"")
+        .replaceAll("\"{", "{")
+        .replaceAll("}\"", "}");
 
     try {
       Map<String, dynamic> responseJSON = jsonDecode(rawData);
@@ -131,7 +137,9 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
       store.dispatch(accountMiddleware());
 
       OneContext().navigator.push(
-        MaterialPageRoute(builder: (context) => PackageHistory(from_package: true)),
+        MaterialPageRoute(
+          builder: (context) => PackageHistory(from_package: true),
+        ),
       );
     }
   }

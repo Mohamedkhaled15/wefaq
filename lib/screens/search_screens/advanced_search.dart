@@ -54,7 +54,6 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
     final responsiveHeight = MediaQuery.of(context).size.height;
     final responsiveWidth = MediaQuery.of(context).size.width;
     return StoreConnector<AppState, AppState>(
-
       converter: (store) => store.state,
       //onInit: (store) => store.dispatch(profiledropdownMiddleware()),
       builder:
@@ -68,16 +67,16 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                   child: Column(
                     children: [
                       // height from the notification bar
-                    SizedBox(height: responsiveHeight*0.018),
+                      SizedBox(height: responsiveHeight * 0.018),
 
                       Center(
                         child: SizedBox(
-                          height: responsiveHeight*0.034,
+                          height: responsiveHeight * 0.034,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Image.asset('assets/icon/icon_search__.png'),
-                               SizedBox(width: responsiveWidth*0.016),
+                              SizedBox(width: responsiveWidth * 0.016),
                               Text(
                                 AppLocalizations.of(
                                   context,
@@ -89,7 +88,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                         ),
                       ),
 
-                       SizedBox(height: responsiveHeight*0.03),
+                      SizedBox(height: responsiveHeight * 0.03),
 
                       Form(
                         key: _formKey,
@@ -97,23 +96,23 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             buildAgeFromTo(context),
-                             SizedBox(height: responsiveHeight*0.012),
+                            SizedBox(height: responsiveHeight * 0.012),
                             buildMemberId(context),
-                             SizedBox(height: responsiveHeight*0.012),
+                            SizedBox(height: responsiveHeight * 0.012),
                             buildMaritalReligion(context, state),
-                             SizedBox(height: responsiveHeight*0.012),
+                            SizedBox(height: responsiveHeight * 0.012),
                             buildCasteSubCaste(context, state),
-                             SizedBox(height: responsiveHeight*0.012),
+                            SizedBox(height: responsiveHeight * 0.012),
                             buildCountry(context, state),
-                             SizedBox(height: responsiveHeight*0.012),
+                            SizedBox(height: responsiveHeight * 0.012),
                             buildStateCity(context, state),
-                             SizedBox(height: responsiveHeight*0.012),
+                            SizedBox(height: responsiveHeight * 0.012),
                             buildMinMaxHeight(context),
-                             SizedBox(height: responsiveHeight*0.012),
+                            SizedBox(height: responsiveHeight * 0.012),
                             buildMemberType(context),
-                             SizedBox(height: responsiveHeight*0.049),
+                            SizedBox(height: responsiveHeight * 0.049),
                             buildSearchButton(context, state),
-                             SizedBox(height: responsiveHeight*0.0369),
+                            SizedBox(height: responsiveHeight * 0.0369),
                             buildSwitchBasicSearch(context),
                           ],
                         ),
@@ -146,9 +145,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
       onTap: () {
         FocusManager.instance.primaryFocus?.unfocus();
         if (!_formKey.currentState!.validate()) {
-
         } else {
-
           store.dispatch(Reset.search);
 
           store.dispatch(
@@ -172,14 +169,16 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
         }
       },
       child: Container(
-        height: responsiveHeight*0.0615,
+        height: responsiveHeight * 0.0615,
         width: DeviceInfo(context).width,
         decoration: BoxDecoration(
           gradient: Styles.buildLinearGradient(
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
           ),
-          borderRadius:  BorderRadius.all(Radius.circular(responsiveWidth*0.032)),
+          borderRadius: BorderRadius.all(
+            Radius.circular(responsiveWidth * 0.032),
+          ),
         ),
         child: Center(
           child: Text(
@@ -204,7 +203,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.search_secreen_age_from,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               TextFormField(
                 keyboardType: TextInputType.number,
                 controller: _ageFromController,
@@ -213,7 +212,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
             ],
           ),
         ),
-         SizedBox(width: responsiveWidth*0.0373),
+        SizedBox(width: responsiveWidth * 0.0373),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,7 +221,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.search_screen_to,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               TextFormField(
                 keyboardType: TextInputType.number,
                 controller: _ageToController,
@@ -248,7 +247,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.common_screen_member_id,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               TextFormField(
                 controller: _memberIdController,
                 decoration: InputStyle.inputDecoration_text_field(),
@@ -275,15 +274,18 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 )!.advanced_search_screen_marital_status,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(responsiveWidth*0.032),
+                  borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                padding: EdgeInsets.symmetric(horizontal: responsiveWidth*0.026),
-               // height: responsiveHeight*0.0615,
-                child: CommonWidget().buildDropdownButtonFormField(context,
+                padding: EdgeInsets.symmetric(
+                  horizontal: responsiveWidth * 0.026,
+                ),
+                // height: responsiveHeight*0.0615,
+                child: CommonWidget().buildDropdownButtonFormField(
+                  context,
                   state
                       .manageProfileCombineState!
                       .profiledropdownResponseData!
@@ -297,7 +299,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
             ],
           ),
         ),
-         SizedBox(width:responsiveWidth*0.0373),
+        SizedBox(width: responsiveWidth * 0.0373),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -306,15 +308,18 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.search_screen_religion,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(responsiveWidth*0.032),
+                  borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                padding: EdgeInsets.symmetric(horizontal: responsiveWidth*0.026),
-              //  height: responsiveHeight*0.0615,
-                child: CommonWidget().buildDropdownButtonFormField(context,
+                padding: EdgeInsets.symmetric(
+                  horizontal: responsiveWidth * 0.026,
+                ),
+                //  height: responsiveHeight*0.0615,
+                child: CommonWidget().buildDropdownButtonFormField(
+                  context,
                   state
                       .manageProfileCombineState!
                       .profiledropdownResponseData!
@@ -364,14 +369,16 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.advanced_search_screen_caste,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(responsiveWidth*0.032),
+                  borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                padding: EdgeInsets.symmetric(horizontal: responsiveWidth*0.026),
-               // height: responsiveHeight*0.0615,
+                padding: EdgeInsets.symmetric(
+                  horizontal: responsiveWidth * 0.026,
+                ),
+                // height: responsiveHeight*0.0615,
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
                   iconSize: 0.0,
@@ -419,7 +426,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
             ],
           ),
         ),
-         SizedBox(width: responsiveWidth*0.0373),
+        SizedBox(width: responsiveWidth * 0.0373),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -428,14 +435,16 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.advanced_search_screen_sub_caste,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(responsiveWidth*0.032),
+                  borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                padding: EdgeInsets.symmetric(horizontal:responsiveWidth*0.026 ),
-                height: responsiveHeight*0.0615,
+                padding: EdgeInsets.symmetric(
+                  horizontal: responsiveWidth * 0.026,
+                ),
+                height: responsiveHeight * 0.0615,
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
                   iconSize: 0.0,
@@ -492,15 +501,18 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.advanced_search_screen_country,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height:responsiveHeight*0.00615 ),
+              SizedBox(height: responsiveHeight * 0.00615),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(responsiveWidth*0.032),
+                  borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                padding: EdgeInsets.symmetric(horizontal: responsiveWidth*0.026),
-                height: responsiveHeight*0.0615,
-                child: CommonWidget().buildDropdownButtonFormField(context,
+                padding: EdgeInsets.symmetric(
+                  horizontal: responsiveWidth * 0.026,
+                ),
+                height: responsiveHeight * 0.0615,
+                child: CommonWidget().buildDropdownButtonFormField(
+                  context,
                   state
                       .manageProfileCombineState!
                       .profiledropdownResponseData!
@@ -556,14 +568,16 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.advanced_search_screen_state,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(responsiveWidth*0.032),
+                  borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                height: responsiveHeight*0.0615,
-                padding: EdgeInsets.symmetric(horizontal: responsiveWidth*0.026),
+                height: responsiveHeight * 0.0615,
+                padding: EdgeInsets.symmetric(
+                  horizontal: responsiveWidth * 0.026,
+                ),
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
                   iconSize: 0.0,
@@ -613,7 +627,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
             ],
           ),
         ),
-         SizedBox(width: responsiveWidth*0.0373),
+        SizedBox(width: responsiveWidth * 0.0373),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -622,14 +636,16 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.advanced_search_screen_city,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(responsiveWidth*0.032),
+                  borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                height: responsiveHeight*0.0615,
-                padding:  EdgeInsets.symmetric(horizontal: responsiveWidth*0.026),
+                height: responsiveHeight * 0.0615,
+                padding: EdgeInsets.symmetric(
+                  horizontal: responsiveWidth * 0.026,
+                ),
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
                   iconSize: 0.0,
@@ -684,7 +700,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.advanced_search_screen_min_height,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               TextFormField(
                 controller: _minHeightController,
                 decoration: InputStyle.inputDecoration_text_field(),
@@ -693,7 +709,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
             ],
           ),
         ),
-         SizedBox(width: responsiveWidth*0.0373),
+        SizedBox(width: responsiveWidth * 0.0373),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -702,7 +718,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 AppLocalizations.of(context)!.advanced_search_screen_max_height,
                 style: Styles.bold_app_accent_12,
               ),
-               SizedBox(height: responsiveHeight*0.00615),
+              SizedBox(height: responsiveHeight * 0.00615),
               TextFormField(
                 controller: _maxHeightController,
                 decoration: InputStyle.inputDecoration_text_field(),
@@ -725,7 +741,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
           AppLocalizations.of(context)!.advanced_search_screen_member_type,
           style: Styles.bold_app_accent_12,
         ),
-         SizedBox(height: responsiveHeight*0.00615),
+        SizedBox(height: responsiveHeight * 0.00615),
         Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
@@ -745,7 +761,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 ),
               ],
             ),
-             SizedBox(width: responsiveWidth*0.026),
+            SizedBox(width: responsiveWidth * 0.026),
             Row(
               children: [
                 Radio(
@@ -760,7 +776,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                 Text(AppLocalizations.of(context)!.advanced_search_screen_free),
               ],
             ),
-             SizedBox(width: responsiveWidth*0.026),
+            SizedBox(width: responsiveWidth * 0.026),
             Row(
               children: [
                 Radio(

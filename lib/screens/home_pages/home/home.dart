@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -32,6 +31,7 @@ import '../../notifications/notifications.dart';
 import '../../search_screens/search.dart';
 import 'home_action.dart';
 import 'home_middleware.dart';
+
 class Home extends StatefulWidget {
   const Home({super.key});
   @override
@@ -65,152 +65,157 @@ class _HomeState extends State<Home> {
 
     return StoreConnector<AppState, HomeViewModel>(
       converter: (store) => HomeViewModel.fromStore(store),
-      builder: (_, HomeViewModel vm) => WillPopScope(
-        onWillPop: () async {
-          final shouldPop = (await OneContext().showDialog<bool>(
-            builder: (BuildContext context) {
-              return exit_alert_dialog(context);
+      builder:
+          (_, HomeViewModel vm) => WillPopScope(
+            onWillPop: () async {
+              final shouldPop =
+                  (await OneContext().showDialog<bool>(
+                    builder: (BuildContext context) {
+                      return exit_alert_dialog(context);
+                    },
+                  ))!;
+              return shouldPop;
             },
-          ))!;
-          return shouldPop;
-        },
-        child: Scaffold(
-          resizeToAvoidBottomInset: false,
-          appBar: buildAppBar(context, screenHeight, screenWidth),
-          body: SafeArea(
-
-            child: vm.isAccountDataLoading
-                ? Center(
-              child: CircularProgressIndicator(
-                color: MyTheme.app_accent_color,
-              ),
-            )
-                : vm.isDeactivated
-                ? Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                    horizontal: screenWidth! * 0.07),
-                child: const DeactivatedAccountMessage(),
-              ),
-            )
-                : RefreshIndicator(
-              onRefresh: () {
-                onRefresh();
-                return Future.delayed(const Duration(seconds: 1));
-              },
-              child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                child: Container(
-                  height: DeviceInfo(context).height! -
-                      (AppBar().preferredSize.height + 100),
-                  padding: EdgeInsets.only(
-                    left: Const.kPaddingHorizontal,
-                    right: Const.kPaddingHorizontal,
-                    bottom: Const.kPaddingHorizontal,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (vm.activeMembers == null ||
-                          vm.activeMembers!.isEmpty)
-                        CircularProgressIndicator(
-                          color: MyTheme.app_accent_color,
+            child: Scaffold(
+              resizeToAvoidBottomInset: false,
+              appBar: buildAppBar(context, screenHeight, screenWidth),
+              body: SafeArea(
+                child:
+                    vm.isAccountDataLoading
+                        ? Center(
+                          child: CircularProgressIndicator(
+                            color: MyTheme.app_accent_color,
+                          ),
                         )
-                      else
-                        vm.isFetch == false
-                            ? view_card(vm, context, screenWidth)
-                            : Expanded(
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: MyTheme.storm_grey,
+                        : vm.isDeactivated
+                        ? Center(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: screenWidth! * 0.07,
+                            ),
+                            child: const DeactivatedAccountMessage(),
+                          ),
+                        )
+                        : RefreshIndicator(
+                          onRefresh: () {
+                            onRefresh();
+                            return Future.delayed(const Duration(seconds: 1));
+                          },
+                          child: SingleChildScrollView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            child: Container(
+                              height:
+                                  DeviceInfo(context).height! -
+                                  (AppBar().preferredSize.height + 100),
+                              padding: EdgeInsets.only(
+                                left: Const.kPaddingHorizontal,
+                                right: Const.kPaddingHorizontal,
+                                bottom: Const.kPaddingHorizontal,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  if (vm.activeMembers == null ||
+                                      vm.activeMembers!.isEmpty)
+                                    CircularProgressIndicator(
+                                      color: MyTheme.app_accent_color,
+                                    )
+                                  else
+                                    vm.isFetch == false
+                                        ? view_card(vm, context, screenWidth)
+                                        : Expanded(
+                                          child: Center(
+                                            child: CircularProgressIndicator(
+                                              color: MyTheme.storm_grey,
+                                            ),
+                                          ),
+                                        ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                    ],
-                  ),
-                ),
               ),
             ),
           ),
-        ),
-      ),
     );
   }
 
   Widget view_card(HomeViewModel vm, BuildContext context, double? width) {
     return Expanded(
-      child: vm.activeMembers!.isNotEmpty
-          ? PageView.builder(
-        controller: vm.controller,
-        itemCount: vm.activeMembers!.length,
-        itemBuilder: (listViewContext, index) {
-          var members = vm.activeMembers!;
-          return Padding(
-            padding: const EdgeInsets.only(left: 4.0, right: 4.0),
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16.0),
-                image: DecorationImage(
-                  fit: BoxFit.cover,
-                  image: MyImage.imageProvider(members[index].photo),
-                ),
-              ),
-              child: Container(
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(16.0)),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    stops: [0.4, 1],
-                    colors: [Colors.transparent, Colors.black],
-                  ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: SizedBox(
-                    width: DeviceInfo(context).width,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        buildNameAndId(members, index, vm, width),
-                        buildAgeAndFullProfileRow(
-                          members,
-                          index,
-                          vm,
-                          context,
+      child:
+          vm.activeMembers!.isNotEmpty
+              ? PageView.builder(
+                controller: vm.controller,
+                itemCount: vm.activeMembers!.length,
+                itemBuilder: (listViewContext, index) {
+                  var members = vm.activeMembers!;
+                  return Padding(
+                    padding: const EdgeInsets.only(left: 4.0, right: 4.0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16.0),
+                        image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: MyImage.imageProvider(members[index].photo),
                         ),
-                        Const.height10,
-                        buildPageNavigatorWithSubscribeLoveFollow(
-                          context,
-                          index,
-                          members[index],
-                          vm,
+                      ),
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(16.0)),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            stops: [0.4, 1],
+                            colors: [Colors.transparent, Colors.black],
+                          ),
                         ),
-                      ],
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: SizedBox(
+                            width: DeviceInfo(context).width,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                buildNameAndId(members, index, vm, width),
+                                buildAgeAndFullProfileRow(
+                                  members,
+                                  index,
+                                  vm,
+                                  context,
+                                ),
+                                Const.height10,
+                                buildPageNavigatorWithSubscribeLoveFollow(
+                                  context,
+                                  index,
+                                  members[index],
+                                  vm,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-        onPageChanged: (index) {
-          store.dispatch(SetCurrentIndex(payload: index));
-          SharedPref().showDialog = false;
-        },
-      )
-          : CommonWidget.noData,
+                  );
+                },
+                onPageChanged: (index) {
+                  store.dispatch(SetCurrentIndex(payload: index));
+                  SharedPref().showDialog = false;
+                },
+              )
+              : CommonWidget.noData,
     );
   }
 
   Widget buildAgeAndFullProfileRow(
-      List<dynamic> members,
-      int index,
-      HomeViewModel vm,
-      BuildContext context,
-      ) {
+    List<dynamic> members,
+    int index,
+    HomeViewModel vm,
+    BuildContext context,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -279,11 +284,11 @@ class _HomeState extends State<Home> {
   }
 
   Widget buildNameAndId(
-      List<dynamic> members,
-      int index,
-      HomeViewModel vm,
-      double? width,
-      ) {
+    List<dynamic> members,
+    int index,
+    HomeViewModel vm,
+    double? width,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -295,7 +300,9 @@ class _HomeState extends State<Home> {
                 Text(
                   '${members[index].name}',
                   style:
-                  (width ?? 0) > 350 ? Styles.bold_white_16 : Styles.bold_white_14,
+                      (width ?? 0) > 350
+                          ? Styles.bold_white_16
+                          : Styles.bold_white_14,
                 ),
                 Const.height7,
                 if (members[index].membership == 2)
@@ -351,14 +358,14 @@ class _HomeState extends State<Home> {
               return ['Report']
                   .map(
                     (e) => PopupMenuItem(
-                  height: 30,
-                  value: e,
-                  child: Text(
-                    e,
-                    style: const TextStyle(color: Colors.black),
-                  ),
-                ),
-              )
+                      height: 30,
+                      value: e,
+                      child: Text(
+                        e,
+                        style: const TextStyle(color: Colors.black),
+                      ),
+                    ),
+                  )
                   .toList();
             },
           ),
@@ -452,7 +459,9 @@ class _HomeState extends State<Home> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-                'Your account is deactivated. Please reactivate it to use this feature',textAlign: TextAlign.center,),
+              'Your account is deactivated. Please reactivate it to use this feature',
+              textAlign: TextAlign.center,
+            ),
             backgroundColor: Colors.red,
             duration: Duration(seconds: 1),
           ),
@@ -512,14 +521,14 @@ class _HomeState extends State<Home> {
                     handleRestrictedNavigation(() {
                       SharedPref().isLoggedIn
                           ? showModalBottomSheet(
-                        context: context,
-                        builder: (context) {
-                          return const SizedBox(
-                            height: 1000,
-                            child: Search(),
-                          );
-                        },
-                      )
+                            context: context,
+                            builder: (context) {
+                              return const SizedBox(
+                                height: 1000,
+                                child: Search(),
+                              );
+                            },
+                          )
                           : CustomPopUp(context).loginDialog(context);
                     });
                   },
@@ -535,18 +544,19 @@ class _HomeState extends State<Home> {
   Widget buildAppName(sw) {
     return Text(
       AppConfig.app_name,
-      style: (sw ?? 0) > 350
-          ? Styles.bold_app_accent_16
-          : Styles.bold_app_accent_16.copyWith(fontSize: 12),
+      style:
+          (sw ?? 0) > 350
+              ? Styles.bold_app_accent_16
+              : Styles.bold_app_accent_16.copyWith(fontSize: 12),
     );
   }
 
   Widget buildPageNavigatorWithSubscribeLoveFollow(
-      BuildContext context,
-      int index,
-      dynamic user,
-      HomeViewModel vm,
-      ) {
+    BuildContext context,
+    int index,
+    dynamic user,
+    HomeViewModel vm,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -587,97 +597,97 @@ class _HomeState extends State<Home> {
             SizedBox(width: DeviceInfo(context).width! * 0.05),
             vm.packageExpire != "Expired"
                 ? vm.myInterestStateLoading == false
-                ? ContainerWithIcon(
-              onpressed: () {
-                if (!store.state.userVerifyState!.isApprove!) {
-                  store.dispatch(
-                    ShowMessageAction(
-                      msg: "Please verify your account",
-                      color: MyTheme.failure,
-                    ),
-                  );
-                } else {
-                  (vm.isFullProfileView! &&
-                      (vm.myMembershipType == 'Free'))
-                      ? store.dispatch(
-                    ShowMessageAction(
-                      msg: "Please update your package.",
-                    ),
-                  )
-                      : vm.expressInterest(userId: user.userId);
-                }
-              },
-              icon: vm.activeMembers![index].interestStatus ==
-                  "received interest"
-                  ? 'icon_love_full.png'
-                  : 'icon_love.png',
-              width: 40,
-              height: 40,
-              radius: 20,
-              isChecked:
-              vm.activeMembers![index].interestStatus == '1',
-              gradient: Styles.buildLinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            )
-                : MyCircularIndicator(
-              width: 40,
-              height: 40,
-              radius: 20,
-              gradient: Styles.buildLinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            )
+                    ? ContainerWithIcon(
+                      onpressed: () {
+                        if (!store.state.userVerifyState!.isApprove!) {
+                          store.dispatch(
+                            ShowMessageAction(
+                              msg: "Please verify your account",
+                              color: MyTheme.failure,
+                            ),
+                          );
+                        } else {
+                          (vm.isFullProfileView! &&
+                                  (vm.myMembershipType == 'Free'))
+                              ? store.dispatch(
+                                ShowMessageAction(
+                                  msg: "Please update your package.",
+                                ),
+                              )
+                              : vm.expressInterest(userId: user.userId);
+                        }
+                      },
+                      icon:
+                          vm.activeMembers![index].interestStatus ==
+                                  "received interest"
+                              ? 'icon_love_full.png'
+                              : 'icon_love.png',
+                      width: 40,
+                      height: 40,
+                      radius: 20,
+                      isChecked: vm.activeMembers![index].interestStatus == '1',
+                      gradient: Styles.buildLinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    )
+                    : MyCircularIndicator(
+                      width: 40,
+                      height: 40,
+                      radius: 20,
+                      gradient: Styles.buildLinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    )
                 : ContainerWithIcon(
-              onpressed: () {
-                store.dispatch(
-                  ShowMessageAction(msg: "Please update your package."),
-                );
-              },
-              icon: 'icon_love.png',
-              width: 40,
-              height: 40,
-              radius: 20,
-              gradient: Styles.buildLinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
+                  onpressed: () {
+                    store.dispatch(
+                      ShowMessageAction(msg: "Please update your package."),
+                    );
+                  },
+                  icon: 'icon_love.png',
+                  width: 40,
+                  height: 40,
+                  radius: 20,
+                  gradient: Styles.buildLinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                ),
             SizedBox(width: DeviceInfo(context).width! * 0.05),
             vm.shortlistStateLoading == false
                 ? ContainerWithIcon(
-              onpressed: () {
-                if (!store.state.userVerifyState!.isApprove!) {
-                  store.dispatch(
-                    ShowMessageAction(
-                      msg: "Please verify your account",
-                      color: MyTheme.failure,
-                    ),
-                  );
-                } else {
-                  vm.addShortlist!(user: user.userId);
-                }
-              },
-              icon: 'icon_subscribe.png',
-              width: 40,
-              height: 40,
-              radius: 20,
-              gradient: Styles.buildLinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            )
+                  onpressed: () {
+                    if (!store.state.userVerifyState!.isApprove!) {
+                      store.dispatch(
+                        ShowMessageAction(
+                          msg: "Please verify your account",
+                          color: MyTheme.failure,
+                        ),
+                      );
+                    } else {
+                      vm.addShortlist!(user: user.userId);
+                    }
+                  },
+                  icon: 'icon_subscribe.png',
+                  width: 40,
+                  height: 40,
+                  radius: 20,
+                  gradient: Styles.buildLinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                )
                 : MyCircularIndicator(
-              width: 40,
-              height: 40,
-              radius: 20,
-              gradient: Styles.buildLinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
+                  width: 40,
+                  height: 40,
+                  radius: 20,
+                  gradient: Styles.buildLinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                ),
           ],
         ),
         ContainerWithIcon(
@@ -746,20 +756,29 @@ class HomeViewModel {
       activeMembers: store.state.homeState!.homeDataList,
       isFetch: store.state.homeState!.isFetching,
       packageExpire:
-      store.state.accountState!.profileData?.currentPackageInfo?.packageExpiry,
+          store
+              .state
+              .accountState!
+              .profileData
+              ?.currentPackageInfo
+              ?.packageExpiry,
       myInterestStateLoading: store.state.myInterestState?.isLoading,
       shortlistStateLoading: store.state.shortlistState?.isLoading,
       myMembershipType: store.state.packageDetailsState!.data?.name,
       controller: store.state.homeState!.controller,
       reportController: store.state.homeState!.reportController,
-      userReport: ({dynamic user, dynamic reason}) =>
-          store.dispatch(reportMiddleware(userId: user, reason: reason)),
-      addShortlist: ({dynamic user}) =>
-          store.dispatch(addShortlistMiddleware(userId: user)),
-      expressInterest: ({required int userId}) =>
-          store.dispatch(expressInterestMiddleware(userId: userId)),
-      ignoreUser: ({dynamic user}) =>
-          store.dispatch(AddToIgnoreListFromHome(user: user)),
+      userReport:
+          ({dynamic user, dynamic reason}) =>
+              store.dispatch(reportMiddleware(userId: user, reason: reason)),
+      addShortlist:
+          ({dynamic user}) =>
+              store.dispatch(addShortlistMiddleware(userId: user)),
+      expressInterest:
+          ({required int userId}) =>
+              store.dispatch(expressInterestMiddleware(userId: userId)),
+      ignoreUser:
+          ({dynamic user}) =>
+              store.dispatch(AddToIgnoreListFromHome(user: user)),
       goToNext: () => store.dispatch(GoNextPage()),
       goToPrev: () => store.dispatch(GoPrevPage()),
     );

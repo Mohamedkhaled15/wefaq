@@ -1,64 +1,42 @@
-import 'package:wesall_app/redux/app/app_state.dart';
-import 'package:wesall_app/redux/app/reducer.dart';
-import 'package:wesall_app/screens/startup_pages/splash_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_redux/flutter_redux.dart';
-import 'package:one_context/one_context.dart';
-import 'package:redux/redux.dart';
-import 'package:redux_thunk/redux_thunk.dart';
 
+import 'app.dart';
+import 'core/di/injector.dart';
+import 'core/localization/locale_cubit.dart';
+import 'core/theme/theme_cubit.dart';
+import 'core/storage/token_storage.dart';
+import 'features/auth/domain/usecases/get_current_user_usecase.dart';
+import 'features/auth/domain/usecases/sign_in_usecase.dart';
+import 'features/auth/domain/usecases/sign_out_usecase.dart';
+import 'features/auth/presentation/controllers/auth_cubit.dart';
 import 'helpers/shared_pref.dart';
+import 'legacy/legacy_bootstrap.dart';
 
-void main() async {
+// Legacy screens still resolve `store` from this library while they are being
+// migrated to BLoC.
+export 'legacy/legacy_store.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await Firebase.initializeApp();
   await SharedPref().init();
-  runApp(MyApp());
-}
 
-// redux store
-final store = Store(
-  reducer,
-  initialState: AppState.initialState(),
-  middleware: [thunkMiddleware],
-);
+  await configureDependencies();
+  bootstrapLegacyStore();
 
-class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  final themeCubit = await ThemeCubit.create();
+  final localeCubit = await LocaleCubit.create();
 
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
+  final authCubit = AuthCubit(
+    signInUseCase: SignInUseCase(sl()),
+    signOutUseCase: SignOutUseCase(sl()),
+    getCurrentUserUseCase: GetCurrentUserUseCase(sl()),
+    tokenStorage: sl<TokenStorage>(),
+  );
 
-class _MyAppState extends State<MyApp> {
-  @override
-  Widget build(BuildContext context) {
-    return StoreProvider(
-      store: store,
-      child: MaterialApp(
-        builder: OneContext().builder,
-        navigatorKey: OneContext().navigator.key,
-        theme: ThemeData(
-          scaffoldBackgroundColor: Colors.white,
-          fontFamily: "Poppins",
-          appBarTheme: const AppBarTheme(backgroundColor: Colors.white),
-        ),
-        debugShowCheckedModeBanner: false,
-        title: 'Localizations Sample App',
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: const [
-          Locale('ar', ''),
-        ],
-        home: const SplashScreen(),
-      ),
-    );
-  }
+  runApp(
+    App(authCubit: authCubit, themeCubit: themeCubit, localeCubit: localeCubit),
+  );
 }

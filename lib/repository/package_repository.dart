@@ -52,7 +52,8 @@ class PackageRepository {
 
   // fetch package history
   Future<PackageHistoryResponse> fetchPackageHistory({page}) async {
-    var baseUrl = "${AppConfig.BASE_URL}/member/package-purchase-history?page=$page";
+    var baseUrl =
+        "${AppConfig.BASE_URL}/member/package-purchase-history?page=$page";
     var accessToken = getToken;
 
     var response = await AizApi.get(
@@ -70,7 +71,11 @@ class PackageRepository {
   }
 
   // package purchase
-  Future<CommonResponse> packagePurchase({amount, packageId, paymentMethod}) async {
+  Future<CommonResponse> packagePurchase({
+    amount,
+    packageId,
+    paymentMethod,
+  }) async {
     var baseUrl = "${AppConfig.BASE_URL}/member/package-purchase";
     var accessToken = getToken;
     var postBody = jsonEncode({

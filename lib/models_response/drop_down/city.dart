@@ -6,7 +6,8 @@ import 'dart:convert';
 
 import 'package:wesall_app/models_response/common_models/ddown.dart';
 
-CityResponse cityResponseFromJson(String str) => CityResponse.fromJson(json.decode(str));
+CityResponse cityResponseFromJson(String str) =>
+    CityResponse.fromJson(json.decode(str));
 
 String cityResponseToJson(CityResponse data) => json.encode(data.toJson());
 
@@ -17,11 +18,14 @@ class CityResponse {
 
   factory CityResponse.fromJson(Map<String, dynamic> json) => CityResponse(
     data:
-        json["data"] == null ? null : List<DDown>.from(json["data"].map((x) => DDown.fromJson(x))),
+        json["data"] == null
+            ? null
+            : List<DDown>.from(json["data"].map((x) => DDown.fromJson(x))),
   );
 
   Map<String, dynamic> toJson() => {
-    "data": data == null ? null : List<dynamic>.from(data!.map((x) => x.toJson())),
+    "data":
+        data == null ? null : List<dynamic>.from(data!.map((x) => x.toJson())),
   };
 
   CityResponse.initialState() : data = [];
@@ -33,7 +37,8 @@ class Data {
   int? id;
   String? name;
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(id: json["id"], name: json["name"]);
+  factory Data.fromJson(Map<String, dynamic> json) =>
+      Data(id: json["id"], name: json["name"]);
 
   Map<String, dynamic> toJson() => {"id": id, "name": name};
 

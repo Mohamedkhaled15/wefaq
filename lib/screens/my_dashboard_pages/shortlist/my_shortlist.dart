@@ -100,8 +100,7 @@ class _MyShortlistState extends State<MyShortlist> {
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: state.shortlistState!.shortlistData!.length + 1,
                     separatorBuilder:
-                        (BuildContext context, int index) =>
-                            Const.height15,
+                        (BuildContext context, int index) => Const.height15,
                     itemBuilder: (BuildContext context, int index) {
                       if (index < state.shortlistState!.shortlistData!.length) {
                         return GestureDetector(

@@ -12,8 +12,11 @@ ThunkAction<AppState> getGalleryPictureViewRequestMiddleware({page = 1}) {
   return (Store<AppState> store) async {
     // store.dispatch(GetGalleryPictureViewAction());
     try {
-      var data = await GalleryPictureViewRepository().getGalleryPictureViewRequestList(page: page);
-      store.dispatch(GetGalleryPictureViewSucceededAction(gallerypictureviewlist: data));
+      var data = await GalleryPictureViewRepository()
+          .getGalleryPictureViewRequestList(page: page);
+      store.dispatch(
+        GetGalleryPictureViewSucceededAction(gallerypictureviewlist: data),
+      );
     } catch (e) {
       store.dispatch(GetGalleryPictureViewFailureAction(error: e.toString()));
       return;
@@ -22,8 +25,10 @@ ThunkAction<AppState> getGalleryPictureViewRequestMiddleware({page = 1}) {
 }
 
 class GalleryPictureViewRepository {
-  Future<GalleryPictureViewRequestGetResponse> getGalleryPictureViewRequestList({page}) async {
-    var baseUrl = "${AppConfig.BASE_URL}/member/gallery-image-view-request?page=$page";
+  Future<GalleryPictureViewRequestGetResponse>
+  getGalleryPictureViewRequestList({page}) async {
+    var baseUrl =
+        "${AppConfig.BASE_URL}/member/gallery-image-view-request?page=$page";
     var accessToken = getToken;
     try {
       var response = await AizApi.get(

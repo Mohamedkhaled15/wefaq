@@ -19,7 +19,9 @@ class ShowBasicSearch extends StatelessWidget {
       converter: (store) => store.state,
       builder:
           (_, state) => Scaffold(
-            appBar: CommonAppBar(text: AppLocalizations.of(context)!.show_search).build(context),
+            appBar: CommonAppBar(
+              text: AppLocalizations.of(context)!.show_search,
+            ).build(context),
             body:
                 state.basicSearchState!.isFetching!
                     ? CommonWidget.circularIndicator
@@ -35,16 +37,24 @@ class ShowBasicSearch extends StatelessWidget {
           state.basicSearchState!.searchList!.isNotEmpty
               ? ListView.separated(
                 itemCount: state.basicSearchState!.searchList!.length,
-                separatorBuilder: (BuildContext context, int index) => const SizedBox(height: 14),
+                separatorBuilder:
+                    (BuildContext context, int index) =>
+                        const SizedBox(height: 14),
                 itemBuilder: (BuildContext context, int index) {
                   return Padding(
-                    padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Const.kPaddingHorizontal,
+                    ),
                     child: GestureDetector(
                       onTap: () {
                         AIZRoute.push(
                           context,
                           UserPublicProfile(
-                            userId: state.basicSearchState!.searchList![index].userId,
+                            userId:
+                                state
+                                    .basicSearchState!
+                                    .searchList![index]
+                                    .userId,
                           ),
                           middleware: ProfileViewMiddleware(
                             context: context,
@@ -77,7 +87,10 @@ class ShowBasicSearch extends StatelessWidget {
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(12.0),
                                   child: MyImages.normalImage(
-                                    state.basicSearchState!.searchList![index].photo,
+                                    state
+                                        .basicSearchState!
+                                        .searchList![index]
+                                        .photo,
                                   ),
                                 ),
                               ),
@@ -88,20 +101,31 @@ class ShowBasicSearch extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    state.basicSearchState!.searchList![index].firstName +
+                                    state
+                                            .basicSearchState!
+                                            .searchList![index]
+                                            .firstName +
                                         ' ' +
-                                        state.basicSearchState!.searchList![index].lastName,
+                                        state
+                                            .basicSearchState!
+                                            .searchList![index]
+                                            .lastName,
                                     style: Styles.medium_arsenic_14,
                                   ),
                                   Const.height5,
                                   Row(
                                     children: [
                                       Text(
-                                        AppLocalizations.of(context)!.common_screen_member_id,
+                                        AppLocalizations.of(
+                                          context,
+                                        )!.common_screen_member_id,
                                         style: Styles.regular_storm_grey_12,
                                       ),
                                       Text(
-                                        state.basicSearchState!.searchList![index].code,
+                                        state
+                                            .basicSearchState!
+                                            .searchList![index]
+                                            .code,
                                         style: Styles.bold_storm_grey_12,
                                       ),
                                     ],

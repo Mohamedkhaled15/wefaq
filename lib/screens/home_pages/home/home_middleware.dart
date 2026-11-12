@@ -1,5 +1,3 @@
-
-
 import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/repository/home_repository.dart';
 import 'package:wesall_app/screens/home_pages/home/home_action.dart';
@@ -14,11 +12,8 @@ ThunkAction<AppState> homeMiddleware() {
     try {
       var data = await HomeRepository().fetchHome();
 
-
       store.dispatch(HomeStoreAction(payload: data));
-
     } catch (e) {
-
       store.dispatch(HomeFailureAction(error: e.toString()));
       debugPrint("Error in Home Middleware: ${e.toString()}");
     }

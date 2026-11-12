@@ -8,8 +8,9 @@ import 'package:redux_thunk/redux_thunk.dart';
 ThunkAction<AppState> publicProfileMiddleware({required int userId}) {
   return (Store<AppState> store) async {
     try {
-      var data =
-          await PublicProfileRepository().fetchPublicProfile(userId: userId);
+      var data = await PublicProfileRepository().fetchPublicProfile(
+        userId: userId,
+      );
 
       store.dispatch(PublicProfileStoreAction(data: data.data));
     } catch (e) {

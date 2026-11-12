@@ -30,15 +30,17 @@ class _SupportTicketState extends State<SupportTicket> {
 
   Future getReplyImage() async {
     try {
-      final image = await store.state.supportTicketReplyState!.replyImagePicker!.pickImage(
-        source: ImageSource.gallery,
-      );
+      final image = await store.state.supportTicketReplyState!.replyImagePicker!
+          .pickImage(source: ImageSource.gallery);
       if (image == null) return;
 
       final imageTemporay = File(image.path);
 
       store.dispatch(
-        StoreReplyImageAction(image: imageTemporay, image_name: imageTemporay.path.split('/').last),
+        StoreReplyImageAction(
+          image: imageTemporay,
+          image_name: imageTemporay.path.split('/').last,
+        ),
       );
     } on PlatformException catch (e) {
       print("Failed to pick Image: $e");
@@ -56,7 +58,9 @@ class _SupportTicketState extends State<SupportTicket> {
           ],
       builder:
           (_, state) => Scaffold(
-            appBar: CommonAppBar(text: AppLocalizations.of(context)!.support_ticket).build(context),
+            appBar: CommonAppBar(
+              text: AppLocalizations.of(context)!.support_ticket,
+            ).build(context),
             body: Column(
               children: [
                 buildCreateTicket(state, context),
@@ -77,37 +81,60 @@ class _SupportTicketState extends State<SupportTicket> {
               ? Text('Nodata')
               : ListView.separated(
                 itemCount: state.supportTicketState!.myTickets!.length,
-                separatorBuilder: (BuildContext context, int index) => Const.height15,
+                separatorBuilder:
+                    (BuildContext context, int index) => Const.height15,
                 itemBuilder: (BuildContext context, int index) {
                   return Container(
                     /// box decoration
-                    margin: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
+                    margin: EdgeInsets.symmetric(
+                      horizontal: Const.kPaddingHorizontal,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: const BorderRadius.all(Radius.circular(12.0)),
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(12.0),
+                      ),
                       boxShadow: [CommonWidget.box_shadow()],
                     ),
 
                     // child0
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 20, top: 14, bottom: 14),
+                      padding: const EdgeInsets.only(
+                        left: 20,
+                        top: 14,
+                        bottom: 14,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            state.supportTicketState!.myTickets![index].ticketId,
+                            state
+                                .supportTicketState!
+                                .myTickets![index]
+                                .ticketId,
                             style: Styles.bold_arsenic_14,
                           ),
                           const SizedBox(height: 9),
                           NameDataRow(
-                            name: AppLocalizations.of(context)!.support_ticket_status,
+                            name:
+                                AppLocalizations.of(
+                                  context,
+                                )!.support_ticket_status,
                             data:
-                                state.supportTicketState!.myTickets![index].status == 0
+                                state
+                                            .supportTicketState!
+                                            .myTickets![index]
+                                            .status ==
+                                        0
                                     ? "Pending"
                                     : "Approved",
                             style: TextStyle(
                               color:
-                                  state.supportTicketState!.myTickets![index].status == 1
+                                  state
+                                              .supportTicketState!
+                                              .myTickets![index]
+                                              .status ==
+                                          1
                                       ? MyTheme.green
                                       : MyTheme.app_accent_color,
                               fontSize: 12,
@@ -116,27 +143,50 @@ class _SupportTicketState extends State<SupportTicket> {
                           ),
                           Const.height5,
                           NameDataRow(
-                            name: AppLocalizations.of(context)!.support_ticket_subject,
-                            data: state.supportTicketState!.myTickets![index].subject,
+                            name:
+                                AppLocalizations.of(
+                                  context,
+                                )!.support_ticket_subject,
+                            data:
+                                state
+                                    .supportTicketState!
+                                    .myTickets![index]
+                                    .subject,
                           ),
                           Const.height5,
                           NameDataRow(
-                            name: AppLocalizations.of(context)!.support_ticket_category,
-                            data: state.supportTicketState!.myTickets![index].supportCategoryName,
+                            name:
+                                AppLocalizations.of(
+                                  context,
+                                )!.support_ticket_category,
+                            data:
+                                state
+                                    .supportTicketState!
+                                    .myTickets![index]
+                                    .supportCategoryName,
                           ),
                           Const.height5,
                           NameDataRow(
-                            name: AppLocalizations.of(context)!.support_ticket_new_reply,
-                            data: DateFormat(
-                              'yyyy-MM-dd',
-                            ).format(state.supportTicketState!.myTickets![index].createdAt),
+                            name:
+                                AppLocalizations.of(
+                                  context,
+                                )!.support_ticket_new_reply,
+                            data: DateFormat('yyyy-MM-dd').format(
+                              state
+                                  .supportTicketState!
+                                  .myTickets![index]
+                                  .createdAt,
+                            ),
                           ),
                           Const.height20,
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               /// view ticket
-                              buildViewOfTicket(state.supportTicketState!.myTickets![index], state),
+                              buildViewOfTicket(
+                                state.supportTicketState!.myTickets![index],
+                                state,
+                              ),
                             ],
                           ),
                         ],
@@ -174,7 +224,9 @@ class _SupportTicketState extends State<SupportTicket> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              AppLocalizations.of(context)!.support_ticket_details,
+                              AppLocalizations.of(
+                                context,
+                              )!.support_ticket_details,
                               style: Styles.bold_arsenic_14,
                             ),
                             IconButton(
@@ -202,7 +254,10 @@ class _SupportTicketState extends State<SupportTicket> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               SizedBox(height: 10),
-                              Text(detail.subject, style: const TextStyle(fontSize: 18)),
+                              Text(
+                                detail.subject,
+                                style: const TextStyle(fontSize: 18),
+                              ),
                               const Divider(),
                               Container(
                                 decoration: BoxDecoration(
@@ -223,7 +278,8 @@ class _SupportTicketState extends State<SupportTicket> {
                               ),
                               const SizedBox(height: 8),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   InkWell(
                                     onTap: getReplyImage,
@@ -243,17 +299,24 @@ class _SupportTicketState extends State<SupportTicket> {
                                   InkWell(
                                     onTap: () async {
                                       final String? replyText =
-                                          await _replySummernoteKey.currentState?.getText();
-                                      if (replyText != null && replyText.isNotEmpty) {
+                                          await _replySummernoteKey.currentState
+                                              ?.getText();
+                                      if (replyText != null &&
+                                          replyText.isNotEmpty) {
                                         store.dispatch(
                                           storeSupportTicketReplyMiddleware(
                                             ticket_id: detail.id,
                                             reply: replyText,
-                                            attachment: state.supportTicketReplyState!.image,
+                                            attachment:
+                                                state
+                                                    .supportTicketReplyState!
+                                                    .image,
                                           ),
                                         );
-                                        FocusManager.instance.primaryFocus?.unfocus();
-                                        _replySummernoteKey.currentState?.setText('');
+                                        FocusManager.instance.primaryFocus
+                                            ?.unfocus();
+                                        _replySummernoteKey.currentState
+                                            ?.setText('');
                                         store.dispatch(ResetReplyStateAction());
                                         Navigator.pop(context, true);
                                       }
@@ -276,10 +339,14 @@ class _SupportTicketState extends State<SupportTicket> {
                               StoreConnector<AppState, AppState>(
                                 converter: (store) => store.state,
                                 builder: (_, state3) {
-                                  final imageName = state3.supportTicketReplyState!.img_name;
-                                  final hasImage = imageName != null && imageName.isNotEmpty;
+                                  final imageName =
+                                      state3.supportTicketReplyState!.img_name;
+                                  final hasImage =
+                                      imageName != null && imageName.isNotEmpty;
 
-                                  return Text(hasImage ? imageName : "Choose file");
+                                  return Text(
+                                    hasImage ? imageName : "Choose file",
+                                  );
                                 },
                               ),
                               const SizedBox(height: 10),
@@ -289,13 +356,19 @@ class _SupportTicketState extends State<SupportTicket> {
                                     Builder(
                                       builder: (context) {
                                         final myPhotoUrl =
-                                            state.accountState?.profileData?.memberPhoto;
+                                            state
+                                                .accountState
+                                                ?.profileData
+                                                ?.memberPhoto;
                                         final bool isMyReply =
                                             myPhotoUrl != null &&
-                                            reply.repliedUserImage == myPhotoUrl;
+                                            reply.repliedUserImage ==
+                                                myPhotoUrl;
 
                                         final avatar = ClipRRect(
-                                          borderRadius: BorderRadius.circular(25.0),
+                                          borderRadius: BorderRadius.circular(
+                                            25.0,
+                                          ),
                                           child: SizedBox(
                                             width: 40,
                                             height: 40,
@@ -314,36 +387,54 @@ class _SupportTicketState extends State<SupportTicket> {
                                               color:
                                                   isMyReply
                                                       ? MyTheme.app_accent_color
-                                                      : MyTheme.zircon.withOpacity(0.8),
+                                                      : MyTheme.zircon
+                                                          .withOpacity(0.8),
                                               borderRadius: BorderRadius.only(
-                                                topLeft: const Radius.circular(16),
-                                                topRight: const Radius.circular(16),
+                                                topLeft: const Radius.circular(
+                                                  16,
+                                                ),
+                                                topRight: const Radius.circular(
+                                                  16,
+                                                ),
                                                 bottomLeft:
                                                     isMyReply
-                                                        ? const Radius.circular(16)
+                                                        ? const Radius.circular(
+                                                          16,
+                                                        )
                                                         : Radius.zero,
                                                 bottomRight:
                                                     isMyReply
                                                         ? Radius.zero
-                                                        : const Radius.circular(16),
+                                                        : const Radius.circular(
+                                                          16,
+                                                        ),
                                               ),
                                             ),
                                             child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
                                               children: [
                                                 Html(
                                                   data: reply.reply ?? '',
                                                   style: {
                                                     "body": Style(
                                                       color:
-                                                          isMyReply ? Colors.white : Colors.black,
+                                                          isMyReply
+                                                              ? Colors.white
+                                                              : Colors.black,
                                                     ),
                                                   },
                                                 ),
-                                                if (reply.replyAttachment != null &&
-                                                    reply.replyAttachment!.isNotEmpty)
+                                                if (reply.replyAttachment !=
+                                                        null &&
+                                                    reply
+                                                        .replyAttachment!
+                                                        .isNotEmpty)
                                                   Padding(
-                                                    padding: const EdgeInsets.only(top: 8.0),
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                          top: 8.0,
+                                                        ),
                                                     child: SizedBox(
                                                       width: 100,
                                                       height: 100,
@@ -357,17 +448,26 @@ class _SupportTicketState extends State<SupportTicket> {
                                           ),
                                         );
                                         return Padding(
-                                          padding: const EdgeInsets.symmetric(vertical: 4.0),
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 4.0,
+                                          ),
                                           child: Row(
                                             mainAxisAlignment:
                                                 isMyReply
                                                     ? MainAxisAlignment.end
                                                     : MainAxisAlignment.start,
-                                            crossAxisAlignment: CrossAxisAlignment.end,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.end,
                                             children: [
-                                              if (!isMyReply) ...[avatar, const SizedBox(width: 8)],
+                                              if (!isMyReply) ...[
+                                                avatar,
+                                                const SizedBox(width: 8),
+                                              ],
                                               messageBubble,
-                                              if (isMyReply) ...[const SizedBox(width: 8), avatar],
+                                              if (isMyReply) ...[
+                                                const SizedBox(width: 8),
+                                                avatar,
+                                              ],
                                             ],
                                           ),
                                         );
@@ -382,17 +482,27 @@ class _SupportTicketState extends State<SupportTicket> {
                                   CircleAvatar(
                                     radius: 25,
                                     foregroundImage:
-                                        state.accountState!.profileData!.memberPhoto == null
-                                            ? const AssetImage('assets/images/default_avater.png')
+                                        state
+                                                    .accountState!
+                                                    .profileData!
+                                                    .memberPhoto ==
+                                                null
+                                            ? const AssetImage(
+                                              'assets/images/default_avater.png',
+                                            )
                                             : NetworkImage(
-                                                  state.accountState!.profileData!.memberPhoto!,
+                                                  state
+                                                      .accountState!
+                                                      .profileData!
+                                                      .memberPhoto!,
                                                 )
                                                 as ImageProvider,
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Html(data: detail.description ?? ''),
                                         const SizedBox(height: 10),
@@ -401,7 +511,9 @@ class _SupportTicketState extends State<SupportTicket> {
                                           SizedBox(
                                             width: 100,
                                             height: 100,
-                                            child: MyImages.normalImage(detail.attachments!),
+                                            child: MyImages.normalImage(
+                                              detail.attachments!,
+                                            ),
                                           ),
                                       ],
                                     ),
@@ -445,7 +557,10 @@ class _SupportTicketState extends State<SupportTicket> {
     return InkWell(
       onTap: () => buildCreateTicketShowDialog(state, context),
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal, vertical: 10),
+        margin: EdgeInsets.symmetric(
+          horizontal: Const.kPaddingHorizontal,
+          vertical: 10,
+        ),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(16.0)),
           color: MyTheme.zircon,
@@ -474,7 +589,10 @@ class _SupportTicketState extends State<SupportTicket> {
     );
   }
 
-  Future<dynamic> buildCreateTicketShowDialog(AppState state, BuildContext context) {
+  Future<dynamic> buildCreateTicketShowDialog(
+    AppState state,
+    BuildContext context,
+  ) {
     return OneContext().showDialog(
       builder: (context) {
         return Dialog(
@@ -491,7 +609,10 @@ class _SupportTicketState extends State<SupportTicket> {
               child: Column(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16.0,
+                      vertical: 8.0,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -558,15 +679,17 @@ class _CreateTicketFormState extends State<CreateTicketForm> {
 
   Future getImage() async {
     try {
-      final image = await store.state.supportTicketCreateState!.picker.pickImage(
-        source: ImageSource.gallery,
-      );
+      final image = await store.state.supportTicketCreateState!.picker
+          .pickImage(source: ImageSource.gallery);
       if (image == null) return;
 
       final imageTemporay = File(image.path);
 
       store.dispatch(
-        StoreImageAction(image: imageTemporay, image_name: imageTemporay.path.split('/').last),
+        StoreImageAction(
+          image: imageTemporay,
+          image_name: imageTemporay.path.split('/').last,
+        ),
       );
     } on PlatformException catch (e) {
       print("Failed to pick Image: $e");
@@ -586,13 +709,17 @@ class _CreateTicketFormState extends State<CreateTicketForm> {
             text: TextSpan(
               text: AppLocalizations.of(context)!.support_ticket_subject,
               style: Styles.bold_arsenic_16,
-              children: [TextSpan(text: ' *', style: TextStyle(color: Colors.red))],
+              children: [
+                TextSpan(text: ' *', style: TextStyle(color: Colors.red)),
+              ],
             ),
           ),
           const SizedBox(height: 8),
           TextFormField(
             controller: _subjectController,
-            decoration: InputStyle.inputDecoration_text_field(hint: "Enter Ticket Subject"),
+            decoration: InputStyle.inputDecoration_text_field(
+              hint: "Enter Ticket Subject",
+            ),
             validator: (value) {
               if (value == null || value.isEmpty) {
                 return 'Please enter a subject.';
@@ -605,7 +732,9 @@ class _CreateTicketFormState extends State<CreateTicketForm> {
             text: TextSpan(
               text: AppLocalizations.of(context)!.support_ticket_sub_category,
               style: Styles.bold_arsenic_16,
-              children: [TextSpan(text: ' *', style: TextStyle(color: Colors.red))],
+              children: [
+                TextSpan(text: ' *', style: TextStyle(color: Colors.red)),
+              ],
             ),
           ),
           const SizedBox(height: 8),
@@ -620,14 +749,17 @@ class _CreateTicketFormState extends State<CreateTicketForm> {
                 suffixIcon: const Icon(Icons.keyboard_arrow_down),
               ),
               items:
-                  widget.state.supportTicketState!.ticketCategories!.map<DropdownMenuItem<dynamic>>(
-                    (e) {
-                      return DropdownMenuItem<dynamic>(
-                        value: e.id,
-                        child: Text(e.name, style: Styles.regular_gull_grey_12),
-                      );
-                    },
-                  ).toList(),
+                  widget.state.supportTicketState!.ticketCategories!
+                      .map<DropdownMenuItem<dynamic>>((e) {
+                        return DropdownMenuItem<dynamic>(
+                          value: e.id,
+                          child: Text(
+                            e.name,
+                            style: Styles.regular_gull_grey_12,
+                          ),
+                        );
+                      })
+                      .toList(),
               validator: (value) {
                 if (value == null) {
                   return 'Please select a category.';
@@ -643,7 +775,10 @@ class _CreateTicketFormState extends State<CreateTicketForm> {
           ),
 
           const SizedBox(height: 15),
-          Text(AppLocalizations.of(context)!.support_ticket_details, style: Styles.bold_arsenic_12),
+          Text(
+            AppLocalizations.of(context)!.support_ticket_details,
+            style: Styles.bold_arsenic_12,
+          ),
           const SizedBox(height: 8),
           Container(
             decoration: BoxDecoration(
@@ -685,7 +820,9 @@ class _CreateTicketFormState extends State<CreateTicketForm> {
                         width: 100,
                         child: TextButton(
                           style: ButtonStyle(
-                            backgroundColor: WidgetStateProperty.all<Color>(MyTheme.white),
+                            backgroundColor: WidgetStateProperty.all<Color>(
+                              MyTheme.white,
+                            ),
                             shape: WidgetStateProperty.all(
                               const RoundedRectangleBorder(
                                 borderRadius: BorderRadius.only(
@@ -711,7 +848,8 @@ class _CreateTicketFormState extends State<CreateTicketForm> {
           InkWell(
             onTap: () async {
               if (_formKey.currentState!.validate()) {
-                final String? details = await _summernoteKey.currentState?.getText();
+                final String? details =
+                    await _summernoteKey.currentState?.getText();
 
                 store.dispatch(
                   supportTicketCreateMiddleware(

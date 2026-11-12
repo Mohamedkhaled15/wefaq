@@ -343,7 +343,7 @@ class _LoginState extends State<Login> {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) =>  SignUp()),
+                  MaterialPageRoute(builder: (context) => SignUp()),
                 );
               },
               child: Text(

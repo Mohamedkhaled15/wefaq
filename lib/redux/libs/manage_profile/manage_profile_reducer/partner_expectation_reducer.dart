@@ -199,7 +199,10 @@ PartnerExpectationState pex_sub_caste_list_clear(
   return state;
 }
 
-PartnerExpectationState pex_caste_list_clear(PartnerExpectationState state, PexEmptyCaste action) {
+PartnerExpectationState pex_caste_list_clear(
+  PartnerExpectationState state,
+  PexEmptyCaste action,
+) {
   state.casteResponse!.data!.clear();
   state.caste_val = null;
   return state;
@@ -235,17 +238,22 @@ PartnerExpectationState pex_partnerexpectation_get_response(
 ) {
   // print(state.partnerExpectationGetResponse?.data?.toJson());
   state.partnerExpectationGetResponse!.data = action.data;
-  state.general_requirement_controller.text = state.partnerExpectationGetResponse!.data!.general!;
-  state.min_height_controller.text = "${state.partnerExpectationGetResponse!.data!.height ?? ''}";
-  state.max_weight_controller.text = "${state.partnerExpectationGetResponse!.data!.weight ?? ''}";
-  state.education_controller.text = "${state.partnerExpectationGetResponse!.data!.education ?? ''}";
+  state.general_requirement_controller.text =
+      state.partnerExpectationGetResponse!.data!.general!;
+  state.min_height_controller.text =
+      "${state.partnerExpectationGetResponse!.data!.height ?? ''}";
+  state.max_weight_controller.text =
+      "${state.partnerExpectationGetResponse!.data!.weight ?? ''}";
+  state.education_controller.text =
+      "${state.partnerExpectationGetResponse!.data!.education ?? ''}";
   state.profession_controller.text =
       "${state.partnerExpectationGetResponse!.data!.profession ?? ''}";
   state.personal_value_controller.text =
       "${state.partnerExpectationGetResponse!.data!.personalValue ?? ''}";
   state.complexion_controller.text =
       "${state.partnerExpectationGetResponse!.data!.complexion ?? ''}";
-  state.body_controller.text = "${state.partnerExpectationGetResponse!.data!.bodyType ?? ''}";
+  state.body_controller.text =
+      "${state.partnerExpectationGetResponse!.data!.bodyType ?? ''}";
   pexprofile_drop_down_response(state);
   //store.dispatch(profiledropdownMiddleware());
 
@@ -263,7 +271,8 @@ PartnerExpectationState pex_state_response(
   state.preferred_state = state.stateResponse!.data!.first;
   if (state.partnerExpectationGetResponse!.data?.preferredStateId != null) {
     for (var element in state.stateResponse!.data!) {
-      if (element.name == state.partnerExpectationGetResponse!.data!.preferredStateId) {
+      if (element.name ==
+          state.partnerExpectationGetResponse!.data!.preferredStateId) {
         state.preferred_state = element;
       }
     }
@@ -285,7 +294,8 @@ PartnerExpectationState pex_sub_caste_response(
     state.sub_caste_val = state.subcasteResponse!.data!.first;
     if (state.partnerExpectationGetResponse!.data?.subCasteId != null) {
       for (var element in state.subcasteResponse!.data!) {
-        if (element.name == state.partnerExpectationGetResponse!.data!.subCasteId) {
+        if (element.name ==
+            state.partnerExpectationGetResponse!.data!.subCasteId) {
           state.sub_caste_val = element;
         }
       }
@@ -302,36 +312,58 @@ PartnerExpectationState pex_caste_response(
 
   state.casteResponse!.data!.addAll(action.data!);
 
-  if (state.casteResponse!.data != null && state.casteResponse!.data!.isNotEmpty) {
+  if (state.casteResponse!.data != null &&
+      state.casteResponse!.data!.isNotEmpty) {
     state.caste_val = state.casteResponse!.data!.first;
     if (state.partnerExpectationGetResponse!.data?.casteId != null) {
       for (var element in state.casteResponse!.data!) {
-        if (element.name == state.partnerExpectationGetResponse!.data!.casteId) {
+        if (element.name ==
+            state.partnerExpectationGetResponse!.data!.casteId) {
           state.caste_val = element;
         }
       }
     }
-    store.dispatch(subcasteMiddleware(state.caste_val!.id, appStates: AppStates.partnerPreference));
+    store.dispatch(
+      subcasteMiddleware(
+        state.caste_val!.id,
+        appStates: AppStates.partnerPreference,
+      ),
+    );
   }
   return state;
 }
 
-PartnerExpectationState pex_save_toggler(PartnerExpectationState state, bool value) {
-  state.partner_expectation_save_changes = !state.partner_expectation_save_changes!;
+PartnerExpectationState pex_save_toggler(
+  PartnerExpectationState state,
+  bool value,
+) {
+  state.partner_expectation_save_changes =
+      !state.partner_expectation_save_changes!;
   return state;
 }
 
-PartnerExpectationState pex_loader_toggler(PartnerExpectationState state, Pexloader action) {
+PartnerExpectationState pex_loader_toggler(
+  PartnerExpectationState state,
+  Pexloader action,
+) {
   state.isloading = !state.isloading!;
   return state;
 }
 
-PartnerExpectationState pexprofile_drop_down_response(PartnerExpectationState state) {
+PartnerExpectationState pexprofile_drop_down_response(
+  PartnerExpectationState state,
+) {
   if (state.partnerExpectationGetResponse!.data?.residenceCountryId != null) {
     for (var element
-        in store.state.manageProfileCombineState!.profiledropdownResponseData!.data!.countryList!) {
+        in store
+            .state
+            .manageProfileCombineState!
+            .profiledropdownResponseData!
+            .data!
+            .countryList!) {
       // print(element.name == store.state.manageProfileCombineState.partnerExpectationState.partnerExpectationGetResponse.data.preferredCountryId);
-      if (element.name == state.partnerExpectationGetResponse!.data!.residenceCountryId) {
+      if (element.name ==
+          state.partnerExpectationGetResponse!.data!.residenceCountryId) {
         state.residency_country_val = element;
       }
     }
@@ -345,9 +377,13 @@ PartnerExpectationState pexprofile_drop_down_response(PartnerExpectationState st
             .profiledropdownResponseData!
             .data!
             .maritialStatus!) {
-      print(element.name == state.partnerExpectationGetResponse!.data!.maritalStatusId);
+      print(
+        element.name ==
+            state.partnerExpectationGetResponse!.data!.maritalStatusId,
+      );
       // print(element.name == store.state.manageProfileCombineState.partnerExpectationState.partnerExpectationGetResponse.data.preferredCountryId);
-      if (element.name == state.partnerExpectationGetResponse!.data!.maritalStatusId) {
+      if (element.name ==
+          state.partnerExpectationGetResponse!.data!.maritalStatusId) {
         state.martial_status_val = element;
       }
     }
@@ -358,7 +394,8 @@ PartnerExpectationState pexprofile_drop_down_response(PartnerExpectationState st
   if (state.partnerExpectationGetResponse!.data?.childrenAcceptable != null) {
     for (var element in state.commonYesNoList) {
       // print(element.name == store.state.manageProfileCombineState.partnerExpectationState.partnerExpectationGetResponse.data.preferredCountryId);
-      if (element.key == state.partnerExpectationGetResponse!.data!.childrenAcceptable) {
+      if (element.key ==
+          state.partnerExpectationGetResponse!.data!.childrenAcceptable) {
         state.children_value = element;
       }
     }
@@ -372,9 +409,12 @@ PartnerExpectationState pexprofile_drop_down_response(PartnerExpectationState st
             .profiledropdownResponseData!
             .data!
             .religionList!) {
-      if (element.name == state.partnerExpectationGetResponse!.data!.religionId) {
+      if (element.name ==
+          state.partnerExpectationGetResponse!.data!.religionId) {
         state.religion_val = element;
-        store.dispatch(casteMiddleware(element.id, state: AppStates.partnerPreference));
+        store.dispatch(
+          casteMiddleware(element.id, state: AppStates.partnerPreference),
+        );
       }
     }
   }
@@ -387,7 +427,8 @@ PartnerExpectationState pexprofile_drop_down_response(PartnerExpectationState st
             .profiledropdownResponseData!
             .data!
             .languageList!) {
-      if (element.name == state.partnerExpectationGetResponse!.data!.languageId) {
+      if (element.name ==
+          state.partnerExpectationGetResponse!.data!.languageId) {
         state.language_value = element;
       }
     }
@@ -397,7 +438,8 @@ PartnerExpectationState pexprofile_drop_down_response(PartnerExpectationState st
   if (state.partnerExpectationGetResponse!.data?.smokingAcceptable != null) {
     for (var element in state.commonYesNoList) {
       // print(element.name == store.state.manageProfileCombineState.partnerExpectationState.partnerExpectationGetResponse.data.preferredCountryId);
-      if (element.key == state.partnerExpectationGetResponse!.data!.smokingAcceptable) {
+      if (element.key ==
+          state.partnerExpectationGetResponse!.data!.smokingAcceptable) {
         state.smoking_value = element;
       }
     }
@@ -406,7 +448,8 @@ PartnerExpectationState pexprofile_drop_down_response(PartnerExpectationState st
   state.drinking_value = state.commonYesNoList.first;
   if (state.partnerExpectationGetResponse!.data?.drinkingAcceptable != null) {
     for (var element in state.commonYesNoList) {
-      if (element.key == state.partnerExpectationGetResponse!.data!.drinkingAcceptable) {
+      if (element.key ==
+          state.partnerExpectationGetResponse!.data!.drinkingAcceptable) {
         state.drinking_value = element;
       }
     }
@@ -430,10 +473,18 @@ PartnerExpectationState pexprofile_drop_down_response(PartnerExpectationState st
 
   if (state.partnerExpectationGetResponse!.data?.preferredCountryId != null) {
     for (var element
-        in store.state.manageProfileCombineState!.profiledropdownResponseData!.data!.countryList!) {
-      if (element.name == state.partnerExpectationGetResponse!.data!.preferredCountryId) {
+        in store
+            .state
+            .manageProfileCombineState!
+            .profiledropdownResponseData!
+            .data!
+            .countryList!) {
+      if (element.name ==
+          state.partnerExpectationGetResponse!.data!.preferredCountryId) {
         state.preferred_country = element;
-        store.dispatch(stateMiddleware(element.id, state: AppStates.partnerPreference));
+        store.dispatch(
+          stateMiddleware(element.id, state: AppStates.partnerPreference),
+        );
       }
     }
   }
@@ -446,7 +497,8 @@ PartnerExpectationState pexprofile_drop_down_response(PartnerExpectationState st
             .profiledropdownResponseData!
             .data!
             .familyValueList!) {
-      if (element.name == state.partnerExpectationGetResponse!.data!.familyValueId) {
+      if (element.name ==
+          state.partnerExpectationGetResponse!.data!.familyValueId) {
         state.family_value = element;
       }
     }

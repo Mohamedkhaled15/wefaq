@@ -93,7 +93,8 @@ class SocialLogins {
       }
 
       // 4. Get the authentication tokens
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
       final String? accessToken =
           googleAuth.accessToken; // This is the correct way to get the token
 

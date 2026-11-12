@@ -1,10 +1,7 @@
-
-
 import 'package:wesall_app/models_response/common_models/member_data.dart';
 import 'package:wesall_app/models_response/home_response.dart';
 
 class HomeFetchingAction {}
-
 
 class HomeStoreAction {
   HomeResponse? payload;

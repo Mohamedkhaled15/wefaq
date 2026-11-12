@@ -22,7 +22,10 @@ class AuthRepository {
 
     var response = await AizApi.post(
       Uri.parse(baseUrl),
-      headers: {"Accept": "application/json", "Content-Type": "application/json"},
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      },
       body: postBody,
     );
     var signInResponse = signInResponseFromJson(response.body);
@@ -68,7 +71,11 @@ class AuthRepository {
       "Authorization": "Bearer $accessToken",
     };
 
-    var response = await AizApi.post(Uri.parse(baseUrl), headers: headers, body: postBody);
+    var response = await AizApi.post(
+      Uri.parse(baseUrl),
+      headers: headers,
+      body: postBody,
+    );
 
     var data = commonResponseFromJson(response.body);
     return data;
@@ -93,7 +100,10 @@ class AuthRepository {
 
     var response = await AizApi.post(
       Uri.parse(baseUrl),
-      headers: {"Accept": "application/json", "Content-Type": "application/json"},
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      },
       body: postBody,
     );
 
@@ -165,7 +175,10 @@ class AuthRepository {
     });
     var response = await AizApi.post(
       Uri.parse(baseUrl),
-      headers: {"Accept": "application/json", "Content-Type": "application/json"},
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      },
       body: postBody,
     );
 
@@ -209,11 +222,17 @@ class AuthRepository {
   Future<CommonResponse> forgetPassword({send_by, email}) async {
     var baseUrl = "${AppConfig.BASE_URL}/forgot/password";
 
-    var postBody = jsonEncode({"send_code_by": send_by, "email_or_phone": email});
+    var postBody = jsonEncode({
+      "send_code_by": send_by,
+      "email_or_phone": email,
+    });
 
     var response = await AizApi.post(
       Uri.parse(baseUrl),
-      headers: {"Accept": "application/json", "Content-Type": "application/json"},
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      },
       body: postBody,
     );
 
@@ -242,7 +261,10 @@ class AuthRepository {
 
     var response = await AizApi.post(
       Uri.parse(baseUrl),
-      headers: {"Accept": "application/json", "Content-Type": "application/json"},
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      },
       body: postBody,
     );
 
@@ -256,7 +278,10 @@ class AuthRepository {
 
     var response = await AizApi.get(
       Uri.parse(baseUrl),
-      headers: {"Accept": "application/json", "Authorization": "Bearer $accessToken"},
+      headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer $accessToken",
+      },
     );
 
     var data = userFromJson(response.body);
@@ -271,12 +296,17 @@ class AuthRepository {
     var baseUrl = "${AppConfig.BASE_URL}/registration/verification-code-send";
 
     Map<String, dynamic> postBodyMap;
-    var headers = {"Accept": "application/json", "Content-Type": "application/json"};
+    var headers = {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+    };
 
     if (sendBy == 'phone' && phoneNumber != null) {
       postBodyMap = {
         'country_code': phoneNumber.dialCode!.replaceAll('+', ''),
-        'phone': phoneNumber.phoneNumber!.substring(phoneNumber.dialCode!.length),
+        'phone': phoneNumber.phoneNumber!.substring(
+          phoneNumber.dialCode!.length,
+        ),
       };
     } else {
       postBodyMap = {'email': identifier};
@@ -297,10 +327,14 @@ class AuthRepository {
     required String sendBy,
     required String code,
   }) async {
-    var baseUrl = "${AppConfig.BASE_URL}/registration/verification-code-confirmation";
+    var baseUrl =
+        "${AppConfig.BASE_URL}/registration/verification-code-confirmation";
 
     Map<String, dynamic> postBodyMap;
-    var headers = {"Accept": "application/json", "Content-Type": "application/json"};
+    var headers = {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+    };
     if (sendBy == 'phone' && phoneNumber != null) {
       postBodyMap = {'code': code, 'phone': phoneNumber.phoneNumber};
     } else {

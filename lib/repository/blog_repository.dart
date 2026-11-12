@@ -9,7 +9,10 @@ class BlogRepository {
 
     var response = await AizApi.get(
       Uri.parse(baseUrl),
-      headers: {"Accept": "application/json", "Content-Type": "application/json"},
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      },
     );
 
     var data = blogResponseFromJson(response.body);

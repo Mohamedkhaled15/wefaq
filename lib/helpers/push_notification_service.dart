@@ -40,15 +40,16 @@ class PushNotificationService {
     final fCMToken = await _fcm.getToken();
 
     await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(channel);
 
     if (fCMToken != null) {
       if (SharedPref().isLoggedIn) {
         // update device token
-        var deviceTokenUpdateResponse = await AppInfoRepository().getDeviceTokenUpdateResponse(
-          deviceToken: fCMToken,
-        );
+        var deviceTokenUpdateResponse = await AppInfoRepository()
+            .getDeviceTokenUpdateResponse(deviceToken: fCMToken);
       }
     }
 
@@ -72,14 +73,17 @@ class PushNotificationService {
       );
 
       @pragma('vm:entry-point')
-      void onDidReceiveNotificationResponse(NotificationResponse notificationResponse) async {
+      void onDidReceiveNotificationResponse(
+        NotificationResponse notificationResponse,
+      ) async {
         _handleMessage(event);
       }
 
       flutterLocalNotificationsPlugin.initialize(
         initializationSettings,
         onDidReceiveNotificationResponse: onDidReceiveNotificationResponse,
-        onDidReceiveBackgroundNotificationResponse: onDidReceiveNotificationResponse,
+        onDidReceiveBackgroundNotificationResponse:
+            onDidReceiveNotificationResponse,
       );
 
       if (notification != null && android != null) {
@@ -118,7 +122,10 @@ void _handleMessage(RemoteMessage message) {
             title: const Text("You are not logged in"),
             content: const Text("Please log in"),
             actions: [
-              TextButton(child: const Text('close'), onPressed: () => OneContext().popDialog()),
+              TextButton(
+                child: const Text('close'),
+                onPressed: () => OneContext().popDialog(),
+              ),
               TextButton(
                 child: const Text('Login'),
                 onPressed: () {

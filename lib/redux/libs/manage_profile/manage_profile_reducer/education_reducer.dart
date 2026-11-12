@@ -54,7 +54,10 @@ EducationState? education_reducer(EducationState? state, dynamic action) {
 }
 
 EducationState? status_toggler(EducationState? state, dynamic action) {
-  EducationRepository().postEducationStatus(id: action.id, status: action.status);
+  EducationRepository().postEducationStatus(
+    id: action.id,
+    status: action.status,
+  );
   return state;
 }
 

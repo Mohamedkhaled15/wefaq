@@ -4,19 +4,13 @@ import 'package:flutter/material.dart';
 class MyImages {
   static Widget normalImage(String? url, {BoxFit fit = BoxFit.cover}) {
     if (url == null || url.isEmpty) {
-      return Image.asset(
-        'assets/images/342x200.png',
-        fit: fit,
-      );
+      return Image.asset('assets/images/342x200.png', fit: fit);
     }
     return CachedNetworkImage(
       fit: fit,
       imageUrl: url,
       placeholder: (BuildContext context, String url) {
-        return Image.asset(
-          'assets/images/342x200.png',
-          fit: fit,
-        );
+        return Image.asset('assets/images/342x200.png', fit: fit);
       },
       errorWidget: (BuildContext context, String url, dynamic error) {
         return Image.asset(

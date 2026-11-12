@@ -25,177 +25,181 @@ class ExpandableLists extends StatelessWidget {
 
   const ExpandableLists({super.key, required this.userId});
 
-
   Widget _section(BuildContext context, MyProfileListData data, {int? index}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
-      child: index != null
-          ? data.getExpandableWidget(context, index: index)
-          : data.getExpandableWidget(context),
+      child:
+          index != null
+              ? data.getExpandableWidget(context, index: index)
+              : data.getExpandableWidget(context),
     );
   }
 
- @override
-Widget build(BuildContext context) {
-  final loc = AppLocalizations.of(context)!;
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
 
-  final onBehalfName =
-      store.state.publicProfileState!.basic?.onbehalf?.name ?? '';
+    final onBehalfName =
+        store.state.publicProfileState!.basic?.onbehalf?.name ?? '';
 
-  return ListView(
-    padding: EdgeInsets.only(
-      right: Const.kPaddingHorizontal,
-      left: Const.kPaddingHorizontal,
-      top: 10,
-      bottom: 10,
-    ),
-    children: [
-      _section(
-        context,
-        MyProfileListData(
-          title2: loc.pp_about,
-          subtitle2: loc.pp_on_behalf(onBehalfName),
-          icon2: 'assets/icon/icon_left_qoute.png',
-          pp2: const PP_Information(),
-        ),
-        index: 0,
+    return ListView(
+      padding: EdgeInsets.only(
+        right: Const.kPaddingHorizontal,
+        left: Const.kPaddingHorizontal,
+        top: 10,
+        bottom: 10,
       ),
-      _section(
-        context,
-        MyProfileListData(
-          title2: loc.pp_basic_information,
-          icon2: 'assets/icon/icon_basicInfo.png',
-          pp2: const PP_BasicInformation(),
-        ),
-      ),
-      _section(
-        context,
-        MyProfileListData(
-          title2: loc.pp_contact_details,
-          icon2: 'assets/icon/icon_contactDetails.png',
-          pp2: PP_UserContactDetails(userid: userId),
-        ),
-      ),
-      if (settingIsActive("member_present_address_section", "on"))
+      children: [
         _section(
           context,
           MyProfileListData(
-            title2: loc.pp_present_address,
-            icon2: 'assets/icon/icon_presentAddress.png',
-            pp2: const PP_PresentAddress(),
+            title2: loc.pp_about,
+            subtitle2: loc.pp_on_behalf(onBehalfName),
+            icon2: 'assets/icon/icon_left_qoute.png',
+            pp2: const PP_Information(),
           ),
+          index: 0,
         ),
-      if (settingIsActive("member_education_section", "on"))
         _section(
           context,
           MyProfileListData(
-            title2: loc.pp_education_details,
-            icon2: 'assets/icon/icon_educationCareer.png',
-            pp2: const PP_EducationInfo(),
+            title2: loc.pp_basic_information,
+            icon2: 'assets/icon/icon_basicInfo.png',
+            pp2: const PP_BasicInformation(),
           ),
         ),
-      if (settingIsActive("member_career_section", "on"))
         _section(
           context,
           MyProfileListData(
-            title2: loc.pp_career_details,
-            icon2: 'assets/icon/icon_educationCareer.png',
-            pp2: const PP_CareerInfo(),
+            title2: loc.pp_contact_details,
+            icon2: 'assets/icon/icon_contactDetails.png',
+            pp2: PP_UserContactDetails(userid: userId),
           ),
         ),
-      if (settingIsActive("member_physical_attributes_section", "on"))
-        _section(
-          context,
-          MyProfileListData(
-            title2: loc.pp_physical_attributes,
-            icon2: 'assets/icon/icon_physicalAttri.png',
-            pp2: const PP_PhysicalAttributes(),
+        if (settingIsActive("member_present_address_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_present_address,
+              icon2: 'assets/icon/icon_presentAddress.png',
+              pp2: const PP_PresentAddress(),
+            ),
           ),
-        ),
-      if (settingIsActive("member_language_section", "on"))
-        _section(
-          context,
-          MyProfileListData(
-            title2: loc.pp_language,
-            icon2: 'assets/icon/icon_language.png',
-            pp2: const PP_Language(),
+        if (settingIsActive("member_education_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_education_details,
+              icon2: 'assets/icon/icon_educationCareer.png',
+              pp2: const PP_EducationInfo(),
+            ),
           ),
-        ),
-      if (settingIsActive("member_hobbies_and_interests_section", "on"))
-        _section(
-          context,
-          MyProfileListData(
-            title2: loc.pp_hobbies_interest,
-            icon2: 'assets/icon/icon_hobbiesInterest.png',
-            pp2: const PP_HobbiesInterest(),
+        if (settingIsActive("member_career_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_career_details,
+              icon2: 'assets/icon/icon_educationCareer.png',
+              pp2: const PP_CareerInfo(),
+            ),
           ),
-        ),
-      if (settingIsActive(
-          "member_personal_attitude_and_behavior_section", "on"))
-        _section(
-          context,
-          MyProfileListData(
-            title2: loc.pp_personal_attitude,
-            icon2: 'assets/icon/icon_personalAttitude.png',
-            pp2: const PP_PersonalAttitude(),
+        if (settingIsActive("member_physical_attributes_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_physical_attributes,
+              icon2: 'assets/icon/icon_physicalAttri.png',
+              pp2: const PP_PhysicalAttributes(),
+            ),
           ),
-        ),
-      if (settingIsActive("member_residency_information_section", "on"))
-        _section(
-          context,
-          MyProfileListData(
-            title2: loc.pp_residency_information,
-            icon2: 'assets/icon/icon_residency.png',
-            pp2: const PP_ResidencyInfo(),
+        if (settingIsActive("member_language_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_language,
+              icon2: 'assets/icon/icon_language.png',
+              pp2: const PP_Language(),
+            ),
           ),
-        ),
-      if (settingIsActive(
-          "member_spiritual_and_social_background_section", "on"))
-        _section(
-          context,
-          MyProfileListData(
-            title2: loc.pp_spiritual_social,
-            icon2: 'assets/icon/icon_spiritualSocial.png',
-            pp2: const PP_SpiritualSocial(),
+        if (settingIsActive("member_hobbies_and_interests_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_hobbies_interest,
+              icon2: 'assets/icon/icon_hobbiesInterest.png',
+              pp2: const PP_HobbiesInterest(),
+            ),
           ),
-        ),
-      if (settingIsActive("member_life_style_section", "on"))
-        _section(
-          context,
-          MyProfileListData(
-            title2: loc.pp_life_style,
-            icon2: 'assets/icon/icon_lifeStyle.png',
-            pp2: const PP_LifeStyle(),
+        if (settingIsActive(
+          "member_personal_attitude_and_behavior_section",
+          "on",
+        ))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_personal_attitude,
+              icon2: 'assets/icon/icon_personalAttitude.png',
+              pp2: const PP_PersonalAttitude(),
+            ),
           ),
-        ),
-      if (settingIsActive("member_astronomic_information_section", "on"))
-        _section(
-          context,
-          MyProfileListData(
-            title2: loc.pp_astronomic_information,
-            icon2: 'assets/icon/icon_astronomy.png',
-            pp2: const PP_AstronomicInfo(),
+        if (settingIsActive("member_residency_information_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_residency_information,
+              icon2: 'assets/icon/icon_residency.png',
+              pp2: const PP_ResidencyInfo(),
+            ),
           ),
-        ),
-      if (settingIsActive("member_permanent_address_section", "on"))
-        _section(
-          context,
-          MyProfileListData(
-            title2: loc.pp_permanent_address,
-            icon2: 'assets/icon/icon_permanentAddress.png',
-            pp2: const PP_PermanentAddress(),
+        if (settingIsActive(
+          "member_spiritual_and_social_background_section",
+          "on",
+        ))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_spiritual_social,
+              icon2: 'assets/icon/icon_spiritualSocial.png',
+              pp2: const PP_SpiritualSocial(),
+            ),
           ),
-        ),
-      if (settingIsActive("member_family_information_section", "on"))
-        _section(
-          context,
-          MyProfileListData(
-            title2: loc.pp_family_information,
-            icon2: 'assets/icon/icon_family.png',
-            pp2: const PP_FamilyInfo(),
+        if (settingIsActive("member_life_style_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_life_style,
+              icon2: 'assets/icon/icon_lifeStyle.png',
+              pp2: const PP_LifeStyle(),
+            ),
           ),
-        ),
-    ],
-  );
-}
+        if (settingIsActive("member_astronomic_information_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_astronomic_information,
+              icon2: 'assets/icon/icon_astronomy.png',
+              pp2: const PP_AstronomicInfo(),
+            ),
+          ),
+        if (settingIsActive("member_permanent_address_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_permanent_address,
+              icon2: 'assets/icon/icon_permanentAddress.png',
+              pp2: const PP_PermanentAddress(),
+            ),
+          ),
+        if (settingIsActive("member_family_information_section", "on"))
+          _section(
+            context,
+            MyProfileListData(
+              title2: loc.pp_family_information,
+              icon2: 'assets/icon/icon_family.png',
+              pp2: const PP_FamilyInfo(),
+            ),
+          ),
+      ],
+    );
+  }
 }

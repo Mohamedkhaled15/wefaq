@@ -45,23 +45,36 @@ ShortlistState? shortlist_reducer(ShortlistState? state, dynamic action) {
   return state;
 }
 
-ShortlistState rest_add_short_list_response(ShortlistState? state, dynamic action) {
+ShortlistState rest_add_short_list_response(
+  ShortlistState? state,
+  dynamic action,
+) {
   state = ShortlistState.initialState();
   return state;
 }
 
-ShortlistState delete_from_shortlist(ShortlistState state, DeleteShortlist action) {
+ShortlistState delete_from_shortlist(
+  ShortlistState state,
+  DeleteShortlist action,
+) {
   state.delete = !state.delete!;
   return state;
 }
 
-ShortlistState deleteShortlistItem(ShortlistState state, RemoveShortlistAction action) {
+ShortlistState deleteShortlistItem(
+  ShortlistState state,
+  RemoveShortlistAction action,
+) {
   state.shortlistData!.remove(action.data);
-  store.dispatch(removeFromShortlistMiddleware(
-      context: action.context, user: action.data));
+  store.dispatch(
+    removeFromShortlistMiddleware(context: action.context, user: action.data),
+  );
   return state;
 }
 
-ShortlistState? addShortlistItem(ShortlistState? state, AddShortlistAction action) {
+ShortlistState? addShortlistItem(
+  ShortlistState? state,
+  AddShortlistAction action,
+) {
   return state;
 }

@@ -1,5 +1,3 @@
-
-
 import 'package:wesall_app/components/grid_square_card.dart';
 import 'package:wesall_app/helpers/aiz_route.dart';
 import 'package:wesall_app/helpers/localization.dart';
@@ -39,10 +37,11 @@ class GridItems {
       final loc = AppLocalizations.of(context)!;
       if (isDeactivated && isRestricted) {
         ScaffoldMessenger.of(context).showSnackBar(
-           SnackBar(
+          SnackBar(
             content: Text(
-                loc.deactivated_account_message, 
-            textAlign: TextAlign.center,),
+              loc.deactivated_account_message,
+              textAlign: TextAlign.center,
+            ),
             backgroundColor: Colors.red,
             duration: Duration(seconds: 1),
           ),
@@ -54,7 +53,7 @@ class GridItems {
   }
 
   void addMenu() {
-     final context = OneContext().context!;
+    final context = OneContext().context!;
     final loc = AppLocalizations.of(context)!;
 
     _menuList.clear();
@@ -66,7 +65,9 @@ class GridItems {
           text: loc.grid_my_wallet,
         ),
       GridSquareCard(
-        onpressed: _handleNavigation(screen: ChatList(backButtonAppearance: true)),
+        onpressed: _handleNavigation(
+          screen: ChatList(backButtonAppearance: true),
+        ),
         icon: "icon_messages.png",
         text: loc.grid_messages,
       ),
@@ -95,7 +96,7 @@ class GridItems {
         GridSquareCard(
           onpressed: _handleNavigation(screen: const GalleryProfileViewRqst()),
           icon: "icon_gallery_view.png",
-           text: loc.gallery_picture_screen_appbar_title,
+          text: loc.gallery_picture_screen_appbar_title,
         ),
       GridSquareCard(
         onpressed: _handleNavigation(screen: const MyShortlist()),
@@ -152,7 +153,5 @@ class GridItems {
     ]);
   }
 
-
   List<GridSquareCard> get gridMenuItems => _menuList;
 }
-

@@ -10,7 +10,10 @@ import '../../core.dart';
 import '../../my_dashboard_pages/wallet/wallet_recharge_middleware.dart';
 import 'offline_payment_middleware.dart';
 
-OfflinePaymentState? offlinePaymentReducer(OfflinePaymentState? state, dynamic action) {
+OfflinePaymentState? offlinePaymentReducer(
+  OfflinePaymentState? state,
+  dynamic action,
+) {
   if (action is SetImageName) {
     state!.image = action.image;
     state.imgName = action.imageName;

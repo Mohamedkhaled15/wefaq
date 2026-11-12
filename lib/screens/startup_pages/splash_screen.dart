@@ -96,7 +96,10 @@ class _SplashScreenState extends State<SplashScreen> {
                       SizedBox(
                         height: 72,
                         width: 85,
-                        child: Image.asset('assets/logo/app_logo.png', color: Colors.white),
+                        child: Image.asset(
+                          'assets/logo/app_logo.png',
+                          color: Colors.white,
+                        ),
                       ),
                       const SizedBox(height: 17),
                       Text(AppConfig.app_name, style: Styles.medium_white_22),
@@ -108,7 +111,10 @@ class _SplashScreenState extends State<SplashScreen> {
                       children: [
                         Text('v $_appVersion', style: Styles.medium_white_12),
                         const SizedBox(height: 6),
-                        Text(AppConfig.copyright_text, style: Styles.regular_light_grey_12),
+                        Text(
+                          AppConfig.copyright_text,
+                          style: Styles.regular_light_grey_12,
+                        ),
                       ],
                     ),
                   ),

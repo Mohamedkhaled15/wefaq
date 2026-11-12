@@ -10,17 +10,24 @@ import '../../enums/enums.dart';
 import '../../redux/libs/helpers/show_message_state.dart';
 import '../my_dashboard_pages/wallet/wallet_balance_middleware.dart';
 
-ThunkAction<AppState> referralWithdrawRequestMiddleware(
-    {dynamic amount, dynamic details}) {
+ThunkAction<AppState> referralWithdrawRequestMiddleware({
+  dynamic amount,
+  dynamic details,
+}) {
   return (Store<AppState> store) async {
     try {
-      var data = await ReferralRepository()
-          .postReferralWithdrawRequest(amount: amount, details: details);
+      var data = await ReferralRepository().postReferralWithdrawRequest(
+        amount: amount,
+        details: details,
+      );
       fetch();
 
-      store.dispatch(ShowMessageAction(
+      store.dispatch(
+        ShowMessageAction(
           msg: data.message,
-          color: data.result == true ? MyTheme.success : MyTheme.failure));
+          color: data.result == true ? MyTheme.success : MyTheme.failure,
+        ),
+      );
     } catch (e) {
       //debugPrint(e);
       return;

@@ -18,12 +18,14 @@ ThunkAction<AppState> profilePictureViewRequestAcceptMiddleware({id}) {
 
       if (data.result == true) {
         store.dispatch(
-            ShowMessageAction(msg: data.message, color: MyTheme.success));
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
         store.dispatch(PictureProfileReset());
         store.dispatch(getProfilePictureViewRequestMiddleware());
       } else {
         store.dispatch(
-            ShowMessageAction(msg: data.message, color: MyTheme.failure));
+          ShowMessageAction(msg: data.message, color: MyTheme.failure),
+        );
       }
     } catch (e) {
       //debugPrint(e.toString());

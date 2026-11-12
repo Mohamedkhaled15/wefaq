@@ -19,10 +19,12 @@ ThunkAction<AppState> sendGalleryPictureViewRequestAction({required int id}) {
         store.dispatch(accountMiddleware());
 
         store.dispatch(
-            ShowMessageAction(msg: data.message, color: MyTheme.success));
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
       } else {
         store.dispatch(
-            ShowMessageAction(msg: data.message, color: MyTheme.failure));
+          ShowMessageAction(msg: data.message, color: MyTheme.failure),
+        );
       }
     } catch (e) {
       //debugPrint(e.toString());

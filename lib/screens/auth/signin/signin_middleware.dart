@@ -20,12 +20,14 @@ ThunkAction<AppState> signInMiddleware({email, password, from, context}) {
     if (data.result == true) {
       setUserData(data);
       store.dispatch(
-          ShowMessageAction(msg: data.message, color: MyTheme.success));
+        ShowMessageAction(msg: data.message, color: MyTheme.success),
+      );
       store.dispatch(getUserIsApproveAction());
       Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => AppNavigation()),
-          (route) => false);
+        context,
+        MaterialPageRoute(builder: (context) => AppNavigation()),
+        (route) => false,
+      );
       store.state.signInState!.emailController!.clear();
       store.state.signInState!.passwordController!.clear();
       final FirebaseMessaging fcm = FirebaseMessaging.instance;
@@ -51,7 +53,8 @@ ThunkAction<AppState> signInMiddleware({email, password, from, context}) {
       }
     } else {
       store.dispatch(
-          ShowMessageAction(msg: data.message, color: MyTheme.failure));
+        ShowMessageAction(msg: data.message, color: MyTheme.failure),
+      );
     }
 
     store.dispatch(SignInAction(from: from));

@@ -53,7 +53,12 @@ class GalleryPictureViewCard extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(top: 10.0, bottom: 10.0, left: 10.0, right: 10.0),
+              padding: const EdgeInsets.only(
+                top: 10.0,
+                bottom: 10.0,
+                left: 10.0,
+                right: 10.0,
+              ),
               child: SizedBox(
                 height: 65,
                 child: Row(
@@ -72,18 +77,25 @@ class GalleryPictureViewCard extends StatelessWidget {
                       children: [
                         status == 1
                             ? Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4),
                                 color: MyTheme.green,
                               ),
-                              child: Text('Accepted', style: Styles.bold_white_10),
+                              child: Text(
+                                'Accepted',
+                                style: Styles.bold_white_10,
+                              ),
                             )
                             : Row(
                               children: [
                                 GestureDetector(
                                   onTap: () {
-                                    store.state.galleryPictureViewState!.index = index;
+                                    store.state.galleryPictureViewState!.index =
+                                        index;
                                     profile_picture_accept_reject_show_dialog(
                                       context,
                                       isAcceptOrReject: true,
@@ -95,7 +107,9 @@ class GalleryPictureViewCard extends StatelessWidget {
                                     width: 30,
                                     decoration: const BoxDecoration(
                                       color: Color.fromRGBO(201, 227, 202, 1),
-                                      borderRadius: BorderRadius.all(Radius.circular(32.0)),
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(32.0),
+                                      ),
                                     ),
                                     child: const Center(
                                       child: Icon(
@@ -120,7 +134,9 @@ class GalleryPictureViewCard extends StatelessWidget {
                                     width: 30,
                                     decoration: const BoxDecoration(
                                       color: Color.fromRGBO(255, 221, 218, 1),
-                                      borderRadius: BorderRadius.all(Radius.circular(32.0)),
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(32.0),
+                                      ),
                                     ),
                                     child: const Center(
                                       child: Icon(
@@ -169,7 +185,9 @@ class GalleryPictureViewCard extends StatelessWidget {
           ),
           actions: <Widget>[
             TextButton(
-              style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
               child: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
@@ -183,14 +201,19 @@ class GalleryPictureViewCard extends StatelessWidget {
               },
             ),
             TextButton(
-              style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
               child: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),
                   color: const Color.fromRGBO(201, 227, 202, 1),
                 ),
-                child: Text('Confirm', style: TextStyle(color: MyTheme.arsenic)),
+                child: Text(
+                  'Confirm',
+                  style: TextStyle(color: MyTheme.arsenic),
+                ),
               ),
               onPressed: () {
                 pleaseWaitDialog();

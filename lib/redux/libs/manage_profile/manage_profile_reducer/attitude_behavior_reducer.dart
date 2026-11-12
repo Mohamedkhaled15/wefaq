@@ -8,7 +8,10 @@ import '../manage_profile_middleware/manage_profile_update_middlewares.dart';
 
 class AttitudeBehaviorLoader {}
 
-AttitudeBehaviorState? attitude_behavior_reducer(AttitudeBehaviorState? state, dynamic action) {
+AttitudeBehaviorState? attitude_behavior_reducer(
+  AttitudeBehaviorState? state,
+  dynamic action,
+) {
   if (action is AttitudeBehaviorLoader) {
     state!.isLoading = !state.isLoading!;
     return state;
@@ -39,8 +42,10 @@ AttitudeBehaviorState? attitude_behavior_reducer(AttitudeBehaviorState? state, d
 void setAttitudeBehaviour(AttitudeBehaviorState? state) {
   state!.affectionController!.text = state.attitudeBehaviorData!.affection;
   state.humorController!.text = state.attitudeBehaviorData!.humor;
-  state.religiousServiceController!.text = state.attitudeBehaviorData!.religiousService;
-  state.politicalViewsController!.text = state.attitudeBehaviorData!.politicalViews;
+  state.religiousServiceController!.text =
+      state.attitudeBehaviorData!.religiousService;
+  state.politicalViewsController!.text =
+      state.attitudeBehaviorData!.politicalViews;
 }
 
 // actions

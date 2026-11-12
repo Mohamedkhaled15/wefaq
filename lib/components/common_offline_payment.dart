@@ -47,7 +47,9 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
   void initState() {
     super.initState();
 
-    controller.loadHtmlString(html(widget.details)).then((value) => makeHeight());
+    controller
+        .loadHtmlString(html(widget.details))
+        .then((value) => makeHeight());
   }
 
   Future<void> makeHeight() async {
@@ -103,7 +105,10 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(height: webViewHeight, child: WebViewWidget(controller: controller)),
+            SizedBox(
+              height: webViewHeight,
+              child: WebViewWidget(controller: controller),
+            ),
             Const.height20,
             const Divider(),
             GroupItem(
@@ -131,7 +136,9 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
                       width: 100,
                       child: TextButton(
                         style: ButtonStyle(
-                          backgroundColor: WidgetStateProperty.all<Color>(MyTheme.white),
+                          backgroundColor: WidgetStateProperty.all<Color>(
+                            MyTheme.white,
+                          ),
                           shape: WidgetStateProperty.all(
                             const RoundedRectangleBorder(
                               borderRadius: BorderRadius.only(
@@ -142,7 +149,10 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
                           ),
                         ),
                         onPressed: () => store.dispatch(getImageAction()),
-                        child: Text('Browse', style: Styles.regular_storm_grey_12),
+                        child: Text(
+                          'Browse',
+                          style: Styles.regular_storm_grey_12,
+                        ),
                       ),
                     ),
                   ),
@@ -162,7 +172,9 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
               children: [
                 TextButton(
                   style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all(MyTheme.app_accent_color),
+                    backgroundColor: WidgetStateProperty.all(
+                      MyTheme.app_accent_color,
+                    ),
                     fixedSize: WidgetStateProperty.all(const Size(100.0, 20.0)),
                   ),
                   onPressed: () {
@@ -171,7 +183,8 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
                           // wallet recharge offline action
                           OfflineRechargeWalletAction(
                             amount: widget.amount.toString(),
-                            manualPaymentId: widget.manual_payment_id.toString(),
+                            manualPaymentId:
+                                widget.manual_payment_id.toString(),
                           ),
                         )
                         : store.dispatch(
@@ -179,7 +192,8 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
                           OfflineBuyPackageAction(
                             amount: widget.amount.toString(),
                             packageId: widget.package_id.toString(),
-                            manualPaymentId: widget.manual_payment_id.toString(),
+                            manualPaymentId:
+                                widget.manual_payment_id.toString(),
                           ),
                         );
                   },

@@ -409,13 +409,19 @@ class _SearchState extends State<Search> {
                             children: [
                               Image.asset(
                                 'assets/icon/icon_search__.png',
-                                height: screenSize.height * 0.025, // Proportional icon size
+                                height:
+                                    screenSize.height *
+                                    0.025, // Proportional icon size
                               ),
                               SizedBox(width: screenSize.width * 0.02),
                               Text(
-                                AppLocalizations.of(context)!.search_screen_title,
+                                AppLocalizations.of(
+                                  context,
+                                )!.search_screen_title,
                                 style: Styles.bold_app_accent_16.copyWith(
-                                  fontSize: screenSize.width * 0.045, // Responsive font
+                                  fontSize:
+                                      screenSize.width *
+                                      0.045, // Responsive font
                                 ),
                               ),
                             ],
@@ -431,7 +437,10 @@ class _SearchState extends State<Search> {
                                   Expanded(
                                     child: BasicFormWidget(
                                       keyboard_type: TextInputType.number,
-                                      text: AppLocalizations.of(context)!.search_secreen_age_from,
+                                      text:
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.search_secreen_age_from,
                                       controller: _ageFromController,
                                       style: Styles.bold_app_accent_12.copyWith(
                                         fontSize: screenSize.width * 0.035,
@@ -442,7 +451,10 @@ class _SearchState extends State<Search> {
                                   Expanded(
                                     child: BasicFormWidget(
                                       keyboard_type: TextInputType.number,
-                                      text: AppLocalizations.of(context)!.search_screen_to,
+                                      text:
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.search_screen_to,
                                       controller: _ageToController,
                                       style: Styles.bold_app_accent_12.copyWith(
                                         fontSize: screenSize.width * 0.035,
@@ -455,7 +467,10 @@ class _SearchState extends State<Search> {
                               buildDropdown(
                                 context: context,
                                 screenSize: screenSize,
-                                title: AppLocalizations.of(context)!.search_screen_religion,
+                                title:
+                                    AppLocalizations.of(
+                                      context,
+                                    )!.search_screen_religion,
                                 value: state.basicSearchState!.religion_value,
                                 items:
                                     state
@@ -468,22 +483,30 @@ class _SearchState extends State<Search> {
                                             value: e.id,
                                             child: Text(
                                               e.name!,
-                                              style: Styles.regular_gull_grey_12.copyWith(
-                                                fontSize: screenSize.width * 0.035,
-                                              ),
+                                              style: Styles.regular_gull_grey_12
+                                                  .copyWith(
+                                                    fontSize:
+                                                        screenSize.width *
+                                                        0.035,
+                                                  ),
                                             ),
                                           );
                                         })
                                         .toList(),
                                 onChanged: (dynamic newValue) {
-                                  store.dispatch(BasicSearchReligionAdd(value: newValue));
+                                  store.dispatch(
+                                    BasicSearchReligionAdd(value: newValue),
+                                  );
                                 },
                               ),
                               SizedBox(height: screenSize.height * 0.015),
                               buildDropdown(
                                 context: context,
                                 screenSize: screenSize,
-                                title: AppLocalizations.of(context)!.search_screen_mother_tongue,
+                                title:
+                                    AppLocalizations.of(
+                                      context,
+                                    )!.search_screen_mother_tongue,
                                 value: state.basicSearchState!.mother_tongue,
                                 items:
                                     state
@@ -496,15 +519,20 @@ class _SearchState extends State<Search> {
                                             value: e.id,
                                             child: Text(
                                               e.name!,
-                                              style: Styles.regular_gull_grey_12.copyWith(
-                                                fontSize: screenSize.width * 0.035,
-                                              ),
+                                              style: Styles.regular_gull_grey_12
+                                                  .copyWith(
+                                                    fontSize:
+                                                        screenSize.width *
+                                                        0.035,
+                                                  ),
                                             ),
                                           );
                                         })
                                         .toList(),
                                 onChanged: (dynamic newValue) {
-                                  store.dispatch(BasicSearchMotherTongueAdd(value: newValue));
+                                  store.dispatch(
+                                    BasicSearchMotherTongueAdd(value: newValue),
+                                  );
                                 },
                               ),
                               SizedBox(height: screenSize.height * 0.04),
@@ -517,26 +545,41 @@ class _SearchState extends State<Search> {
                                       searchMiddleware(
                                         age: _ageFromController.text,
                                         to: _ageToController.text,
-                                        religion: state.basicSearchState!.religion_value,
-                                        motherTongue: state.basicSearchState!.mother_tongue,
+                                        religion:
+                                            state
+                                                .basicSearchState!
+                                                .religion_value,
+                                        motherTongue:
+                                            state
+                                                .basicSearchState!
+                                                .mother_tongue,
                                       ),
                                     );
-                                    NavigatorPush.push(context, const ShowBasicSearch());
+                                    NavigatorPush.push(
+                                      context,
+                                      const ShowBasicSearch(),
+                                    );
                                   }
                                 },
                                 child: Container(
-                                  height: screenSize.height * 0.06, // Proportional height
+                                  height:
+                                      screenSize.height *
+                                      0.06, // Proportional height
                                   width: screenSize.width,
                                   decoration: BoxDecoration(
                                     gradient: Styles.buildLinearGradient(
                                       begin: Alignment.centerLeft,
                                       end: Alignment.centerRight,
                                     ),
-                                    borderRadius: const BorderRadius.all(Radius.circular(12)),
+                                    borderRadius: const BorderRadius.all(
+                                      Radius.circular(12),
+                                    ),
                                   ),
                                   child: Center(
                                     child: Text(
-                                      AppLocalizations.of(context)!.advanced_search_screen_btn_text,
+                                      AppLocalizations.of(
+                                        context,
+                                      )!.advanced_search_screen_btn_text,
                                       style: Styles.bold_white_14.copyWith(
                                         fontSize: screenSize.width * 0.04,
                                       ), // Responsive font
@@ -549,13 +592,22 @@ class _SearchState extends State<Search> {
                                 onTap: () {
                                   Navigator.push(
                                     context,
-                                    MaterialPageRoute(builder: (context) => const AdvancedSearch()),
+                                    MaterialPageRoute(
+                                      builder:
+                                          (context) => const AdvancedSearch(),
+                                    ),
                                   );
-                                  store.dispatch(BasicSearchRemove.motherTongueClear);
-                                  store.dispatch(BasicSearchRemove.religionClear);
+                                  store.dispatch(
+                                    BasicSearchRemove.motherTongueClear,
+                                  );
+                                  store.dispatch(
+                                    BasicSearchRemove.religionClear,
+                                  );
                                 },
                                 child: Text(
-                                  AppLocalizations.of(context)!.common_advanced_search_switch,
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.common_advanced_search_switch,
                                   style: Styles.bold_app_accent_12.copyWith(
                                     fontSize: screenSize.width * 0.035,
                                   ), // Responsive font
@@ -612,7 +664,10 @@ class _SearchState extends State<Search> {
                 fontSize: screenSize.width * 0.035,
               ), // Responsive font
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
             ),
             items: items,
             onChanged: onChanged,

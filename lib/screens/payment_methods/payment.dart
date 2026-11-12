@@ -45,7 +45,8 @@ class _PaymentState extends State<Payment> {
   var textFieldHeight = false;
 
   void onPressPlaceOrderOrProceed(AppState state, {var package_id, var index}) {
-    if (store.state.paymentTypesState!.selected_payment_method_key == "paypal") {
+    if (store.state.paymentTypesState!.selected_payment_method_key ==
+        "paypal") {
       NavigatorPush.push(
         context,
         PaypalScreen(
@@ -54,30 +55,41 @@ class _PaymentState extends State<Payment> {
                   ? _amount_controller.text
                   : widget.amount.toString(),
           payment_type: widget.payment_type,
-          payment_method_key: state.paymentTypesState!.selected_payment_method_key,
+          payment_method_key:
+              state.paymentTypesState!.selected_payment_method_key,
           package_id: package_id.toString(),
         ),
       );
     }
-    if (store.state.paymentTypesState!.selected_payment_method_key.toLowerCase() ==
+    if (store.state.paymentTypesState!.selected_payment_method_key
+            .toLowerCase() ==
         "stripe".toLowerCase()) {
       NavigatorPush.push(
         context,
         StripeScreen(
-          amount: widget.payment_type == "wallet_payment" ? _amount_controller.text : widget.amount,
+          amount:
+              widget.payment_type == "wallet_payment"
+                  ? _amount_controller.text
+                  : widget.amount,
           payment_type: widget.payment_type,
-          payment_method_key: state.paymentTypesState!.selected_payment_method_key,
+          payment_method_key:
+              state.paymentTypesState!.selected_payment_method_key,
           package_id: package_id.toString(),
         ),
       );
     }
-    if (store.state.paymentTypesState!.selected_payment_method_key == "razorpay") {
+    if (store.state.paymentTypesState!.selected_payment_method_key ==
+        "razorpay") {
       NavigatorPush.push(
         context,
         RazorpayScreen(
-          amount: widget.payment_type == "wallet_payment" ? _amount_controller.text : widget.amount,
+          amount:
+              widget.payment_type == "wallet_payment"
+                  ? _amount_controller.text
+                  : widget.amount,
           payment_type: widget.payment_type,
-          payment_method_key: state.paymentTypesState!.selected_payment_method_key,
+          payment_method_key:
+              state.paymentTypesState!.selected_payment_method_key,
           package_id: package_id.toString(),
         ),
       );
@@ -86,15 +98,20 @@ class _PaymentState extends State<Payment> {
       NavigatorPush.push(
         context,
         PaytmScreen(
-          amount: widget.payment_type == "wallet_payment" ? _amount_controller.text : widget.amount,
+          amount:
+              widget.payment_type == "wallet_payment"
+                  ? _amount_controller.text
+                  : widget.amount,
           payment_type: widget.payment_type,
-          payment_method_key: state.paymentTypesState!.selected_payment_method_key,
+          payment_method_key:
+              state.paymentTypesState!.selected_payment_method_key,
           package_id: package_id.toString(),
         ),
       );
     }
     // Instamojo
-    if (store.state.paymentTypesState!.selected_payment_method_key.toLowerCase() ==
+    if (store.state.paymentTypesState!.selected_payment_method_key
+            .toLowerCase() ==
         "instamojo_payment".toLowerCase()) {
       NavigatorPush.push(
         context,
@@ -104,47 +121,64 @@ class _PaymentState extends State<Payment> {
                   ? _amount_controller.text
                   : widget.amount.toString(),
           payment_type: widget.payment_type,
-          payment_method_key: state.paymentTypesState!.selected_payment_method_key,
+          payment_method_key:
+              state.paymentTypesState!.selected_payment_method_key,
           package_id: package_id.toString(),
         ),
       );
     }
     // PhonePe
 
-    if (store.state.paymentTypesState!.selected_payment_method_key.toLowerCase() ==
+    if (store.state.paymentTypesState!.selected_payment_method_key
+            .toLowerCase() ==
         "phonePe".toLowerCase()) {
       NavigatorPush.push(
         context,
         PhonePeScreen(
-          amount: widget.payment_type == "wallet_payment" ? _amount_controller.text : widget.amount,
+          amount:
+              widget.payment_type == "wallet_payment"
+                  ? _amount_controller.text
+                  : widget.amount,
           payment_type: widget.payment_type,
-          payment_method_key: state.paymentTypesState!.selected_payment_method_key,
+          payment_method_key:
+              state.paymentTypesState!.selected_payment_method_key,
           package_id: package_id.toString(),
         ),
       );
     }
 
-    if (store.state.paymentTypesState!.selected_payment_method_key == "wallet") {
+    if (store.state.paymentTypesState!.selected_payment_method_key ==
+        "wallet") {
       pleaseWaitDialog();
       store.dispatch(
         packagePurchaseMiddleware(
           amount: widget.amount,
           packageId: package_id,
-          paymentMethod: store.state.paymentTypesState!.selected_payment_method_key,
+          paymentMethod:
+              store.state.paymentTypesState!.selected_payment_method_key,
         ),
       );
     }
 
-    if (store.state.paymentTypesState!.selected_payment_type == "manual_payment") {
+    if (store.state.paymentTypesState!.selected_payment_type ==
+        "manual_payment") {
       NavigatorPush.push(
         context,
         CommonOfflinePayment(
-          amount: widget.payment_type == "wallet_payment" ? _amount_controller.text : widget.amount,
+          amount:
+              widget.payment_type == "wallet_payment"
+                  ? _amount_controller.text
+                  : widget.amount,
           payment_type: widget.payment_type,
-          payment_method_key: state.paymentTypesState!.selected_payment_method_key,
+          payment_method_key:
+              state.paymentTypesState!.selected_payment_method_key,
           package_id: package_id.toString(),
           details: index.details,
-          manual_payment_id: state.paymentTypesState!.selected_payment_method_index.manualPaymentId,
+          manual_payment_id:
+              state
+                  .paymentTypesState!
+                  .selected_payment_method_index
+                  .manualPaymentId,
           title: state.paymentTypesState!.selected_payment_method_index.title,
         ),
       );
@@ -169,7 +203,12 @@ class _PaymentState extends State<Payment> {
               store.dispatch(
                 AddPaymentMethodKeyAction(
                   method: widget.payment_type,
-                  key: store.state.paymentTypesState!.paymentTypes![0].paymentTypeKey,
+                  key:
+                      store
+                          .state
+                          .paymentTypesState!
+                          .paymentTypes![0]
+                          .paymentTypeKey,
                 ),
               );
             }),
@@ -199,19 +238,25 @@ class _PaymentState extends State<Payment> {
                       widget.payment_type == "wallet_payment"
                           ? state.paymentTypesState!.paymentTypes!.length - 1
                           : state.paymentTypesState!.paymentTypes!.length,
-                  separatorBuilder: (BuildContext context, int index) => const SizedBox(height: 14),
+                  separatorBuilder:
+                      (BuildContext context, int index) =>
+                          const SizedBox(height: 14),
                   itemBuilder: (BuildContext context, int index) {
                     return PaymentCard(
                       index: index,
                       paymentType: widget.payment_type,
-                      image: state.paymentTypesState!.paymentTypes![index].image,
-                      title: state.paymentTypesState!.paymentTypes![index].title,
+                      image:
+                          state.paymentTypesState!.paymentTypes![index].image,
+                      title:
+                          state.paymentTypesState!.paymentTypes![index].title,
                     );
                   },
                 ),
               ),
             ),
-            widget.payment_type == "wallet_payment" ? buildAmount() : Container(),
+            widget.payment_type == "wallet_payment"
+                ? buildAmount()
+                : Container(),
           ],
         );
   }
@@ -236,7 +281,8 @@ class _PaymentState extends State<Payment> {
                   onPressPlaceOrderOrProceed(
                     state,
                     // package_id: widget.package_id,
-                    index: state.paymentTypesState!.selected_payment_method_index,
+                    index:
+                        state.paymentTypesState!.selected_payment_method_index,
                   );
                   _amount_controller.clear();
                 }
@@ -250,7 +296,9 @@ class _PaymentState extends State<Payment> {
               }
             },
             style: ButtonStyle(
-              backgroundColor: WidgetStateProperty.all(MyTheme.app_accent_color),
+              backgroundColor: WidgetStateProperty.all(
+                MyTheme.app_accent_color,
+              ),
               shape: WidgetStateProperty.all(
                 const RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(0.0)),
@@ -290,7 +338,9 @@ class _PaymentState extends State<Payment> {
                 },
                 keyboardType: TextInputType.number,
                 controller: _amount_controller,
-                decoration: InputStyle.inputDecoration_text_field(hint: "Amount"),
+                decoration: InputStyle.inputDecoration_text_field(
+                  hint: "Amount",
+                ),
               ),
             ],
           ),

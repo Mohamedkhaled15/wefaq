@@ -27,9 +27,12 @@ ThunkAction<AppState> removeIgnoreMiddleware({dynamic user}) {
     try {
       var data = await IgnoreRepository().removeFromIgnore(user: user);
 
-      store.dispatch(ShowMessageAction(
+      store.dispatch(
+        ShowMessageAction(
           msg: data.message,
-          color: data.result == true ? MyTheme.success : MyTheme.failure));
+          color: data.result == true ? MyTheme.success : MyTheme.failure,
+        ),
+      );
     } catch (e) {
       //debugPrint(e);
       return;

@@ -20,13 +20,9 @@ ThunkAction<AppState> cityMiddleware(state, AppStates appStates) {
       } else if (appStates == AppStates.permanentAddress) {
         store.dispatch(PermanentAddressCityListAction(data.data));
       } else if (appStates == AppStates.advancedSearch) {
-        store.dispatch(SearchGetCityValueAction(
-          data.data,
-        ));
+        store.dispatch(SearchGetCityValueAction(data.data));
       } else {
-        store.dispatch(CityResponse(
-          data: data.data,
-        ));
+        store.dispatch(CityResponse(data: data.data));
       }
     } catch (e) {
       debugPrint(e.toString());

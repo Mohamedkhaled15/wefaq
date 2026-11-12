@@ -55,8 +55,9 @@ void set(setState, state, action) {
 ThunkAction<AppState> getGalleryImageAction(StateSetter setState) {
   return (Store<AppState> store) async {
     try {
-      final image = await store.state.galleryImageState!.picker
-          .pickImage(source: ImageSource.gallery);
+      final image = await store.state.galleryImageState!.picker.pickImage(
+        source: ImageSource.gallery,
+      );
       if (image == null) return;
       final tmpImage = File(image.path);
       store.dispatch(

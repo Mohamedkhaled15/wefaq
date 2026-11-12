@@ -13,17 +13,18 @@ class LandingState {
   List? sliderImageList = [];
   String? sliderError;
 
-  LandingState(
-      {this.carouselIndex,
-      this.isFetchingSlider,
-      this.sliderImageList,
-      this.sliderError});
+  LandingState({
+    this.carouselIndex,
+    this.isFetchingSlider,
+    this.sliderImageList,
+    this.sliderError,
+  });
 
   LandingState.initialState()
-      : carouselIndex = 0,
-        isFetchingSlider = true,
-        sliderImageList = [],
-        sliderError = '';
+    : carouselIndex = 0,
+      isFetchingSlider = true,
+      sliderImageList = [],
+      sliderError = '';
 }
 
 LandingState? landingReducer(LandingState? state, dynamic action) {

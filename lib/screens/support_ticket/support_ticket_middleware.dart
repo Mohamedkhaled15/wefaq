@@ -32,8 +32,11 @@ ThunkAction<AppState> getSupportTicketCategoriesMiddleware() {
   };
 }
 
-ThunkAction<AppState> storeSupportTicketReplyMiddleware(
-    {ticket_id, reply, attachment}) {
+ThunkAction<AppState> storeSupportTicketReplyMiddleware({
+  ticket_id,
+  reply,
+  attachment,
+}) {
   return (Store<AppState> store) async {
     var response = await SupportTicketRepository().replySupportTicket(
       ticket_id: ticket_id,
@@ -45,10 +48,12 @@ ThunkAction<AppState> storeSupportTicketReplyMiddleware(
     if (response.result) {
       store.dispatch(getSupportTicketMiddleware());
       store.dispatch(
-          ShowMessageAction(msg: response.message, color: MyTheme.success));
+        ShowMessageAction(msg: response.message, color: MyTheme.success),
+      );
     } else {
       store.dispatch(
-          ShowMessageAction(msg: "Something is wrong", color: MyTheme.failure));
+        ShowMessageAction(msg: "Something is wrong", color: MyTheme.failure),
+      );
     }
   };
 }

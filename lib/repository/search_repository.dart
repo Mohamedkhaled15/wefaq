@@ -41,16 +41,18 @@ class SearchRepository {
       "city_id": city,
       "min_height": minHeight,
       "max_height": maxHeight,
-      "member_type": memberType
+      "member_type": memberType,
     });
 
-    var response = await http.post(Uri.parse(baseUrl),
-        headers: {
-          "Accept": "application/json",
-          "Content-Type": "application/json",
-          "Authorization": "Bearer $accessToken"
-        },
-        body: postBody);
+    var response = await http.post(
+      Uri.parse(baseUrl),
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $accessToken",
+      },
+      body: postBody,
+    );
 
     var data = basicSearchResponseFromJson(response.body);
     return data;

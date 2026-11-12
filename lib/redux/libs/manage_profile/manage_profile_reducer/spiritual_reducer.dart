@@ -9,7 +9,10 @@ class SLoader {}
 
 class SpiritualSaveChanges {}
 
-SpiritualSocialState? spiritual_reducer(SpiritualSocialState? state, dynamic action) {
+SpiritualSocialState? spiritual_reducer(
+  SpiritualSocialState? state,
+  dynamic action,
+) {
   if (action is SLoader) {
     state!.set_sloader();
     return state;
@@ -71,18 +74,27 @@ SpiritualSocialState spiritual_social_get_response(
 }
 
 ///set values;
-SpiritualSocialState add_religion_value(SpiritualSocialState state, AddReligionValueAction action) {
+SpiritualSocialState add_religion_value(
+  SpiritualSocialState state,
+  AddReligionValueAction action,
+) {
   state.religion_val = action.value;
   return state;
 }
 
-SpiritualSocialState add_family_value(SpiritualSocialState state, AddFamilyValueAction action) {
+SpiritualSocialState add_family_value(
+  SpiritualSocialState state,
+  AddFamilyValueAction action,
+) {
   state.family_val = action.value;
   return state;
 }
 
 ///caste
-SpiritualSocialState caste_response(SpiritualSocialState state, CasteResponse action) {
+SpiritualSocialState caste_response(
+  SpiritualSocialState state,
+  CasteResponse action,
+) {
   state.casteResponse!.data!.addAll(action.data!);
 
   if (state.casteResponse!.data!.isNotEmpty) {
@@ -99,14 +111,20 @@ SpiritualSocialState caste_response(SpiritualSocialState state, CasteResponse ac
   return state;
 }
 
-SpiritualSocialState add_caste_value(SpiritualSocialState state, AddCasteValueAction action) {
+SpiritualSocialState add_caste_value(
+  SpiritualSocialState state,
+  AddCasteValueAction action,
+) {
   // state.set_caste_val(action.value);
   state.caste_val = action.value;
   return state;
 }
 
 /// subcaste
-SpiritualSocialState sub_caste_response(SpiritualSocialState state, SubcasteResponse action) {
+SpiritualSocialState sub_caste_response(
+  SpiritualSocialState state,
+  SubcasteResponse action,
+) {
   state.subcasteResponse!.data!.addAll(action.data!);
 
   if (state.subcasteResponse!.data!.isNotEmpty) {
@@ -114,7 +132,8 @@ SpiritualSocialState sub_caste_response(SpiritualSocialState state, SubcasteResp
 
     if (state.spiritualSocialGetResponse!.result!) {
       for (var element in state.subcasteResponse!.data!) {
-        if (element.name == state.spiritualSocialGetResponse!.data!.subCasteId) {
+        if (element.name ==
+            state.spiritualSocialGetResponse!.data!.subCasteId) {
           state.sub_caste_val = element;
         }
       }
@@ -131,13 +150,19 @@ SpiritualSocialState add_sub_caste_value(
   return state;
 }
 
-SpiritualSocialState caste_list_clear(SpiritualSocialState state, EmptyCasteAction action) {
+SpiritualSocialState caste_list_clear(
+  SpiritualSocialState state,
+  EmptyCasteAction action,
+) {
   state.casteResponse!.data!.clear();
   state.caste_val = null;
   return state;
 }
 
-SpiritualSocialState subcaste_list_clear(SpiritualSocialState state, EmptySubCasteAction action) {
+SpiritualSocialState subcaste_list_clear(
+  SpiritualSocialState state,
+  EmptySubCasteAction action,
+) {
   state.subcasteResponse!.data!.clear();
   state.sub_caste_val = null;
   return state;

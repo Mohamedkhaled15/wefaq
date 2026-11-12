@@ -43,7 +43,8 @@ StaticPageState? staticPageReducer(StaticPageState? state, dynamic action) {
 }
 
 StaticPageState setFaq(StaticPageState state, dynamic action) {
-  state.privacyPolicy = state.staticPageList![state.staticPageList!.length - 2].content;
+  state.privacyPolicy =
+      state.staticPageList![state.staticPageList!.length - 2].content;
   state.termsAndCondition = state.staticPageList!.first.content;
   state.faq = state.staticPageList!.last.content;
 

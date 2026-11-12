@@ -1,4 +1,3 @@
-
 import 'package:wesall_app/components/make_alert.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/helpers/auth_helper.dart';
@@ -13,19 +12,19 @@ import 'package:redux/redux.dart';
 import 'package:redux_thunk/redux_thunk.dart';
 
 ThunkAction<AppState> signupMiddleware(
-    BuildContext context, {
-      firstName,
-      lastName,
-      emailOrPhone,
-      emailOrPhoneText,
-      onBehalf,
-      gender,
-      dateOfBirth,
-      password,
-      passwordConfirmation,
-      referral,
-      recapthca,
-    }) {
+  BuildContext context, {
+  firstName,
+  lastName,
+  emailOrPhone,
+  emailOrPhoneText,
+  onBehalf,
+  gender,
+  dateOfBirth,
+  password,
+  passwordConfirmation,
+  referral,
+  recapthca,
+}) {
   return (Store<AppState> store) async {
     store.dispatch(SignUpAction());
     var g = int.parse(gender);
@@ -49,19 +48,25 @@ ThunkAction<AppState> signupMiddleware(
       if (data.result == true) {
         setUserData(data);
         store.dispatch(
-            ShowMessageAction(msg: data.message, color: MyTheme.success));
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
         Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(builder: (context) => AppNavigation()),
-                (route) => false);
+          context,
+          MaterialPageRoute(builder: (context) => AppNavigation()),
+          (route) => false,
+        );
       } else if (data.message.runtimeType == String && data.user == null) {
-        MakeAlert.show(LangText(context: context).getLocal().info, data.message,
-            AlertType.warning);
+        MakeAlert.show(
+          LangText(context: context).getLocal().info,
+          data.message,
+          AlertType.warning,
+        );
       } else if (data.message.runtimeType == List) {
         MakeAlert.show(
-            LangText(context: context).getLocal().something_went_wrong,
-            data.message.first,
-            AlertType.failed);
+          LangText(context: context).getLocal().something_went_wrong,
+          data.message.first,
+          AlertType.failed,
+        );
       }
     } catch (e) {
       debugPrint(e.toString());

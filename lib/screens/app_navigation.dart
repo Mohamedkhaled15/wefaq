@@ -41,7 +41,8 @@ class _AppNavigationState extends State<AppNavigation> {
 
   void _initializeApp() {
     ConnectivityHelper().abortIfNotConnected(context, _onConnectivityChange);
-    final profileDropdownData = store.state.manageProfileCombineState?.profiledropdownResponseData;
+    final profileDropdownData =
+        store.state.manageProfileCombineState?.profiledropdownResponseData;
     if (profileDropdownData?.result != true) {
       store.dispatch(profiledropdownMiddleware());
     }
@@ -119,7 +120,9 @@ class _AppNavigationState extends State<AppNavigation> {
     } else if (_currentIndex == 1) {
       return Explore();
     } else if (_currentIndex == 2) {
-      return SharedPref().isLoggedIn ? ChatList(backButtonAppearance: false) : Login();
+      return SharedPref().isLoggedIn
+          ? ChatList(backButtonAppearance: false)
+          : Login();
     } else if (_currentIndex == 3) {
       return SharedPref().isLoggedIn ? const Account() : Login();
     }

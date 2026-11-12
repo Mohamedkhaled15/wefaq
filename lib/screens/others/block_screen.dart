@@ -33,24 +33,17 @@ class _BlockScreenState extends State<BlockScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Icon(
-                Icons.not_interested,
-                size: 40,
-                color: MyTheme.light_grey,
-              ),
-              SizedBox(
-                height: 10,
-              ),
+              Icon(Icons.not_interested, size: 40, color: MyTheme.light_grey),
+              SizedBox(height: 10),
               Text(
                 "Your account has been banned.",
                 style: TextStyle(
-                    fontSize: 16,
-                    color: MyTheme.app_accent_color,
-                    fontWeight: FontWeight.w500),
+                  fontSize: 16,
+                  color: MyTheme.app_accent_color,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
-              SizedBox(
-                height: 10,
-              ),
+              SizedBox(height: 10),
               ButtonPaddingZero(
                 background: MyTheme.app_accent_color,
                 onPressed: () {
@@ -59,11 +52,12 @@ class _BlockScreenState extends State<BlockScreen> {
                 text: Text(
                   LangText(context: SystemHelper.context).getLocal().logout,
                   style: TextStyle(
-                      fontSize: 16,
-                      color: MyTheme.white,
-                      fontWeight: FontWeight.w500),
+                    fontSize: 16,
+                    color: MyTheme.white,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-              )
+              ),
             ],
           ),
         ),

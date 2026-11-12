@@ -14,6 +14,8 @@ class NavigatorPush {
   }
 
   static void push_replace({page}) {
-    OneContext().navigator.pushReplacement(MaterialPageRoute(builder: (context) => page));
+    OneContext().navigator.pushReplacement(
+      MaterialPageRoute(builder: (context) => page),
+    );
   }
 }
