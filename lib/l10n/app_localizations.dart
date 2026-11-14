@@ -2246,6 +2246,138 @@ abstract class AppLocalizations {
   /// **'Details'**
   String get support_ticket_details;
 
+  /// No description provided for @consultations.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultations'**
+  String get consultations;
+
+  /// No description provided for @consultation_book.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Consultation'**
+  String get consultation_book;
+
+  /// No description provided for @consultation_my_bookings.
+  ///
+  /// In en, this message translates to:
+  /// **'My Consultations'**
+  String get consultation_my_bookings;
+
+  /// No description provided for @consultation_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Session Type'**
+  String get consultation_type;
+
+  /// No description provided for @consultation_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get consultation_text;
+
+  /// No description provided for @consultation_audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get consultation_audio;
+
+  /// No description provided for @consultation_video.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get consultation_video;
+
+  /// No description provided for @consultation_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get consultation_date;
+
+  /// No description provided for @consultation_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get consultation_time;
+
+  /// No description provided for @consultation_problem.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your problem'**
+  String get consultation_problem;
+
+  /// No description provided for @consultation_status_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get consultation_status_pending;
+
+  /// No description provided for @consultation_status_approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get consultation_status_approved;
+
+  /// No description provided for @consultation_status_in_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get consultation_status_in_progress;
+
+  /// No description provided for @consultation_status_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get consultation_status_completed;
+
+  /// No description provided for @consultation_status_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get consultation_status_cancelled;
+
+  /// No description provided for @consultation_rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get consultation_rating;
+
+  /// No description provided for @consultation_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get consultation_review;
+
+  /// No description provided for @consultation_send_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Message'**
+  String get consultation_send_message;
+
+  /// No description provided for @consultation_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Consultation'**
+  String get consultation_cancel;
+
+  /// No description provided for @consultant_price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get consultant_price;
+
+  /// No description provided for @consultant_experience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get consultant_experience;
+
+  /// No description provided for @consultant_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get consultant_verified;
+
   /// No description provided for @ignore_screen_ignore_members.
   ///
   /// In en, this message translates to:

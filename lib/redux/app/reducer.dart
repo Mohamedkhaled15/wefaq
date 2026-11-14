@@ -46,6 +46,8 @@ import 'package:wesall_app/screens/startup_pages/landing_page/landing.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket_create_reducer.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket_reducer.dart';
+import 'package:wesall_app/screens/consultation/consultation_reducer.dart';
+import 'package:wesall_app/screens/guardian/guardian_reducer.dart';
 import 'package:wesall_app/screens/user_pages/public_profile_reducer.dart';
 
 import '../../screens/account/account_state.dart';
@@ -131,6 +133,8 @@ AppState reducer(AppState state, dynamic action) {
     notificationState: notification_reducer(state.notificationState, action),
     myWalletState: my_wallet_reducer(state.myWalletState, action),
     myHappyStoryState: my_happy_story_reducer(state.myHappyStoryState, action),
+    consultationState: consultationReducer(state.consultationState, action),
+    guardianState: guardianReducer(state.guardianState, action),
     supportTicketState: support_ticket_reducer(
       state.supportTicketState,
       action,

@@ -152,6 +152,19 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
                   .family_val = element;
             }
           }
+
+          store
+              .state
+              .manageProfileCombineState!
+              .spiritualSocialState!
+              .religiousLevel = store
+                  .state
+                  .manageProfileCombineState!
+                  .spiritualSocialState!
+                  .spiritualSocialGetResponse!
+                  .data!
+                  .religiousLevel ??
+              '';
         }
       },
       builder:
@@ -190,6 +203,7 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
           build_personal_value(context, state),
           build_family_value(context, state),
           build_community_value(context, state),
+          build_religious_level(context, state),
           InkWell(
             onTap: () {
               FocusManager.instance.primaryFocus?.unfocus();
@@ -243,6 +257,11 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
                             .spiritualSocialState!
                             .communityController
                             .text,
+                    religiousLevel:
+                        state
+                            .manageProfileCombineState!
+                            .spiritualSocialState!
+                            .religiousLevel,
                   ),
                 );
               }
@@ -602,6 +621,64 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
         ),
         const SizedBox(height: 20),
         const SizedBox(height: 40),
+      ],
+    );
+  }
+
+  Column build_religious_level(BuildContext context, AppState state) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Religious Level",
+          style: Styles.bold_arsenic_12,
+        ),
+        const SizedBox(height: 5),
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            color: MyTheme.solitude,
+          ),
+          height: 50,
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          child: DropdownButtonFormField<String>(
+            isExpanded: true,
+            iconSize: 0.0,
+            value: state
+                .manageProfileCombineState!
+                .spiritualSocialState!
+                .religiousLevel,
+            decoration: InputDecoration(
+              hintText: "Select One",
+              isDense: true,
+              hintStyle: Styles.regular_gull_grey_12,
+              border: const OutlineInputBorder(borderSide: BorderSide.none),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
+            ),
+            items: state
+                .manageProfileCombineState!
+                .spiritualSocialState!
+                .religiousLevelItems
+                .map<DropdownMenuItem<String>>((e) {
+              return DropdownMenuItem<String>(
+                value: e,
+                child: Text(
+                  e,
+                  style: Styles.regular_gull_grey_12.copyWith(
+                    color: MyTheme.black,
+                  ),
+                ),
+              );
+            }).toList(),
+            onChanged: (String? newValue) {
+              store.dispatch(AddReligiousLevelAction(value: newValue));
+            },
+          ),
+        ),
+        const SizedBox(height: 20),
       ],
     );
   }

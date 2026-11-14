@@ -71,6 +71,6 @@ class DefaultFirebaseOptions {
         '44495767535-ea7s9u5bnrue0s0523kk4tgoq6laeioa.apps.googleusercontent.com',
     iosClientId:
         '44495767535-qj984hk1tu8pp3j68q3vq83fdr2ck6bo.apps.googleusercontent.com',
-    iosBundleId: 'com.elfnon.wesallApp',
+    iosBundleId: 'com.elfnon.methaq',
   );
 }

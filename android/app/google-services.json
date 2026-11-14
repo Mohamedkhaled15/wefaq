@@ -44,6 +44,42 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:44495767535:android:ba9b9c7cc80b74855f981a",
+        "android_client_info": {
+          "package_name": "com.elfnon.methaq"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "44495767535-oivt108mf1b30fan0h9lseedbvjo1mtt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcT2tr3PSctnHXrP1Y-Klr-IFdcNNAnYI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "44495767535-oivt108mf1b30fan0h9lseedbvjo1mtt.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "44495767535-gpb80e58telmuvc1udv0btaffd7tl912.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.elfenoun.alkhattba"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:44495767535:android:5fac5d3a4525cf595f981a",
         "android_client_info": {
           "package_name": "com.elfnon.wesallApp"

@@ -1,6 +1,5 @@
 import 'package:wesall_app/components/grid_square_card.dart';
 import 'package:wesall_app/helpers/aiz_route.dart';
-import 'package:wesall_app/helpers/localization.dart';
 import 'package:wesall_app/helpers/main_helpers.dart';
 import 'package:wesall_app/middleware/check_package_middleware.dart';
 import 'package:wesall_app/middleware/middleware.dart';
@@ -20,6 +19,9 @@ import 'package:wesall_app/screens/referral/referral.dart';
 import 'package:wesall_app/screens/referral/referral_earnings.dart';
 import 'package:wesall_app/screens/referral/referral_earnings_wallet.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket.dart';
+import 'package:wesall_app/screens/consultation/consultant_list_screen.dart';
+import 'package:wesall_app/screens/consultation/my_consultations_screen.dart';
+import 'package:wesall_app/screens/guardian/guardian_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
@@ -132,6 +134,21 @@ class GridItems {
           icon: "icon_support.png",
           text: loc.grid_support_ticket,
         ),
+      GridSquareCard(
+        onpressed: _handleNavigation(screen: ConsultantListScreen(), isRestricted: false),
+        icon: "icon_support.png",
+        text: loc.consultations,
+      ),
+      GridSquareCard(
+        onpressed: _handleNavigation(screen: const MyConsultationsScreen(), isRestricted: false),
+        icon: "icon_messages.png",
+        text: loc.consultation_my_bookings,
+      ),
+      GridSquareCard(
+        onpressed: _handleNavigation(screen: const GuardianScreen(), isRestricted: false),
+        icon: "icon_support.png",
+        text: 'ولي الأمر',
+      ),
       if (store.state.addonState!.data!.referralSystem!)
         GridSquareCard(
           onpressed: _handleNavigation(screen: const Referral()),

@@ -253,6 +253,8 @@ class BasicInfo {
     this.phone,
     this.maritialStatus,
     this.photo,
+    this.mahrAmount,
+    this.mahrCurrency,
   });
 
   String? firsName;
@@ -268,6 +270,8 @@ class BasicInfo {
   String? phone;
   String? maritialStatus;
   String? photo;
+  dynamic mahrAmount;
+  String? mahrCurrency;
 
   factory BasicInfo.fromJson(Map<String, dynamic> json) => BasicInfo(
     firsName: json["firs_name"],
@@ -283,6 +287,8 @@ class BasicInfo {
     phone: json["phone"],
     maritialStatus: json["maritial_status"],
     photo: json["photo"],
+    mahrAmount: json["mahr_amount"],
+    mahrCurrency: json["mahr_currency"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -299,6 +305,8 @@ class BasicInfo {
     "phone": phone,
     "maritial_status": maritialStatus,
     "photo": photo,
+    "mahr_amount": mahrAmount,
+    "mahr_currency": mahrCurrency,
   };
 }
 
@@ -399,23 +407,55 @@ class Education {
 }
 
 class FamiliesInformation {
-  FamiliesInformation({this.father, this.mother, this.sibling});
+  FamiliesInformation({
+    this.father,
+    this.fatherOccupation,
+    this.mother,
+    this.motherOccupation,
+    this.sibling,
+    this.noOfBrothers,
+    this.noOfSisters,
+    this.aboutParents,
+    this.aboutSiblings,
+    this.aboutRelatives,
+  });
 
   String? father;
+  String? fatherOccupation;
   String? mother;
+  String? motherOccupation;
   String? sibling;
+  String? noOfBrothers;
+  String? noOfSisters;
+  String? aboutParents;
+  String? aboutSiblings;
+  String? aboutRelatives;
 
   factory FamiliesInformation.fromJson(Map<String, dynamic> json) =>
       FamiliesInformation(
         father: json["father"],
+        fatherOccupation: json["father_occupation"],
         mother: json["mother"],
+        motherOccupation: json["mother_occupation"],
         sibling: json["sibling"],
+        noOfBrothers: json["no_of_brothers"],
+        noOfSisters: json["no_of_sisters"],
+        aboutParents: json["about_parents"],
+        aboutSiblings: json["about_siblings"],
+        aboutRelatives: json["about_relatives"],
       );
 
   Map<String, dynamic> toJson() => {
     "father": father,
+    "father_occupation": fatherOccupation,
     "mother": mother,
+    "mother_occupation": motherOccupation,
     "sibling": sibling,
+    "no_of_brothers": noOfBrothers,
+    "no_of_sisters": noOfSisters,
+    "about_parents": aboutParents,
+    "about_siblings": aboutSiblings,
+    "about_relatives": aboutRelatives,
   };
 }
 
@@ -727,6 +767,7 @@ class SpiritualBackgrounds {
     this.personalValue,
     this.familyValueId,
     this.communityValue,
+    this.religiousLevel,
   });
 
   String? religionId;
@@ -736,6 +777,7 @@ class SpiritualBackgrounds {
   String? personalValue;
   String? familyValueId;
   String? communityValue;
+  String? religiousLevel;
 
   factory SpiritualBackgrounds.fromJson(Map<String, dynamic> json) =>
       SpiritualBackgrounds(
@@ -746,6 +788,7 @@ class SpiritualBackgrounds {
         personalValue: json["personal_value"],
         familyValueId: json["family_value_id"],
         communityValue: json["community_value"],
+        religiousLevel: json["religious_level"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -756,5 +799,6 @@ class SpiritualBackgrounds {
     "personal_value": personalValue,
     "family_value_id": familyValueId,
     "community_value": communityValue,
+    "religious_level": religiousLevel,
   };
 }

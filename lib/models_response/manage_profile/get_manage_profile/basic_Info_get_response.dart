@@ -36,6 +36,8 @@ class BasicInfoData {
     this.phone,
     this.maritialStatus,
     this.photo,
+    this.mahrAmount,
+    this.mahrCurrency,
   });
 
   String? firsName;
@@ -47,6 +49,8 @@ class BasicInfoData {
   dynamic phone;
   dynamic maritialStatus;
   dynamic photo;
+  dynamic mahrAmount;
+  String? mahrCurrency;
 
   factory BasicInfoData.fromJson(Map<String, dynamic> json) => BasicInfoData(
     firsName: json["firs_name"],
@@ -58,6 +62,8 @@ class BasicInfoData {
     phone: json["phone"],
     maritialStatus: json["maritial_status"],
     photo: json["photo"],
+    mahrAmount: json["mahr_amount"],
+    mahrCurrency: json["mahr_currency"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -70,6 +76,8 @@ class BasicInfoData {
     "phone": phone,
     "maritial_status": maritialStatus,
     "photo": photo,
+    "mahr_amount": mahrAmount,
+    "mahr_currency": mahrCurrency,
   };
 }
 

@@ -1101,6 +1101,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get support_ticket_details => 'Details';
 
   @override
+  String get consultations => 'Consultations';
+
+  @override
+  String get consultation_book => 'Book Consultation';
+
+  @override
+  String get consultation_my_bookings => 'My Consultations';
+
+  @override
+  String get consultation_type => 'Session Type';
+
+  @override
+  String get consultation_text => 'Text';
+
+  @override
+  String get consultation_audio => 'Audio';
+
+  @override
+  String get consultation_video => 'Video';
+
+  @override
+  String get consultation_date => 'Date';
+
+  @override
+  String get consultation_time => 'Time';
+
+  @override
+  String get consultation_problem => 'Describe your problem';
+
+  @override
+  String get consultation_status_pending => 'Pending';
+
+  @override
+  String get consultation_status_approved => 'Approved';
+
+  @override
+  String get consultation_status_in_progress => 'In Progress';
+
+  @override
+  String get consultation_status_completed => 'Completed';
+
+  @override
+  String get consultation_status_cancelled => 'Cancelled';
+
+  @override
+  String get consultation_rating => 'Rating';
+
+  @override
+  String get consultation_review => 'Review';
+
+  @override
+  String get consultation_send_message => 'Send Message';
+
+  @override
+  String get consultation_cancel => 'Cancel Consultation';
+
+  @override
+  String get consultant_price => 'Price';
+
+  @override
+  String get consultant_experience => 'Experience';
+
+  @override
+  String get consultant_verified => 'Verified';
+
+  @override
   String get ignore_screen_ignore_members => 'IGNORE MEMBERS';
 
   @override

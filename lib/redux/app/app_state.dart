@@ -19,6 +19,8 @@ import 'package:wesall_app/screens/blog/blog_state.dart';
 import '../../screens/chat/chat_details_state.dart';
 import '../../screens/chat/chat_state.dart';
 
+import 'package:wesall_app/screens/consultation/consultation_state.dart';
+import 'package:wesall_app/screens/guardian/guardian_state.dart';
 import 'package:wesall_app/screens/contact_us/contact_us_state.dart';
 import 'package:wesall_app/screens/happy_story/happy_stories_state.dart';
 import 'package:wesall_app/screens/happy_story/my_happy_stories/my_happy_story_state.dart';
@@ -107,6 +109,8 @@ class AppState {
   final PackagePaymentWithWalletState? packagePaymentWithWalletState;
   CommonState? commonState;
   final OfflinePaymentState? offlinePaymentState;
+  final ConsultationState? consultationState;
+  final GuardianState? guardianState;
 
   AppState({
     this.staticPageState,
@@ -121,6 +125,8 @@ class AppState {
     this.galleryPictureViewState,
     this.referralWithdrawRequestHistoryState,
     this.contactViewState,
+    this.consultationState,
+    this.guardianState,
     this.supportTicketCreateState,
     this.referralEarningState,
     this.supportTicketReplyState,
@@ -175,6 +181,8 @@ class AppState {
       addonState = AddonState.initialState(),
       landingState = LandingState.initialState(),
       galleryPictureViewState = GalleryPictureViewState.initial(),
+      consultationState = ConsultationState.initialState(),
+      guardianState = GuardianState.initialState(),
       supportTicketCreateState = SupportTicketCreateState.initialState(),
       supportTicketReplyState = SupportTicketReplyState.initialState(),
       contactViewState = ContactViewState.initialState(),

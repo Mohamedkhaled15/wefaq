@@ -339,6 +339,19 @@ class MatchedProfileWidget extends StatelessWidget {
                                               ],
                                             ),
                                           ),
+                                          if (user.matchPercentage != null)
+                                            Padding(
+                                              padding: const EdgeInsets.only(left: 8),
+                                              child: Column(
+                                                children: [
+                                                  Text(
+                                                    '${user.matchPercentage}%',
+                                                    style: Styles.bold_white_30,
+                                                  ),
+                                                  Text('Match', style: Styles.regular_white_12),
+                                                ],
+                                              ),
+                                            ),
                                         ],
                                       ),
                                     );

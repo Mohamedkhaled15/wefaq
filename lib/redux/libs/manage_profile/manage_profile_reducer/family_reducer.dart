@@ -30,8 +30,15 @@ FamilyState? family_reducer(FamilyState? state, dynamic action) {
       store.dispatch(
         familyUpdateMiddleware(
           father: state.fatherController!.text,
+          fatherOccupation: state.fatherOccupationController!.text,
           mother: state.motherController!.text,
+          motherOccupation: state.motherOccupationController!.text,
           sibling: state.siblingController!.text,
+          noOfBrothers: state.noOfBrothersController!.text,
+          noOfSisters: state.noOfSistersController!.text,
+          aboutParents: state.aboutParentsController!.text,
+          aboutSiblings: state.aboutSiblingsController!.text,
+          aboutRelatives: state.aboutRelativesController!.text,
         ),
       );
     }
@@ -41,9 +48,16 @@ FamilyState? family_reducer(FamilyState? state, dynamic action) {
 }
 
 void setFamily(FamilyState? state) {
-  state!.fatherController!.text = state.familyData!.father!;
-  state.motherController!.text = state.familyData!.mother!;
-  state.siblingController!.text = state.familyData!.sibling!;
+  state!.fatherController!.text = state.familyData!.father ?? '';
+  state.fatherOccupationController!.text = state.familyData!.fatherOccupation ?? '';
+  state.motherController!.text = state.familyData!.mother ?? '';
+  state.motherOccupationController!.text = state.familyData!.motherOccupation ?? '';
+  state.siblingController!.text = state.familyData!.sibling ?? '';
+  state.noOfBrothersController!.text = state.familyData!.noOfBrothers ?? '';
+  state.noOfSistersController!.text = state.familyData!.noOfSisters ?? '';
+  state.aboutParentsController!.text = state.familyData!.aboutParents ?? '';
+  state.aboutSiblingsController!.text = state.familyData!.aboutSiblings ?? '';
+  state.aboutRelativesController!.text = state.familyData!.aboutRelatives ?? '';
 }
 
 // actions

@@ -35,6 +35,8 @@ enum Reset {
   search,
   supportTickets,
   offlinePayment,
+  consultation,
+  guardian,
 }
 
 enum SaveChanges { introduction, basicInfo, contact, contactUs, familyInfo }

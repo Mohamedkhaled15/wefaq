@@ -54,6 +54,7 @@ class ManageProfileRepository {
     dynamic onbehalf,
     dynamic m_status,
     required dynamic noofChild,
+    dynamic mahrAmount,
     dynamic photo,
   }) async {
     var baseUrl = "${AppConfig.BASE_URL}/member/basic-info/update";
@@ -72,6 +73,10 @@ class ManageProfileRepository {
       request.fields["marital_status"] = m_status.toString();
     }
     request.fields["children"] = noofChild;
+    if (mahrAmount != null && mahrAmount.isNotEmpty) {
+      request.fields["mahr_amount"] = mahrAmount.toString();
+    }
+    request.fields["mahr_currency"] = "SAR";
 
     // print(photo?.path != null);
 
@@ -530,15 +535,29 @@ class ManageProfileRepository {
   // family update
   Future<CommonResponse> updateFamily({
     dynamic father,
+    dynamic fatherOccupation,
     dynamic mother,
+    dynamic motherOccupation,
     dynamic sibling,
+    dynamic noOfBrothers,
+    dynamic noOfSisters,
+    dynamic aboutParents,
+    dynamic aboutSiblings,
+    dynamic aboutRelatives,
   }) async {
     var baseUrl = "${AppConfig.BASE_URL}/member/family-info/update";
     var accessToken = getToken;
     var postBody = jsonEncode({
       "father": father,
+      "father_occupation": fatherOccupation,
       "mother": mother,
+      "mother_occupation": motherOccupation,
       "sibling": sibling,
+      "no_of_brothers": noOfBrothers,
+      "no_of_sisters": noOfSisters,
+      "about_parents": aboutParents,
+      "about_siblings": aboutSiblings,
+      "about_relatives": aboutRelatives,
     });
 
     var response = await AizApi.post(
@@ -1001,6 +1020,7 @@ class ManageProfileRepository {
     dynamic personal_value,
     dynamic family_value,
     dynamic community_value,
+    dynamic religiousLevel,
   }) async {
     var baseUrl = "${AppConfig.BASE_URL}/member/spiritual-background/update";
     var accessToken = getToken;
@@ -1012,6 +1032,7 @@ class ManageProfileRepository {
       "personal_value": personal_value,
       "family_value_id": family_value,
       "community_value": community_value,
+      "religious_level": religiousLevel,
     });
 
     var response = await AizApi.post(

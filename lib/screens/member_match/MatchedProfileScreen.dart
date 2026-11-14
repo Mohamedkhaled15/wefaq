@@ -131,8 +131,16 @@ class _MatchedProfileScreenState extends State<MatchedProfileScreen> {
                   ],
                 ),
               ),
-              // Interest Button
-              //   buildInterestButton(vm, profile),
+              if (profile.matchPercentage != null)
+                Column(
+                  children: [
+                    Text(
+                      '${profile.matchPercentage}%',
+                      style: Styles.bold_white_30,
+                    ),
+                    Text('Match', style: Styles.regular_white_12),
+                  ],
+                ),
             ],
           ),
         ),

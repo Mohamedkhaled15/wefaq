@@ -33,6 +33,7 @@ ThunkAction<AppState> basicInfoUpdateMiddleware({
   dynamic onbehalf,
   dynamic m_status,
   dynamic noofChild,
+  dynamic mahrAmount,
   dynamic photo,
 }) {
   return (Store<AppState> store) async {
@@ -47,6 +48,7 @@ ThunkAction<AppState> basicInfoUpdateMiddleware({
       onbehalf: onbehalf,
       m_status: m_status,
       noofChild: noofChild,
+      mahrAmount: mahrAmount,
       photo: photo,
     );
     // print(response.toJson());
@@ -185,6 +187,7 @@ ThunkAction<AppState> spiritualSocialUpdateMiddleware({
   dynamic personal_value,
   dynamic family_value,
   dynamic community_value,
+  dynamic religiousLevel,
 }) {
   return (Store<AppState> store) async {
     store.dispatch(SpiritualSaveChanges());
@@ -198,6 +201,7 @@ ThunkAction<AppState> spiritualSocialUpdateMiddleware({
         personal_value: personal_value,
         family_value: family_value,
         community_value: community_value,
+        religiousLevel: religiousLevel,
       );
 
       store.dispatch(spiritualSocialGetMiddleware());
@@ -363,8 +367,15 @@ ThunkAction<AppState> eudcationUpdateMiddleware({
 
 ThunkAction<AppState> familyUpdateMiddleware({
   dynamic father,
+  dynamic fatherOccupation,
   dynamic mother,
+  dynamic motherOccupation,
   dynamic sibling,
+  dynamic noOfBrothers,
+  dynamic noOfSisters,
+  dynamic aboutParents,
+  dynamic aboutSiblings,
+  dynamic aboutRelatives,
 }) {
   return (Store<AppState> store) async {
     store.dispatch(SaveChanges.familyInfo);
@@ -372,8 +383,15 @@ ThunkAction<AppState> familyUpdateMiddleware({
     try {
       var data = await ManageProfileRepository().updateFamily(
         father: father,
+        fatherOccupation: fatherOccupation,
         mother: mother,
+        motherOccupation: motherOccupation,
         sibling: sibling,
+        noOfBrothers: noOfBrothers,
+        noOfSisters: noOfSisters,
+        aboutParents: aboutParents,
+        aboutSiblings: aboutSiblings,
+        aboutRelatives: aboutRelatives,
       );
       store.dispatch(familyGetMiddleware());
 
@@ -384,7 +402,6 @@ ThunkAction<AppState> familyUpdateMiddleware({
         ),
       );
     } catch (e) {
-      //debugPrint(e);
       return;
     }
     store.dispatch(SaveChanges.familyInfo);

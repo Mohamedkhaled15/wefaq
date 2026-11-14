@@ -19,6 +19,7 @@ class MemberData {
     this.galleryViewRequestStatus,
     this.expressInterest,
     this.mothereTongue,
+    this.matchPercentage,
   });
 
   int? userId;
@@ -40,6 +41,7 @@ class MemberData {
   bool? galleryViewRequestStatus;
   bool? expressInterest;
   String? mothereTongue;
+  int? matchPercentage;
 
   factory MemberData.fromJson(Map<String, dynamic> json) => MemberData(
     userId: json["user_id"],
@@ -61,6 +63,7 @@ class MemberData {
     galleryViewRequestStatus: json["gallery_view_resquest_status"],
     expressInterest: json["express_interest"],
     mothereTongue: json["mothere_tongue"],
+    matchPercentage: json["match_percentage"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -83,5 +86,6 @@ class MemberData {
     "gallery_view_resquest_status": galleryViewRequestStatus,
     "express_interest": expressInterest,
     "mothere_tongue": mothereTongue,
+    "match_percentage": matchPercentage,
   };
 }

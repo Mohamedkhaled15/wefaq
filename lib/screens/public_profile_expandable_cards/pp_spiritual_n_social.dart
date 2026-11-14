@@ -84,6 +84,13 @@ class PP_SpiritualSocial extends StatelessWidget {
                         data:
                             "${state.publicProfileState!.spiritual.familyValueId ?? ''}",
                       ),
+                      Const.height10,
+                      buildRow(
+                        context: context,
+                        localization_text: "Religious Level",
+                        data:
+                            "${state.publicProfileState!.spiritual.religiousLevel ?? ''}",
+                      ),
                     ],
                   )
                   : CommonWidget.noData,
