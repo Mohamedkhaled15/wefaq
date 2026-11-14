@@ -8,7 +8,7 @@ import '../../../../core/theme/app_typography.dart';
 
 /// Brand lockup for the splash screen.
 ///
-/// Visual spec: Figma "Mithaq" UI kit, splash frame (402 x 874).
+/// Visual spec: Figma "Wefaq" UI kit, splash frame (402 x 874).
 /// All measurements are the design's logical pixels; the layout adapts through
 /// a centred column so it stays balanced on every screen size.
 class SplashView extends StatelessWidget {

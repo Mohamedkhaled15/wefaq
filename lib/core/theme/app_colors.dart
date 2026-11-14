@@ -44,7 +44,7 @@ abstract final class AppColors {
   static const Color stormGrey = Color(0xFF6E6170);
   static const Color arsenic = Color(0xFF231A24);
 
-  // Figma brand palette (Mithaq / Wefaq UI kit)
+  // Figma brand palette (Wefaq UI kit)
   static const Color brandPlum = Color(0xFF5B2A5E);
   static const Color brandPeach = Color(0xFFD98A6C);
   static const Color brandCream = Color(0xFFFBF7F4);
