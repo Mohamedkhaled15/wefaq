@@ -6,7 +6,7 @@ import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/interest/my_interest_middleware.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../../components/my_interest_card.dart';
@@ -30,19 +30,13 @@ class _MyInterestState extends State<MyInterest> {
     super.initState();
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(
-        ShowMessageAction(
-          msg: "Please verify your account",
-          color: MyTheme.failure,
-        ),
-      );
+      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
     } else {
       store.dispatch(Reset.myInterestList);
       store.dispatch(myInterestMiddleware());
     }
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent ==
-          scrollController.offset) {
+      if (scrollController.position.maxScrollExtent == scrollController.offset) {
         if (store.state.myInterestState!.hasMore!) {
           store.dispatch(myInterestMiddleware());
         }
@@ -63,15 +57,12 @@ class _MyInterestState extends State<MyInterest> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBar(
-              text:
-                  AppLocalizations.of(context)!.my_interest_screen_appbar_title,
+              text: AppLocalizations.of(context)!.my_interest_screen_appbar_title,
             ).build(context),
             body: Column(
               children: [
                 GestureDetector(
-                  onTap:
-                      () =>
-                          NavigatorPush.push(context, const InterestRequest()),
+                  onTap: () => NavigatorPush.push(context, const InterestRequest()),
                   child: Container(
                     margin: EdgeInsets.symmetric(
                       vertical: 10.0,
@@ -83,20 +74,13 @@ class _MyInterestState extends State<MyInterest> {
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: const Alignment(0.8, 1),
-                        colors: [
-                          MyTheme.gradient_color_1,
-                          MyTheme.gradient_color_2,
-                        ],
+                        colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
                       ),
-                      borderRadius: const BorderRadius.all(
-                        Radius.circular(6.0),
-                      ),
+                      borderRadius: const BorderRadius.all(Radius.circular(6.0)),
                     ),
                     child: Center(
                       child: Text(
-                        AppLocalizations.of(
-                          context,
-                        )!.my_interest_screen_request_interests,
+                        AppLocalizations.of(context)!.my_interest_screen_request_interests,
                         style: Styles.bold_white_14,
                       ),
                     ),
@@ -127,17 +111,14 @@ class _MyInterestState extends State<MyInterest> {
                   ? ListView.separated(
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount:
-                        state.myInterestState!.myInterestList!.length + 1,
+                    itemCount: state.myInterestState!.myInterestList!.length + 1,
                     separatorBuilder:
                         (BuildContext context, int index) =>
-                            state.myInterestState!.myInterestList![index] ==
-                                    null
+                            state.myInterestState!.myInterestList![index] == null
                                 ? Const.heightShrink
                                 : Const.height15,
                     itemBuilder: (BuildContext context, int index) {
-                      if (index ==
-                          state.myInterestState!.myInterestList!.length) {
+                      if (index == state.myInterestState!.myInterestList!.length) {
                         return Padding(
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child:
@@ -146,8 +127,7 @@ class _MyInterestState extends State<MyInterest> {
                                   : CommonWidget.noMoreData,
                         );
                       }
-                      if (state.myInterestState!.myInterestList![index] ==
-                          null) {
+                      if (state.myInterestState!.myInterestList![index] == null) {
                         return Const.heightShrink;
                       }
                       return GestureDetector(
@@ -155,11 +135,7 @@ class _MyInterestState extends State<MyInterest> {
                           AIZRoute.push(
                             context,
                             UserPublicProfile(
-                              userId:
-                                  state
-                                      .myInterestState!
-                                      .myInterestList![index]
-                                      .userId!,
+                              userId: state.myInterestState!.myInterestList![index].userId!,
                             ),
                             middleware: ProfileViewMiddleware(
                               context: context,
@@ -168,48 +144,20 @@ class _MyInterestState extends State<MyInterest> {
                           );
                         },
                         child: MyInterestCard(
-                          photo:
-                              state
-                                  .myInterestState!
-                                  .myInterestList![index]
-                                  .photo,
-                          name:
-                              state
-                                  .myInterestState!
-                                  .myInterestList![index]
-                                  .name,
-                          status:
-                              state
-                                  .myInterestState!
-                                  .myInterestList![index]
-                                  .status,
-                          age:
-                              state.myInterestState!.myInterestList![index].age,
-                          country:
-                              state
-                                  .myInterestState!
-                                  .myInterestList![index]
-                                  .country,
-                          religion:
-                              state
-                                  .myInterestState!
-                                  .myInterestList![index]
-                                  .religion,
-                          motherTongue:
-                              state
-                                  .myInterestState!
-                                  .myInterestList![index]
-                                  .mothereTongue,
+                          photo: state.myInterestState!.myInterestList![index].photo,
+                          name: state.myInterestState!.myInterestList![index].name,
+                          status: state.myInterestState!.myInterestList![index].status,
+                          age: state.myInterestState!.myInterestList![index].age,
+                          country: state.myInterestState!.myInterestList![index].country,
+                          religion: state.myInterestState!.myInterestList![index].religion,
+                          motherTongue: state.myInterestState!.myInterestList![index].mothereTongue,
                         ),
                       );
                     },
                   )
                   : state.myInterestState!.fullReset!
                   ? Container()
-                  : SizedBox(
-                    height: DeviceInfo(context).height,
-                    child: CommonWidget.noData,
-                  ),
+                  : SizedBox(height: DeviceInfo(context).height, child: CommonWidget.noData),
         ),
       ),
     );

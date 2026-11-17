@@ -1,16 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../localization/app_strings.dart';
 
 /// Neutral empty state used by every list/grid.
 class EmptyStateWidget extends StatelessWidget {
-  const EmptyStateWidget({
-    super.key,
-    this.title,
-    this.message,
-    this.icon,
-    this.action,
-  });
+  const EmptyStateWidget({super.key, this.title, this.message, this.icon, this.action});
 
   final String? title;
   final String? message;

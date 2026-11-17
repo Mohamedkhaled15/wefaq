@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/name_date_row.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -8,10 +8,10 @@ import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/repository/contact_view_repository.dart';
 import 'package:wesall_app/screens/core.dart';
 
-class PP_UserContactDetails extends StatelessWidget {
-  var userid;
+class PpUserContactDetails extends StatelessWidget {
+  final int userid;
 
-  PP_UserContactDetails({super.key, required this.userid});
+  const PpUserContactDetails({super.key, required this.userid});
 
   @override
   Widget build(BuildContext context) {

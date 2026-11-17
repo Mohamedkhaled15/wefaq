@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:wesall_app/core/ui/flutter_cupertino.dart';
 
 enum GalleryStatus { initial, loading, success, failure }
 

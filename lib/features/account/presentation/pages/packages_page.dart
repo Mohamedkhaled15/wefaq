@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/router/app_routes.dart';
@@ -35,16 +35,11 @@ class _PackagesPageState extends State<PackagesPage> {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 28),
         children: [
-          WefaqPageHeader(
-            title: l10n.wf_packages_title,
-            subtitle: l10n.wf_packages_subtitle,
-          ),
+          WefaqPageHeader(title: l10n.wf_packages_title, subtitle: l10n.wf_packages_subtitle),
           const WefaqAccountTabs(current: WefaqAccountTab.plans),
           const SizedBox(height: 14),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: WefaqStyle.pagePadding,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
             child: _BillingToggle(
               yearly: _yearly,
               onChanged: (value) => setState(() => _yearly = value),
@@ -52,9 +47,7 @@ class _PackagesPageState extends State<PackagesPage> {
           ),
           const SizedBox(height: 12),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: WefaqStyle.pagePadding,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -87,11 +80,7 @@ class _PackagesPageState extends State<PackagesPage> {
                   action: AppButton(
                     title: l10n.wf_choose_premium,
                     height: 46,
-                    onPressed:
-                        () => AppToast.showInfo(
-                          context,
-                          message: l10n.wf_coming_soon,
-                        ),
+                    onPressed: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -115,11 +104,7 @@ class _PackagesPageState extends State<PackagesPage> {
                     type: AppButtonType.outlined,
                     backgroundColor: AppColors.white,
                     borderColor: AppColors.lightBorder,
-                    onPressed:
-                        () => AppToast.showInfo(
-                          context,
-                          message: l10n.wf_coming_soon,
-                        ),
+                    onPressed: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
                   ),
                 ),
                 const SizedBox(height: 18),
@@ -236,10 +221,7 @@ class _BillingOption extends StatelessWidget {
               if (badge != null) ...[
                 const SizedBox(width: 6),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 2,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: AppColors.success.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
@@ -318,10 +300,7 @@ class _PlanCard extends StatelessWidget {
                         fontSize: 9,
                         height: 1.6,
                         fontWeight: FontWeight.w600,
-                        color:
-                            highlighted
-                                ? AppColors.primary
-                                : AppColors.stormGrey,
+                        color: highlighted ? AppColors.primary : AppColors.stormGrey,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -370,11 +349,7 @@ class _PlanCard extends StatelessWidget {
                           : AppColors.lightSurfaceVariant,
                   borderRadius: BorderRadius.circular(13),
                 ),
-                child: Icon(
-                  icon,
-                  size: 18,
-                  color: gold ? AppColors.goldInk : AppColors.primary,
-                ),
+                child: Icon(icon, size: 18, color: gold ? AppColors.goldInk : AppColors.primary),
               ),
             ],
           ),
@@ -433,9 +408,7 @@ class _FeatureGrid extends StatelessWidget {
       children: [
         for (var index = 0; index < features.length; index += 2)
           Padding(
-            padding: EdgeInsets.only(
-              bottom: index + 2 < features.length ? 9 : 0,
-            ),
+            padding: EdgeInsets.only(bottom: index + 2 < features.length ? 9 : 0),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

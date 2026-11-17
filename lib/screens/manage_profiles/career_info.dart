@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/basic_form_widget.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/common_input.dart';
@@ -51,10 +51,7 @@ class _CareerInfoState extends State<CareerInfo> {
                   key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      buildTitle(context, state),
-                      build_body(context, state),
-                    ],
+                    children: [buildTitle(context, state), build_body(context, state)],
                   ),
                 ),
               ),
@@ -70,8 +67,7 @@ class _CareerInfoState extends State<CareerInfo> {
         child: ListView.separated(
           shrinkWrap: true,
           itemCount: state.manageProfileCombineState!.careerState!.list.length,
-          separatorBuilder:
-              (BuildContext context, int index) => const SizedBox(height: 15),
+          separatorBuilder: (BuildContext context, int index) => const SizedBox(height: 15),
           itemBuilder: (BuildContext context, int index) {
             return Container(
               padding: const EdgeInsets.all(8),
@@ -91,23 +87,20 @@ class _CareerInfoState extends State<CareerInfo> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              AppLocalizations.of(
-                                context,
-                              )!.public_profile_designation,
+                              AppLocalizations.of(context)!.public_profile_designation,
                               style: Styles.bold_arsenic_12,
                             ),
                             const SizedBox(height: 5),
                             SizedBox(
                               child: TextFormField(
-                                decoration:
-                                    InputStyle.inputDecoration_text_field(
-                                      hint:
-                                          state
-                                              .manageProfileCombineState!
-                                              .careerState!
-                                              .list[index]
-                                              .designation_text,
-                                    ),
+                                decoration: InputStyle.inputDecoration_text_field(
+                                  hint:
+                                      state
+                                          .manageProfileCombineState!
+                                          .careerState!
+                                          .list[index]
+                                          .designation_text,
+                                ),
                                 controller:
                                     state
                                         .manageProfileCombineState!
@@ -126,23 +119,20 @@ class _CareerInfoState extends State<CareerInfo> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              AppLocalizations.of(
-                                context,
-                              )!.public_profile_company,
+                              AppLocalizations.of(context)!.public_profile_company,
                               style: Styles.bold_arsenic_12,
                             ),
                             const SizedBox(height: 5),
                             SizedBox(
                               child: TextFormField(
-                                decoration:
-                                    InputStyle.inputDecoration_text_field(
-                                      hint:
-                                          state
-                                              .manageProfileCombineState!
-                                              .careerState!
-                                              .list[index]
-                                              .company_text,
-                                    ),
+                                decoration: InputStyle.inputDecoration_text_field(
+                                  hint:
+                                      state
+                                          .manageProfileCombineState!
+                                          .careerState!
+                                          .list[index]
+                                          .company_text,
+                                ),
                                 controller:
                                     state
                                         .manageProfileCombineState!
@@ -165,24 +155,21 @@ class _CareerInfoState extends State<CareerInfo> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              AppLocalizations.of(
-                                context,
-                              )!.manage_profile_start,
+                              AppLocalizations.of(context)!.manage_profile_start,
                               style: Styles.bold_arsenic_12,
                             ),
                             const SizedBox(height: 5),
                             SizedBox(
                               child: TextFormField(
                                 keyboardType: TextInputType.number,
-                                decoration:
-                                    InputStyle.inputDecoration_text_field(
-                                      hint:
-                                          state
-                                              .manageProfileCombineState!
-                                              .careerState!
-                                              .list[index]
-                                              .start,
-                                    ),
+                                decoration: InputStyle.inputDecoration_text_field(
+                                  hint:
+                                      state
+                                          .manageProfileCombineState!
+                                          .careerState!
+                                          .list[index]
+                                          .start,
+                                ),
                                 controller:
                                     state
                                         .manageProfileCombineState!
@@ -208,15 +195,10 @@ class _CareerInfoState extends State<CareerInfo> {
                             SizedBox(
                               child: TextFormField(
                                 keyboardType: TextInputType.number,
-                                decoration:
-                                    InputStyle.inputDecoration_text_field(
-                                      hint:
-                                          state
-                                              .manageProfileCombineState!
-                                              .careerState!
-                                              .list[index]
-                                              .end,
-                                    ),
+                                decoration: InputStyle.inputDecoration_text_field(
+                                  hint:
+                                      state.manageProfileCombineState!.careerState!.list[index].end,
+                                ),
                                 controller:
                                     state
                                         .manageProfileCombineState!
@@ -239,11 +221,7 @@ class _CareerInfoState extends State<CareerInfo> {
                             Text('Status', style: Styles.bold_arsenic_12),
                             Switch(
                               value:
-                                  state
-                                      .manageProfileCombineState!
-                                      .careerState!
-                                      .list[index]
-                                      .present,
+                                  state.manageProfileCombineState!.careerState!.list[index].present,
                               onChanged: (value) {
                                 store.dispatch(
                                   CareerStatusAction(
@@ -273,19 +251,11 @@ class _CareerInfoState extends State<CareerInfo> {
                       Expanded(
                         child: GestureDetector(
                           onTap: () {
-                            state
-                                .manageProfileCombineState!
-                                .careerState!
-                                .delIndex = index;
+                            state.manageProfileCombineState!.careerState!.delIndex = index;
 
                             store.dispatch(
                               careerDeleteMiddleware(
-                                id:
-                                    state
-                                        .manageProfileCombineState!
-                                        .careerState!
-                                        .list[index]
-                                        .id,
+                                id: state.manageProfileCombineState!.careerState!.list[index].id,
                               ),
                             );
                           },
@@ -293,33 +263,18 @@ class _CareerInfoState extends State<CareerInfo> {
                             height: 45,
                             width: DeviceInfo(context).width,
                             decoration: BoxDecoration(
-                              border: Border.all(
-                                color: MyTheme.app_accent_color,
-                              ),
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(6.0),
-                              ),
+                              border: Border.all(color: MyTheme.app_accent_color),
+                              borderRadius: BorderRadius.all(Radius.circular(6.0)),
                             ),
                             child: Center(
                               child:
-                                  state
-                                              .manageProfileCombineState!
-                                              .careerState!
-                                              .isDelete! &&
-                                          state
-                                                  .manageProfileCombineState!
-                                                  .careerState!
-                                                  .delIndex ==
+                                  state.manageProfileCombineState!.careerState!.isDelete! &&
+                                          state.manageProfileCombineState!.careerState!.delIndex ==
                                               index
                                       ? Center(
-                                        child: CircularProgressIndicator(
-                                          color: MyTheme.storm_grey,
-                                        ),
+                                        child: CircularProgressIndicator(color: MyTheme.storm_grey),
                                       )
-                                      : Text(
-                                        "Delete",
-                                        style: Styles.bold_arsenic_14,
-                                      ),
+                                      : Text("Delete", style: Styles.bold_arsenic_14),
                             ),
                           ),
                         ),
@@ -328,10 +283,7 @@ class _CareerInfoState extends State<CareerInfo> {
                       Expanded(
                         child: InkWell(
                           onTap: () {
-                            state
-                                .manageProfileCombineState!
-                                .careerState!
-                                .index = index;
+                            state.manageProfileCombineState!.careerState!.index = index;
                             FocusManager.instance.primaryFocus?.unfocus();
                             if (!_formKey.currentState!.validate()) {
                               // store.dispatch(ShowMessageAction(
@@ -368,12 +320,7 @@ class _CareerInfoState extends State<CareerInfo> {
                                           .list[index]
                                           .end_controller
                                           .text,
-                                  id:
-                                      state
-                                          .manageProfileCombineState!
-                                          .careerState!
-                                          .list[index]
-                                          .id,
+                                  id: state.manageProfileCombineState!.careerState!.list[index].id,
                                 ),
                               );
                             }
@@ -385,35 +332,20 @@ class _CareerInfoState extends State<CareerInfo> {
                               gradient: LinearGradient(
                                 begin: Alignment.topLeft,
                                 end: Alignment(0.8, 1),
-                                colors: [
-                                  MyTheme.gradient_color_1,
-                                  MyTheme.gradient_color_2,
-                                ],
+                                colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
                               ),
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(6.0),
-                              ),
+                              borderRadius: BorderRadius.all(Radius.circular(6.0)),
                             ),
                             child: Center(
                               child:
-                                  state
-                                              .manageProfileCombineState!
-                                              .careerState!
-                                              .update_changes! &&
-                                          state
-                                                  .manageProfileCombineState!
-                                                  .careerState!
-                                                  .index ==
+                                  state.manageProfileCombineState!.careerState!.update_changes! &&
+                                          state.manageProfileCombineState!.careerState!.index ==
                                               index
                                       ? Center(
-                                        child: CircularProgressIndicator(
-                                          color: MyTheme.storm_grey,
-                                        ),
+                                        child: CircularProgressIndicator(color: MyTheme.storm_grey),
                                       )
                                       : Text(
-                                        AppLocalizations.of(
-                                          context,
-                                        )!.save_change_btn_text,
+                                        AppLocalizations.of(context)!.save_change_btn_text,
                                         style: Styles.bold_white_14,
                                       ),
                             ),
@@ -452,10 +384,7 @@ class _CareerInfoState extends State<CareerInfo> {
                       title: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            "Add New Career Info",
-                            style: Styles.bold_arsenic_14,
-                          ),
+                          Text("Add New Career Info", style: Styles.bold_arsenic_14),
                           IconButton(
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(),
@@ -472,30 +401,21 @@ class _CareerInfoState extends State<CareerInfo> {
                           children: [
                             Divider(color: MyTheme.storm_grey, thickness: 1),
                             BasicFormWidget(
-                              text:
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.manage_profile_designation,
+                              text: AppLocalizations.of(context)!.manage_profile_designation,
                               hint: "Cardiologist",
                               controller: _designationController,
                               style: Styles.bold_arsenic_12,
                             ),
                             SizedBox(height: 10),
                             BasicFormWidget(
-                              text:
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.manage_profile_company,
+                              text: AppLocalizations.of(context)!.manage_profile_company,
                               hint: "BlueBerry Hospital",
                               controller: _companyController,
                               style: Styles.bold_arsenic_12,
                             ),
                             SizedBox(height: 10),
                             BasicFormWidget(
-                              text:
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.manage_profile_start,
+                              text: AppLocalizations.of(context)!.manage_profile_start,
                               hint: "Start",
                               controller: _startController,
                               style: Styles.bold_arsenic_12,
@@ -503,10 +423,7 @@ class _CareerInfoState extends State<CareerInfo> {
                             ),
                             SizedBox(height: 10),
                             BasicFormWidget(
-                              text:
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.manage_profile_end,
+                              text: AppLocalizations.of(context)!.manage_profile_end,
                               hint: "End",
                               controller: _endController,
                               style: Styles.bold_arsenic_12,
@@ -523,32 +440,19 @@ class _CareerInfoState extends State<CareerInfo> {
                               gradient: LinearGradient(
                                 begin: Alignment.topLeft,
                                 end: Alignment(0.8, 1),
-                                colors: [
-                                  MyTheme.gradient_color_1,
-                                  MyTheme.gradient_color_2,
-                                ],
+                                colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
                               ),
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(6.0),
-                              ),
+                              borderRadius: const BorderRadius.all(Radius.circular(6.0)),
                             ),
                             child: Center(
                               child:
-                                  store
-                                              .state
-                                              .manageProfileCombineState!
-                                              .careerState!
-                                              .saveChanges !=
+                                  store.state.manageProfileCombineState!.careerState!.saveChanges !=
                                           false
                                       ? Center(
-                                        child: CircularProgressIndicator(
-                                          color: MyTheme.storm_grey,
-                                        ),
+                                        child: CircularProgressIndicator(color: MyTheme.storm_grey),
                                       )
                                       : Text(
-                                        AppLocalizations.of(
-                                          context,
-                                        )!.save_change_btn_text,
+                                        AppLocalizations.of(context)!.save_change_btn_text,
                                         style: Styles.bold_white_14,
                                       ),
                             ),

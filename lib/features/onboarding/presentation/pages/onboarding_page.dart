@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/localization/app_strings.dart';
@@ -44,10 +44,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       _finish();
       return;
     }
-    _controller.nextPage(
-      duration: const Duration(milliseconds: 320),
-      curve: Curves.easeOutCubic,
-    );
+    _controller.nextPage(duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
   }
 
   @override
@@ -88,10 +85,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   onTap: _finish,
                   behavior: HitTestBehavior.opaque,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 12,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                     child: Text(
                       l10n.wf_skip,
                       style: const TextStyle(
@@ -118,10 +112,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     data: slides[index],
                     index: index,
                     total: slides.length,
-                    actionLabel:
-                        index == slides.length - 1
-                            ? l10n.wf_start_journey
-                            : l10n.wf_next,
+                    actionLabel: index == slides.length - 1 ? l10n.wf_start_journey : l10n.wf_next,
                     onAction: _next,
                     onBack:
                         index == 0
@@ -140,11 +131,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 }
 
 class _OnboardingSlideData {
-  const _OnboardingSlideData({
-    required this.image,
-    required this.title,
-    required this.body,
-  });
+  const _OnboardingSlideData({required this.image, required this.title, required this.body});
 
   final String image;
   final String title;
@@ -171,12 +158,7 @@ class _OnboardingSlide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        WefaqStyle.pagePadding,
-        4,
-        WefaqStyle.pagePadding,
-        12,
-      ),
+      padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 4, WefaqStyle.pagePadding, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -272,13 +254,7 @@ class _OnboardingSlide extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
               ],
-              Expanded(
-                child: AppButton(
-                  title: actionLabel,
-                  height: 50,
-                  onPressed: onAction,
-                ),
-              ),
+              Expanded(child: AppButton(title: actionLabel, height: 50, onPressed: onAction)),
             ],
           ),
         ],

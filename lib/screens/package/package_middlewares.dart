@@ -6,7 +6,7 @@ import 'package:wesall_app/redux/libs/helpers/show_message_state.dart';
 import 'package:wesall_app/repository/package_repository.dart';
 import 'package:wesall_app/screens/package/package_action.dart';
 import 'package:wesall_app/screens/package/premium_plans_reducer.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:redux/redux.dart';
 import 'package:redux_thunk/redux_thunk.dart';
 
@@ -21,7 +21,7 @@ ThunkAction<AppState> packageListMiddleware() {
       store.dispatch(PackageListStoreAction(payload: data));
     } catch (e) {
       store.dispatch(PackageListFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
 
       return;
     }
@@ -31,13 +31,11 @@ ThunkAction<AppState> packageListMiddleware() {
 ThunkAction<AppState> packageDetailsMiddleware({packageId}) {
   return (Store<AppState> store) async {
     try {
-      var data = await PackageRepository().fetchPackageDetail(
-        packageId: packageId,
-      );
+      var data = await PackageRepository().fetchPackageDetail(packageId: packageId);
       store.dispatch(PackageDetailsStoreAction(payload: data));
     } catch (e) {
       store.dispatch(PackageDetailsFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };
@@ -51,18 +49,14 @@ ThunkAction<AppState> packageHistoryMiddleware() {
       var data = await PackageRepository().fetchPackageHistory(page: page);
       store.dispatch(PackageHistoryStoreAction(payload: data));
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       store.dispatch(PackageHistoryFailureAction(error: e.toString()));
       return;
     }
   };
 }
 
-ThunkAction<AppState> packagePurchaseMiddleware({
-  amount,
-  packageId,
-  paymentMethod,
-}) {
+ThunkAction<AppState> packagePurchaseMiddleware({amount, packageId, paymentMethod}) {
   return (Store<AppState> store) async {
     try {
       var data = await PackageRepository().packagePurchase(
@@ -72,17 +66,13 @@ ThunkAction<AppState> packagePurchaseMiddleware({
       );
       Navigator.pop(store.state.packagePaymentWithWalletState!.loadingContext!);
       if (data.result) {
-        store.dispatch(
-          ShowMessageAction(msg: data.message, color: MyTheme.success),
-        );
+        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.success));
 
         NavigatorPush.push_replace(page: PackageHistory());
         store.dispatch(accountMiddleware());
         store.dispatch(authMiddleware());
       } else {
-        store.dispatch(
-          ShowMessageAction(msg: data.message, color: MyTheme.failure),
-        );
+        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.failure));
       }
     } catch (e) {
       return;

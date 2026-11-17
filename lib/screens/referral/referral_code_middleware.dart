@@ -11,7 +11,7 @@ ThunkAction<AppState> referralCodeMiddleware() {
       store.dispatch(ReferralCodeStoreAction(payload: data));
     } catch (e) {
       store.dispatch(ReferralCodeFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

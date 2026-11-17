@@ -31,7 +31,7 @@ ThunkAction<AppState> acceptInterestMiddleware({userId}) {
         );
       }
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };

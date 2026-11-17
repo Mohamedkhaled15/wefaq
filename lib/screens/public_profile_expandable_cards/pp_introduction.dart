@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
 
-class PP_Information extends StatelessWidget {
-  const PP_Information({super.key});
+class PpInformation extends StatelessWidget {
+  const PpInformation({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -12,14 +12,8 @@ class PP_Information extends StatelessWidget {
       builder:
           (_, state) =>
               state.publicProfileState!.intro != null
-                  ? Container(
-                    child: Text(
-                      '${state.publicProfileState!.intro.introduction ?? ''}',
-                    ),
-                  )
-                  : Center(
-                    child: Text(AppLocalizations.of(context)!.common_no_data),
-                  ),
+                  ? Text('${state.publicProfileState!.intro.introduction ?? ''}')
+                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
     );
   }
 }

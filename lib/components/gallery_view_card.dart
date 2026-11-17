@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import 'full_screen_image_viewer.dart';
 
@@ -14,9 +14,7 @@ class GalleryViewCard extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (context) => FullScreenImageViewer(imagePath),
-          ),
+          MaterialPageRoute(builder: (context) => FullScreenImageViewer(imagePath)),
         );
       },
       child: ClipRRect(

@@ -1,11 +1,11 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import 'app.dart';
 import 'core/di/injector.dart';
 import 'core/localization/locale_cubit.dart';
-import 'core/theme/theme_cubit.dart';
 import 'core/storage/token_storage.dart';
+import 'core/theme/theme_cubit.dart';
 import 'features/auth/domain/usecases/get_current_user_usecase.dart';
 import 'features/auth/domain/usecases/sign_in_usecase.dart';
 import 'features/auth/domain/usecases/sign_out_usecase.dart';
@@ -36,7 +36,5 @@ Future<void> main() async {
     tokenStorage: sl<TokenStorage>(),
   );
 
-  runApp(
-    App(authCubit: authCubit, themeCubit: themeCubit, localeCubit: localeCubit),
-  );
+  runApp(App(authCubit: authCubit, themeCubit: themeCubit, localeCubit: localeCubit));
 }

@@ -86,7 +86,7 @@ ThunkAction<AppState> memberInfoMiddleware({required int userId}) {
       store.dispatch(MemberInfoStoreAction(payload: data));
     } catch (e) {
       store.dispatch(MemberInfoFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 
@@ -22,7 +22,7 @@ class DeactivatedAccountMessage extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: MyTheme.storm_grey.withOpacity(0.2),
+              color: MyTheme.storm_grey.withValues(alpha: 0.2),
               spreadRadius: 2,
               blurRadius: 5,
               offset: const Offset(0, 3),

@@ -1,13 +1,13 @@
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/my_images.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/blog/blog_details.dart';
 import 'package:wesall_app/screens/blog/blog_middleware.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class BlogPage extends StatefulWidget {
   const BlogPage({super.key});
@@ -20,11 +20,7 @@ class _BlogPageState extends State<BlogPage> {
   @override
   Widget build(BuildContext context) {
     return StoreConnector<AppState, AppState>(
-      onInit:
-          (store) => [
-            store.dispatch(Reset.blogList),
-            store.dispatch(blogMiddleware()),
-          ],
+      onInit: (store) => [store.dispatch(Reset.blogList), store.dispatch(blogMiddleware())],
       converter: (store) => store.state,
       builder:
           (_, state) => Scaffold(
@@ -32,10 +28,7 @@ class _BlogPageState extends State<BlogPage> {
               text: AppLocalizations.of(context)!.blogs_screen_appbar_title,
             ).build(context),
             body: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: Const.kPaddingHorizontal,
-                vertical: 10.0,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal, vertical: 10.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -48,11 +41,7 @@ class _BlogPageState extends State<BlogPage> {
                   /// main blog section
                   state.blogState!.isFetching!
                       ? Expanded(
-                        child: Center(
-                          child: CircularProgressIndicator(
-                            color: MyTheme.storm_grey,
-                          ),
-                        ),
+                        child: Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
                       )
                       : buildBlogCards(state),
                 ],
@@ -75,15 +64,11 @@ class _BlogPageState extends State<BlogPage> {
                 itemBuilder: (context, index) {
                   return Card(
                     clipBehavior: Clip.antiAlias,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16.0),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        MyImages.normalImage(
-                          state.blogState!.blogList![index].banner,
-                        ),
+                        MyImages.normalImage(state.blogState!.blogList![index].banner),
                         Padding(
                           padding: const EdgeInsets.only(
                             left: 10.0,
@@ -114,19 +99,13 @@ class _BlogPageState extends State<BlogPage> {
                                     context,
                                     MaterialPageRoute(
                                       builder:
-                                          (context) => BlogDetails(
-                                            blog:
-                                                state
-                                                    .blogState!
-                                                    .blogList![index],
-                                          ),
+                                          (context) =>
+                                              BlogDetails(blog: state.blogState!.blogList![index]),
                                     ),
                                   );
                                 },
                                 child: Text(
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.blogs_screen_read_full_blogs,
+                                  AppLocalizations.of(context)!.blogs_screen_read_full_blogs,
                                   style: Styles.bold_app_accent_12,
                                 ),
                               ),
@@ -138,9 +117,7 @@ class _BlogPageState extends State<BlogPage> {
                   );
                 },
               )
-              : Center(
-                child: Text(AppLocalizations.of(context)!.common_no_data),
-              ),
+              : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
     );
   }
 }

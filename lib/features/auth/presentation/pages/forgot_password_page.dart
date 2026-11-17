@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/router/app_routes.dart';
@@ -37,14 +37,12 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   }
 
   void _toggleChannel() {
-    if (context.read<ForgotPasswordCubit>().state
-        is ForgotPasswordSubmittingState) {
+    if (context.read<ForgotPasswordCubit>().state is ForgotPasswordSubmittingState) {
       return;
     }
 
     setState(() {
-      _channel =
-          _isPhone ? PasswordResetChannel.email : PasswordResetChannel.phone;
+      _channel = _isPhone ? PasswordResetChannel.email : PasswordResetChannel.phone;
       _identifierController.clear();
     });
   }
@@ -66,8 +64,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     return BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
       listenWhen:
           (previous, current) =>
-              current is ForgotPasswordCodeSentState ||
-              current is ForgotPasswordErrorState,
+              current is ForgotPasswordCodeSentState || current is ForgotPasswordErrorState,
       listener: (context, state) {
         if (state is ForgotPasswordErrorState) {
           AppToast.showError(context, message: state.message);
@@ -76,10 +73,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         }
 
         if (state is ForgotPasswordCodeSentState) {
-          final message =
-              state.message.trim().isEmpty
-                  ? l10n.auth_code_sent
-                  : state.message;
+          final message = state.message.trim().isEmpty ? l10n.auth_code_sent : state.message;
           AppToast.showSuccess(context, message: message);
 
           context.push(
@@ -155,14 +149,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     WefaqTextField(
                       label: _isPhone ? l10n.auth_phone_label : l10n.wf_email,
                       controller: _identifierController,
-                      hint:
-                          _isPhone ? l10n.auth_phone_hint : l10n.wf_email_hint,
+                      hint: _isPhone ? l10n.auth_phone_hint : l10n.wf_email_hint,
                       leadingText: _isPhone ? null : '@',
                       prefixIcon: _isPhone ? Icons.phone_outlined : null,
-                      keyboardType:
-                          _isPhone
-                              ? TextInputType.phone
-                              : TextInputType.emailAddress,
+                      keyboardType: _isPhone ? TextInputType.phone : TextInputType.emailAddress,
                       textInputAction: TextInputAction.done,
                       autofillHints:
                           _isPhone
@@ -192,17 +182,12 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                         onPressed: isSubmitting ? null : _toggleChannel,
                         style: TextButton.styleFrom(
                           foregroundColor: AppColors.accent,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 4,
-                            vertical: 6,
-                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
                           minimumSize: Size.zero,
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
                         child: Text(
-                          _isPhone
-                              ? l10n.common_screen_use_email
-                              : l10n.common_screen_use_phone,
+                          _isPhone ? l10n.common_screen_use_email : l10n.common_screen_use_phone,
                           style: const TextStyle(
                             fontFamily: AppTypography.fontFamily,
                             fontSize: 11,
@@ -220,15 +205,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     const SizedBox(height: 24),
                     Center(
                       child: GestureDetector(
-                        onTap:
-                            isSubmitting
-                                ? null
-                                : () => context.go(AppRoutes.login),
+                        onTap: isSubmitting ? null : () => context.go(AppRoutes.login),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 10,
-                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
                           child: Text(
                             l10n.wf_back_to_login,
                             style: const TextStyle(

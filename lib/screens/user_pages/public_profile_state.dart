@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class PublicProfileState {
   bool? isFetching;
@@ -29,10 +29,7 @@ class PublicProfileState {
 
   var viewContactCheck;
 
-  PublicProfileState.initialState()
-    : isFetching = true,
-      error = '',
-      photogallery = [];
+  PublicProfileState.initialState() : isFetching = true, error = '', photogallery = [];
 
   PublicProfileState({
     this.loadingContext,

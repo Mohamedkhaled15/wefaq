@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../const/my_theme.dart';
 import '../const/style.dart';
@@ -31,10 +31,7 @@ class GroupItem extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "$name ${isMandatory! ? "*" : ""}",
-          style: Styles.bold_app_accent_12,
-        ),
+        Text("$name ${isMandatory! ? "*" : ""}", style: Styles.bold_app_accent_12),
         itemSpacer(height: 8.0),
         TextField(
           controller: controller,

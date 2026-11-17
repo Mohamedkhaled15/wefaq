@@ -1,8 +1,13 @@
 import 'package:wesall_app/redux/app/app_state.dart';
+import 'package:flutter/foundation.dart';
 import 'package:wesall_app/repository/support_ticket_repository.dart';
+
 import 'package:wesall_app/screens/support_ticket/support_ticket_action.dart';
+
 import 'package:redux/redux.dart';
+
 import 'package:redux_thunk/redux_thunk.dart';
+
 
 import '../../const/my_theme.dart';
 import '../../redux/libs/helpers/show_message_state.dart';
@@ -13,7 +18,7 @@ ThunkAction<AppState> getSupportTicketMiddleware() {
       var data = await SupportTicketRepository().fetchTickets();
       store.dispatch(SupportTicketStoreAction(payload: data));
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       store.dispatch(SupportTicketFailureAction(error: e.toString()));
       return;
     }
@@ -26,7 +31,7 @@ ThunkAction<AppState> getSupportTicketCategoriesMiddleware() {
       var response = await SupportTicketRepository().fetchTicketsCategories();
       store.dispatch(SupportTicketCategoriesStoreAction(payload: response));
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };
@@ -44,7 +49,7 @@ ThunkAction<AppState> storeSupportTicketReplyMiddleware({
       attachment: attachment,
     );
 
-    print(response.result);
+    debugPrint(response.result.toString());
     if (response.result) {
       store.dispatch(getSupportTicketMiddleware());
       store.dispatch(

@@ -26,7 +26,7 @@ ThunkAction<AppState> addShortlistMiddleware({required int userId}) {
         );
       }
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

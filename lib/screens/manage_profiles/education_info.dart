@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/basic_form_widget.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/education_card.dart';
@@ -62,85 +62,30 @@ class _EducationInfoState extends State<EducationInfo> {
             bottom: 10,
           ),
           shrinkWrap: true,
-          itemCount:
-              state.manageProfileCombineState!.educationState!.list.length,
-          separatorBuilder:
-              (BuildContext context, int index) => const SizedBox(height: 15),
+          itemCount: state.manageProfileCombineState!.educationState!.list.length,
+          separatorBuilder: (BuildContext context, int index) => const SizedBox(height: 15),
           itemBuilder: (BuildContext context, int index) {
             return EducationCard(
-              degreeHint:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .degree_hint,
+              degreeHint: state.manageProfileCombineState!.educationState!.list[index].degree_hint,
               degreeController:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .degree_controller,
+                  state.manageProfileCombineState!.educationState!.list[index].degree_controller,
               instituteHint:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .institute_hint,
+                  state.manageProfileCombineState!.educationState!.list[index].institute_hint,
               instituteController:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .institute_controller,
-              startHint:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .start_hint,
+                  state.manageProfileCombineState!.educationState!.list[index].institute_controller,
+              startHint: state.manageProfileCombineState!.educationState!.list[index].start_hint,
               startController:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .start_controller,
-              endHint:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .end_hint,
+                  state.manageProfileCombineState!.educationState!.list[index].start_controller,
+              endHint: state.manageProfileCombineState!.educationState!.list[index].end_hint,
               endController:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .end_controller,
-              status:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .present,
-              listId:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .id,
-              delIndex:
-                  state.manageProfileCombineState!.educationState!.delIndex,
+                  state.manageProfileCombineState!.educationState!.list[index].end_controller,
+              status: state.manageProfileCombineState!.educationState!.list[index].present,
+              listId: state.manageProfileCombineState!.educationState!.list[index].id,
+              delIndex: state.manageProfileCombineState!.educationState!.delIndex,
               index: index,
-              responseId:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .id,
-              isDelete:
-                  state.manageProfileCombineState!.educationState!.isDelete!,
-              educationStateIndex:
-                  state.manageProfileCombineState!.educationState!.index,
+              responseId: state.manageProfileCombineState!.educationState!.list[index].id,
+              isDelete: state.manageProfileCombineState!.educationState!.isDelete!,
+              educationStateIndex: state.manageProfileCombineState!.educationState!.index,
               ky: formKey,
               degreeText:
                   state
@@ -164,17 +109,8 @@ class _EducationInfoState extends State<EducationInfo> {
                       .start_controller
                       .text,
               endText:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .list[index]
-                      .end_controller
-                      .text,
-              updateChanges:
-                  state
-                      .manageProfileCombineState!
-                      .educationState!
-                      .update_changes!,
+                  state.manageProfileCombineState!.educationState!.list[index].end_controller.text,
+              updateChanges: state.manageProfileCombineState!.educationState!.update_changes!,
             );
           },
         ),
@@ -204,10 +140,7 @@ class _EducationInfoState extends State<EducationInfo> {
                       title: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            "Add New Education Info",
-                            style: Styles.bold_arsenic_14,
-                          ),
+                          Text("Add New Education Info", style: Styles.bold_arsenic_14),
                           IconButton(
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(),
@@ -224,24 +157,15 @@ class _EducationInfoState extends State<EducationInfo> {
                           children: [
                             Divider(color: MyTheme.storm_grey, thickness: 1),
                             BasicFormWidget(
-                              text:
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.manage_profile_degree,
+                              text: AppLocalizations.of(context)!.manage_profile_degree,
                               hint: "Bachelor of Arts",
                               controller:
-                                  state
-                                      .manageProfileCombineState!
-                                      .educationState!
-                                      .degreeController,
+                                  state.manageProfileCombineState!.educationState!.degreeController,
                               style: Styles.bold_arsenic_12,
                             ),
                             SizedBox(height: 10),
                             BasicFormWidget(
-                              text:
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.manage_profile_institution,
+                              text: AppLocalizations.of(context)!.manage_profile_institution,
                               hint: "Middlebury College",
                               controller:
                                   state
@@ -252,31 +176,19 @@ class _EducationInfoState extends State<EducationInfo> {
                             ),
                             SizedBox(height: 10),
                             BasicFormWidget(
-                              text:
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.manage_profile_start,
+                              text: AppLocalizations.of(context)!.manage_profile_start,
                               hint: "Start",
                               controller:
-                                  state
-                                      .manageProfileCombineState!
-                                      .educationState!
-                                      .startController,
+                                  state.manageProfileCombineState!.educationState!.startController,
                               style: Styles.bold_arsenic_12,
                               keyboard_type: TextInputType.number,
                             ),
                             SizedBox(height: 10),
                             BasicFormWidget(
-                              text:
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.manage_profile_end,
+                              text: AppLocalizations.of(context)!.manage_profile_end,
                               hint: "End",
                               controller:
-                                  state
-                                      .manageProfileCombineState!
-                                      .educationState!
-                                      .endController,
+                                  state.manageProfileCombineState!.educationState!.endController,
                               style: Styles.bold_arsenic_12,
                               keyboard_type: TextInputType.number,
                             ),
@@ -291,14 +203,9 @@ class _EducationInfoState extends State<EducationInfo> {
                               gradient: LinearGradient(
                                 begin: Alignment.topLeft,
                                 end: Alignment(0.8, 1),
-                                colors: [
-                                  MyTheme.gradient_color_1,
-                                  MyTheme.gradient_color_2,
-                                ],
+                                colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
                               ),
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(6.0),
-                              ),
+                              borderRadius: const BorderRadius.all(Radius.circular(6.0)),
                             ),
                             child: Center(
                               child:
@@ -309,14 +216,10 @@ class _EducationInfoState extends State<EducationInfo> {
                                               .saveChanges !=
                                           false
                                       ? Center(
-                                        child: CircularProgressIndicator(
-                                          color: MyTheme.storm_grey,
-                                        ),
+                                        child: CircularProgressIndicator(color: MyTheme.storm_grey),
                                       )
                                       : Text(
-                                        AppLocalizations.of(
-                                          context,
-                                        )!.save_change_btn_text,
+                                        AppLocalizations.of(context)!.save_change_btn_text,
                                         style: Styles.bold_white_14,
                                       ),
                             ),
@@ -356,25 +259,16 @@ class _EducationInfoState extends State<EducationInfo> {
                                           .text,
                                 ),
                               );
-                              state
-                                  .manageProfileCombineState!
-                                  .educationState!
-                                  .degreeController!
+                              state.manageProfileCombineState!.educationState!.degreeController!
                                   .clear();
                               state
                                   .manageProfileCombineState!
                                   .educationState!
                                   .institutionController!
                                   .clear();
-                              state
-                                  .manageProfileCombineState!
-                                  .educationState!
-                                  .startController!
+                              state.manageProfileCombineState!.educationState!.startController!
                                   .clear();
-                              state
-                                  .manageProfileCombineState!
-                                  .educationState!
-                                  .endController!
+                              state.manageProfileCombineState!.educationState!.endController!
                                   .clear();
                             }
                           },

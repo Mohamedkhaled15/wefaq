@@ -1,6 +1,6 @@
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class MyGradientContainer extends StatelessWidget {
   final Widget text;

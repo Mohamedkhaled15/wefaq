@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class SignUpState {
   bool? isLoading;
@@ -91,21 +91,15 @@ class SignUpState {
       lastNameController: TextEditingController(
         text: lastNameController ?? this.lastNameController?.text,
       ),
-      emailController: TextEditingController(
-        text: emailController ?? this.emailController?.text,
-      ),
+      emailController: TextEditingController(text: emailController ?? this.emailController?.text),
       passwordController: TextEditingController(
         text: passwordController ?? this.passwordController?.text,
       ),
       confirmPasswordController: TextEditingController(
         text: confirmPasswordController ?? this.confirmPasswordController?.text,
       ),
-      dobController: TextEditingController(
-        text: dobController ?? this.dobController?.text,
-      ),
-      referController: TextEditingController(
-        text: referController ?? this.referController?.text,
-      ),
+      dobController: TextEditingController(text: dobController ?? this.dobController?.text),
+      referController: TextEditingController(text: referController ?? this.referController?.text),
       genderController: TextEditingController(
         text: genderController ?? this.genderController?.text,
       ),
@@ -118,8 +112,7 @@ class SignUpState {
       emailOrPhone: emailOrPhone ?? this.emailOrPhone,
       isCaptchaShowing: isCaptchaShowing ?? this.isCaptchaShowing,
       googleRecaptchaKey: googleRecaptchaKey ?? this.googleRecaptchaKey,
-      verificationCodeController:
-          verificationCodeController ?? this.verificationCodeController,
+      verificationCodeController: verificationCodeController ?? this.verificationCodeController,
       isCodeSent: isCodeSent ?? this.isCodeSent,
       isVerified: isVerified ?? this.isVerified,
       isSendingCode: isSendingCode ?? this.isSendingCode,

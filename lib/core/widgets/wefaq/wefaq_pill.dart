@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
@@ -24,48 +24,21 @@ class WefaqPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, foreground, border) = switch (tone) {
-      WefaqPillTone.soft => (
-        AppColors.lightSurfaceVariant,
-        AppColors.primary,
-        Colors.transparent,
-      ),
-      WefaqPillTone.outline => (
-        Colors.transparent,
-        AppColors.primary,
-        AppColors.lightBorder,
-      ),
-      WefaqPillTone.plum => (
-        AppColors.primary,
-        AppColors.white,
-        Colors.transparent,
-      ),
-      WefaqPillTone.gold => (
-        Colors.transparent,
-        AppColors.goldInk,
-        AppColors.premium,
-      ),
-      WefaqPillTone.peach => (
-        AppColors.peachTint,
-        AppColors.accent,
-        Colors.transparent,
-      ),
+      WefaqPillTone.soft => (AppColors.lightSurfaceVariant, AppColors.primary, Colors.transparent),
+      WefaqPillTone.outline => (Colors.transparent, AppColors.primary, AppColors.lightBorder),
+      WefaqPillTone.plum => (AppColors.primary, AppColors.white, Colors.transparent),
+      WefaqPillTone.gold => (Colors.transparent, AppColors.goldInk, AppColors.premium),
+      WefaqPillTone.peach => (AppColors.peachTint, AppColors.accent, Colors.transparent),
       WefaqPillTone.success => (
         AppColors.success.withValues(alpha: 0.12),
         AppColors.success,
         Colors.transparent,
       ),
-      WefaqPillTone.muted => (
-        AppColors.white,
-        AppColors.stormGrey,
-        AppColors.hairline,
-      ),
+      WefaqPillTone.muted => (AppColors.white, AppColors.stormGrey, AppColors.hairline),
     };
 
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: dense ? 8 : 10,
-        vertical: dense ? 3 : 5,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: dense ? 8 : 10, vertical: dense ? 3 : 5),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),

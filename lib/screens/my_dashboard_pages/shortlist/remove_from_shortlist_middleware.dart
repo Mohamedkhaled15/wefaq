@@ -25,7 +25,7 @@ ThunkAction<AppState> removeFromShortlistMiddleware({context, dynamic user}) {
         );
       }
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };

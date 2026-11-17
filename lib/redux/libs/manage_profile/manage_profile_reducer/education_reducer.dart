@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/main.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/education_state.dart';
 import 'package:wesall_app/repository/education_repository.dart';

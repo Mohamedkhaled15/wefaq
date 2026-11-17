@@ -20,7 +20,7 @@ ThunkAction<AppState> addIgnoreMiddleware({from = '', required int userId}) {
         ),
       );
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

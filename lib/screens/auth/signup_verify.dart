@@ -1,13 +1,13 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:pinput/pinput.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/shared_pref.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/redux/libs/auth/vertify_middleware.dart';
 import 'package:wesall_app/screens/auth/signin/signin.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:pinput/pinput.dart';
 
 class SignupVerify extends StatefulWidget {
   const SignupVerify({super.key});
@@ -115,12 +115,7 @@ class _SignupVerifyState extends State<SignupVerify> {
         } else if (_verifyController.text.length < 6) {
           store.dispatch(ShowMessageAction(msg: 'Must be 4 character.'));
         } else {
-          store.dispatch(
-            verifyMiddleware(
-              code: _verifyController.text,
-              fromPage: "signup_verify",
-            ),
-          );
+          store.dispatch(verifyMiddleware(code: _verifyController.text, fromPage: "signup_verify"));
           // }
           SharedPref().resetVerificationCode = _verifyController.text;
         }
@@ -148,34 +143,29 @@ class _SignupVerifyState extends State<SignupVerify> {
     );
   }
 
-  Container buildOrBackToLoginContainer(BuildContext context) {
-    return Container(
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                AppLocalizations.of(context)!.forget_screen_or_back_to,
-                style: Styles.regular_gull_grey_12,
+  Widget buildOrBackToLoginContainer(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              AppLocalizations.of(context)!.forget_screen_or_back_to,
+              style: Styles.regular_gull_grey_12,
+            ),
+            InkWell(
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => Login()));
+              },
+              child: Text(
+                ' ${AppLocalizations.of(context)!.forget_screen_login}',
+                style: Styles.bold_app_accent_12,
               ),
-              InkWell(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => Login()),
-                  );
-                },
-                child: Text(
-                  ' ${AppLocalizations.of(context)!.forget_screen_login}',
-                  style: Styles.bold_app_accent_12,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-        ],
-      ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+      ],
     );
   }
 
@@ -192,18 +182,10 @@ class _SignupVerifyState extends State<SignupVerify> {
       child: Column(
         children: [
           const SizedBox(height: 78),
-          const ImageIcon(
-            AssetImage('assets/logo/app_logo.png'),
-            size: 93,
-            color: MyTheme.white,
-          ),
+          const ImageIcon(AssetImage('assets/logo/app_logo.png'), size: 93, color: MyTheme.white),
           Text(
             AppLocalizations.of(context)!.verify_screen_title,
-            style: const TextStyle(
-              color: MyTheme.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 21,
-            ),
+            style: const TextStyle(color: MyTheme.white, fontWeight: FontWeight.bold, fontSize: 21),
           ),
           Text(
             AppLocalizations.of(context)!.verify_screen_sub_title,

@@ -1,5 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../const/style.dart';
@@ -53,16 +53,12 @@ class HappyStoriesCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(16.0),
                             image: DecorationImage(
                               fit: BoxFit.cover,
-                              image: MyImage.imageProvider(
-                                happyStories![index].thumbImg,
-                              ),
+                              image: MyImage.imageProvider(happyStories![index].thumbImg),
                             ),
                           ),
                           child: Container(
                             decoration: const BoxDecoration(
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(16.0),
-                              ),
+                              borderRadius: BorderRadius.all(Radius.circular(16.0)),
                               gradient: LinearGradient(
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
@@ -98,9 +94,7 @@ class HappyStoriesCard extends StatelessWidget {
                     options: CarouselOptions(
                       onPageChanged: (index, reason) {
                         if (index >= 0 && index < happyStories!.length) {
-                          store.dispatch(
-                            SetExploreHappyStoriesCarouselIndex(payload: index),
-                          );
+                          store.dispatch(SetExploreHappyStoriesCarouselIndex(payload: index));
                         }
                       },
                       enlargeCenterPage: true,
@@ -114,8 +108,8 @@ class HappyStoriesCard extends StatelessWidget {
             bottom: 12,
             child: AnimatedSmoothIndicator(
               effect: ExpandingDotsEffect(
-                dotColor: Colors.white.withOpacity(0.3),
-                activeDotColor: Colors.white.withOpacity(0.2),
+                dotColor: Colors.white.withValues(alpha: 0.3),
+                activeDotColor: Colors.white.withValues(alpha: 0.2),
                 dotHeight: 8,
                 dotWidth: 8,
               ),

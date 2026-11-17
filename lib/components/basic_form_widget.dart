@@ -1,5 +1,5 @@
 import 'package:wesall_app/components/common_input.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class BasicFormWidget extends StatelessWidget {
   final text;

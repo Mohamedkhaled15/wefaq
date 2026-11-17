@@ -11,7 +11,7 @@ ThunkAction<AppState> walletBalanceMiddleware() {
       store.dispatch(MyWalletBalanceStoreAction(payload: response));
     } catch (e) {
       store.dispatch(MyWalletBalanceFailureAction(error: e.toString()));
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };

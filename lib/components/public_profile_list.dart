@@ -1,5 +1,5 @@
 import 'package:expandable/expandable.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/percentage_calculator.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -54,10 +54,7 @@ class MyProfileListData {
           bottom: index == 0 ? 20 : 12,
         ),
         child: ExpandablePanel(
-          theme: const ExpandableThemeData(
-            iconPadding: EdgeInsets.zero,
-            iconColor: Colors.grey,
-          ),
+          theme: const ExpandableThemeData(iconPadding: EdgeInsets.zero, iconColor: Colors.grey),
           header: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -70,19 +67,13 @@ class MyProfileListData {
                   if (subtitle2 != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 5.0),
-                      child: Text(
-                        subtitle2 ?? '',
-                        style: Styles.regular_light_grey_12,
-                      ),
+                      child: Text(subtitle2 ?? '', style: Styles.regular_light_grey_12),
                     ),
                 ],
               ),
             ],
           ),
-          expanded: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Container(child: pp2),
-          ),
+          expanded: Padding(padding: const EdgeInsets.all(8.0), child: Container(child: pp2)),
           collapsed: SizedBox.shrink(),
         ),
       ),
@@ -116,10 +107,7 @@ class MyProfileListData {
                     const SizedBox(width: 10),
                     InkWell(
                       onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => link!),
-                        );
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => link!));
                       },
                       child: SizedBox(
                         width: DeviceInfo(context).width! * .68,
@@ -166,9 +154,7 @@ class MyProfileListData {
             Row(
               children: [
                 Container(
-                  padding: EdgeInsets.only(
-                    left: DeviceInfo(context).width! * .065,
-                  ),
+                  padding: EdgeInsets.only(left: DeviceInfo(context).width! * .065),
                   width: DeviceInfo(context).width! * .65,
                   child: ClipRRect(
                     borderRadius: BorderRadius.all(Radius.circular(4.0)),

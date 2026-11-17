@@ -1,9 +1,9 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:redux/redux.dart';
+import 'package:redux_thunk/redux_thunk.dart';
 import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/repository/explore_repository.dart';
 import 'package:wesall_app/screens/home_pages/explore/explore_action.dart';
-import 'package:flutter/material.dart';
-import 'package:redux/redux.dart';
-import 'package:redux_thunk/redux_thunk.dart';
 
 ThunkAction<AppState> fetchSliderAction() {
   return (Store<AppState> store) async {
@@ -12,7 +12,7 @@ ThunkAction<AppState> fetchSliderAction() {
       store.dispatch(SliderStoreAction(payload: data));
     } catch (e) {
       store.dispatch(SliderFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };
@@ -25,7 +25,7 @@ ThunkAction<AppState> fetchPremiumMembersAction() {
       store.dispatch(PremiumMembersStoreAction(payload: data));
     } catch (e) {
       store.dispatch(PremiumMembersFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };
@@ -38,7 +38,7 @@ ThunkAction<AppState> fetchBannerAction() {
       store.dispatch(BannerStoreAction(payload: data));
     } catch (e) {
       store.dispatch(BannerFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };
@@ -51,7 +51,7 @@ ThunkAction<AppState> fetchTrustedByAction() {
       store.dispatch(TrustedByStoreAction(payload: data));
     } catch (e) {
       store.dispatch(TrustedByFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };
@@ -64,7 +64,7 @@ ThunkAction<AppState> fetchNewMembersAction() {
       store.dispatch(NewMembersStoreAction(payload: data));
     } catch (e) {
       store.dispatch(NewMembersFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };
@@ -77,7 +77,7 @@ ThunkAction<AppState> fetchHappyStoriesAction() {
       store.dispatch(EHappyStoriesStoreAction(payload: data));
     } catch (e) {
       store.dispatch(EHappyStoriesFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };
@@ -103,7 +103,7 @@ ThunkAction<AppState> fetchReviewAction() {
       store.dispatch(ReviewStoreAction(payload: data));
     } catch (e) {
       store.dispatch(ReviewFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };
@@ -116,7 +116,7 @@ ThunkAction<AppState> fetchBlogsAction() {
       store.dispatch(BlogStoreAction(payload: data));
     } catch (e) {
       store.dispatch(BlogFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

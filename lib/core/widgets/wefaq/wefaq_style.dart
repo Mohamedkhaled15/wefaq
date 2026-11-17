@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 
@@ -15,9 +15,7 @@ abstract final class WefaqStyle {
   static const double sectionGap = 20;
   static const double itemGap = 12;
 
-  static const Border hairline = Border.fromBorderSide(
-    BorderSide(color: AppColors.hairline),
-  );
+  static const Border hairline = Border.fromBorderSide(BorderSide(color: AppColors.hairline));
 
   static List<BoxShadow> get cardShadow => [
     BoxShadow(
@@ -35,10 +33,7 @@ abstract final class WefaqStyle {
     ),
   ];
 
-  static BoxDecoration card({
-    Color color = AppColors.white,
-    double radius = cardRadius,
-  }) {
+  static BoxDecoration card({Color color = AppColors.white, double radius = cardRadius}) {
     return BoxDecoration(
       color: color,
       borderRadius: BorderRadius.circular(radius),
@@ -47,13 +42,7 @@ abstract final class WefaqStyle {
     );
   }
 
-  static BoxDecoration tile({
-    Color color = AppColors.plumTint,
-    double radius = tileRadius,
-  }) {
-    return BoxDecoration(
-      color: color,
-      borderRadius: BorderRadius.circular(radius),
-    );
+  static BoxDecoration tile({Color color = AppColors.plumTint, double radius = tileRadius}) {
+    return BoxDecoration(color: color, borderRadius: BorderRadius.circular(radius));
   }
 }

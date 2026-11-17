@@ -14,7 +14,7 @@ ThunkAction<AppState> referralWithdrawRequestHistoryMiddleware() {
       store.dispatch(
         ReferralWithdrawRequestHistoryFailureAction(error: e.toString()),
       );
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:one_context/one_context.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wesall_app/app_config.dart';
@@ -16,12 +16,12 @@ import '../../redux/libs/helpers/show_message_state.dart';
 import '../account/account_middleware.dart';
 
 class PaytmScreen extends StatefulWidget {
-  var amount;
-  String payment_type;
-  String? payment_method_key;
-  String package_id;
+  final amount;
+  final String payment_type;
+  final String? payment_method_key;
+  final String package_id;
 
-  PaytmScreen({
+  const PaytmScreen({
     super.key,
     this.amount = 0.00,
     this.payment_type = "",
@@ -95,6 +95,7 @@ class _PaytmScreenState extends State<PaytmScreen> {
     _webViewController
         .runJavaScriptReturningResult("document.body.innerText")
         .then((data) {
+          if (!mounted) return;
           var decodedJSON = jsonDecode(data as String);
           Map<String, dynamic> responseJSON = jsonDecode(decodedJSON);
           if (responseJSON["result"] == false) {

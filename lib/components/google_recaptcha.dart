@@ -1,17 +1,16 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
 
 import '../app_config.dart';
 import '../helpers/device_info.dart';
 
 class Captcha extends StatefulWidget {
-  Function callback;
-  Function? handleCaptcha;
-  bool isIOS;
+  final Function callback;
+  final Function? handleCaptcha;
+  final bool isIOS;
 
-  Captcha(this.callback, {super.key, this.handleCaptcha, this.isIOS = false});
+  const Captcha(this.callback, {super.key, this.handleCaptcha, this.isIOS = false});
 
   @override
   State<StatefulWidget> createState() {
@@ -22,11 +21,6 @@ class Captcha extends StatefulWidget {
 class CaptchaState extends State<Captcha> {
   final WebViewController _webViewController = WebViewController();
   double zoomValue = 2;
-
-  Future<void> _onLoadFlutterAssetExample(
-    WebViewController controller,
-    BuildContext context,
-  ) async {}
 
   @override
   initState() {
@@ -78,7 +72,7 @@ class CaptchaState extends State<Captcha> {
   }
 
   String html(url) {
-    print(url);
+    debugPrint(url);
     return '''
 <!DOCTYPE html>
 <html>

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'app_language.dart';
@@ -20,8 +20,7 @@ abstract final class AppStrings {
   static const List<LocalizationsDelegate<dynamic>> delegates =
       AppLocalizations.localizationsDelegates;
 
-  static const List<Locale> supportedLocales =
-      AppLocalizations.supportedLocales;
+  static const List<Locale> supportedLocales = AppLocalizations.supportedLocales;
 
   // ── Common actions ──────────────────────────────────────────────────────
   static String retry(BuildContext context) => of(context).core_retry;
@@ -36,34 +35,23 @@ abstract final class AppStrings {
   static String loading(BuildContext context) => of(context).core_loading;
 
   // ── States ──────────────────────────────────────────────────────────────
-  static String emptyTitle(BuildContext context) =>
-      of(context).core_empty_title;
-  static String errorTitle(BuildContext context) =>
-      of(context).core_error_title;
+  static String emptyTitle(BuildContext context) => of(context).core_empty_title;
+  static String errorTitle(BuildContext context) => of(context).core_error_title;
   static String noData(BuildContext context) => of(context).common_no_data;
-  static String backToHome(BuildContext context) =>
-      of(context).core_back_to_home;
+  static String backToHome(BuildContext context) => of(context).core_back_to_home;
 
   // ── Errors ──────────────────────────────────────────────────────────────
-  static String noInternet(BuildContext context) =>
-      of(context).core_no_internet;
-  static String serverError(BuildContext context) =>
-      of(context).core_server_error;
-  static String unauthorized(BuildContext context) =>
-      of(context).core_unauthorized;
-  static String timeoutError(BuildContext context) =>
-      of(context).core_timeout_error;
-  static String unknownError(BuildContext context) =>
-      of(context).core_unknown_error;
-  static String sessionExpired(BuildContext context) =>
-      of(context).core_session_expired;
+  static String noInternet(BuildContext context) => of(context).core_no_internet;
+  static String serverError(BuildContext context) => of(context).core_server_error;
+  static String unauthorized(BuildContext context) => of(context).core_unauthorized;
+  static String timeoutError(BuildContext context) => of(context).core_timeout_error;
+  static String unknownError(BuildContext context) => of(context).core_unknown_error;
+  static String sessionExpired(BuildContext context) => of(context).core_session_expired;
 
   // ── Auth ────────────────────────────────────────────────────────────────
   static String login(BuildContext context) => of(context).login_button_text;
-  static String emailOrPhone(BuildContext context) =>
-      of(context).common_email_or_phone;
-  static String password(BuildContext context) =>
-      of(context).common_password_text;
+  static String emailOrPhone(BuildContext context) => of(context).common_email_or_phone;
+  static String password(BuildContext context) => of(context).common_password_text;
 
   /// Convenience for the current language, usable outside a widget tree.
   static bool get isArabic => AppLanguage.isArabic;

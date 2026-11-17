@@ -1,15 +1,26 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/basic_form_widget.dart';
+
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
+
 import 'package:wesall_app/const/my_theme.dart';
+
 import 'package:wesall_app/const/style.dart';
+
 import 'package:wesall_app/helpers/device_info.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
+
 import 'package:wesall_app/models_response/common_models/ddown.dart';
+
 import 'package:wesall_app/redux/libs/drop_down/city_middleware.dart';
+
 import 'package:wesall_app/redux/libs/drop_down/state_middleware.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/present_address_reducer.dart';
+
 import 'package:wesall_app/screens/core.dart';
+
 
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_update_middlewares.dart';
 
@@ -23,9 +34,7 @@ class PresentAddress extends StatefulWidget {
 class _PresentAddressState extends State<PresentAddress> {
   final _formKey = GlobalKey<FormState>();
 
-  final TextEditingController _postal_codeController = TextEditingController(
-    text: '',
-  );
+  final TextEditingController _postal_codeController = TextEditingController(text: '');
 
   @override
   void initState() {
@@ -43,8 +52,7 @@ class _PresentAddressState extends State<PresentAddress> {
             ?.postalCode ??
         "";
 
-    if (store.state.manageProfileCombineState!.presentAddressState!.result !=
-        false) {
+    if (store.state.manageProfileCombineState!.presentAddressState!.result != false) {
       for (var element
           in store
               .state
@@ -59,14 +67,8 @@ class _PresentAddressState extends State<PresentAddress> {
                 .presentAddressState!
                 .presentAddressData
                 ?.country) {
-          store
-              .state
-              .manageProfileCombineState!
-              .presentAddressState!
-              .selected_country = element;
-          store.dispatch(
-            stateMiddleware(element.id, state: AppStates.presentAddress),
-          );
+          store.state.manageProfileCombineState!.presentAddressState!.selected_country = element;
+          store.dispatch(stateMiddleware(element.id, state: AppStates.presentAddress));
         }
       }
     } else {
@@ -77,11 +79,8 @@ class _PresentAddressState extends State<PresentAddress> {
           .data!
           .countryList!
           .isNotEmpty) {
-        store
-            .state
-            .manageProfileCombineState!
-            .presentAddressState!
-            .selected_country = store
+        store.state.manageProfileCombineState!.presentAddressState!.selected_country =
+            store
                 .state
                 .manageProfileCombineState!
                 .profiledropdownResponseData!
@@ -90,12 +89,7 @@ class _PresentAddressState extends State<PresentAddress> {
                 .first;
         store.dispatch(
           stateMiddleware(
-            store
-                .state
-                .manageProfileCombineState!
-                .presentAddressState!
-                .selected_country!
-                .id,
+            store.state.manageProfileCombineState!.presentAddressState!.selected_country!.id,
             state: AppStates.presentAddress,
           ),
         );
@@ -110,8 +104,7 @@ class _PresentAddressState extends State<PresentAddress> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBarManageProfile(
-              text:
-                  AppLocalizations.of(context)!.manage_profile_present_address,
+              text: AppLocalizations.of(context)!.manage_profile_present_address,
             ).build(context),
             body: SingleChildScrollView(
               child: SafeArea(
@@ -129,78 +122,54 @@ class _PresentAddressState extends State<PresentAddress> {
   }
 
   Widget build_body(BuildContext context, AppState state) {
-    return Container(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          build_title(context, state),
-          build_country(context, state),
-          build_state(context, state),
-          build_city(context, state),
-          build_postal_code(context, state),
-          InkWell(
-            onTap: () {
-              FocusManager.instance.primaryFocus?.unfocus();
-              if (!_formKey.currentState!.validate()) {
-                // store.dispatch(ShowMessageAction(msg: "Form's not validated!"));
-              } else {
-                store.dispatch(
-                  presentAddressUpdateMiddleware(
-                    country:
-                        state
-                            .manageProfileCombineState
-                            ?.presentAddressState
-                            ?.selected_country
-                            ?.id,
-                    state:
-                        state
-                            .manageProfileCombineState
-                            ?.presentAddressState
-                            ?.selected_state
-                            ?.id,
-                    city:
-                        state
-                            .manageProfileCombineState
-                            ?.presentAddressState
-                            ?.selected_city
-                            ?.id,
-                    postal_code: _postal_codeController.text,
-                  ),
-                );
-              }
-            },
-            child: Container(
-              height: 45,
-              width: DeviceInfo(context).width,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment(0.8, 1),
-                  colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        build_title(context, state),
+        build_country(context, state),
+        build_state(context, state),
+        build_city(context, state),
+        build_postal_code(context, state),
+        InkWell(
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            if (!_formKey.currentState!.validate()) {
+              // store.dispatch(ShowMessageAction(msg: "Form's not validated!"));
+            } else {
+              store.dispatch(
+                presentAddressUpdateMiddleware(
+                  country:
+                      state.manageProfileCombineState?.presentAddressState?.selected_country?.id,
+                  state: state.manageProfileCombineState?.presentAddressState?.selected_state?.id,
+                  city: state.manageProfileCombineState?.presentAddressState?.selected_city?.id,
+                  postal_code: _postal_codeController.text,
                 ),
-                borderRadius: BorderRadius.all(Radius.circular(6.0)),
+              );
+            }
+          },
+          child: Container(
+            height: 45,
+            width: DeviceInfo(context).width,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment(0.8, 1),
+                colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
               ),
-              child: Center(
-                child:
-                    state
-                                .manageProfileCombineState!
-                                .presentAddressState!
-                                .saveChangesLoader ==
-                            false
-                        ? Text(
-                          AppLocalizations.of(context)!.save_change_btn_text,
-                          style: Styles.bold_white_14,
-                        )
-                        : Center(
-                          child: CircularProgressIndicator(
-                            color: MyTheme.storm_grey,
-                          ),
-                        ),
-              ),
+              borderRadius: BorderRadius.all(Radius.circular(6.0)),
+            ),
+            child: Center(
+              child:
+                  state.manageProfileCombineState!.presentAddressState!.saveChangesLoader == false
+                      ? Text(
+                        AppLocalizations.of(context)!.save_change_btn_text,
+                        style: Styles.bold_white_14,
+                      )
+                      : Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -208,10 +177,7 @@ class _PresentAddressState extends State<PresentAddress> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          AppLocalizations.of(context)!.manage_profile_country,
-          style: Styles.bold_arsenic_12,
-        ),
+        Text(AppLocalizations.of(context)!.manage_profile_country, style: Styles.bold_arsenic_12),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -228,34 +194,17 @@ class _PresentAddressState extends State<PresentAddress> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(
-                Icons.keyboard_arrow_down,
-                color: MyTheme.gull_grey,
-              ),
+              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
             ),
-            initialValue:
-                state
-                    .manageProfileCombineState!
-                    .presentAddressState!
-                    .selected_country,
+            initialValue: state.manageProfileCombineState!.presentAddressState!.selected_country,
             items:
-                state
-                    .manageProfileCombineState!
-                    .profiledropdownResponseData!
-                    .data!
-                    .countryList!
+                state.manageProfileCombineState!.profiledropdownResponseData!.data!.countryList!
                     .map<DropdownMenuItem<DDown>>((e) {
-                      return DropdownMenuItem<DDown>(
-                        value: e,
-                        child: Text(e.name!),
-                      );
+                      return DropdownMenuItem<DDown>(value: e, child: Text(e.name!));
                     })
                     .toList(),
             onChanged: (DDown? newValue) {
-              state
-                  .manageProfileCombineState!
-                  .presentAddressState!
-                  .selected_country = newValue;
+              state.manageProfileCombineState!.presentAddressState!.selected_country = newValue;
 
               // store.dispatch(AddCountryValueAction(value: newValue.id));
               if (state
@@ -288,10 +237,7 @@ class _PresentAddressState extends State<PresentAddress> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          AppLocalizations.of(context)!.manage_profile_state,
-          style: Styles.bold_arsenic_12,
-        ),
+        Text(AppLocalizations.of(context)!.manage_profile_state, style: Styles.bold_arsenic_12),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -308,35 +254,18 @@ class _PresentAddressState extends State<PresentAddress> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(
-                Icons.keyboard_arrow_down,
-                color: MyTheme.gull_grey,
-              ),
+              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
               // helperText: 'Helper text',
             ),
-            initialValue:
-                state
-                    .manageProfileCombineState!
-                    .presentAddressState!
-                    .selected_state,
+            initialValue: state.manageProfileCombineState!.presentAddressState!.selected_state,
             items:
-                state
-                    .manageProfileCombineState!
-                    .presentAddressState!
-                    .stateResponse!
-                    .data!
+                state.manageProfileCombineState!.presentAddressState!.stateResponse!.data!
                     .map<DropdownMenuItem<DDown>>((e) {
-                      return DropdownMenuItem<DDown>(
-                        value: e,
-                        child: Text(e.name!),
-                      );
+                      return DropdownMenuItem<DDown>(value: e, child: Text(e.name!));
                     })
                     .toList(),
             onChanged: (DDown? newValue) {
-              state
-                  .manageProfileCombineState!
-                  .presentAddressState!
-                  .selected_state = newValue;
+              state.manageProfileCombineState!.presentAddressState!.selected_state = newValue;
               // store.dispatch(AddStateValueAction(value: s_value));
 
               if (state
@@ -349,9 +278,7 @@ class _PresentAddressState extends State<PresentAddress> {
               }
 
               // print(newValue!.id);
-              store.dispatch(
-                cityMiddleware(newValue!.id, AppStates.presentAddress),
-              );
+              store.dispatch(cityMiddleware(newValue!.id, AppStates.presentAddress));
             },
           ),
         ),
@@ -364,10 +291,7 @@ class _PresentAddressState extends State<PresentAddress> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          AppLocalizations.of(context)!.manage_profile_city,
-          style: Styles.bold_arsenic_12,
-        ),
+        Text(AppLocalizations.of(context)!.manage_profile_city, style: Styles.bold_arsenic_12),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -384,35 +308,18 @@ class _PresentAddressState extends State<PresentAddress> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(
-                Icons.keyboard_arrow_down,
-                color: MyTheme.gull_grey,
-              ),
+              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
               // helperText: 'Helper text',
             ),
-            initialValue:
-                state
-                    .manageProfileCombineState!
-                    .presentAddressState!
-                    .selected_city,
+            initialValue: state.manageProfileCombineState!.presentAddressState!.selected_city,
             items:
-                state
-                    .manageProfileCombineState!
-                    .presentAddressState!
-                    .cityResponse!
-                    .data!
+                state.manageProfileCombineState!.presentAddressState!.cityResponse!.data!
                     .map<DropdownMenuItem<DDown>>((e) {
-                      return DropdownMenuItem<DDown>(
-                        value: e,
-                        child: Text(e.name!),
-                      );
+                      return DropdownMenuItem<DDown>(value: e, child: Text(e.name!));
                     })
                     .toList(),
             onChanged: (DDown? newValue) {
-              state
-                  .manageProfileCombineState!
-                  .presentAddressState!
-                  .selected_city = newValue;
+              state.manageProfileCombineState!.presentAddressState!.selected_city = newValue;
               // print(c_value);
 
               // store.dispatch(AddCityValueAction(value: c_value));

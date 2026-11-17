@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 //import 'package:flutter_quill/flutter_quill.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class SupportTicketCreateState {
   // QuillController controller = QuillController.basic();
@@ -24,7 +24,5 @@ class SupportTicketCreateState {
     this.img_name,
   );
 
-  SupportTicketCreateState.initialState()
-    : subject_category = '',
-      img_name = '';
+  SupportTicketCreateState.initialState() : subject_category = '', img_name = '';
 }

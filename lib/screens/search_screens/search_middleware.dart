@@ -44,7 +44,7 @@ ThunkAction<AppState> searchMiddleware({
 
       store.dispatch(SearchStoreAction(payload: data));
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       store.dispatch(SearchFailureAction(error: e.toString()));
       return;
     }

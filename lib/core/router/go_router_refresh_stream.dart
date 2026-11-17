@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 /// Turns a [Stream] into a [Listenable] for `GoRouter.refreshListenable`.
 class GoRouterRefreshStream extends ChangeNotifier {

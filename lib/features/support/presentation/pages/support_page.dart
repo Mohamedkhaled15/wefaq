@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -24,18 +24,8 @@ class _SupportPageState extends State<SupportPage> {
 
   late final List<_SupportMessage> _messages = [
     _SupportMessage(text: '', time: '10:00', fromUser: false, isWelcome: true),
-    _SupportMessage(
-      text: '',
-      time: '10:02',
-      fromUser: true,
-      isDemoQuestion: true,
-    ),
-    _SupportMessage(
-      text: '',
-      time: '10:03',
-      fromUser: false,
-      isDemoReply: true,
-    ),
+    _SupportMessage(text: '', time: '10:02', fromUser: true, isDemoQuestion: true),
+    _SupportMessage(text: '', time: '10:03', fromUser: false, isDemoReply: true),
   ];
 
   @override
@@ -59,9 +49,7 @@ class _SupportPageState extends State<SupportPage> {
     if (text.isEmpty) return;
 
     setState(() {
-      _messages.add(
-        _SupportMessage(text: text, time: _timeNow, fromUser: true),
-      );
+      _messages.add(_SupportMessage(text: text, time: _timeNow, fromUser: true));
       _controller.clear();
     });
 
@@ -129,8 +117,7 @@ class _SupportPageState extends State<SupportPage> {
                 12,
               ),
               children: [
-                for (final message in _messages)
-                  _MessageBubble(message: message, l10n: l10n),
+                for (final message in _messages) _MessageBubble(message: message, l10n: l10n),
                 const SizedBox(height: 4),
                 Text(
                   l10n.wf_support_demo,
@@ -178,28 +165,18 @@ class _SupportPageState extends State<SupportPage> {
                           fontSize: 11,
                           color: AppColors.gullGrey,
                         ),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 12,
-                        ),
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(
-                            color: AppColors.hairline,
-                          ),
+                          borderSide: const BorderSide(color: AppColors.hairline),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(
-                            color: AppColors.hairline,
-                          ),
+                          borderSide: const BorderSide(color: AppColors.hairline),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(
-                            color: AppColors.primary,
-                            width: 1.2,
-                          ),
+                          borderSide: const BorderSide(color: AppColors.primary, width: 1.2),
                         ),
                       ),
                     ),
@@ -217,11 +194,7 @@ class _SupportPageState extends State<SupportPage> {
                     ),
                     child: Transform.flip(
                       flipX: Directionality.of(context) == TextDirection.rtl,
-                      child: const Icon(
-                        Icons.send_rounded,
-                        size: 18,
-                        color: AppColors.white,
-                      ),
+                      child: const Icon(Icons.send_rounded, size: 18, color: AppColors.white),
                     ),
                   ),
                 ),
@@ -272,14 +245,9 @@ class _MessageBubble extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Align(
-        alignment:
-            fromUser
-                ? AlignmentDirectional.centerEnd
-                : AlignmentDirectional.centerStart,
+        alignment: fromUser ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
         child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width * 0.82,
-          ),
+          constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.82),
           child: Container(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 7),
             decoration: BoxDecoration(
@@ -314,10 +282,7 @@ class _MessageBubble extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 7,
-                      color:
-                          fromUser
-                              ? AppColors.white.withValues(alpha: 0.7)
-                              : AppColors.gullGrey,
+                      color: fromUser ? AppColors.white.withValues(alpha: 0.7) : AppColors.gullGrey,
                     ),
                   ),
                 ),

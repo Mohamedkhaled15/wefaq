@@ -1,17 +1,13 @@
 import 'package:wesall_app/const/style.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class NameDataRow extends StatelessWidget {
   final String name;
   final String data;
   final TextStyle style;
 
-  NameDataRow({
-    super.key,
-    required this.name,
-    required this.data,
-    TextStyle? style,
-  }) : style = style ?? Styles.bold_arsenic_12;
+  NameDataRow({super.key, required this.name, required this.data, TextStyle? style})
+    : style = style ?? Styles.bold_arsenic_12;
 
   @override
   Widget build(BuildContext context) {

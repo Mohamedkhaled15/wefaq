@@ -1,5 +1,5 @@
 import 'package:wesall_app/const/my_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class MyTextButton extends StatelessWidget {
   final color;
@@ -7,9 +7,9 @@ class MyTextButton extends StatelessWidget {
   final text;
   final horizontal;
   final vertical;
-  Function? onPressed;
+  final Function? onPressed;
 
-  MyTextButton({
+  const MyTextButton({
     super.key,
     this.horizontal = 10.0,
     this.vertical = 0.0,

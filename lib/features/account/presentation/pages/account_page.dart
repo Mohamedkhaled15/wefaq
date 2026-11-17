@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/router/app_routes.dart';
@@ -28,9 +28,7 @@ class AccountPage extends StatelessWidget {
             ? user!.displayName.trim()
             : l10n.wf_guest_member;
     final membership =
-        (user?.membership.trim().isNotEmpty ?? false)
-            ? user!.membership
-            : l10n.wf_free_plan;
+        (user?.membership.trim().isNotEmpty ?? false) ? user!.membership : l10n.wf_free_plan;
     final email = user?.email ?? '';
 
     final numberFormat = NumberFormat.decimalPattern(
@@ -41,16 +39,11 @@ class AccountPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 28),
         children: [
-          WefaqPageHeader(
-            title: l10n.wf_account_title,
-            subtitle: l10n.wf_account_subtitle,
-          ),
+          WefaqPageHeader(title: l10n.wf_account_title, subtitle: l10n.wf_account_subtitle),
           const WefaqAccountTabs(current: WefaqAccountTab.profile),
           const SizedBox(height: 14),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: WefaqStyle.pagePadding,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -108,11 +101,7 @@ class AccountPage extends StatelessWidget {
                       _LinkRow(
                         icon: Icons.badge_outlined,
                         label: l10n.wf_account_info_photos,
-                        onTap:
-                            () => AppToast.showInfo(
-                              context,
-                              message: l10n.wf_coming_soon,
-                            ),
+                        onTap: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
                       ),
                       _LinkRow(
                         icon: Icons.visibility_outlined,
@@ -168,13 +157,7 @@ class _ProfileCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          WefaqAvatar(
-            imageUrl: avatar,
-            name: name,
-            size: 60,
-            ring: true,
-            isOnline: true,
-          ),
+          WefaqAvatar(imageUrl: avatar, name: name, size: 60, ring: true, isOnline: true),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -221,11 +204,7 @@ class _ProfileCard extends StatelessWidget {
                       tone: WefaqPillTone.plum,
                       dense: true,
                     ),
-                    WefaqPill(
-                      text: l10n.wf_under_review,
-                      tone: WefaqPillTone.peach,
-                      dense: true,
-                    ),
+                    WefaqPill(text: l10n.wf_under_review, tone: WefaqPillTone.peach, dense: true),
                   ],
                 ),
               ],
@@ -233,8 +212,7 @@ class _ProfileCard extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           GestureDetector(
-            onTap:
-                () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
+            onTap: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
             child: Container(
               width: 40,
               height: 40,
@@ -242,11 +220,7 @@ class _ProfileCard extends StatelessWidget {
                 color: AppColors.lightSurfaceVariant,
                 borderRadius: BorderRadius.circular(13),
               ),
-              child: const Icon(
-                Icons.edit_outlined,
-                size: 17,
-                color: AppColors.primary,
-              ),
+              child: const Icon(Icons.edit_outlined, size: 17, color: AppColors.primary),
             ),
           ),
         ],
@@ -272,10 +246,7 @@ class _StatsCard extends StatelessWidget {
           const _StatDivider(),
           _Stat(value: numberFormat.format(126), label: l10n.wf_stat_views),
           const _StatDivider(),
-          _Stat(
-            value: '${numberFormat.format(84)}%',
-            label: l10n.wf_stat_completion,
-          ),
+          _Stat(value: '${numberFormat.format(84)}%', label: l10n.wf_stat_completion),
         ],
       ),
     );
@@ -429,11 +400,7 @@ class _MembershipCard extends StatelessWidget {
                     color: AppColors.white.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(13),
                   ),
-                  child: const Icon(
-                    Icons.auto_awesome,
-                    size: 18,
-                    color: AppColors.premium,
-                  ),
+                  child: const Icon(Icons.auto_awesome, size: 18, color: AppColors.premium),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -488,11 +455,7 @@ class _MembershipCard extends StatelessWidget {
 }
 
 class _ServiceCard extends StatelessWidget {
-  const _ServiceCard({
-    required this.icon,
-    required this.title,
-    required this.description,
-  });
+  const _ServiceCard({required this.icon, required this.title, required this.description});
 
   final IconData icon;
   final String title;
@@ -502,11 +465,7 @@ class _ServiceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return WefaqCard(
       padding: const EdgeInsets.all(12),
-      onTap:
-          () => AppToast.showInfo(
-            context,
-            message: AppStrings.of(context).wf_coming_soon,
-          ),
+      onTap: () => AppToast.showInfo(context, message: AppStrings.of(context).wf_coming_soon),
       child: Row(
         children: [
           Container(
@@ -584,10 +543,7 @@ class _LinkRow extends StatelessWidget {
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            border:
-                showDivider
-                    ? const Border(top: BorderSide(color: AppColors.hairline))
-                    : null,
+            border: showDivider ? const Border(top: BorderSide(color: AppColors.hairline)) : null,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
           child: Row(

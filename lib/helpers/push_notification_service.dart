@@ -1,7 +1,10 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
 import 'package:one_context/one_context.dart';
+
 
 import '../repository/app_info_repository.dart';
 import '../screens/app_navigation.dart';
@@ -27,7 +30,7 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 
 class PushNotificationService {
   Future<void> initNotifications() async {
-    NotificationSettings settings = await _fcm.requestPermission(
+    await _fcm.requestPermission(
       alert: true,
       announcement: false,
       badge: true,
@@ -48,8 +51,9 @@ class PushNotificationService {
     if (fCMToken != null) {
       if (SharedPref().isLoggedIn) {
         // update device token
-        var deviceTokenUpdateResponse = await AppInfoRepository()
-            .getDeviceTokenUpdateResponse(deviceToken: fCMToken);
+        await AppInfoRepository().getDeviceTokenUpdateResponse(
+          deviceToken: fCMToken,
+        );
       }
     }
 

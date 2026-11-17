@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../const/my_theme.dart';
 import '../const/style.dart';
@@ -39,9 +39,7 @@ class ShortlistCard extends StatelessWidget {
               ),
               image: DecorationImage(
                 fit: BoxFit.cover,
-                image: MyImage.imageProvider(
-                  state!.shortlistState!.shortlistData![index].photo,
-                ),
+                image: MyImage.imageProvider(state!.shortlistState!.shortlistData![index].photo),
               ),
             ),
             child: Align(
@@ -51,9 +49,7 @@ class ShortlistCard extends StatelessWidget {
                 width: 86.0,
                 decoration: const BoxDecoration(
                   color: MyTheme.app_accent_color,
-                  borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(12.0),
-                  ),
+                  borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12.0)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -66,34 +62,15 @@ class ShortlistCard extends StatelessWidget {
                         iconSize: 20,
                         onPressed: () {
                           state!.shortlistState!.index = index;
-                          if (state!
-                              .shortlistState!
-                              .shortlistData![index]
-                              .expressInterest!) {
-                            store.dispatch(
-                              ShowMessageAction(
-                                msg: "Already Expressed Interest",
-                              ),
-                            );
+                          if (state!.shortlistState!.shortlistData![index].expressInterest!) {
+                            store.dispatch(ShowMessageAction(msg: "Already Expressed Interest"));
                           } else {
-                            if (state!
-                                    .accountState!
-                                    .profileData!
-                                    .remainingInterest ==
-                                0) {
-                              store.dispatch(
-                                ShowMessageAction(
-                                  msg: "Please update your package",
-                                ),
-                              );
+                            if (state!.accountState!.profileData!.remainingInterest == 0) {
+                              store.dispatch(ShowMessageAction(msg: "Please update your package"));
                             } else {
                               store.dispatch(
                                 expressInterestMiddleware(
-                                  userId:
-                                      state!
-                                          .shortlistState!
-                                          .shortlistData![index]
-                                          .userId!,
+                                  userId: state!.shortlistState!.shortlistData![index].userId!,
                                 ),
                               );
                             }
@@ -108,10 +85,7 @@ class ShortlistCard extends StatelessWidget {
                                     strokeWidth: 2,
                                   ),
                                 )
-                                : state!
-                                    .shortlistState!
-                                    .shortlistData![index]
-                                    .expressInterest!
+                                : state!.shortlistState!.shortlistData![index].expressInterest!
                                 ? Image.asset('assets/icon/icon_love_full.png')
                                 : Image.asset('assets/icon/icon_love.png'),
                         padding: EdgeInsets.zero,
@@ -128,8 +102,7 @@ class ShortlistCard extends StatelessWidget {
                           store.dispatch(
                             RemoveShortlistAction(
                               context: maincontext,
-                              data:
-                                  state!.shortlistState!.shortlistData![index],
+                              data: state!.shortlistState!.shortlistData![index],
                             ),
                           );
                         },
@@ -145,12 +118,7 @@ class ShortlistCard extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(
-                left: 14.0,
-                top: 14.0,
-                right: 10.0,
-                bottom: 16.0,
-              ),
+              padding: const EdgeInsets.only(left: 14.0, top: 14.0, right: 10.0, bottom: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -171,11 +139,7 @@ class ShortlistCard extends StatelessWidget {
                       ),
                       Expanded(
                         child: Text(
-                          state!
-                                  .shortlistState!
-                                  .shortlistData![index]
-                                  .country ??
-                              "",
+                          state!.shortlistState!.shortlistData![index].country ?? "",
                           overflow: TextOverflow.clip,
                           maxLines: 2,
                           style: Styles.regular_arsenic_14,
@@ -195,11 +159,7 @@ class ShortlistCard extends StatelessWidget {
                       ),
                       Expanded(
                         child: Text(
-                          state!
-                                  .shortlistState!
-                                  .shortlistData![index]
-                                  .mothereTongue ??
-                              "",
+                          state!.shortlistState!.shortlistData![index].mothereTongue ?? "",
                           style: Styles.regular_arsenic_14,
                         ),
                       ),

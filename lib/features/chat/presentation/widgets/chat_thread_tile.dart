@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -13,12 +13,7 @@ import '../../domain/entities/chat_thread.dart';
 /// tile itself paints no background; [showDivider] draws the hairline that
 /// separates consecutive conversations.
 class ChatThreadTile extends StatelessWidget {
-  const ChatThreadTile({
-    super.key,
-    required this.thread,
-    this.onTap,
-    this.showDivider = false,
-  });
+  const ChatThreadTile({super.key, required this.thread, this.onTap, this.showDivider = false});
 
   final ChatThread thread;
   final VoidCallback? onTap;
@@ -29,9 +24,7 @@ class ChatThreadTile extends StatelessWidget {
     final l10n = AppStrings.of(context);
     final timeLabel = _timeLabel(context);
     final preview =
-        thread.lastMessage.trim().isEmpty
-            ? l10n.chat_list_last_message_empty
-            : thread.lastMessage;
+        thread.lastMessage.trim().isEmpty ? l10n.chat_list_last_message_empty : thread.lastMessage;
 
     return Material(
       color: Colors.transparent,
@@ -39,10 +32,7 @@ class ChatThreadTile extends StatelessWidget {
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            border:
-                showDivider
-                    ? const Border(top: BorderSide(color: AppColors.hairline))
-                    : null,
+            border: showDivider ? const Border(top: BorderSide(color: AppColors.hairline)) : null,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
           child: Row(
@@ -75,10 +65,7 @@ class ChatThreadTile extends StatelessWidget {
                           SizedBox(
                             width: 18,
                             height: 16,
-                            child: AppImage(
-                              path: thread.packageImage,
-                              fit: BoxFit.contain,
-                            ),
+                            child: AppImage(path: thread.packageImage, fit: BoxFit.contain),
                           ),
                         ],
                         const SizedBox(width: 8),
@@ -107,14 +94,8 @@ class ChatThreadTile extends StatelessWidget {
                               fontFamily: AppTypography.fontFamily,
                               fontSize: 11,
                               height: 1.5,
-                              fontWeight:
-                                  thread.hasUnread
-                                      ? FontWeight.w600
-                                      : FontWeight.w400,
-                              color:
-                                  thread.hasUnread
-                                      ? AppColors.brandInk
-                                      : AppColors.stormGrey,
+                              fontWeight: thread.hasUnread ? FontWeight.w600 : FontWeight.w400,
+                              color: thread.hasUnread ? AppColors.brandInk : AppColors.stormGrey,
                             ),
                           ),
                         ),

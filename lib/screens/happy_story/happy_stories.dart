@@ -1,3 +1,5 @@
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/my_images.dart';
@@ -5,12 +7,10 @@ import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/happy_story/happy_stories_details.dart';
 import 'package:wesall_app/screens/happy_story/happy_stories_middleware.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class HappyStories extends StatefulWidget {
   const HappyStories({super.key});
@@ -29,8 +29,7 @@ class _HappyStoriesState extends State<HappyStories> {
     store.dispatch(happyStoriesMiddleware());
 
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent ==
-          scrollController.offset) {
+      if (scrollController.position.maxScrollExtent == scrollController.offset) {
         if (store.state.happyStoriesState!.hasMore!) {
           store.dispatch(happyStoriesMiddleware());
         }
@@ -74,23 +73,18 @@ class _HappyStoriesState extends State<HappyStories> {
           state.happyStoriesState!.happyStoriesList!.isNotEmpty
               ? MasonryGridView.count(
                 controller: scrollController,
-                itemCount:
-                    state.happyStoriesState!.happyStoriesList!.length + 1,
+                itemCount: state.happyStoriesState!.happyStoriesList!.length + 1,
                 crossAxisCount: 2,
                 mainAxisSpacing: 14,
                 crossAxisSpacing: 14,
                 itemBuilder: (context, index) {
-                  if (index <
-                      state.happyStoriesState!.happyStoriesList!.length) {
+                  if (index < state.happyStoriesState!.happyStoriesList!.length) {
                     return InkWell(
                       onTap: () {
                         NavigatorPush.push(
                           context,
                           HappyStoriesDetails(
-                            data:
-                                state
-                                    .happyStoriesState!
-                                    .happyStoriesList![index],
+                            data: state.happyStoriesState!.happyStoriesList![index],
                           ),
                         );
                       },
@@ -100,14 +94,9 @@ class _HappyStoriesState extends State<HappyStories> {
                             height: 200,
                             width: DeviceInfo(context).width! / 2,
                             child: ClipRRect(
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(16.0),
-                              ),
+                              borderRadius: const BorderRadius.all(Radius.circular(16.0)),
                               child: MyImages.normalImage(
-                                state
-                                    .happyStoriesState!
-                                    .happyStoriesList![index]
-                                    .thumbImg,
+                                state.happyStoriesState!.happyStoriesList![index].thumbImg,
                               ),
                             ),
                           ),
@@ -124,9 +113,7 @@ class _HappyStoriesState extends State<HappyStories> {
                                   stops: [0.4, 0.8],
                                   colors: [Colors.transparent, Colors.black],
                                 ),
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(16.0),
-                                ),
+                                borderRadius: BorderRadius.all(Radius.circular(16.0)),
                               ),
                             ),
                           ),
@@ -136,28 +123,19 @@ class _HappyStoriesState extends State<HappyStories> {
                             left: 0,
                             right: 0,
                             child: Padding(
-                              padding: const EdgeInsets.only(
-                                left: 10,
-                                right: 8.0,
-                              ),
+                              padding: const EdgeInsets.only(left: 10, right: 8.0),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   index.isOdd
                                       ? Text(
-                                        state
-                                            .happyStoriesState!
-                                            .happyStoriesList![index]
-                                            .title,
+                                        state.happyStoriesState!.happyStoriesList![index].title,
                                         maxLines: 1,
                                         style: Styles.bold_white_14,
                                         overflow: TextOverflow.ellipsis,
                                       )
                                       : Text(
-                                        state
-                                            .happyStoriesState!
-                                            .happyStoriesList![index]
-                                            .title,
+                                        state.happyStoriesState!.happyStoriesList![index].title,
                                         maxLines: 2,
                                         style: Styles.bold_white_14,
                                         overflow: TextOverflow.ellipsis,
@@ -185,9 +163,7 @@ class _HappyStoriesState extends State<HappyStories> {
                       child: Center(
                         child:
                             state.happyStoriesState!.hasMore!
-                                ? CircularProgressIndicator(
-                                  color: MyTheme.storm_grey,
-                                )
+                                ? CircularProgressIndicator(color: MyTheme.storm_grey)
                                 : const Text('No more data'),
                       ),
                     );

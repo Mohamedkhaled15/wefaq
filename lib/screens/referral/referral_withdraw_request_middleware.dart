@@ -29,7 +29,7 @@ ThunkAction<AppState> referralWithdrawRequestMiddleware({
         ),
       );
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

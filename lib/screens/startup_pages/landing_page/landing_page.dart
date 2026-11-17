@@ -1,16 +1,16 @@
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/my_images.dart';
 import 'package:wesall_app/components/my_text_button.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/app_navigation.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/startup_pages/landing_page/landing.dart';
 import 'package:wesall_app/screens/startup_pages/on_boarding_pages.dart';
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../../helpers/shared_pref.dart';
 
@@ -39,30 +39,19 @@ class _LandingPageState extends State<LandingPage> {
                         state.landingState!.isFetchingSlider!
                             ? CommonWidget.circularIndicator
                             : CarouselSlider.builder(
-                              carouselController:
-                                  state.landingState!.carouselController,
-                              itemCount:
-                                  state.landingState!.sliderImageList!.length,
+                              carouselController: state.landingState!.carouselController,
+                              itemCount: state.landingState!.sliderImageList!.length,
                               itemBuilder: (context, index, realIndex) {
-                                return state
-                                        .landingState!
-                                        .sliderImageList!
-                                        .isNotEmpty
+                                return state.landingState!.sliderImageList!.isNotEmpty
                                     ? MyImages.normalImage(
-                                      state
-                                              .landingState!
-                                              .sliderImageList![index]
-                                              .image ??
-                                          '',
+                                      state.landingState!.sliderImageList![index].image ?? '',
                                     )
                                     : CommonWidget.noData;
                               },
                               options: CarouselOptions(
                                 disableCenter: true,
                                 onPageChanged: (index, reason) {
-                                  store.dispatch(
-                                    SetCarouselIndexAction(index: index),
-                                  );
+                                  store.dispatch(SetCarouselIndexAction(index: index));
                                 },
                                 // enlargeCenterPage: true,
                                 autoPlayInterval: const Duration(seconds: 5),
@@ -87,10 +76,7 @@ class _LandingPageState extends State<LandingPage> {
                         ),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 30,
-                          vertical: 28,
-                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 28),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -102,9 +88,7 @@ class _LandingPageState extends State<LandingPage> {
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              AppLocalizations.of(
-                                context,
-                              )!.landing_page_sub_title,
+                              AppLocalizations.of(context)!.landing_page_sub_title,
                               style: Styles.regular_white_14,
                             ),
                             const SizedBox(height: 21),
@@ -114,32 +98,22 @@ class _LandingPageState extends State<LandingPage> {
                                 MyTextButton(
                                   horizontal: 18.0,
                                   vertical: 10.0,
-                                  color: Colors.black.withOpacity(0.1),
+                                  color: Colors.black.withValues(alpha: 0.1),
                                   onPressed: () {
                                     SharedPref().isView = true;
-                                    NavigatorPush.push(
-                                      context,
-                                      const AppNavigation(),
-                                    );
+                                    NavigatorPush.push(context, const AppNavigation());
                                   },
                                   text: Text(
-                                    AppLocalizations.of(
-                                      context,
-                                    )!.common_get_started,
+                                    AppLocalizations.of(context)!.common_get_started,
                                     style: Styles.bold_white_14,
                                   ),
                                 ),
                                 TextButton(
                                   onPressed: () {
-                                    NavigatorPush.push(
-                                      context,
-                                      const OnBoardingPages(),
-                                    );
+                                    NavigatorPush.push(context, const OnBoardingPages());
                                   },
                                   child: Text(
-                                    AppLocalizations.of(
-                                      context,
-                                    )!.landing_page_how_it_works,
+                                    AppLocalizations.of(context)!.landing_page_how_it_works,
                                     style: Styles.italic_white_14,
                                   ),
                                 ),

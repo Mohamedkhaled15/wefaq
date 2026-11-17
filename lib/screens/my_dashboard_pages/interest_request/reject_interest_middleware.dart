@@ -24,7 +24,7 @@ ThunkAction<AppState> rejectInterestMiddleware({ctx, userId}) {
         );
       }
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };

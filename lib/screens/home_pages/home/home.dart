@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
@@ -15,7 +15,7 @@ import 'package:wesall_app/screens/user_pages/user_public_profile.dart';
 import '../../../components/common_widget.dart';
 import '../../../components/container_with_icon.dart';
 import '../../../components/custom_popup.dart';
-import '../../../components/deactivate_Massage.dart';
+import '../../../components/deactivate_message.dart';
 import '../../../components/my_circular_indicator.dart';
 import '../../../components/my_images.dart';
 import '../../../helpers/aiz_route.dart';
@@ -66,15 +66,19 @@ class _HomeState extends State<Home> {
     return StoreConnector<AppState, HomeViewModel>(
       converter: (store) => HomeViewModel.fromStore(store),
       builder:
-          (_, HomeViewModel vm) => WillPopScope(
-            onWillPop: () async {
+          (_, HomeViewModel vm) => PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, result) async {
+              if (didPop) return;
               final shouldPop =
-                  (await OneContext().showDialog<bool>(
+                  await OneContext().showDialog<bool>(
                     builder: (BuildContext context) {
                       return exit_alert_dialog(context);
                     },
-                  ))!;
-              return shouldPop;
+                  ) ??
+                  false;
+              if (!shouldPop || !context.mounted) return;
+              Navigator.of(context).pop();
             },
             child: Scaffold(
               resizeToAvoidBottomInset: false,
@@ -82,17 +86,11 @@ class _HomeState extends State<Home> {
               body: SafeArea(
                 child:
                     vm.isAccountDataLoading
-                        ? Center(
-                          child: CircularProgressIndicator(
-                            color: MyTheme.app_accent_color,
-                          ),
-                        )
+                        ? Center(child: CircularProgressIndicator(color: MyTheme.app_accent_color))
                         : vm.isDeactivated
                         ? Center(
                           child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: screenWidth! * 0.07,
-                            ),
+                            padding: EdgeInsets.symmetric(horizontal: screenWidth! * 0.07),
                             child: const DeactivatedAccountMessage(),
                           ),
                         )
@@ -116,11 +114,8 @@ class _HomeState extends State<Home> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  if (vm.activeMembers == null ||
-                                      vm.activeMembers!.isEmpty)
-                                    CircularProgressIndicator(
-                                      color: MyTheme.app_accent_color,
-                                    )
+                                  if (vm.activeMembers == null || vm.activeMembers!.isEmpty)
+                                    CircularProgressIndicator(color: MyTheme.app_accent_color)
                                   else
                                     vm.isFetch == false
                                         ? view_card(vm, context, screenWidth)
@@ -180,12 +175,7 @@ class _HomeState extends State<Home> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 buildNameAndId(members, index, vm, width),
-                                buildAgeAndFullProfileRow(
-                                  members,
-                                  index,
-                                  vm,
-                                  context,
-                                ),
+                                buildAgeAndFullProfileRow(members, index, vm, context),
                                 Const.height10,
                                 buildPageNavigatorWithSubscribeLoveFollow(
                                   context,
@@ -244,10 +234,7 @@ class _HomeState extends State<Home> {
                   color: MyTheme.white,
                 ),
                 Const.width5,
-                Text(
-                  '${members[index].country}',
-                  style: const TextStyle(color: Colors.white),
-                ),
+                Text('${members[index].country}', style: const TextStyle(color: Colors.white)),
               ],
             ),
           ],
@@ -264,15 +251,11 @@ class _HomeState extends State<Home> {
             );
           },
           style: ButtonStyle(
-            backgroundColor: WidgetStateProperty.all<Color>(
-              Colors.white.withOpacity(0.1),
-            ),
+            backgroundColor: WidgetStateProperty.all<Color>(Colors.white.withValues(alpha: 0.1)),
             shape: WidgetStateProperty.all(
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.0)),
             ),
-            side: WidgetStateProperty.all(
-              const BorderSide(color: Colors.white),
-            ),
+            side: WidgetStateProperty.all(const BorderSide(color: Colors.white)),
           ),
           child: Text(
             AppLocalizations.of(context)!.home_screen_full_profile,
@@ -283,12 +266,7 @@ class _HomeState extends State<Home> {
     );
   }
 
-  Widget buildNameAndId(
-    List<dynamic> members,
-    int index,
-    HomeViewModel vm,
-    double? width,
-  ) {
+  Widget buildNameAndId(List<dynamic> members, int index, HomeViewModel vm, double? width) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -299,10 +277,7 @@ class _HomeState extends State<Home> {
               children: [
                 Text(
                   '${members[index].name}',
-                  style:
-                      (width ?? 0) > 350
-                          ? Styles.bold_white_16
-                          : Styles.bold_white_14,
+                  style: (width ?? 0) > 350 ? Styles.bold_white_16 : Styles.bold_white_14,
                 ),
                 Const.height7,
                 if (members[index].membership == 2)
@@ -322,10 +297,7 @@ class _HomeState extends State<Home> {
                 ),
                 Text(
                   members[index].code,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -336,20 +308,13 @@ class _HomeState extends State<Home> {
           child: PopupMenuButton(
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
-            child: const SizedBox(
-              width: 16,
-              child: Icon(Icons.more_vert, color: Colors.white),
-            ),
+            child: const SizedBox(width: 16, child: Icon(Icons.more_vert, color: Colors.white)),
             onSelected: (dynamic value) {
               if (value.toString().toLowerCase() == 'report') {
                 showDialog(
                   context: context,
                   builder: (BuildContext context) {
-                    return buildAlertDialog(
-                      context,
-                      vm.activeMembers![index],
-                      vm,
-                    );
+                    return buildAlertDialog(context, vm.activeMembers![index], vm);
                   },
                 );
               }
@@ -360,10 +325,7 @@ class _HomeState extends State<Home> {
                     (e) => PopupMenuItem(
                       height: 30,
                       value: e,
-                      child: Text(
-                        e,
-                        style: const TextStyle(color: Colors.black),
-                      ),
+                      child: Text(e, style: const TextStyle(color: Colors.black)),
                     ),
                   )
                   .toList();
@@ -376,10 +338,7 @@ class _HomeState extends State<Home> {
 
   Widget exit_alert_dialog(BuildContext context) {
     return AlertDialog(
-      title: Text(
-        AppLocalizations.of(context)!.exit,
-        style: Styles.bold_arsenic_14,
-      ),
+      title: Text(AppLocalizations.of(context)!.exit, style: Styles.bold_arsenic_14),
       actionsAlignment: MainAxisAlignment.end,
       actions: [
         TextButton(
@@ -439,10 +398,7 @@ class _HomeState extends State<Home> {
             style: Styles.regular_arsenic_14,
           ),
           onPressed: () {
-            vm.userReport!(
-              user: user.userId,
-              reason: vm.reportController!.text,
-            );
+            vm.userReport!(user: user.userId, reason: vm.reportController!.text);
             Navigator.of(context).pop();
             vm.reportController!.clear();
           },
@@ -523,10 +479,7 @@ class _HomeState extends State<Home> {
                           ? showModalBottomSheet(
                             context: context,
                             builder: (context) {
-                              return const SizedBox(
-                                height: 1000,
-                                child: Search(),
-                              );
+                              return const SizedBox(height: 1000, child: Search());
                             },
                           )
                           : CustomPopUp(context).loginDialog(context);
@@ -576,10 +529,7 @@ class _HomeState extends State<Home> {
               onpressed: () {
                 if (!store.state.userVerifyState!.isApprove!) {
                   store.dispatch(
-                    ShowMessageAction(
-                      msg: "Please verify your account",
-                      color: MyTheme.failure,
-                    ),
+                    ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure),
                   );
                 } else {
                   vm.ignoreUser!(user: user);
@@ -607,19 +557,15 @@ class _HomeState extends State<Home> {
                             ),
                           );
                         } else {
-                          (vm.isFullProfileView! &&
-                                  (vm.myMembershipType == 'Free'))
+                          (vm.isFullProfileView! && (vm.myMembershipType == 'Free'))
                               ? store.dispatch(
-                                ShowMessageAction(
-                                  msg: "Please update your package.",
-                                ),
+                                ShowMessageAction(msg: "Please update your package."),
                               )
                               : vm.expressInterest(userId: user.userId);
                         }
                       },
                       icon:
-                          vm.activeMembers![index].interestStatus ==
-                                  "received interest"
+                          vm.activeMembers![index].interestStatus == "received interest"
                               ? 'icon_love_full.png'
                               : 'icon_love.png',
                       width: 40,
@@ -642,9 +588,7 @@ class _HomeState extends State<Home> {
                     )
                 : ContainerWithIcon(
                   onpressed: () {
-                    store.dispatch(
-                      ShowMessageAction(msg: "Please update your package."),
-                    );
+                    store.dispatch(ShowMessageAction(msg: "Please update your package."));
                   },
                   icon: 'icon_love.png',
                   width: 40,
@@ -749,19 +693,10 @@ class HomeViewModel {
     return HomeViewModel(
       isAccountDataLoading: isLoading,
       isDeactivated: store.state.authState?.userData?.deactivated == 1,
-      isFullProfileView: settingIsActive(
-        "full_profile_show_according_to_membership",
-        "1",
-      ),
+      isFullProfileView: settingIsActive("full_profile_show_according_to_membership", "1"),
       activeMembers: store.state.homeState!.homeDataList,
       isFetch: store.state.homeState!.isFetching,
-      packageExpire:
-          store
-              .state
-              .accountState!
-              .profileData
-              ?.currentPackageInfo
-              ?.packageExpiry,
+      packageExpire: store.state.accountState!.profileData?.currentPackageInfo?.packageExpiry,
       myInterestStateLoading: store.state.myInterestState?.isLoading,
       shortlistStateLoading: store.state.shortlistState?.isLoading,
       myMembershipType: store.state.packageDetailsState!.data?.name,
@@ -770,15 +705,10 @@ class HomeViewModel {
       userReport:
           ({dynamic user, dynamic reason}) =>
               store.dispatch(reportMiddleware(userId: user, reason: reason)),
-      addShortlist:
-          ({dynamic user}) =>
-              store.dispatch(addShortlistMiddleware(userId: user)),
+      addShortlist: ({dynamic user}) => store.dispatch(addShortlistMiddleware(userId: user)),
       expressInterest:
-          ({required int userId}) =>
-              store.dispatch(expressInterestMiddleware(userId: userId)),
-      ignoreUser:
-          ({dynamic user}) =>
-              store.dispatch(AddToIgnoreListFromHome(user: user)),
+          ({required int userId}) => store.dispatch(expressInterestMiddleware(userId: userId)),
+      ignoreUser: ({dynamic user}) => store.dispatch(AddToIgnoreListFromHome(user: user)),
       goToNext: () => store.dispatch(GoNextPage()),
       goToPrev: () => store.dispatch(GoPrevPage()),
     );

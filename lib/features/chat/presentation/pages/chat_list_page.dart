@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/localization/app_strings.dart';
@@ -56,10 +56,7 @@ class _ChatListPageState extends State<ChatListPage> {
       if (_requiresVerification) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!mounted) return;
-          AppToast.showError(
-            context,
-            message: AppStrings.of(context).chat_list_verify_required,
-          );
+          AppToast.showError(context, message: AppStrings.of(context).chat_list_verify_required);
         });
       }
       return;
@@ -96,10 +93,7 @@ class _ChatListPageState extends State<ChatListPage> {
     return WefaqScaffold(
       child: Column(
         children: [
-          WefaqPageHeader(
-            title: l10n.wf_chats_title,
-            subtitle: l10n.wf_chats_subtitle,
-          ),
+          WefaqPageHeader(title: l10n.wf_chats_title, subtitle: l10n.wf_chats_subtitle),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               WefaqStyle.pagePadding,
@@ -166,12 +160,7 @@ class _ChatListPageState extends State<ChatListPage> {
     return Skeletonizer(
       enabled: true,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          WefaqStyle.pagePadding,
-          0,
-          WefaqStyle.pagePadding,
-          24,
-        ),
+        padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 0, WefaqStyle.pagePadding, 24),
         physics: const NeverScrollableScrollPhysics(),
         children: [
           WefaqCard(
@@ -196,12 +185,8 @@ class _ChatListPageState extends State<ChatListPage> {
             : state.items
                 .where(
                   (thread) =>
-                      thread.memberName.toLowerCase().contains(
-                        _query.toLowerCase(),
-                      ) ||
-                      thread.lastMessage.toLowerCase().contains(
-                        _query.toLowerCase(),
-                      ),
+                      thread.memberName.toLowerCase().contains(_query.toLowerCase()) ||
+                      thread.lastMessage.toLowerCase().contains(_query.toLowerCase()),
                 )
                 .toList();
 
@@ -209,18 +194,10 @@ class _ChatListPageState extends State<ChatListPage> {
       onRefresh: _refresh,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(
-          WefaqStyle.pagePadding,
-          0,
-          WefaqStyle.pagePadding,
-          24,
-        ),
+        padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 0, WefaqStyle.pagePadding, 24),
         children: [
           if (threads.isEmpty) ...[
-            _EmptyInbox(
-              title: l10n.chat_list_empty_title,
-              message: l10n.chat_list_empty_message,
-            ),
+            _EmptyInbox(title: l10n.chat_list_empty_title, message: l10n.chat_list_empty_message),
           ] else
             WefaqCard(
               padding: EdgeInsets.zero,
@@ -245,11 +222,7 @@ class _ChatListPageState extends State<ChatListPage> {
 
 /// Rounded search box from the design; filters the loaded conversations.
 class _SearchField extends StatelessWidget {
-  const _SearchField({
-    required this.controller,
-    required this.hint,
-    required this.onChanged,
-  });
+  const _SearchField({required this.controller, required this.hint, required this.onChanged});
 
   final TextEditingController controller;
   final String hint;
@@ -282,11 +255,7 @@ class _SearchField extends StatelessWidget {
             fontWeight: FontWeight.w400,
             color: AppColors.gullGrey,
           ),
-          prefixIcon: const Icon(
-            Icons.search_rounded,
-            size: 19,
-            color: AppColors.gullGrey,
-          ),
+          prefixIcon: const Icon(Icons.search_rounded, size: 19, color: AppColors.gullGrey),
           prefixIconConstraints: const BoxConstraints(minWidth: 44),
           contentPadding: const EdgeInsets.symmetric(vertical: 14),
           border: OutlineInputBorder(
@@ -377,11 +346,7 @@ class _ConversationHint extends StatelessWidget {
             color: AppColors.lightSurfaceVariant,
             borderRadius: BorderRadius.circular(17),
           ),
-          child: const Icon(
-            Icons.forum_outlined,
-            size: 25,
-            color: AppColors.primary,
-          ),
+          child: const Icon(Icons.forum_outlined, size: 25, color: AppColors.primary),
         ),
         const SizedBox(height: 12),
         Text(

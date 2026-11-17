@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/router/app_routes.dart';
@@ -20,22 +20,11 @@ class LandingPage extends StatelessWidget {
 
     return WefaqScaffold(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          WefaqStyle.pagePadding,
-          8,
-          WefaqStyle.pagePadding,
-          20,
-        ),
+        padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 8, WefaqStyle.pagePadding, 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                const WefaqLogo(height: 28),
-                const Spacer(),
-                const WefaqLanguagePill(),
-              ],
-            ),
+            Row(children: [const WefaqLogo(height: 28), const Spacer(), const WefaqLanguagePill()]),
             const SizedBox(height: 18),
             const _LandingHero(),
             const SizedBox(height: 24),
@@ -139,10 +128,7 @@ class _LandingHero extends StatelessWidget {
                   child: Transform.rotate(
                     angle: -math.pi / 4,
                     child: const Center(
-                      child: WefaqLogoMark(
-                        size: 62,
-                        variant: WefaqLogoVariant.white,
-                      ),
+                      child: WefaqLogoMark(size: 62, variant: WefaqLogoVariant.white),
                     ),
                   ),
                 ),
@@ -182,10 +168,7 @@ class _HeroArch extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.vertical(top: Radius.circular(size / 2)),
-            border: Border.all(
-              color: AppColors.white.withValues(alpha: opacity),
-              width: 1.4,
-            ),
+            border: Border.all(color: AppColors.white.withValues(alpha: opacity), width: 1.4),
           ),
         ),
       ),
@@ -206,10 +189,7 @@ class _DiamondDot extends StatelessWidget {
       child: Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(3),
-        ),
+        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
       ),
     );
   }

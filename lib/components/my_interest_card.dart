@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../const/my_theme.dart';
 import '../const/style.dart';
@@ -54,12 +54,7 @@ class MyInterestCard extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(
-                left: 14.0,
-                top: 16.0,
-                right: 10.0,
-                bottom: 16.0,
-              ),
+              padding: const EdgeInsets.only(left: 14.0, top: 16.0, right: 10.0, bottom: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -74,15 +69,10 @@ class MyInterestCard extends StatelessWidget {
                               status! == "Approved"
                                   ? MyTheme.medium_sea_green
                                   : MyTheme.very_light_grey,
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(4.0),
-                          ),
+                          borderRadius: const BorderRadius.all(Radius.circular(4.0)),
                         ),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
-                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                           child: Text(status!, style: Styles.bold_white_10),
                         ),
                       ),
@@ -94,32 +84,17 @@ class MyInterestCard extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
-                        child: Text(
-                          "${age.toString()} years",
-                          style: Styles.regular_arsenic_14,
-                        ),
+                        child: Text("${age.toString()} years", style: Styles.regular_arsenic_14),
                       ),
-                      Expanded(
-                        child: Text(country!, style: Styles.regular_arsenic_14),
-                      ),
+                      Expanded(child: Text(country!, style: Styles.regular_arsenic_14)),
                     ],
                   ),
                   const SizedBox(height: 14),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Expanded(
-                        child: Text(
-                          religion!,
-                          style: Styles.regular_arsenic_14,
-                        ),
-                      ),
-                      Expanded(
-                        child: Text(
-                          motherTongue!,
-                          style: Styles.regular_arsenic_14,
-                        ),
-                      ),
+                      Expanded(child: Text(religion!, style: Styles.regular_arsenic_14)),
+                      Expanded(child: Text(motherTongue!, style: Styles.regular_arsenic_14)),
                     ],
                   ),
                 ],

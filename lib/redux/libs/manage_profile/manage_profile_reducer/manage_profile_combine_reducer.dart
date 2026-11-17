@@ -1,22 +1,40 @@
 import 'package:wesall_app/models_response/drop_down/profile_dropdown_response.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/astronomic_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/attitude_behavior_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/basic_info_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/career_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/contact_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/education_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/family_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/hobbies_interest_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/introduction_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/language_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/life_style_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/partner_expectation_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/permanent_address_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/physical_attr_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/present_address_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/residency_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/spiritual_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/manage_profile_combine_state.dart';
+
 
 ManageProfileCombineState manage_profile_combine_reducer(
   ManageProfileCombineState? state,

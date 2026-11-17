@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/localization/app_strings.dart';
@@ -42,10 +42,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
       _requiresVerification = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        AppToast.showError(
-          context,
-          message: AppStrings.of(context).notifications_verify_required,
-        );
+        AppToast.showError(context, message: AppStrings.of(context).notifications_verify_required);
         if (context.canPop()) context.pop();
       });
       return;
@@ -125,13 +122,10 @@ class _NotificationsPageState extends State<NotificationsPage> {
           const WefaqAccountTabs(current: WefaqAccountTab.alerts),
           const SizedBox(height: 14),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: WefaqStyle.pagePadding,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
             child: BlocBuilder<NotificationsCubit, NotificationsState>(
               builder: (context, state) {
-                final unread =
-                    state is NotificationsLoadedState ? state.unreadCount : 0;
+                final unread = state is NotificationsLoadedState ? state.unreadCount : 0;
 
                 return WefaqSegment(
                   index: _segment,
@@ -154,10 +148,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
             child: BlocBuilder<NotificationsCubit, NotificationsState>(
               builder: (context, state) {
                 final loaded = state is NotificationsLoadedState ? state : null;
-                final canMark =
-                    loaded != null &&
-                    loaded.hasUnread &&
-                    !loaded.isMarkingAllRead;
+                final canMark = loaded != null && loaded.hasUnread && !loaded.isMarkingAllRead;
 
                 return Align(
                   alignment: AlignmentDirectional.centerEnd,
@@ -166,10 +157,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     style: TextButton.styleFrom(
                       foregroundColor: AppColors.primary,
                       disabledForegroundColor: AppColors.gullGrey,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 6,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
@@ -224,10 +212,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                                   const SizedBox(height: 10),
                                   TextButton(
                                     onPressed:
-                                        () =>
-                                            context
-                                                .read<NotificationsCubit>()
-                                                .loadFirstPage(),
+                                        () => context.read<NotificationsCubit>().loadFirstPage(),
                                     child: Text(l10n.core_retry),
                                   ),
                                 ],
@@ -253,12 +238,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
     return Skeletonizer(
       enabled: true,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          WefaqStyle.pagePadding,
-          12,
-          WefaqStyle.pagePadding,
-          24,
-        ),
+        padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 12, WefaqStyle.pagePadding, 24),
         physics: const NeverScrollableScrollPhysics(),
         children: [
           WefaqCard(
@@ -266,10 +246,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
             child: Column(
               children: [
                 for (var i = 0; i < demoItems.length; i++)
-                  NotificationCard(
-                    notification: demoItems[i],
-                    showDivider: i > 0,
-                  ),
+                  NotificationCard(notification: demoItems[i], showDivider: i > 0),
               ],
             ),
           ),
@@ -281,22 +258,14 @@ class _NotificationsPageState extends State<NotificationsPage> {
   Widget _buildList(NotificationsLoadedState state) {
     final l10n = AppStrings.of(context);
     final cubit = context.read<NotificationsCubit>();
-    final items =
-        _segment == 1
-            ? state.items.where((item) => !item.isRead).toList()
-            : state.items;
+    final items = _segment == 1 ? state.items.where((item) => !item.isRead).toList() : state.items;
 
     return RefreshIndicator(
       onRefresh: cubit.refresh,
       child: ListView(
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(
-          WefaqStyle.pagePadding,
-          10,
-          WefaqStyle.pagePadding,
-          24,
-        ),
+        padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 10, WefaqStyle.pagePadding, 24),
         children: [
           if (items.isEmpty)
             Padding(
@@ -349,10 +318,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                       ),
                     ),
                   ),
-                  TextButton(
-                    onPressed: cubit.loadNextPage,
-                    child: Text(l10n.core_retry),
-                  ),
+                  TextButton(onPressed: cubit.loadNextPage, child: Text(l10n.core_retry)),
                 ],
               ),
             ),
@@ -430,10 +396,7 @@ class _PreferenceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border:
-            showDivider
-                ? const Border(top: BorderSide(color: AppColors.hairline))
-                : null,
+        border: showDivider ? const Border(top: BorderSide(color: AppColors.hairline)) : null,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       child: Row(
@@ -451,11 +414,7 @@ class _PreferenceRow extends StatelessWidget {
               ),
             ),
           ),
-          Switch.adaptive(
-            value: value,
-            activeColor: AppColors.primary,
-            onChanged: onChanged,
-          ),
+          Switch.adaptive(value: value, activeThumbColor: AppColors.primary, onChanged: onChanged),
         ],
       ),
     );

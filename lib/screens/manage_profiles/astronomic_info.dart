@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
@@ -23,12 +23,7 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
 
   final TextEditingController _sunController = TextEditingController(
     text:
-        store
-                    .state
-                    .manageProfileCombineState!
-                    .astronomicState!
-                    .astronomicGetResponse!
-                    .result ==
+        store.state.manageProfileCombineState!.astronomicState!.astronomicGetResponse!.result ==
                 false
             ? ""
             : store
@@ -42,12 +37,7 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
   );
   final TextEditingController _moonController = TextEditingController(
     text:
-        store
-                    .state
-                    .manageProfileCombineState!
-                    .astronomicState!
-                    .astronomicGetResponse!
-                    .result ==
+        store.state.manageProfileCombineState!.astronomicState!.astronomicGetResponse!.result ==
                 false
             ? ""
             : store
@@ -62,12 +52,7 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
 
   final TextEditingController _timeController = TextEditingController(
     text:
-        store
-                    .state
-                    .manageProfileCombineState!
-                    .astronomicState!
-                    .astronomicGetResponse!
-                    .result ==
+        store.state.manageProfileCombineState!.astronomicState!.astronomicGetResponse!.result ==
                 false
             ? ""
             : store
@@ -82,12 +67,7 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
 
   final TextEditingController _cityofBirthController = TextEditingController(
     text:
-        store
-                    .state
-                    .manageProfileCombineState!
-                    .astronomicState!
-                    .astronomicGetResponse!
-                    .result ==
+        store.state.manageProfileCombineState!.astronomicState!.astronomicGetResponse!.result ==
                 false
             ? ""
             : store
@@ -107,13 +87,11 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBarManageProfile(
-              text:
-                  AppLocalizations.of(context)!.manage_profile_astronomic_info,
+              text: AppLocalizations.of(context)!.manage_profile_astronomic_info,
             ).build(context),
             body: SingleChildScrollView(
               child:
-                  state.manageProfileCombineState!.astronomicState!.isloading ==
-                          false
+                  state.manageProfileCombineState!.astronomicState!.isloading == false
                       ? SafeArea(
                         child: Padding(
                           padding: EdgeInsets.symmetric(
@@ -125,9 +103,7 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
                               Form(
                                 key: _formKey,
                                 child: Column(
-                                  children: [
-                                    buildAstronomicInformation(context, state),
-                                  ],
+                                  children: [buildAstronomicInformation(context, state)],
                                 ),
                               ),
                             ],
@@ -141,62 +117,56 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
   }
 
   Widget buildAstronomicInformation(BuildContext context, AppState state) {
-    return Container(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          buildtitle(context, state),
-          buildsun(context, state),
-          buildmoon(context, state),
-          buildtimeofbirth(context, state),
-          build_city_birth(context, state),
-          const SizedBox(height: 40),
-          InkWell(
-            onTap: () {
-              FocusManager.instance.primaryFocus?.unfocus();
-              if (!_formKey.currentState!.validate()) {
-                // store.dispatch(ShowMessageAction(
-                //   msg: "Form's not validated!",
-                // ));
-              } else {
-                store.dispatch(
-                  astronomicUpdateMiddleware(
-                    sunsign: _sunController.text,
-                    moonsign: _moonController.text,
-                    time: _timeController.text,
-                    city: _cityofBirthController.text,
-                  ),
-                );
-              }
-            },
-            child: Container(
-              height: 45,
-              width: DeviceInfo(context).width,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: const Alignment(0.8, 1),
-                  colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        buildtitle(context, state),
+        buildsun(context, state),
+        buildmoon(context, state),
+        buildtimeofbirth(context, state),
+        build_city_birth(context, state),
+        const SizedBox(height: 40),
+        InkWell(
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            if (!_formKey.currentState!.validate()) {
+              // store.dispatch(ShowMessageAction(
+              //   msg: "Form's not validated!",
+              // ));
+            } else {
+              store.dispatch(
+                astronomicUpdateMiddleware(
+                  sunsign: _sunController.text,
+                  moonsign: _moonController.text,
+                  time: _timeController.text,
+                  city: _cityofBirthController.text,
                 ),
-                borderRadius: const BorderRadius.all(Radius.circular(6.0)),
+              );
+            }
+          },
+          child: Container(
+            height: 45,
+            width: DeviceInfo(context).width,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: const Alignment(0.8, 1),
+                colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
               ),
-              child: Center(
-                child:
-                    state
-                                .manageProfileCombineState!
-                                .astronomicState!
-                                .pageloader ==
-                            false
-                        ? Text(
-                          AppLocalizations.of(context)!.save_change_btn_text,
-                          style: Styles.bold_white_14,
-                        )
-                        : CommonWidget.circularIndicator,
-              ),
+              borderRadius: const BorderRadius.all(Radius.circular(6.0)),
+            ),
+            child: Center(
+              child:
+                  state.manageProfileCombineState!.astronomicState!.pageloader == false
+                      ? Text(
+                        AppLocalizations.of(context)!.save_change_btn_text,
+                        style: Styles.bold_white_14,
+                      )
+                      : CommonWidget.circularIndicator,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -287,9 +257,7 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
             }
             return null;
           },
-          decoration: InputStyle.inputDecoration_text_field(
-            hint: "Time Of Birth",
-          ),
+          decoration: InputStyle.inputDecoration_text_field(hint: "Time Of Birth"),
         ),
         /*TextButton(
           style: TextButton.styleFrom(
@@ -355,9 +323,7 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
             }
             return null;
           },
-          decoration: InputStyle.inputDecoration_text_field(
-            hint: "City of Birth",
-          ),
+          decoration: InputStyle.inputDecoration_text_field(hint: "City of Birth"),
         ),
       ],
     );

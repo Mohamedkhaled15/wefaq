@@ -36,10 +36,7 @@ const Map<String, List<String>> _messages = {
   'wf_close': ['Close', 'إغلاق'],
 
   // Onboarding
-  'wf_onb_connection_title': [
-    'A life partner who shares your values',
-    'شريك حياة يشاركك قيمك',
-  ],
+  'wf_onb_connection_title': ['A life partner who shares your values', 'شريك حياة يشاركك قيمك'],
   'wf_onb_connection_body': [
     'Discover people who are serious about marriage and start a journey built on understanding and respect.',
     'اكتشف أشخاصًا جادّين في الزواج، وابدأ رحلة التعارف على أسس من التفاهم والاحترام.',
@@ -170,10 +167,7 @@ const Map<String, List<String>> _messages = {
   'wf_stat_likes': ['Likes', 'إعجابات'],
   'wf_stat_views': ['Views', 'مشاهدة'],
   'wf_stat_completion': ['Profile complete', 'اكتمال الملف'],
-  'wf_complete_profile_title': [
-    'Complete your profile for better matches',
-    'أكملي ملفك لفرص أفضل',
-  ],
+  'wf_complete_profile_title': ['Complete your profile for better matches', 'أكملي ملفك لفرص أفضل'],
   'wf_complete_profile_body': [
     'Add a note about your vision for married life.',
     'أضيفي نبذة عن رؤيتك للحياة الزوجية.',
@@ -201,10 +195,7 @@ const Map<String, List<String>> _messages = {
 
   // Notifications
   'wf_notifications_title': ['Notification center', 'مركز التنبيهات'],
-  'wf_notifications_subtitle': [
-    'Everything that matters, without noise',
-    'كل ما يهمك، دون إزعاج',
-  ],
+  'wf_notifications_subtitle': ['Everything that matters, without noise', 'كل ما يهمك، دون إزعاج'],
   'wf_all': ['All', 'الكل'],
   'wf_unread': ['Unread', 'غير المقروءة'],
   'wf_mark_all_read': ['Mark all as read', 'تحديد الكل كمقروء'],
@@ -231,10 +222,7 @@ const Map<String, List<String>> _messages = {
   'wf_choose_vip': ['Choose VIP', 'اختيار VIP'],
   'wf_most_chosen': ['Most chosen', 'الأكثر اختياراً'],
   'wf_invoice_history': ['View invoice history', 'عرض سجل الفواتير'],
-  'wf_secure_payment': [
-    'Secure payment, cancel anytime.',
-    'دفع آمن ويمكنك الإلغاء في أي وقت.',
-  ],
+  'wf_secure_payment': ['Secure payment, cancel anytime.', 'دفع آمن ويمكنك الإلغاء في أي وقت.'],
   'wf_per_month': ['/ month', '/ شهر'],
 
   // Invoices
@@ -252,10 +240,7 @@ const Map<String, List<String>> _messages = {
 
   // Settings
   'wf_settings_title': ['Settings', 'الإعدادات'],
-  'wf_settings_subtitle': [
-    'Security, privacy and control',
-    'الأمان والخصوصية والتحكم',
-  ],
+  'wf_settings_subtitle': ['Security, privacy and control', 'الأمان والخصوصية والتحكم'],
   'wf_preferences': ['Preferences', 'التفضيلات'],
   'wf_language': ['Language', 'اللغة'],
   'wf_arabic': ['Arabic', 'العربية'],
@@ -362,7 +347,7 @@ void _merge(String path, int languageIndex, {required bool withMeta}) {
 
   // JSON forbids a trailing comma, so the last inserted member must not have one.
   final body = lines.join('\n');
-  final merged = '${prefix}\n${body.replaceFirst(RegExp(r',$'), '')}\n}\n';
+  final merged = '$prefix\n${body.replaceFirst(RegExp(r',$'), '')}\n}\n';
 
   // Sanity check: the result must still be valid JSON.
   final decoded = jsonDecode(merged) as Map<String, dynamic>;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -21,13 +21,12 @@ import '../package/package_middlewares.dart';
 import 'paytm_screen.dart';
 
 class Payment extends StatefulWidget {
-  double? amount;
-  @required
-  String payment_type;
-  var package_id;
-  String title;
+  final double? amount;
+  final String payment_type;
+  final package_id;
+  final String title;
 
-  Payment({
+  const Payment({
     super.key,
     this.amount = 0.00,
     this.title = "",

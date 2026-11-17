@@ -1,5 +1,5 @@
 import 'package:wesall_app/middleware/middleware.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class AIZRoute {
   static Future<T?> push<T extends Object?>(
@@ -12,9 +12,6 @@ class AIZRoute {
         return Future(() => null);
       }
     }
-    return Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => route),
-    );
+    return Navigator.push(context, MaterialPageRoute(builder: (context) => route));
   }
 }

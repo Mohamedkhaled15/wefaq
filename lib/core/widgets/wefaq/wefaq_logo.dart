@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
@@ -61,11 +61,7 @@ class WefaqLogo extends StatelessWidget {
 
 /// Mark only — used as a watermark and inside compact badges.
 class WefaqLogoMark extends StatelessWidget {
-  const WefaqLogoMark({
-    super.key,
-    this.size = 32,
-    this.variant = WefaqLogoVariant.color,
-  });
+  const WefaqLogoMark({super.key, this.size = 32, this.variant = WefaqLogoVariant.color});
 
   final double size;
   final WefaqLogoVariant variant;

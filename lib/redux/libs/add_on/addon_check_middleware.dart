@@ -11,7 +11,7 @@ ThunkAction<AppState> addonCheckMiddleware() {
       store.dispatch(AddonStoreAction(payload: data));
     } catch (e) {
       store.dispatch(AddonFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

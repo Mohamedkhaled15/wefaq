@@ -29,5 +29,20 @@ linter:
     # avoid_print: false  # Uncomment to disable the `avoid_print` rule
     # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
 
+    # ---------------------------------------------------------------------
+    # Legacy coding style (pre-existing codebase conventions).
+    #
+    # This app was built on a Redux-era codebase that uses snake_case for
+    # local variables/fields and relies on top-level type inference. The
+    # project also still has many `var x;` declarations that are assigned
+    # later. These are style-only lints across ~250 files; renaming or
+    # annotating all of them would be a large, risky refactor of working
+    # code, so they are disabled project-wide instead.
+    # ---------------------------------------------------------------------
+    constant_identifier_names: false
+    non_constant_identifier_names: false
+    prefer_typing_uninitialized_variables: false
+    strict_top_level_inference: false
+
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

@@ -1,10 +1,10 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/const/style.dart';
-import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
-class PP_EducationInfo extends StatelessWidget {
-  const PP_EducationInfo({super.key});
+class PpEducationInfo extends StatelessWidget {
+  const PpEducationInfo({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,68 +20,41 @@ class PP_EducationInfo extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     itemCount: state.publicProfileState!.education.length,
                     separatorBuilder:
-                        (BuildContext context, int index) =>
-                            const Divider(thickness: 2),
+                        (BuildContext context, int index) => const Divider(thickness: 2),
                     itemBuilder: (BuildContext context, int index) {
                       return Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           buildRow(
                             context: context,
-                            localization_text:
-                                AppLocalizations.of(
-                                  context,
-                                )!.public_profile_degree,
-                            data:
-                                state
-                                    .publicProfileState!
-                                    .education[index]
-                                    .degree ??
-                                '',
+                            localization_text: AppLocalizations.of(context)!.public_profile_degree,
+                            data: state.publicProfileState!.education[index].degree ?? '',
                           ),
                           SizedBox(height: 10),
                           buildRow(
                             context: context,
                             localization_text:
-                                AppLocalizations.of(
-                                  context,
-                                )!.public_profile_institution,
-                            data:
-                                state
-                                    .publicProfileState!
-                                    .education[index]
-                                    .institution ??
-                                '',
+                                AppLocalizations.of(context)!.public_profile_institution,
+                            data: state.publicProfileState!.education[index].institution ?? '',
                           ),
                           SizedBox(height: 10),
                           buildRow(
                             context: context,
-                            localization_text:
-                                AppLocalizations.of(
-                                  context,
-                                )!.public_profile_start,
-                            data:
-                                "${state.publicProfileState!.education[index].start ?? ''}",
+                            localization_text: AppLocalizations.of(context)!.public_profile_start,
+                            data: "${state.publicProfileState!.education[index].start ?? ''}",
                           ),
                           SizedBox(height: 10),
                           buildRow(
                             context: context,
-                            localization_text:
-                                AppLocalizations.of(
-                                  context,
-                                )!.public_profile_end,
-                            data:
-                                "${state.publicProfileState!.education[index].end ?? ''}",
+                            localization_text: AppLocalizations.of(context)!.public_profile_end,
+                            data: "${state.publicProfileState!.education[index].end ?? ''}",
                           ),
                           SizedBox(height: 10),
                           buildRow(
                             context: context,
                             localization_text: "Status",
                             data:
-                                state
-                                        .publicProfileState!
-                                        .education[index]
-                                        .present
+                                state.publicProfileState!.education[index].present
                                     ? "Running"
                                     : "Completed",
                           ),
@@ -89,23 +62,15 @@ class PP_EducationInfo extends StatelessWidget {
                       );
                     },
                   )
-                  : Center(
-                    child: Text(AppLocalizations.of(context)!.common_no_data),
-                  ),
+                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
     );
   }
 
-  Row buildRow({
-    BuildContext? context,
-    required localization_text,
-    required data,
-  }) {
+  Row buildRow({BuildContext? context, required localization_text, required data}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(
-          child: Text(localization_text, style: Styles.regular_gull_grey_12),
-        ),
+        Expanded(child: Text(localization_text, style: Styles.regular_gull_grey_12)),
         Expanded(child: Text(data)),
       ],
     );

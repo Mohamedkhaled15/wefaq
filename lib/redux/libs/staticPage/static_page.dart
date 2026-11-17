@@ -80,7 +80,7 @@ ThunkAction<AppState> fetchStaticPageAction() {
       store.dispatch(StaticPageStoreAction(payload: data));
     } catch (e) {
       store.dispatch(StaticPageFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

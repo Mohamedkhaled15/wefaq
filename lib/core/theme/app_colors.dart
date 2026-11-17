@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 /// Wefaq (وفاق) brand palette, lifted from the Figma UI kit.
 ///

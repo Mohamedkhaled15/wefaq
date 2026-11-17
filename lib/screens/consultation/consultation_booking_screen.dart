@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
+
 import 'consultation_middleware.dart';
 import 'consultation_state.dart';
 
@@ -50,32 +51,33 @@ class _ConsultantBookingScreenState extends State<ConsultantBookingScreen> {
 
         return Scaffold(
           appBar: CommonAppBar(text: loc.consultation_book).build(context),
-          body: consultant == null
-              ? const Center(child: CircularProgressIndicator())
-              : SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        buildConsultantInfo(consultant, loc),
-                        const SizedBox(height: 24),
-                        buildSessionType(loc),
-                        const SizedBox(height: 16),
-                        buildDatePicker(loc),
-                        const SizedBox(height: 16),
-                        buildTimePicker(loc),
-                        const SizedBox(height: 16),
-                        buildProblemField(loc),
-                        const SizedBox(height: 16),
-                        buildNotesField(loc),
-                        const SizedBox(height: 24),
-                        buildSubmitButton(isBooking, loc),
-                      ],
+          body:
+              consultant == null
+                  ? const Center(child: CircularProgressIndicator())
+                  : SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          buildConsultantInfo(consultant, loc),
+                          const SizedBox(height: 24),
+                          buildSessionType(loc),
+                          const SizedBox(height: 16),
+                          buildDatePicker(loc),
+                          const SizedBox(height: 16),
+                          buildTimePicker(loc),
+                          const SizedBox(height: 16),
+                          buildProblemField(loc),
+                          const SizedBox(height: 16),
+                          buildNotesField(loc),
+                          const SizedBox(height: 24),
+                          buildSubmitButton(isBooking, loc),
+                        ],
+                      ),
                     ),
                   ),
-                ),
         );
       },
     );
@@ -89,24 +91,26 @@ class _ConsultantBookingScreenState extends State<ConsultantBookingScreen> {
           children: [
             CircleAvatar(
               radius: 30,
-              backgroundImage: consultant.user?.photo != null
-                  ? NetworkImage(consultant.user!.photo!)
-                  : null,
-              child: consultant.user?.photo == null
-                  ? Icon(Icons.person, color: Colors.white)
-                  : null,
+              backgroundImage:
+                  consultant.user?.photo != null ? NetworkImage(consultant.user!.photo!) : null,
+              child:
+                  consultant.user?.photo == null ? Icon(Icons.person, color: Colors.white) : null,
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('${consultant.user?.firstName ?? ''} ${consultant.user?.lastName ?? ''}',
-                      style: Styles.bold_arsenic_14),
+                  Text(
+                    '${consultant.user?.firstName ?? ''} ${consultant.user?.lastName ?? ''}',
+                    style: Styles.bold_arsenic_14,
+                  ),
                   Text(consultant.title ?? '', style: Styles.regular_gull_grey_12),
                   const SizedBox(height: 4),
-                  Text('${consultant.pricePerSession ?? 0} ${consultant.currency ?? 'SAR'} / ${loc.consultation_type}',
-                      style: Styles.bold_arsenic_12),
+                  Text(
+                    '${consultant.pricePerSession ?? 0} ${consultant.currency ?? 'SAR'} / ${loc.consultation_type}',
+                    style: Styles.bold_arsenic_12,
+                  ),
                 ],
               ),
             ),
@@ -170,10 +174,7 @@ class _ConsultantBookingScreenState extends State<ConsultantBookingScreen> {
   Widget buildTimePicker(AppLocalizations loc) {
     return InkWell(
       onTap: () async {
-        final picked = await showTimePicker(
-          context: context,
-          initialTime: _selectedTime,
-        );
+        final picked = await showTimePicker(context: context, initialTime: _selectedTime);
         if (picked != null) setState(() => _selectedTime = picked);
       },
       child: InputDecorator(
@@ -224,24 +225,33 @@ class _ConsultantBookingScreenState extends State<ConsultantBookingScreen> {
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
-        onPressed: isBooking
-            ? null
-            : () {
-                if (!_formKey.currentState!.validate()) return;
-                store.dispatch(bookSessionMiddleware(
-                  consultantId: widget.consultantId,
-                  type: _selectedType,
-                  sessionDate: DateFormat('yyyy-MM-dd').format(_selectedDate),
-                  sessionTime: '${_selectedTime.hour.toString().padLeft(2, '0')}:${_selectedTime.minute.toString().padLeft(2, '0')}',
-                  problemDescription: _problemController.text,
-                  notes: _notesController.text.isNotEmpty ? _notesController.text : null,
-                ));
-                Navigator.pop(context);
-                store.dispatch(getMyConsultationsMiddleware());
-              },
-        child: isBooking
-            ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-            : Text(loc.consultation_book),
+        onPressed:
+            isBooking
+                ? null
+                : () {
+                  if (!_formKey.currentState!.validate()) return;
+                  store.dispatch(
+                    bookSessionMiddleware(
+                      consultantId: widget.consultantId,
+                      type: _selectedType,
+                      sessionDate: DateFormat('yyyy-MM-dd').format(_selectedDate),
+                      sessionTime:
+                          '${_selectedTime.hour.toString().padLeft(2, '0')}:${_selectedTime.minute.toString().padLeft(2, '0')}',
+                      problemDescription: _problemController.text,
+                      notes: _notesController.text.isNotEmpty ? _notesController.text : null,
+                    ),
+                  );
+                  Navigator.pop(context);
+                  store.dispatch(getMyConsultationsMiddleware());
+                },
+        child:
+            isBooking
+                ? const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                )
+                : Text(loc.consultation_book),
       ),
     );
   }

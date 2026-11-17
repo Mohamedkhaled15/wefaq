@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/helpers/connectivity_helper.dart';
 import 'package:wesall_app/helpers/get_context.dart';
@@ -64,8 +64,16 @@ class _AppNavigationState extends State<AppNavigation> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: _handleWillPop,
+    return PopScope(
+      canPop: _currentIndex == 0,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (_currentIndex != 0) {
+          setState(() {
+            _currentIndex = 0;
+          });
+        }
+      },
       child: Scaffold(
         body: _buildBody(),
         bottomNavigationBar: SizedBox(
@@ -102,16 +110,6 @@ class _AppNavigationState extends State<AppNavigation> {
         ),
       ),
     );
-  }
-
-  Future<bool> _handleWillPop() async {
-    if (_currentIndex != 0) {
-      setState(() {
-        _currentIndex = 0;
-      });
-      return false;
-    }
-    return true;
   }
 
   Widget _buildBody() {

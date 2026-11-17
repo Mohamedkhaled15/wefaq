@@ -11,7 +11,7 @@ ThunkAction<AppState> chatDetailsMiddleware({chatId}) {
 
       store.dispatch(ChatDetailsStoreAction(payload: data));
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       store.dispatch(ChatDetailsFailureAction(error: e.toString()));
       return;
     }

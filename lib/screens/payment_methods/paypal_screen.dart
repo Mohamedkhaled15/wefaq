@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:one_context/one_context.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
@@ -16,12 +16,12 @@ import '../../helpers/main_helpers.dart';
 import '../../redux/libs/helpers/show_message_state.dart';
 
 class PaypalScreen extends StatefulWidget {
-  String? amount;
-  String? payment_type;
-  String? payment_method_key;
-  String? package_id;
+  final String? amount;
+  final String? payment_type;
+  final String? payment_method_key;
+  final String? package_id;
 
-  PaypalScreen({
+  const PaypalScreen({
     super.key,
     this.amount,
     this.payment_type,
@@ -93,11 +93,13 @@ class _PaypalScreenState extends State<PaypalScreen> {
         ShowMessageAction(msg: paypalUrlResponse.keys.toList()[2]),
       );
 
+      if (!mounted) return;
       Navigator.of(context).pop();
       return;
     }
     paypalUrlResponse.values.toList();
     _initial_url = paypalUrlResponse.values.toList()[1];
+    if (!mounted) return;
     setState(() {});
     paypal();
   }
@@ -116,6 +118,7 @@ class _PaypalScreenState extends State<PaypalScreen> {
     _webViewController
         .runJavaScriptReturningResult("document.body.innerText")
         .then((data) {
+          if (!mounted) return;
           var decodedJSON = jsonDecode(data as String);
           Map<String, dynamic> responseJSON = jsonDecode(decodedJSON);
           if (responseJSON["result"] == false) {

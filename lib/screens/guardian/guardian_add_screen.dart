@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/screens/core.dart';
+
 import 'guardian_middleware.dart';
 
 class GuardianAddScreen extends StatefulWidget {
@@ -35,15 +36,9 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'أدخل بيانات ولي الأمر',
-                style: Styles.bold_arsenic_14,
-              ),
+              Text('أدخل بيانات ولي الأمر', style: Styles.bold_arsenic_14),
               const SizedBox(height: 8),
-              Text(
-                'أرسل طلب ليكون المستخدم ولي أمرك',
-                style: Styles.regular_gull_grey_12,
-              ),
+              Text('أرسل طلب ليكون المستخدم ولي أمرك', style: Styles.regular_gull_grey_12),
               const SizedBox(height: 24),
               TextFormField(
                 controller: _userIdController,
@@ -51,9 +46,7 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
                 decoration: InputDecoration(
                   labelText: 'البريد الإلكتروني أو رقم المستخدم',
                   labelStyle: Styles.regular_gull_grey_12,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: MyTheme.app_accent_color),
@@ -72,9 +65,7 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
                 decoration: InputDecoration(
                   labelText: 'صلة القرابة (اختياري)',
                   labelStyle: Styles.regular_gull_grey_12,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: const BorderSide(color: MyTheme.app_accent_color),
@@ -90,9 +81,7 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: MyTheme.app_accent_color,
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
                   child: const Text('إرسال الطلب'),
                 ),
@@ -121,10 +110,7 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
         return;
       }
 
-      store.dispatch(sendGuardianRequestMiddleware(
-        guardianId: userId,
-        relation: relation,
-      ));
+      store.dispatch(sendGuardianRequestMiddleware(guardianId: userId, relation: relation));
 
       Navigator.pop(context);
     }

@@ -6,7 +6,7 @@ class Isloading {}
 
 class ResidencySaveChanges {}
 
-enum empty { birthCountry, residencyCountry, growupCountry }
+enum ResidencyFieldEnum { birthCountry, residencyCountry, growupCountry }
 
 ResidencyState? residency_reducer(ResidencyState? state, dynamic action) {
   if (action is IsLoading) {

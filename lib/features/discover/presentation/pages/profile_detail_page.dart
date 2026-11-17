@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_language.dart';
 import '../../../../core/localization/app_strings.dart';

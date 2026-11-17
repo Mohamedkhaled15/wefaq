@@ -16,7 +16,7 @@ ThunkAction<AppState> ignoreMiddleware() {
       store.dispatch(IgnoreStoreAction(payload: data));
     } catch (e) {
       store.dispatch(IgnoreFailureAction(error: e.toString()));
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };
@@ -34,7 +34,7 @@ ThunkAction<AppState> removeIgnoreMiddleware({dynamic user}) {
         ),
       );
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

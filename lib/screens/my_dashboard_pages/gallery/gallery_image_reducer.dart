@@ -1,10 +1,14 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter/widgets.dart';
+
 import 'package:image_picker/image_picker.dart';
+
 import 'package:wesall_app/screens/my_dashboard_pages/gallery/gallery_image_action.dart';
+
 import 'package:wesall_app/screens/my_dashboard_pages/gallery/gallery_image_state.dart';
+
 
 import '../../core.dart';
 import 'gallery_image_middleware.dart';
@@ -36,7 +40,7 @@ GalleryImageState? gallery_image_reducer(GalleryImageState? state, action) {
     return state;
   }
   if (action is SetImgNameAction) {
-    print('setting image name');
+    debugPrint('setting image name');
     state!.image = action.image;
     state.imgName = action.imageName;
     set(action.setState, state, action);
@@ -68,7 +72,7 @@ ThunkAction<AppState> getGalleryImageAction(StateSetter setState) {
         ),
       );
     } on PlatformException catch (e) {
-      print("Failed to pick Image: $e");
+      debugPrint("Failed to pick Image: $e");
     }
   };
 }

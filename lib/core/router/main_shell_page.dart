@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../localization/app_strings.dart';
 import '../theme/app_colors.dart';
@@ -30,10 +30,7 @@ class MainShellPage extends StatelessWidget {
         bottomNavigationBar: WefaqBottomNav(
           index: navigationShell.currentIndex,
           onSelected: (index) {
-            navigationShell.goBranch(
-              index,
-              initialLocation: index == navigationShell.currentIndex,
-            );
+            navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex);
           },
           items: [
             WefaqNavItem(

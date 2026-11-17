@@ -1,3 +1,6 @@
+import 'package:flutter_redux/flutter_redux.dart';
+import 'package:intl_phone_number_input/intl_phone_number_input.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/social_login_widget.dart';
 import 'package:wesall_app/const/const.dart';
@@ -5,16 +8,13 @@ import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/shared_pref.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/main.dart';
 import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/redux/libs/feature/feature_check_middleware.dart';
 import 'package:wesall_app/screens/auth/signin/signin_action.dart';
 import 'package:wesall_app/screens/auth/signin/signin_reducer.dart';
 import 'package:wesall_app/screens/auth/signup/signup.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:flutter_redux/flutter_redux.dart';
-import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 
 import '../../../components/contact_faq_widget.dart';
 import '../../../components/group_item_with_child.dart';
@@ -48,10 +48,8 @@ class _LoginState extends State<Login> {
               store.dispatch(featureCheckMiddleware()),
             ],
         builder:
-            (_, state) => SizedBox(
-              height: DeviceInfo(context).height,
-              child: buildBody(context, state),
-            ),
+            (_, state) =>
+                SizedBox(height: DeviceInfo(context).height, child: buildBody(context, state)),
       ),
     );
   }
@@ -93,99 +91,63 @@ class _LoginState extends State<Login> {
                                   ? Container(
                                     decoration: BoxDecoration(
                                       color: MyTheme.solitude,
-                                      borderRadius: const BorderRadius.all(
-                                        Radius.circular(12.0),
-                                      ),
+                                      borderRadius: const BorderRadius.all(Radius.circular(12.0)),
                                     ),
                                     child:
                                         state.signInState!.isPhone!
                                             ? InternationalPhoneNumberInput(
-                                              onInputChanged: (
-                                                PhoneNumber number,
-                                              ) {
+                                              onInputChanged: (PhoneNumber number) {
                                                 store.dispatch(
-                                                  SetPhoneNumberAction(
-                                                    payload: number.phoneNumber,
-                                                  ),
+                                                  SetPhoneNumberAction(payload: number.phoneNumber),
                                                 );
                                               },
                                               countries:
-                                                  store.state.commonState!
-                                                      .countriesToString(),
-                                              spaceBetweenSelectorAndTextField:
-                                                  0,
-                                              selectorConfig:
-                                                  const SelectorConfig(
-                                                    selectorType:
-                                                        PhoneInputSelectorType
-                                                            .DIALOG,
-                                                  ),
+                                                  store.state.commonState!.countriesToString(),
+                                              spaceBetweenSelectorAndTextField: 0,
+                                              selectorConfig: const SelectorConfig(
+                                                selectorType: PhoneInputSelectorType.DIALOG,
+                                              ),
                                               inputDecoration: InputDecoration(
                                                 filled: true,
                                                 fillColor: MyTheme.solitude,
-                                                enabledBorder:
-                                                    OutlineInputBorder(
-                                                      borderSide:
-                                                          BorderSide.none,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            12,
-                                                          ),
-                                                    ),
-                                                focusedBorder:
-                                                    OutlineInputBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            16,
-                                                          ),
-                                                      borderSide:
-                                                          const BorderSide(
-                                                            color:
-                                                                Colors
-                                                                    .transparent,
-                                                          ),
-                                                    ),
+                                                enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide.none,
+                                                  borderRadius: BorderRadius.circular(12),
+                                                ),
+                                                focusedBorder: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.circular(16),
+                                                  borderSide: const BorderSide(
+                                                    color: Colors.transparent,
+                                                  ),
+                                                ),
                                                 isDense: true,
                                                 hintText: "01XXX XXX XXX",
-                                                hintStyle:
-                                                    Styles.regular_gull_grey_12,
-                                                border:
-                                                    const OutlineInputBorder(
-                                                      borderRadius:
-                                                          BorderRadius.all(
-                                                            Radius.circular(12),
-                                                          ),
-                                                    ),
+                                                hintStyle: Styles.regular_gull_grey_12,
+                                                border: const OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(
+                                                    Radius.circular(12),
+                                                  ),
+                                                ),
                                               ),
                                             )
                                             : TextField(
-                                              controller:
-                                                  store
-                                                      .state
-                                                      .signInState!
-                                                      .emailController,
+                                              controller: store.state.signInState!.emailController,
                                               onTap: () {
                                                 store.dispatch(ClearAction());
                                               },
-                                              decoration:
-                                                  InputStyle.inputDecoration_text_field(
-                                                    hint: "johndoe@example.com",
-                                                  ),
+                                              decoration: InputStyle.inputDecoration_text_field(
+                                                hint: "johndoe@example.com",
+                                              ),
                                             ),
                                   )
                                   : TextField(
-                                    controller:
-                                        store
-                                            .state
-                                            .signInState!
-                                            .emailController,
+                                    controller: store.state.signInState!.emailController,
                                     onTap: () {
                                       store.dispatch(ClearAction());
                                     },
-                                    decoration:
-                                        InputStyle.inputDecoration_text_field(
-                                          hint: "johndoe@example.com",
-                                        ),
+                                    decoration: InputStyle.inputDecoration_text_field(
+                                      hint: "johndoe@example.com",
+                                    ),
                                   ),
                         ),
                         Const.height5,
@@ -199,15 +161,9 @@ class _LoginState extends State<Login> {
                               child: Text(
                                 isOtpSystem
                                     ? state.signInState!.isPhone!
-                                        ? AppLocalizations.of(
-                                          context,
-                                        )!.common_screen_use_email
-                                        : AppLocalizations.of(
-                                          context,
-                                        )!.common_screen_use_phone
-                                    : AppLocalizations.of(
-                                      context,
-                                    )!.common_screen_use_email,
+                                        ? AppLocalizations.of(context)!.common_screen_use_email
+                                        : AppLocalizations.of(context)!.common_screen_use_phone
+                                    : AppLocalizations.of(context)!.common_screen_use_email,
                                 textAlign: TextAlign.right,
                                 style: Styles.italic_app_accent_10_underline,
                               ),
@@ -220,10 +176,7 @@ class _LoginState extends State<Login> {
                               width: DeviceInfo(context).width,
                               child: Text(
                                 state.signInState!.emailErrorText!,
-                                style: TextStyle(
-                                  color: MyTheme.failure,
-                                  fontSize: 11,
-                                ),
+                                style: TextStyle(color: MyTheme.failure, fontSize: 11),
                                 textAlign: TextAlign.left,
                               ),
                             ),
@@ -233,10 +186,7 @@ class _LoginState extends State<Login> {
                         Const.height5,
 
                         GroupItemWithChild(
-                          title:
-                              AppLocalizations.of(
-                                context,
-                              )!.common_password_text,
+                          title: AppLocalizations.of(context)!.common_password_text,
                           style: Styles.bold_app_accent_12,
                           child: TextField(
                             controller: state.signInState!.passwordController,
@@ -261,10 +211,7 @@ class _LoginState extends State<Login> {
                               width: DeviceInfo(context).width,
                               child: Text(
                                 state.signInState!.passwordErrorText!,
-                                style: TextStyle(
-                                  color: MyTheme.failure,
-                                  fontSize: 11,
-                                ),
+                                style: TextStyle(color: MyTheme.failure, fontSize: 11),
                                 textAlign: TextAlign.left,
                               ),
                             ),
@@ -275,17 +222,13 @@ class _LoginState extends State<Login> {
                           onTap: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(
-                                builder: (context) => const ForgetPassword(),
-                              ),
+                              MaterialPageRoute(builder: (context) => const ForgetPassword()),
                             );
                           },
                           child: SizedBox(
                             width: DeviceInfo(context).width,
                             child: Text(
-                              AppLocalizations.of(
-                                context,
-                              )!.login_screen_forget_password,
+                              AppLocalizations.of(context)!.login_screen_forget_password,
                               style: Styles.italic_app_accent_10_underline,
                               textAlign: TextAlign.right,
                             ),
@@ -294,22 +237,15 @@ class _LoginState extends State<Login> {
 
                         const SizedBox(height: 40),
                         InkWell(
-                          onTap:
-                              () => store.dispatch(
-                                LoginRequest(payloadContext: context),
-                              ),
+                          onTap: () => store.dispatch(LoginRequest(payloadContext: context)),
                           child: MyGradientContainer(
                             text:
                                 state.signInState!.isLogin == false
                                     ? Text(
-                                      AppLocalizations.of(
-                                        context,
-                                      )!.login_button_text,
+                                      AppLocalizations.of(context)!.login_button_text,
                                       style: Styles.bold_white_14,
                                     )
-                                    : CircularProgressIndicator(
-                                      color: MyTheme.storm_grey,
-                                    ),
+                                    : CircularProgressIndicator(color: MyTheme.storm_grey),
                           ),
                         ),
 
@@ -341,10 +277,7 @@ class _LoginState extends State<Login> {
             ),
             InkWell(
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => SignUp()),
-                );
+                Navigator.push(context, MaterialPageRoute(builder: (context) => SignUp()));
               },
               child: Text(
                 ' ${AppLocalizations.of(context)!.login_screen_signup}',
@@ -380,19 +313,9 @@ class _LoginState extends State<Login> {
       child: Column(
         children: [
           const SizedBox(height: 78),
-          const ImageIcon(
-            AssetImage('assets/logo/app_logo.png'),
-            size: 93,
-            color: MyTheme.white,
-          ),
-          Text(
-            AppLocalizations.of(context)!.login_text_title,
-            style: Styles.bold_white_22,
-          ),
-          Text(
-            AppLocalizations.of(context)!.login_text_sub_title,
-            style: Styles.regular_white_14,
-          ),
+          const ImageIcon(AssetImage('assets/logo/app_logo.png'), size: 93, color: MyTheme.white),
+          Text(AppLocalizations.of(context)!.login_text_title, style: Styles.bold_white_22),
+          Text(AppLocalizations.of(context)!.login_text_sub_title, style: Styles.regular_white_14),
         ],
       ),
     );

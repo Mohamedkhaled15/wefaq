@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/my_images.dart';
@@ -6,6 +6,7 @@ import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/aiz_route.dart';
 import 'package:wesall_app/screens/core.dart';
+
 import 'guardian_add_screen.dart';
 import 'guardian_middleware.dart';
 import 'guardian_state.dart';
@@ -17,8 +18,7 @@ class GuardianScreen extends StatefulWidget {
   State<GuardianScreen> createState() => _GuardianScreenState();
 }
 
-class _GuardianScreenState extends State<GuardianScreen>
-    with SingleTickerProviderStateMixin {
+class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -66,16 +66,17 @@ class _GuardianScreenState extends State<GuardianScreen>
                 ),
               ),
               Expanded(
-                child: state.isFetching == true
-                    ? CommonWidget.circularIndicator
-                    : TabBarView(
-                        controller: _tabController,
-                        children: [
-                          _buildMyGuardianTab(state),
-                          _buildIncomingRequestsTab(state),
-                          _buildMyRequestsTab(state),
-                        ],
-                      ),
+                child:
+                    state.isFetching == true
+                        ? CommonWidget.circularIndicator
+                        : TabBarView(
+                          controller: _tabController,
+                          children: [
+                            _buildMyGuardianTab(state),
+                            _buildIncomingRequestsTab(state),
+                            _buildMyRequestsTab(state),
+                          ],
+                        ),
               ),
             ],
           ),
@@ -105,10 +106,8 @@ class _GuardianScreenState extends State<GuardianScreen>
               style: ElevatedButton.styleFrom(
                 backgroundColor: MyTheme.app_accent_color,
                 foregroundColor: Colors.white,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
             ),
           ],
@@ -122,8 +121,7 @@ class _GuardianScreenState extends State<GuardianScreen>
         children: [
           Card(
             elevation: 2,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -165,10 +163,8 @@ class _GuardianScreenState extends State<GuardianScreen>
               style: ElevatedButton.styleFrom(
                 backgroundColor: MyTheme.failure,
                 foregroundColor: Colors.white,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
             ),
           ),
@@ -196,7 +192,7 @@ class _GuardianScreenState extends State<GuardianScreen>
     return ListView.separated(
       padding: const EdgeInsets.all(16),
       itemCount: requests.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (_, i) => _buildIncomingRequestCard(requests[i]),
     );
   }
@@ -232,8 +228,7 @@ class _GuardianScreenState extends State<GuardianScreen>
                         style: Styles.bold_arsenic_14,
                       ),
                       if (request.relation != null)
-                        Text(request.relation!,
-                            style: Styles.regular_gull_grey_12),
+                        Text(request.relation!, style: Styles.regular_gull_grey_12),
                     ],
                   ),
                 ),
@@ -245,16 +240,14 @@ class _GuardianScreenState extends State<GuardianScreen>
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () {
-                      store.dispatch(respondToRequestMiddleware(
-                        requestId: request.id!,
-                        status: 'approved',
-                      ));
+                      store.dispatch(
+                        respondToRequestMiddleware(requestId: request.id!, status: 'approved'),
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: MyTheme.green,
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                     ),
                     child: const Text('قبول'),
                   ),
@@ -263,16 +256,14 @@ class _GuardianScreenState extends State<GuardianScreen>
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () {
-                      store.dispatch(respondToRequestMiddleware(
-                        requestId: request.id!,
-                        status: 'rejected',
-                      ));
+                      store.dispatch(
+                        respondToRequestMiddleware(requestId: request.id!, status: 'rejected'),
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: MyTheme.failure,
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                     ),
                     child: const Text('رفض'),
                   ),
@@ -304,7 +295,7 @@ class _GuardianScreenState extends State<GuardianScreen>
     return ListView.separated(
       padding: const EdgeInsets.all(16),
       itemCount: myRequests.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (_, i) => _buildMyRequestCard(myRequests[i]),
     );
   }
@@ -340,8 +331,7 @@ class _GuardianScreenState extends State<GuardianScreen>
                         style: Styles.bold_arsenic_14,
                       ),
                       if (request.relation != null)
-                        Text(request.relation!,
-                            style: Styles.regular_gull_grey_12),
+                        Text(request.relation!, style: Styles.regular_gull_grey_12),
                     ],
                   ),
                 ),
@@ -359,8 +349,7 @@ class _GuardianScreenState extends State<GuardianScreen>
                   style: OutlinedButton.styleFrom(
                     foregroundColor: MyTheme.failure,
                     side: BorderSide(color: MyTheme.failure),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
                   child: const Text('إلغاء الطلب'),
                 ),
@@ -407,46 +396,42 @@ class _GuardianScreenState extends State<GuardianScreen>
   void _showRemoveGuardianDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('إزالة الوصي'),
-        content: const Text('هل أنت متأكد من إزالة الوصي؟'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('إلغاء'),
+      builder:
+          (_) => AlertDialog(
+            title: const Text('إزالة الوصي'),
+            content: const Text('هل أنت متأكد من إزالة الوصي؟'),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: const Text('إلغاء')),
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  store.dispatch(removeGuardianMiddleware());
+                },
+                child: Text('إزالة', style: TextStyle(color: MyTheme.failure)),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              store.dispatch(removeGuardianMiddleware());
-            },
-            child: Text('إزالة', style: TextStyle(color: MyTheme.failure)),
-          ),
-        ],
-      ),
     );
   }
 
   void _showCancelRequestDialog(BuildContext context, int requestId) {
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('إلغاء الطلب'),
-        content: const Text('هل أنت متأكد من إلغاء هذا الطلب؟'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('لا'),
+      builder:
+          (_) => AlertDialog(
+            title: const Text('إلغاء الطلب'),
+            content: const Text('هل أنت متأكد من إلغاء هذا الطلب؟'),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: const Text('لا')),
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  store.dispatch(cancelRequestMiddleware(requestId));
+                },
+                child: Text('نعم', style: TextStyle(color: MyTheme.failure)),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              store.dispatch(cancelRequestMiddleware(requestId));
-            },
-            child: Text('نعم', style: TextStyle(color: MyTheme.failure)),
-          ),
-        ],
-      ),
     );
   }
 }

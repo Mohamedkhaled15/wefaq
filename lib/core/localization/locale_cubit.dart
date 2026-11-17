@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_language.dart';
@@ -9,8 +9,7 @@ import 'app_language.dart';
 /// Also keeps [AppLanguage] in sync so non-widget layers (interceptors,
 /// error handling) can localize without a `BuildContext`.
 class LocaleCubit extends Cubit<Locale> {
-  LocaleCubit({String initialCode = AppLanguage.arabic})
-    : super(Locale(initialCode)) {
+  LocaleCubit({String initialCode = AppLanguage.arabic}) : super(Locale(initialCode)) {
     AppLanguage.set(initialCode);
   }
 
@@ -19,18 +18,13 @@ class LocaleCubit extends Cubit<Locale> {
   static Future<LocaleCubit> create() async {
     final prefs = await SharedPreferences.getInstance();
     final stored = prefs.getString(_prefsKey);
-    final code =
-        (stored == AppLanguage.english)
-            ? AppLanguage.english
-            : AppLanguage.arabic;
+    final code = (stored == AppLanguage.english) ? AppLanguage.english : AppLanguage.arabic;
     return LocaleCubit(initialCode: code);
   }
 
   Future<void> setLanguage(String languageCode) async {
     final normalized =
-        languageCode == AppLanguage.english
-            ? AppLanguage.english
-            : AppLanguage.arabic;
+        languageCode == AppLanguage.english ? AppLanguage.english : AppLanguage.arabic;
 
     AppLanguage.set(normalized);
     if (super.state.languageCode != normalized) {
@@ -43,9 +37,7 @@ class LocaleCubit extends Cubit<Locale> {
 
   Future<void> toggle() {
     return setLanguage(
-      state.languageCode == AppLanguage.english
-          ? AppLanguage.arabic
-          : AppLanguage.english,
+      state.languageCode == AppLanguage.english ? AppLanguage.arabic : AppLanguage.english,
     );
   }
 

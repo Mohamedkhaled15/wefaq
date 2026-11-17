@@ -1,5 +1,5 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/models_response/account_response.dart';
-import 'package:flutter/material.dart';
 
 class AccountState {
   ProfileData? profileData;

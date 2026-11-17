@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -15,9 +15,9 @@ import '../../../components/recharge_wallet_card.dart';
 import '../../../components/wallet_history_card.dart';
 
 class MyWallet extends StatefulWidget {
-  bool from_wallet;
+  final bool from_wallet;
 
-  MyWallet({this.from_wallet = false, super.key});
+  const MyWallet({this.from_wallet = false, super.key});
 
   @override
   State<MyWallet> createState() => _MyWalletState();
@@ -72,22 +72,19 @@ class _MyWalletState extends State<MyWallet> {
     return StoreConnector<AppState, AppState>(
       converter: (store) => store.state,
       builder:
-          (_, state) => WillPopScope(
-            onWillPop: () {
-              if (widget.from_wallet) {
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) {
-                      return const Account();
-                    },
-                  ),
-                  (route) => false,
-                );
-                return Future<bool>.value(false);
-              } else {
-                return Future<bool>.value(true);
-              }
+          (_, state) => PopScope(
+            canPop: !widget.from_wallet,
+            onPopInvokedWithResult: (didPop, result) {
+              if (didPop || !widget.from_wallet) return;
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(
+                  builder: (context) {
+                    return const Account();
+                  },
+                ),
+                (route) => false,
+              );
             },
             child: Scaffold(
               appBar: CommonAppBar(

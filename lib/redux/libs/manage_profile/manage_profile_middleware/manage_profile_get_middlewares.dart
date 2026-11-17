@@ -1,12 +1,12 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:redux/redux.dart';
+import 'package:redux_thunk/redux_thunk.dart';
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/astronomic_get_response.dart';
 import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/attitude_behavior_reducer.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/family_reducer.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/physical_attr_reducer.dart';
 import 'package:wesall_app/repository/manage_profile_repository.dart';
-import 'package:flutter/material.dart';
-import 'package:redux/redux.dart';
-import 'package:redux_thunk/redux_thunk.dart';
 
 import '../../../../components/basic_form_widget.dart';
 import '../../../../models_response/manage_profile/get_manage_profile/language_get_response.dart';
@@ -28,9 +28,7 @@ ThunkAction<AppState> astronomicGetMiddleware() {
     try {
       var data = await ManageProfileRepository().fetchAstronomicInfo();
 
-      store.dispatch(
-        AstronomicGetResponse(data: data.data, result: data.result),
-      );
+      store.dispatch(AstronomicGetResponse(data: data.data, result: data.result));
     } catch (e) {
       debugPrint(e.toString());
 
@@ -80,13 +78,9 @@ ThunkAction<AppState> careerGetMiddleware() {
             company_text: 'Company',
             start: '2016',
             end: '2023',
-            designation_controller: TextEditingController(
-              text: element.designation,
-            ),
+            designation_controller: TextEditingController(text: element.designation),
             company_controller: TextEditingController(text: element.company),
-            start_controller: TextEditingController(
-              text: element.start.toString(),
-            ),
+            start_controller: TextEditingController(text: element.start.toString()),
             end_controller: TextEditingController(text: element.end.toString()),
           ),
         );
@@ -129,12 +123,8 @@ ThunkAction<AppState> educationGetMiddleware() {
             end_hint: '2023',
             present: element.present,
             degree_controller: TextEditingController(text: element.degree),
-            institute_controller: TextEditingController(
-              text: element.institution,
-            ),
-            start_controller: TextEditingController(
-              text: element.start.toString(),
-            ),
+            institute_controller: TextEditingController(text: element.institution),
+            start_controller: TextEditingController(text: element.start.toString()),
             end_controller: TextEditingController(text: element.end.toString()),
           ),
         );
@@ -208,9 +198,7 @@ ThunkAction<AppState> lifeStyleGetMiddleware() {
   return (Store<AppState> store) async {
     try {
       var data = await ManageProfileRepository().fetchLifeStyle();
-      store.dispatch(
-        LifeStyleGetResponse(data: data.data, result: data.result),
-      );
+      store.dispatch(LifeStyleGetResponse(data: data.data, result: data.result));
     } catch (e) {
       debugPrint(e.toString());
 
@@ -237,9 +225,7 @@ ThunkAction<AppState> permanentAddressGetMiddleware() {
     try {
       var data = await ManageProfileRepository().fetchPermanentAddress();
 
-      store.dispatch(
-        PermanentGetResponse(data: data.data, result: data.result),
-      );
+      store.dispatch(PermanentGetResponse(data: data.data, result: data.result));
     } catch (e) {
       debugPrint(e.toString());
 
@@ -279,9 +265,7 @@ ThunkAction<AppState> residencyGetMiddleware() {
     try {
       var data = await ManageProfileRepository().fetchResidency();
 
-      store.dispatch(
-        ResidencyGetResponse(data: data.data, result: data.result),
-      );
+      store.dispatch(ResidencyGetResponse(data: data.data, result: data.result));
     } catch (e) {
       debugPrint(e.toString());
 
@@ -295,9 +279,7 @@ ThunkAction<AppState> spiritualSocialGetMiddleware() {
     try {
       var data = await ManageProfileRepository().fetchSpiritualBackground();
 
-      store.dispatch(
-        SpiritualSocialGetResponse(data: data.data, result: data.result),
-      );
+      store.dispatch(SpiritualSocialGetResponse(data: data.data, result: data.result));
     } catch (e) {
       debugPrint(e.toString());
 

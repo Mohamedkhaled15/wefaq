@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../localization/app_strings.dart';
 import '../buttons/app_button.dart';
@@ -32,11 +32,7 @@ class FullScreenErrorWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                icon ?? Icons.error_outline_rounded,
-                size: 72,
-                color: theme.colorScheme.error,
-              ),
+              Icon(icon ?? Icons.error_outline_rounded, size: 72, color: theme.colorScheme.error),
               const SizedBox(height: 16),
               Text(
                 title ?? AppStrings.errorTitle(context),

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/router/app_routes.dart';
@@ -21,38 +21,18 @@ class InvoicesPage extends StatelessWidget {
     final dateFormat = DateFormat.yMMMd(locale);
 
     final invoices = [
-      _InvoiceData(
-        id: 'INV-2025-0042',
-        date: DateTime(2025, 6, 1),
-        amount: 79,
-        paid: true,
-      ),
-      _InvoiceData(
-        id: 'INV-2025-0031',
-        date: DateTime(2025, 5, 1),
-        amount: 79,
-        paid: true,
-      ),
-      _InvoiceData(
-        id: 'INV-2025-0018',
-        date: DateTime(2025, 4, 1),
-        amount: 79,
-        paid: false,
-      ),
+      _InvoiceData(id: 'INV-2025-0042', date: DateTime(2025, 6, 1), amount: 79, paid: true),
+      _InvoiceData(id: 'INV-2025-0031', date: DateTime(2025, 5, 1), amount: 79, paid: true),
+      _InvoiceData(id: 'INV-2025-0018', date: DateTime(2025, 4, 1), amount: 79, paid: false),
     ];
 
     return WefaqScaffold(
       child: ListView(
         padding: const EdgeInsets.only(bottom: 28),
         children: [
-          WefaqPageHeader(
-            title: l10n.wf_invoices_title,
-            subtitle: l10n.wf_invoices_subtitle,
-          ),
+          WefaqPageHeader(title: l10n.wf_invoices_title, subtitle: l10n.wf_invoices_subtitle),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: WefaqStyle.pagePadding,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: GestureDetector(
@@ -88,9 +68,7 @@ class InvoicesPage extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: WefaqStyle.pagePadding,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -107,9 +85,7 @@ class InvoicesPage extends StatelessWidget {
                         _InvoiceRow(
                           invoice: invoices[i],
                           plan: l10n.wf_premium,
-                          amount: l10n.wf_price(
-                            numberFormat.format(invoices[i].amount),
-                          ),
+                          amount: l10n.wf_price(numberFormat.format(invoices[i].amount)),
                           date: dateFormat.format(invoices[i].date),
                           showDivider: i > 0,
                         ),
@@ -118,21 +94,14 @@ class InvoicesPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
                     color: AppColors.lightSurfaceVariant,
                     borderRadius: BorderRadius.circular(WefaqStyle.tileRadius),
                   ),
                   child: Row(
                     children: [
-                      const Icon(
-                        Icons.shield_outlined,
-                        size: 14,
-                        color: AppColors.primary,
-                      ),
+                      const Icon(Icons.shield_outlined, size: 14, color: AppColors.primary),
                       const SizedBox(width: 7),
                       Expanded(
                         child: Text(
@@ -201,11 +170,7 @@ class _TotalCard extends StatelessWidget {
               color: AppColors.white.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
-              Icons.receipt_long_outlined,
-              size: 18,
-              color: AppColors.premium,
-            ),
+            child: const Icon(Icons.receipt_long_outlined, size: 18, color: AppColors.premium),
           ),
           const SizedBox(width: 11),
           Expanded(
@@ -273,10 +238,7 @@ class _InvoiceRow extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        border:
-            showDivider
-                ? const Border(top: BorderSide(color: AppColors.hairline))
-                : null,
+        border: showDivider ? const Border(top: BorderSide(color: AppColors.hairline)) : null,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       child: Row(
@@ -354,11 +316,7 @@ class _InvoiceRow extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           GestureDetector(
-            onTap:
-                () => AppToast.showSuccess(
-                  context,
-                  message: l10n.wf_invoice_downloaded,
-                ),
+            onTap: () => AppToast.showSuccess(context, message: l10n.wf_invoice_downloaded),
             child: Container(
               width: 32,
               height: 32,
@@ -366,11 +324,7 @@ class _InvoiceRow extends StatelessWidget {
                 color: AppColors.lightSurfaceVariant,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(
-                Icons.download_rounded,
-                size: 16,
-                color: AppColors.primary,
-              ),
+              child: const Icon(Icons.download_rounded, size: 16, color: AppColors.primary),
             ),
           ),
         ],

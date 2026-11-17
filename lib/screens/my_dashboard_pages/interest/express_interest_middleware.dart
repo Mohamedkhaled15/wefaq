@@ -26,7 +26,7 @@ ThunkAction<AppState> expressInterestMiddleware({required int userId}) {
         );
       }
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };

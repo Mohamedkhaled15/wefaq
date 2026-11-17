@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ImageShimmer extends StatelessWidget {
@@ -21,8 +21,7 @@ class ImageShimmer extends StatelessWidget {
 
     return Shimmer.fromColors(
       baseColor: isDark ? const Color(0xFF2C203C) : const Color(0xFFE8DDEF),
-      highlightColor:
-          isDark ? const Color(0xFF3A2C4C) : const Color(0xFFF5F0FA),
+      highlightColor: isDark ? const Color(0xFF3A2C4C) : const Color(0xFFF5F0FA),
       child: Container(
         width: width,
         height: height,

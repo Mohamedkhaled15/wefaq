@@ -1,11 +1,11 @@
-import 'package:wesall_app/const/style.dart';
-import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:wesall_app/const/style.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
-class PP_BasicInformation extends StatelessWidget {
-  const PP_BasicInformation({super.key});
+class PpBasicInformation extends StatelessWidget {
+  const PpBasicInformation({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,17 +18,13 @@ class PP_BasicInformation extends StatelessWidget {
                     children: [
                       buildRow(
                         context: context,
-                        localization_text:
-                            AppLocalizations.of(context)!.public_profile_name,
+                        localization_text: AppLocalizations.of(context)!.public_profile_name,
                         data: state.publicProfileState!.basic.firsName + "",
                       ),
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
-                        localization_text:
-                            AppLocalizations.of(
-                              context,
-                            )!.public_profile_religion,
+                        localization_text: AppLocalizations.of(context)!.public_profile_religion,
                         data: state.publicProfileState!.basic.religion,
                       ),
                       SizedBox(height: 10),
@@ -40,8 +36,7 @@ class PP_BasicInformation extends StatelessWidget {
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
-                        localization_text:
-                            AppLocalizations.of(context)!.public_profile_age,
+                        localization_text: AppLocalizations.of(context)!.public_profile_age,
                         data: "${state.publicProfileState!.basic.age}",
                       ),
                       SizedBox(height: 10),
@@ -63,13 +58,8 @@ class PP_BasicInformation extends StatelessWidget {
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
-                        localization_text:
-                            AppLocalizations.of(
-                              context,
-                            )!.public_profile_children,
-                        data:
-                            state.publicProfileState!.basic.noOfChildren
-                                .toString(),
+                        localization_text: AppLocalizations.of(context)!.public_profile_children,
+                        data: state.publicProfileState!.basic.noOfChildren.toString(),
                       ),
                       // SizedBox(
                       //   height: 10,
@@ -83,8 +73,7 @@ class PP_BasicInformation extends StatelessWidget {
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
-                        localization_text:
-                            AppLocalizations.of(context)!.public_profile_dob,
+                        localization_text: AppLocalizations.of(context)!.public_profile_dob,
                         data: DateFormat(
                           "y-MM-dd",
                         ).format((state.publicProfileState!.basic.dateOfBirth)),
@@ -93,11 +82,8 @@ class PP_BasicInformation extends StatelessWidget {
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(
-                              context,
-                            )!.public_profile_marital_status,
-                        data:
-                            "${state.publicProfileState!.basic.maritialStatus ?? ''}",
+                            AppLocalizations.of(context)!.public_profile_marital_status,
+                        data: "${state.publicProfileState!.basic.maritialStatus ?? ''}",
                       ),
                       SizedBox(height: 10),
                       buildRow(
@@ -110,23 +96,15 @@ class PP_BasicInformation extends StatelessWidget {
                       ),
                     ],
                   )
-                  : Center(
-                    child: Text(AppLocalizations.of(context)!.common_no_data),
-                  ),
+                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
     );
   }
 
-  Row buildRow({
-    BuildContext? context,
-    required localization_text,
-    required data,
-  }) {
+  Row buildRow({BuildContext? context, required localization_text, required data}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(
-          child: Text(localization_text, style: Styles.regular_gull_grey_12),
-        ),
+        Expanded(child: Text(localization_text, style: Styles.regular_gull_grey_12)),
         Expanded(child: Text(data)),
       ],
     );

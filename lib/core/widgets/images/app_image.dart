@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import 'image_error_widget.dart';
 import 'image_shimmer.dart';
@@ -69,8 +69,7 @@ class AppImage extends StatelessWidget {
         width: width,
         height: height,
         fit: fit,
-        colorFilter:
-            color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
+        colorFilter: color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
         placeholderBuilder:
             (_) =>
                 placeholder ??
@@ -103,10 +102,7 @@ class AppImage extends StatelessWidget {
 
     if (isCircle) return ClipOval(child: image);
     if (borderRadius > 0) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(borderRadius),
-        child: image,
-      );
+      return ClipRRect(borderRadius: BorderRadius.circular(borderRadius), child: image);
     }
     return image;
   }

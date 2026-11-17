@@ -1,6 +1,9 @@
 import 'package:wesall_app/app_config.dart';
+import 'package:flutter/foundation.dart';
 import 'package:wesall_app/helpers/aiz_api_request.dart';
+
 import 'package:wesall_app/models_response/account_response.dart';
+
 
 import '../helpers/main_helpers.dart';
 
@@ -19,7 +22,7 @@ class AccountRepository {
         "Authorization": "Bearer $accessToken",
       },
     );
-    print("RAW JSON RESPONSE FROM PROFILE API: ${response.body}");
+    debugPrint("RAW JSON RESPONSE FROM PROFILE API: ${response.body}");
     var data = profileResponseFromJson(response.body);
 
     return data;

@@ -1,10 +1,17 @@
 import 'package:wesall_app/enums/enums.dart';
+import 'package:flutter/foundation.dart';
 import 'package:wesall_app/main.dart';
+
 import 'package:wesall_app/models_response/common_models/ddown.dart';
+
 import 'package:wesall_app/models_response/drop_down/state.dart';
+
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/present_address_get_response.dart';
+
 import 'package:wesall_app/redux/libs/drop_down/city_middleware.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/present_addres_state.dart';
+
 
 class PresentAddressStoreAction {
   PresentAddressGetResponse? payload;
@@ -70,7 +77,7 @@ PresentAddressState? present_address_reducer(
   }
 
   if (action is StateResponse) {
-    print(state);
+    debugPrint(state.toString());
     return state_response(state!, action);
   }
 

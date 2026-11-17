@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -11,6 +11,10 @@ import 'package:wesall_app/screens/core.dart';
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_delete_middlewares.dart';
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_update_middlewares.dart';
 
+// The widget keeps transient selection indexes (`delIndex`,
+// `educationStateIndex`) that are mutated from its tap callbacks, so it can't
+// be fully immutable without a larger state-management refactor.
+// ignore: must_be_immutable
 class EducationCard extends StatelessWidget {
   final String? degreeHint;
   final TextEditingController? degreeController;

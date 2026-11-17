@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
@@ -35,11 +35,7 @@ class WefaqIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, foreground, border) = switch (style) {
-      WefaqIconButtonStyle.plum => (
-        AppColors.primary,
-        AppColors.white,
-        Colors.transparent,
-      ),
+      WefaqIconButtonStyle.plum => (AppColors.primary, AppColors.white, Colors.transparent),
       WefaqIconButtonStyle.ghost => (
         Colors.transparent,
         isSelected ? AppColors.primary : AppColors.stormGrey,
@@ -72,9 +68,7 @@ class WefaqIconButton extends StatelessWidget {
                   onTap: onPressed,
                   child: Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        WefaqStyle.tileRadius + 2,
-                      ),
+                      borderRadius: BorderRadius.circular(WefaqStyle.tileRadius + 2),
                       border: Border.all(color: border),
                     ),
                     child: Icon(icon, size: iconSize, color: foreground),

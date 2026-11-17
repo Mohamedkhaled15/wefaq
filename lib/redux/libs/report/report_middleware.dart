@@ -19,7 +19,7 @@ ThunkAction<AppState> reportMiddleware({int? userId, dynamic reason}) {
         ),
       );
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/helpers/aiz_route.dart';
 import 'package:wesall_app/middleware/profile_view_middleware.dart';
 import 'package:wesall_app/screens/chat/chat_reply_middleware.dart';
@@ -26,13 +26,7 @@ class Chat extends StatefulWidget {
   final dynamic name;
   final dynamic picture;
 
-  const Chat({
-    this.chatId,
-    required this.userId,
-    super.key,
-    this.name,
-    this.picture,
-  });
+  const Chat({this.chatId, required this.userId, super.key, this.name, this.picture});
 
   @override
   State<Chat> createState() => _ChatState();
@@ -68,9 +62,7 @@ class _ChatState extends State<Chat> {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
 
-    store.dispatch(
-      chatReplyMiddleware(id: widget.chatId, text: text, attachment: null),
-    );
+    store.dispatch(chatReplyMiddleware(id: widget.chatId, text: text, attachment: null));
     _controller.clear();
     FocusManager.instance.primaryFocus?.unfocus();
   }
@@ -79,10 +71,7 @@ class _ChatState extends State<Chat> {
     AIZRoute.push(
       context,
       UserPublicProfile(userId: widget.userId),
-      middleware: ProfileViewMiddleware(
-        context: context,
-        user: store.state.authState?.userData,
-      ),
+      middleware: ProfileViewMiddleware(context: context, user: store.state.authState?.userData),
     );
   }
 
@@ -141,8 +130,7 @@ class _ChatState extends State<Chat> {
                             reverse: true,
                             padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
                             itemCount: messages.length,
-                            separatorBuilder:
-                                (_, _) => const SizedBox(height: 10),
+                            separatorBuilder: (_, _) => const SizedBox(height: 10),
                             itemBuilder: (context, index) {
                               final message = messages[index];
                               final isMine = message.senderUserId == _myId;
@@ -286,9 +274,7 @@ class _MessageBubble extends StatelessWidget {
     final photo = isMine ? myPhoto : peerPhoto;
 
     final bubble = Container(
-      constraints: BoxConstraints(
-        maxWidth: MediaQuery.sizeOf(context).width * 0.74,
-      ),
+      constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.74),
       padding: EdgeInsets.all(attachments.isEmpty ? 12 : 8),
       decoration: BoxDecoration(
         color: isMine ? AppColors.primary : AppColors.white,
@@ -305,15 +291,11 @@ class _MessageBubble extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (attachments.isNotEmpty)
-            _Attachments(attachments: attachments, isMine: isMine),
-          if (attachments.isNotEmpty && text.isNotEmpty)
-            const SizedBox(height: 7),
+          if (attachments.isNotEmpty) _Attachments(attachments: attachments, isMine: isMine),
+          if (attachments.isNotEmpty && text.isNotEmpty) const SizedBox(height: 7),
           if (text.isNotEmpty)
             Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: attachments.isEmpty ? 0 : 4,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: attachments.isEmpty ? 0 : 4),
               child: Text(
                 text,
                 style: TextStyle(
@@ -329,16 +311,11 @@ class _MessageBubble extends StatelessWidget {
       ),
     );
 
-    final avatar = WefaqAvatar(
-      imageUrl: photo,
-      name: isMine ? null : peerName,
-      size: 28,
-    );
+    final avatar = WefaqAvatar(imageUrl: photo, name: isMine ? null : peerName, size: 28);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
-      mainAxisAlignment:
-          isMine ? MainAxisAlignment.end : MainAxisAlignment.start,
+      mainAxisAlignment: isMine ? MainAxisAlignment.end : MainAxisAlignment.start,
       children: [
         if (!isMine) ...[avatar, const SizedBox(width: 6)],
         Flexible(child: bubble),
@@ -371,10 +348,7 @@ class _Attachments extends StatelessWidget {
                       borderRadius: 10,
                       fit: BoxFit.cover,
                     )
-                    : _FileAttachment(
-                      attachment: attachments[i],
-                      isMine: isMine,
-                    ),
+                    : _FileAttachment(attachment: attachments[i], isMine: isMine),
           ),
       ],
     );
@@ -398,10 +372,7 @@ class _FileAttachment extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
       decoration: BoxDecoration(
-        color:
-            isMine
-                ? AppColors.white.withValues(alpha: 0.14)
-                : AppColors.lightSurfaceVariant,
+        color: isMine ? AppColors.white.withValues(alpha: 0.14) : AppColors.lightSurfaceVariant,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -539,10 +510,7 @@ class _Composer extends StatelessWidget {
                       fontSize: 11,
                       color: AppColors.gullGrey,
                     ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 13,
-                    ),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
                   ),
                 ),
               ),
@@ -562,11 +530,7 @@ class _Composer extends StatelessWidget {
                   ),
                   child: Transform.flip(
                     flipX: Directionality.of(context) == TextDirection.rtl,
-                    child: const Icon(
-                      Icons.send_rounded,
-                      size: 19,
-                      color: AppColors.white,
-                    ),
+                    child: const Icon(Icons.send_rounded, size: 19, color: AppColors.white),
                   ),
                 ),
               ),

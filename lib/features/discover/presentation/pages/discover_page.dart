@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_language.dart';
 import '../../../../core/localization/app_strings.dart';
@@ -38,23 +38,17 @@ class _DiscoverPageState extends State<DiscoverPage> {
 
     final authState = context.watch<AuthCubit>().state;
     final memberName =
-        authState is AuthAuthenticatedState
-            ? _firstName(authState.user.displayName)
-            : '';
+        authState is AuthAuthenticatedState ? _firstName(authState.user.displayName) : '';
 
     final profile = demoDiscoverProfiles[_profileIndex];
-    final newcomers =
-        demoDiscoverProfiles.where((item) => item != profile).take(4).toList();
+    final newcomers = demoDiscoverProfiles.where((item) => item != profile).take(4).toList();
 
     return WefaqScaffold(
       child: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
           WefaqMainHeader(
-            greeting:
-                memberName.isEmpty
-                    ? l10n.wf_greeting_plain
-                    : l10n.wf_greeting(memberName),
+            greeting: memberName.isEmpty ? l10n.wf_greeting_plain : l10n.wf_greeting(memberName),
             subtitle: l10n.wf_discover_subtitle,
             notificationCount: 3,
             onNotifications: () => context.push(AppRoutes.notifications),
@@ -71,63 +65,40 @@ class _DiscoverPageState extends State<DiscoverPage> {
               index: _segment,
               onChanged: (value) => setState(() => _segment = value),
               items: [
-                WefaqSegmentItem(
-                  label: l10n.wf_latest,
-                  icon: Icons.explore_outlined,
-                ),
-                WefaqSegmentItem(
-                  label: l10n.wf_saved_search,
-                  icon: Icons.bookmark_border_rounded,
-                ),
-                WefaqSegmentItem(
-                  label: l10n.wf_favorites,
-                  icon: Icons.favorite_border_rounded,
-                ),
+                WefaqSegmentItem(label: l10n.wf_latest, icon: Icons.explore_outlined),
+                WefaqSegmentItem(label: l10n.wf_saved_search, icon: Icons.bookmark_border_rounded),
+                WefaqSegmentItem(label: l10n.wf_favorites, icon: Icons.favorite_border_rounded),
               ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: WefaqStyle.pagePadding,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
             child: ProfileMatchCard(
               key: ValueKey(profile.name.en),
               profile: profile,
               onInterested: _advance,
               onNotInterested: _advance,
-              onOpen:
-                  () => context.push(AppRoutes.profileDetail, extra: profile),
+              onOpen: () => context.push(AppRoutes.profileDetail, extra: profile),
             ),
           ),
           const SizedBox(height: 24),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: WefaqStyle.pagePadding,
-            ),
-            child: WefaqSectionTitle(
-              title: l10n.wf_new_members,
-              padding: EdgeInsets.zero,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
+            child: WefaqSectionTitle(title: l10n.wf_new_members, padding: EdgeInsets.zero),
           ),
           const SizedBox(height: 10),
           SizedBox(
             height: 196,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(
-                horizontal: WefaqStyle.pagePadding,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
               itemCount: newcomers.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
               itemBuilder:
                   (context, index) => _NewMemberTile(
                     profile: newcomers[index],
                     isArabic: isArabic,
-                    onTap:
-                        () => context.push(
-                          AppRoutes.profileDetail,
-                          extra: newcomers[index],
-                        ),
+                    onTap: () => context.push(AppRoutes.profileDetail, extra: newcomers[index]),
                   ),
             ),
           ),
@@ -144,11 +115,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
 }
 
 class _NewMemberTile extends StatelessWidget {
-  const _NewMemberTile({
-    required this.profile,
-    required this.isArabic,
-    this.onTap,
-  });
+  const _NewMemberTile({required this.profile, required this.isArabic, this.onTap});
 
   final DiscoverProfile profile;
   final bool isArabic;
@@ -176,15 +143,10 @@ class _NewMemberTile extends StatelessWidget {
                       top: 8,
                       start: 8,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 3,
-                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
                         decoration: BoxDecoration(
                           color: AppColors.white.withValues(alpha: 0.9),
-                          borderRadius: BorderRadius.circular(
-                            WefaqStyle.pillRadius,
-                          ),
+                          borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
                         ),
                         child: const Icon(
                           Icons.lock_outline_rounded,

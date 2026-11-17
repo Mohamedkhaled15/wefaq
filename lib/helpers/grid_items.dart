@@ -1,14 +1,19 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/grid_square_card.dart';
 import 'package:wesall_app/helpers/aiz_route.dart';
 import 'package:wesall_app/helpers/main_helpers.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/middleware/check_package_middleware.dart';
 import 'package:wesall_app/middleware/middleware.dart';
 import 'package:wesall_app/screens/blog/blogs.dart';
 import 'package:wesall_app/screens/chat/chat_list.dart';
+import 'package:wesall_app/screens/consultation/consultant_list_screen.dart';
+import 'package:wesall_app/screens/consultation/my_consultations_screen.dart';
 import 'package:wesall_app/screens/core.dart' hide Middleware;
+import 'package:wesall_app/screens/guardian/guardian_screen.dart';
 import 'package:wesall_app/screens/happy_story/my_happy_stories/my_happy_stories.dart';
 import 'package:wesall_app/screens/ignore/ignore.dart';
-import 'package:wesall_app/screens/member_match/MatchedProfileScreen.dart';
+import 'package:wesall_app/screens/member_match/matched_profile_screen.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/interest/my_interest.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/shortlist/my_shortlist.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/wallet/my_wallet.dart';
@@ -19,11 +24,6 @@ import 'package:wesall_app/screens/referral/referral.dart';
 import 'package:wesall_app/screens/referral/referral_earnings.dart';
 import 'package:wesall_app/screens/referral/referral_earnings_wallet.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket.dart';
-import 'package:wesall_app/screens/consultation/consultant_list_screen.dart';
-import 'package:wesall_app/screens/consultation/my_consultations_screen.dart';
-import 'package:wesall_app/screens/guardian/guardian_screen.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 class GridItems {
   final List<GridSquareCard> _menuList = [];
@@ -40,10 +40,7 @@ class GridItems {
       if (isDeactivated && isRestricted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              loc.deactivated_account_message,
-              textAlign: TextAlign.center,
-            ),
+            content: Text(loc.deactivated_account_message, textAlign: TextAlign.center),
             backgroundColor: Colors.red,
             duration: Duration(seconds: 1),
           ),
@@ -67,9 +64,7 @@ class GridItems {
           text: loc.grid_my_wallet,
         ),
       GridSquareCard(
-        onpressed: _handleNavigation(
-          screen: ChatList(backButtonAppearance: true),
-        ),
+        onpressed: _handleNavigation(screen: ChatList(backButtonAppearance: true)),
         icon: "icon_messages.png",
         text: loc.grid_messages,
       ),

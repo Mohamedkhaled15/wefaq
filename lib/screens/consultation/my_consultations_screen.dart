@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -6,6 +6,7 @@ import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/aiz_route.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
+
 import 'consultation_detail_screen.dart';
 import 'consultation_middleware.dart';
 import 'consultation_state.dart';
@@ -42,28 +43,29 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
             children: [
               buildStatusFilter(),
               Expanded(
-                child: state.isFetching == true
-                    ? CommonWidget.circularIndicator
-                    : bookings.isEmpty
+                child:
+                    state.isFetching == true
+                        ? CommonWidget.circularIndicator
+                        : bookings.isEmpty
                         ? Center(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(loc.common_no_data),
-                                const SizedBox(height: 16),
-                                ElevatedButton(
-                                  onPressed: () => store.dispatch(getMyConsultationsMiddleware()),
-                                  child: const Text('Refresh'),
-                                ),
-                              ],
-                            ),
-                          )
-                        : ListView.separated(
-                            padding: const EdgeInsets.all(16),
-                            itemCount: bookings.length,
-                            separatorBuilder: (_, __) => const SizedBox(height: 12),
-                            itemBuilder: (_, i) => buildBookingCard(bookings[i], loc),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(loc.common_no_data),
+                              const SizedBox(height: 16),
+                              ElevatedButton(
+                                onPressed: () => store.dispatch(getMyConsultationsMiddleware()),
+                                child: const Text('Refresh'),
+                              ),
+                            ],
                           ),
+                        )
+                        : ListView.separated(
+                          padding: const EdgeInsets.all(16),
+                          itemCount: bookings.length,
+                          separatorBuilder: (_, _) => const SizedBox(height: 12),
+                          itemBuilder: (_, i) => buildBookingCard(bookings[i], loc),
+                        ),
               ),
             ],
           ),
@@ -73,7 +75,14 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
   }
 
   Widget buildStatusFilter() {
-    const statuses = <String?>[null, 'pending', 'approved', 'in_progress', 'completed', 'cancelled'];
+    const statuses = <String?>[
+      null,
+      'pending',
+      'approved',
+      'in_progress',
+      'completed',
+      'cancelled',
+    ];
     const labels = ['All', 'Pending', 'Approved', 'In Progress', 'Completed', 'Cancelled'];
 
     return SizedBox(
@@ -82,17 +91,18 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         itemCount: statuses.length,
-        itemBuilder: (_, i) => Padding(
-          padding: const EdgeInsets.only(left: 8),
-          child: FilterChip(
-            label: Text(labels[i]),
-            selected: _selectedStatus == statuses[i],
-            onSelected: (_) {
-              setState(() => _selectedStatus = statuses[i]);
-              store.dispatch(getMyConsultationsMiddleware(status: statuses[i]));
-            },
-          ),
-        ),
+        itemBuilder:
+            (_, i) => Padding(
+              padding: const EdgeInsets.only(left: 8),
+              child: FilterChip(
+                label: Text(labels[i]),
+                selected: _selectedStatus == statuses[i],
+                onSelected: (_) {
+                  setState(() => _selectedStatus = statuses[i]);
+                  store.dispatch(getMyConsultationsMiddleware(status: statuses[i]));
+                },
+              ),
+            ),
       ),
     );
   }
@@ -129,23 +139,35 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
                     ),
                     child: Text(
                       booking.status ?? '',
-                      style: TextStyle(color: statusColor, fontWeight: FontWeight.bold, fontSize: 12),
+                      style: TextStyle(
+                        color: statusColor,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                      ),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
-              Text('${booking.consultant?.firstName ?? ''} ${booking.consultant?.lastName ?? ''}',
-                  style: Styles.regular_gull_grey_12),
+              Text(
+                '${booking.consultant?.firstName ?? ''} ${booking.consultant?.lastName ?? ''}',
+                style: Styles.regular_gull_grey_12,
+              ),
               const SizedBox(height: 4),
-              Text('${booking.amount ?? 0} ${booking.currency ?? 'SAR'}',
-                  style: Styles.bold_arsenic_12),
+              Text(
+                '${booking.amount ?? 0} ${booking.currency ?? 'SAR'}',
+                style: Styles.bold_arsenic_12,
+              ),
               const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   TextButton(
-                    onPressed: () => AIZRoute.push(context, ConsultationDetailScreen(bookingId: booking.id!)),
+                    onPressed:
+                        () => AIZRoute.push(
+                          context,
+                          ConsultationDetailScreen(bookingId: booking.id!),
+                        ),
                     child: Text(loc.consultation_send_message),
                   ),
                 ],

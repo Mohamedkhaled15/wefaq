@@ -4,7 +4,7 @@ import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/screens/auth/change_password/change_password_reducer.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 import 'change_password_middleware.dart';
@@ -171,15 +171,15 @@ class ChangePassword extends StatelessWidget {
 }
 
 class FormFields extends StatelessWidget {
-  var value;
-  var controller;
-  var text;
-  var title;
-  var validator;
-  Function? obscure_toggler;
-  var obscure_text;
+  final value;
+  final controller;
+  final text;
+  final title;
+  final validator;
+  final Function? obscure_toggler;
+  final obscure_text;
 
-  FormFields({
+  const FormFields({
     super.key,
     this.value,
     this.controller,
@@ -271,9 +271,9 @@ class ChangePasswordViewModel {
       confirmpassvalue: store.state.changePasswordState!.confirmpass,
 
       // functions
-      oldpassfnc: () => store.dispatch(obscure.oldpass),
-      newpassfnc: () => store.dispatch(obscure.newpass),
-      confirmpassfnc: () => store.dispatch(obscure.confirmpass),
+      oldpassfnc: () => store.dispatch(ObscureField.oldpass),
+      newpassfnc: () => store.dispatch(ObscureField.newpass),
+      confirmpassfnc: () => store.dispatch(ObscureField.confirmpass),
 
       changepasswordmiddleware:
           ({

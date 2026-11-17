@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
@@ -35,12 +35,7 @@ class WefaqAvatar extends StatelessWidget {
         height: size,
         child:
             imageUrl != null && imageUrl!.trim().isNotEmpty
-                ? AppImage(
-                  path: imageUrl!,
-                  width: size,
-                  height: size,
-                  fit: BoxFit.cover,
-                )
+                ? AppImage(path: imageUrl!, width: size, height: size, fit: BoxFit.cover)
                 : Container(
                   color: AppColors.lightSurfaceVariant,
                   alignment: Alignment.center,
@@ -76,10 +71,7 @@ class WefaqAvatar extends StatelessWidget {
               height: size + 6,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.lightSurfaceVariant,
-                  width: 2,
-                ),
+                border: Border.all(color: AppColors.lightSurfaceVariant, width: 2),
               ),
             ),
           avatar,

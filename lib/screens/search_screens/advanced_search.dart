@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -25,7 +25,7 @@ class AdvancedSearch extends StatefulWidget {
 
 class _AdvancedSearchState extends State<AdvancedSearch> {
   final _formKey = GlobalKey<FormState>();
-  var _group_value = 2;
+  var _groupValue = 2;
 
   // controllers
   final TextEditingController _ageFromController = TextEditingController();
@@ -37,7 +37,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
   @override
   void initState() {
     setState(() {
-      _group_value = 2;
+      _groupValue = 2;
     });
     super.initState();
   }
@@ -61,9 +61,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
             body: SingleChildScrollView(
               child: SafeArea(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Const.kPaddingHorizontal,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
                   child: Column(
                     children: [
                       // height from the notification bar
@@ -78,9 +76,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                               Image.asset('assets/icon/icon_search__.png'),
                               SizedBox(width: responsiveWidth * 0.016),
                               Text(
-                                AppLocalizations.of(
-                                  context,
-                                )!.search_screen_title,
+                                AppLocalizations.of(context)!.search_screen_title,
                                 style: Styles.bold_app_accent_16,
                               ),
                             ],
@@ -162,7 +158,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
               city: state.basicSearchState!.city_value,
               minHeight: _minHeightController.text,
               maxHeight: _maxHeightController.text,
-              memberType: _group_value,
+              memberType: _groupValue,
             ),
           );
           NavigatorPush.push(context, ShowBasicSearch());
@@ -176,9 +172,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
           ),
-          borderRadius: BorderRadius.all(
-            Radius.circular(responsiveWidth * 0.032),
-          ),
+          borderRadius: BorderRadius.all(Radius.circular(responsiveWidth * 0.032)),
         ),
         child: Center(
           child: Text(
@@ -236,7 +230,6 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
 
   Row buildMemberId(BuildContext context) {
     final responsiveHeight = MediaQuery.of(context).size.height;
-    final responsiveWidth = MediaQuery.of(context).size.width;
     return Row(
       children: [
         Expanded(
@@ -269,9 +262,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                AppLocalizations.of(
-                  context,
-                )!.advanced_search_screen_marital_status,
+                AppLocalizations.of(context)!.advanced_search_screen_marital_status,
                 style: Styles.bold_app_accent_12,
               ),
               SizedBox(height: responsiveHeight * 0.00615),
@@ -280,9 +271,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                   borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                padding: EdgeInsets.symmetric(
-                  horizontal: responsiveWidth * 0.026,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: responsiveWidth * 0.026),
                 // height: responsiveHeight*0.0615,
                 child: CommonWidget().buildDropdownButtonFormField(
                   context,
@@ -314,34 +303,18 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                   borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                padding: EdgeInsets.symmetric(
-                  horizontal: responsiveWidth * 0.026,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: responsiveWidth * 0.026),
                 //  height: responsiveHeight*0.0615,
                 child: CommonWidget().buildDropdownButtonFormField(
                   context,
-                  state
-                      .manageProfileCombineState!
-                      .profiledropdownResponseData!
-                      .data!
-                      .religionList!,
+                  state.manageProfileCombineState!.profiledropdownResponseData!.data!.religionList!,
                   (value) {
-                    store.dispatch(
-                      SearchAddReligionValueAction(value: value.id),
-                    );
+                    store.dispatch(SearchAddReligionValueAction(value: value.id));
 
-                    if (state
-                        .basicSearchState!
-                        .casteResponse!
-                        .data!
-                        .isNotEmpty) {
+                    if (state.basicSearchState!.casteResponse!.data!.isNotEmpty) {
                       store.dispatch(SearchEmptyCaste());
                     }
-                    if (state
-                        .basicSearchState!
-                        .subcasteResponse!
-                        .data!
-                        .isNotEmpty) {
+                    if (state.basicSearchState!.subcasteResponse!.data!.isNotEmpty) {
                       store.dispatch(SearchEmptySubCaste());
                     }
 
@@ -375,9 +348,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                   borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                padding: EdgeInsets.symmetric(
-                  horizontal: responsiveWidth * 0.026,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: responsiveWidth * 0.026),
                 // height: responsiveHeight*0.0615,
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
@@ -387,35 +358,23 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                     hintText: "Select One",
                     isDense: true,
                     hintStyle: Styles.regular_gull_grey_12,
-                    border: const OutlineInputBorder(
-                      borderSide: BorderSide.none,
-                    ),
-                    suffixIcon: Icon(
-                      Icons.keyboard_arrow_down,
-                      color: MyTheme.gull_grey,
-                    ),
+                    border: const OutlineInputBorder(borderSide: BorderSide.none),
+                    suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
                     // helperText: 'Helper text',
                   ),
                   items:
-                      state.basicSearchState!.casteResponse!.data!
-                          .map<DropdownMenuItem<dynamic>>((e) {
-                            return DropdownMenuItem<dynamic>(
-                              value: e.id,
-                              child: Text(
-                                e.name!,
-                                style: Styles.regular_gull_grey_12,
-                              ),
-                            );
-                          })
-                          .toList(),
+                      state.basicSearchState!.casteResponse!.data!.map<DropdownMenuItem<dynamic>>((
+                        e,
+                      ) {
+                        return DropdownMenuItem<dynamic>(
+                          value: e.id,
+                          child: Text(e.name!, style: Styles.regular_gull_grey_12),
+                        );
+                      }).toList(),
                   onChanged: (dynamic newValue) {
                     store.dispatch(SearchAddCasteValueAction(value: newValue));
 
-                    if (state
-                        .basicSearchState!
-                        .subcasteResponse!
-                        .data!
-                        .isNotEmpty) {
+                    if (state.basicSearchState!.subcasteResponse!.data!.isNotEmpty) {
                       store.dispatch(SearchEmptySubCaste());
                     }
 
@@ -441,9 +400,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                   borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                padding: EdgeInsets.symmetric(
-                  horizontal: responsiveWidth * 0.026,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: responsiveWidth * 0.026),
                 height: responsiveHeight * 0.0615,
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
@@ -453,13 +410,8 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                     hintText: "Select One",
                     isDense: true,
                     hintStyle: Styles.regular_gull_grey_12,
-                    border: const OutlineInputBorder(
-                      borderSide: BorderSide.none,
-                    ),
-                    suffixIcon: Icon(
-                      Icons.keyboard_arrow_down,
-                      color: MyTheme.gull_grey,
-                    ),
+                    border: const OutlineInputBorder(borderSide: BorderSide.none),
+                    suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
                     // helperText: 'Helper text',
                   ),
                   items:
@@ -467,17 +419,12 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                           .map<DropdownMenuItem<dynamic>>((e) {
                             return DropdownMenuItem<dynamic>(
                               value: e.id,
-                              child: Text(
-                                e.name!,
-                                style: Styles.regular_gull_grey_12,
-                              ),
+                              child: Text(e.name!, style: Styles.regular_gull_grey_12),
                             );
                           })
                           .toList(),
                   onChanged: (dynamic newValue) {
-                    store.dispatch(
-                      SearchAddSubCasteValueAction(value: newValue),
-                    );
+                    store.dispatch(SearchAddSubCasteValueAction(value: newValue));
                   },
                 ),
               ),
@@ -507,44 +454,23 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                   borderRadius: BorderRadius.circular(responsiveWidth * 0.032),
                   color: MyTheme.solitude,
                 ),
-                padding: EdgeInsets.symmetric(
-                  horizontal: responsiveWidth * 0.026,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: responsiveWidth * 0.026),
                 height: responsiveHeight * 0.0615,
                 child: CommonWidget().buildDropdownButtonFormField(
                   context,
-                  state
-                      .manageProfileCombineState!
-                      .profiledropdownResponseData!
-                      .data!
-                      .countryList!,
+                  state.manageProfileCombineState!.profiledropdownResponseData!.data!.countryList!,
                   (value) {
                     // country_value = value.id;
-                    store.dispatch(
-                      SearchCountryAddValueAction(value: value.id),
-                    );
+                    store.dispatch(SearchCountryAddValueAction(value: value.id));
 
-                    if (state
-                        .basicSearchState!
-                        .stateResponse!
-                        .data!
-                        .isNotEmpty) {
+                    if (state.basicSearchState!.stateResponse!.data!.isNotEmpty) {
                       store.dispatch(SearchEmptyState());
                     }
-                    if (state
-                        .basicSearchState!
-                        .cityResponse!
-                        .data!
-                        .isNotEmpty) {
+                    if (state.basicSearchState!.cityResponse!.data!.isNotEmpty) {
                       store.dispatch(SearchEmptyCity());
                     }
 
-                    store.dispatch(
-                      stateMiddleware(
-                        value.id,
-                        state: AppStates.advancedSearch,
-                      ),
-                    );
+                    store.dispatch(stateMiddleware(value.id, state: AppStates.advancedSearch));
                   },
                 ),
               ),
@@ -575,9 +501,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                   color: MyTheme.solitude,
                 ),
                 height: responsiveHeight * 0.0615,
-                padding: EdgeInsets.symmetric(
-                  horizontal: responsiveWidth * 0.026,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: responsiveWidth * 0.026),
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
                   iconSize: 0.0,
@@ -586,41 +510,27 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                     hintText: "Select One",
                     isDense: true,
                     hintStyle: Styles.regular_gull_grey_12,
-                    border: const OutlineInputBorder(
-                      borderSide: BorderSide.none,
-                    ),
-                    suffixIcon: Icon(
-                      Icons.keyboard_arrow_down,
-                      color: MyTheme.gull_grey,
-                    ),
+                    border: const OutlineInputBorder(borderSide: BorderSide.none),
+                    suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
                     // helperText: 'Helper text',
                   ),
                   items:
-                      state.basicSearchState!.stateResponse!.data!
-                          .map<DropdownMenuItem<dynamic>>((e) {
-                            return DropdownMenuItem<dynamic>(
-                              value: e.id,
-                              child: Text(
-                                e.name!,
-                                style: Styles.regular_gull_grey_12,
-                              ),
-                            );
-                          })
-                          .toList(),
+                      state.basicSearchState!.stateResponse!.data!.map<DropdownMenuItem<dynamic>>((
+                        e,
+                      ) {
+                        return DropdownMenuItem<dynamic>(
+                          value: e.id,
+                          child: Text(e.name!, style: Styles.regular_gull_grey_12),
+                        );
+                      }).toList(),
                   onChanged: (dynamic newValue) {
                     store.dispatch(SearchStateAddValueAction(value: newValue));
 
-                    if (state
-                        .basicSearchState!
-                        .cityResponse!
-                        .data!
-                        .isNotEmpty) {
+                    if (state.basicSearchState!.cityResponse!.data!.isNotEmpty) {
                       store.dispatch(SearchEmptyCity());
                     }
 
-                    store.dispatch(
-                      cityMiddleware(newValue, AppStates.advancedSearch),
-                    );
+                    store.dispatch(cityMiddleware(newValue, AppStates.advancedSearch));
                   },
                 ),
               ),
@@ -643,9 +553,7 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                   color: MyTheme.solitude,
                 ),
                 height: responsiveHeight * 0.0615,
-                padding: EdgeInsets.symmetric(
-                  horizontal: responsiveWidth * 0.026,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: responsiveWidth * 0.026),
                 child: DropdownButtonFormField<dynamic>(
                   isExpanded: true,
                   iconSize: 0.0,
@@ -653,28 +561,20 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
                     hintText: "Select One",
                     isDense: true,
                     hintStyle: Styles.regular_gull_grey_12,
-                    border: const OutlineInputBorder(
-                      borderSide: BorderSide.none,
-                    ),
-                    suffixIcon: Icon(
-                      Icons.keyboard_arrow_down,
-                      color: MyTheme.gull_grey,
-                    ),
+                    border: const OutlineInputBorder(borderSide: BorderSide.none),
+                    suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
                     // helperText: 'Helper text',
                   ),
                   initialValue: state.basicSearchState!.city_value,
                   items:
-                      state.basicSearchState!.cityResponse!.data!
-                          .map<DropdownMenuItem<dynamic>>((e) {
-                            return DropdownMenuItem<dynamic>(
-                              value: e.id,
-                              child: Text(
-                                e.name!,
-                                style: Styles.regular_gull_grey_12,
-                              ),
-                            );
-                          })
-                          .toList(),
+                      state.basicSearchState!.cityResponse!.data!.map<DropdownMenuItem<dynamic>>((
+                        e,
+                      ) {
+                        return DropdownMenuItem<dynamic>(
+                          value: e.id,
+                          child: Text(e.name!, style: Styles.regular_gull_grey_12),
+                        );
+                      }).toList(),
                   onChanged: (dynamic newValue) {
                     store.dispatch(SearchCityAddValueAction(value: newValue));
                   },
@@ -742,56 +642,39 @@ class _AdvancedSearchState extends State<AdvancedSearch> {
           style: Styles.bold_app_accent_12,
         ),
         SizedBox(height: responsiveHeight * 0.00615),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Radio(
-                  value: 0,
-                  groupValue: _group_value,
-                  onChanged: (dynamic value) {
-                    setState(() {
-                      _group_value = 0;
-                    });
-                  },
-                ),
-                Text(
-                  AppLocalizations.of(context)!.advanced_search_screen_premium,
-                ),
-              ],
-            ),
-            SizedBox(width: responsiveWidth * 0.026),
-            Row(
-              children: [
-                Radio(
-                  value: 1,
-                  groupValue: _group_value,
-                  onChanged: (dynamic value) {
-                    setState(() {
-                      _group_value = 1;
-                    });
-                  },
-                ),
-                Text(AppLocalizations.of(context)!.advanced_search_screen_free),
-              ],
-            ),
-            SizedBox(width: responsiveWidth * 0.026),
-            Row(
-              children: [
-                Radio(
-                  value: 2,
-                  groupValue: _group_value,
-                  onChanged: (dynamic value) {
-                    setState(() {
-                      _group_value = 2;
-                    });
-                  },
-                ),
-                Text(AppLocalizations.of(context)!.advanced_search_screen_all),
-              ],
-            ),
-          ],
+        RadioGroup<int>(
+          groupValue: _groupValue,
+          onChanged: (int? value) {
+            if (value == null) return;
+            setState(() {
+              _groupValue = value;
+            });
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Radio<int>(value: 0),
+                  Text(AppLocalizations.of(context)!.advanced_search_screen_premium),
+                ],
+              ),
+              SizedBox(width: responsiveWidth * 0.026),
+              Row(
+                children: [
+                  const Radio<int>(value: 1),
+                  Text(AppLocalizations.of(context)!.advanced_search_screen_free),
+                ],
+              ),
+              SizedBox(width: responsiveWidth * 0.026),
+              Row(
+                children: [
+                  const Radio<int>(value: 2),
+                  Text(AppLocalizations.of(context)!.advanced_search_screen_all),
+                ],
+              ),
+            ],
+          ),
         ),
       ],
     );

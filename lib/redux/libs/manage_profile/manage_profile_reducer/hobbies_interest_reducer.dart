@@ -1,17 +1,14 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/enums/enums.dart';
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/hobbies_interest_get_response.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/hobbies_interest_state.dart';
-import 'package:flutter/material.dart';
 
 import '../../../../main.dart';
 import '../manage_profile_middleware/manage_profile_update_middlewares.dart';
 
 class HobbiesInterestLoader {}
 
-HobbiesInterestState? hobbies_interest_reducer(
-  HobbiesInterestState? state,
-  dynamic action,
-) {
+HobbiesInterestState? hobbies_interest_reducer(HobbiesInterestState? state, dynamic action) {
   if (action is HobbiesInterestLoader) {
     state!.isLoading = !state.isLoading!;
     return state;
@@ -55,8 +52,7 @@ void setHobbiesInterest(HobbiesInterestState? state) {
   state.moviesController!.text = state.hobbiesInterestData!.movies!;
   state.tvShowController!.text = state.hobbiesInterestData!.tvShows!;
   state.sportsController!.text = state.hobbiesInterestData!.sports!;
-  state.fitnessActivitiesController!.text =
-      state.hobbiesInterestData!.fitnessActivities!;
+  state.fitnessActivitiesController!.text = state.hobbiesInterestData!.fitnessActivities!;
   state.cuisinesController!.text = state.hobbiesInterestData!.cuisines!;
   state.dressStylesController!.text = state.hobbiesInterestData!.dressStyles!;
 }

@@ -1,15 +1,16 @@
 import 'dart:async';
+
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/chat/chat_middleware.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/notifications/notifications.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../components/chat_list_widget.dart';
-import '../../components/deactivate_Massage.dart';
+import '../../components/deactivate_message.dart';
 import '../../components/matched_profile_widget.dart';
 import '../../const/my_theme.dart';
 import '../../redux/libs/matched_profile/matched_profile_middleware.dart';
@@ -37,12 +38,7 @@ class _ChatListState extends State<ChatList> {
       if (widget.backButtonAppearance == true) {
         OneContext().pop();
       }
-      store.dispatch(
-        ShowMessageAction(
-          msg: "Please verify your account",
-          color: MyTheme.failure,
-        ),
-      );
+      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
     } else if (isDeactivated) {
     } else {
       store.dispatch(Reset.chatList);
@@ -75,9 +71,7 @@ class _ChatListState extends State<ChatList> {
               isDeactivated
                   ? Center(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: screenSize.width * 0.07,
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: screenSize.width * 0.07),
                       child: DeactivatedAccountMessage(),
                     ),
                   )
@@ -90,21 +84,16 @@ class _ChatListState extends State<ChatList> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           MatchedProfileWidget(
-                            matched_profile_controller:
-                                matched_profile_controller,
+                            matched_profile_controller: matched_profile_controller,
                             state: state,
                           ),
                           Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: screenSize.width * 0.07,
-                            ),
+                            padding: EdgeInsets.symmetric(horizontal: screenSize.width * 0.07),
                             child: Column(
                               children: [
                                 SizedBox(height: screenSize.height * 0.015),
                                 Text(
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.chat_list_messages,
+                                  AppLocalizations.of(context)!.chat_list_messages,
 
                                   style: Styles.bold_app_accent_16.copyWith(
                                     fontSize: screenSize.width * 0.045,
@@ -116,11 +105,7 @@ class _ChatListState extends State<ChatList> {
                           ),
 
                           /// messages container
-                          buildListViewMessagesContainer(
-                            context,
-                            state,
-                            screenSize,
-                          ),
+                          buildListViewMessagesContainer(context, state, screenSize),
                         ],
                       ),
                     ),
@@ -185,9 +170,7 @@ class _ChatListState extends State<ChatList> {
                 Text(
                   AppLocalizations.of(context)!.profile_screen_messages,
                   // Responsive change: Proportional font size
-                  style: Styles.bold_app_accent_16.copyWith(
-                    fontSize: screenSize.width * 0.045,
-                  ),
+                  style: Styles.bold_app_accent_16.copyWith(fontSize: screenSize.width * 0.045),
                 ),
               ],
             ),
@@ -209,11 +192,7 @@ class _ChatListState extends State<ChatList> {
     );
   }
 
-  Widget buildListViewMessagesContainer(
-    BuildContext context,
-    AppState state,
-    Size screenSize,
-  ) {
+  Widget buildListViewMessagesContainer(BuildContext context, AppState state, Size screenSize) {
     return Expanded(
       child:
           state.chatState!.isFetching!
@@ -236,11 +215,9 @@ class _ChatListState extends State<ChatList> {
                     name: state.chatState!.chatList![index].memberName,
                     photo: state.chatState!.chatList![index].memberPhoto,
                     active: state.chatState!.chatList![index].active,
-                    packageImage:
-                        state.chatState!.chatList![index].memberPackage.image,
+                    packageImage: state.chatState!.chatList![index].memberPackage.image,
                     lastMessage: state.chatState!.chatList![index].lastMessage,
-                    unseenMessageCount:
-                        state.chatState!.chatList![index].unseenMessageCount,
+                    unseenMessageCount: state.chatState!.chatList![index].unseenMessageCount,
                   );
                 },
               )

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
@@ -146,10 +146,7 @@ class _WefaqSegmentButton extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeOut,
-          padding: EdgeInsets.symmetric(
-            horizontal: 6,
-            vertical: stacked ? 8 : 10,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 6, vertical: stacked ? 8 : 10),
           decoration: BoxDecoration(
             color: selected ? AppColors.white : Colors.transparent,
             borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),

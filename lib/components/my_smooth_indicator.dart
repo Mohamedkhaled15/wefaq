@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class MySmoothIndicator {
@@ -7,7 +7,7 @@ class MySmoothIndicator {
       controller: controller,
       count: length,
       effect: WormEffect(
-        dotColor: Colors.white.withOpacity(0.8),
+        dotColor: Colors.white.withValues(alpha: 0.8),
         activeDotColor: Colors.white,
         dotHeight: 8,
         dotWidth: 8,
@@ -20,7 +20,7 @@ class MySmoothIndicator {
       controller: controller,
       count: length,
       effect: ExpandingDotsEffect(
-        dotColor: Colors.white.withOpacity(0.8),
+        dotColor: Colors.white.withValues(alpha: 0.8),
         activeDotColor: Colors.white,
         dotHeight: 8,
         dotWidth: 8,

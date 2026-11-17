@@ -1,17 +1,14 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/enums/enums.dart';
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/attitude_behavior_get_response.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/attitude_behavior_state.dart';
-import 'package:flutter/material.dart';
 
 import '../../../../main.dart';
 import '../manage_profile_middleware/manage_profile_update_middlewares.dart';
 
 class AttitudeBehaviorLoader {}
 
-AttitudeBehaviorState? attitude_behavior_reducer(
-  AttitudeBehaviorState? state,
-  dynamic action,
-) {
+AttitudeBehaviorState? attitude_behavior_reducer(AttitudeBehaviorState? state, dynamic action) {
   if (action is AttitudeBehaviorLoader) {
     state!.isLoading = !state.isLoading!;
     return state;
@@ -42,10 +39,8 @@ AttitudeBehaviorState? attitude_behavior_reducer(
 void setAttitudeBehaviour(AttitudeBehaviorState? state) {
   state!.affectionController!.text = state.attitudeBehaviorData!.affection;
   state.humorController!.text = state.attitudeBehaviorData!.humor;
-  state.religiousServiceController!.text =
-      state.attitudeBehaviorData!.religiousService;
-  state.politicalViewsController!.text =
-      state.attitudeBehaviorData!.politicalViews;
+  state.religiousServiceController!.text = state.attitudeBehaviorData!.religiousService;
+  state.politicalViewsController!.text = state.attitudeBehaviorData!.politicalViews;
 }
 
 // actions

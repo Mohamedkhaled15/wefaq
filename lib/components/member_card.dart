@@ -3,7 +3,7 @@ import 'package:wesall_app/main.dart';
 import 'package:wesall_app/middleware/profile_view_middleware.dart';
 import 'package:wesall_app/models_response/common_models/member_data.dart';
 import 'package:wesall_app/redux/libs/helpers/show_message_state.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../const/const.dart';
@@ -42,15 +42,11 @@ class MemberCard extends StatelessWidget {
               ? CommonWidget.circularIndicator
               : memberList.isNotEmpty
               ? ListView.separated(
-                padding: EdgeInsets.symmetric(
-                  horizontal: Const.kPaddingHorizontal,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
                 controller: controller,
                 scrollDirection: Axis.horizontal,
                 itemCount: memberList.length,
-                separatorBuilder:
-                    (BuildContext context, int index) =>
-                        const SizedBox(width: 20),
+                separatorBuilder: (BuildContext context, int index) => const SizedBox(width: 20),
                 itemBuilder: (BuildContext context, int index) {
                   return GestureDetector(
                     onTap:
@@ -58,15 +54,11 @@ class MemberCard extends StatelessWidget {
                             SharedPref().isLoggedIn
                                 ? isProfileView && (memberType == 'Free')
                                     ? store.dispatch(
-                                      ShowMessageAction(
-                                        msg: "Please update your package.",
-                                      ),
+                                      ShowMessageAction(msg: "Please update your package."),
                                     )
                                     : AIZRoute.push(
                                       context,
-                                      UserPublicProfile(
-                                        userId: memberList[index].userId!,
-                                      ),
+                                      UserPublicProfile(userId: memberList[index].userId!),
                                       middleware: ProfileViewMiddleware(
                                         context: context,
                                         user: store.state.authState?.userData,
@@ -101,21 +93,14 @@ class MemberCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               // named row
-                              Text(
-                                memberList[index].name ?? "",
-                                style: Styles.bold_white_16,
-                              ),
+                              Text(memberList[index].name ?? "", style: Styles.bold_white_16),
                               const SizedBox(height: 2),
                               //member id row
                               Row(
                                 children: [
                                   Text(
-                                    AppLocalizations.of(
-                                      context,
-                                    )!.common_screen_member_id,
-                                    style: const TextStyle(
-                                      color: MyTheme.white,
-                                    ),
+                                    AppLocalizations.of(context)!.common_screen_member_id,
+                                    style: const TextStyle(color: MyTheme.white),
                                   ),
                                   Text(
                                     memberList[index].code ?? "",

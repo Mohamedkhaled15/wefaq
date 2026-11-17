@@ -15,7 +15,7 @@ ThunkAction<AppState> interestRequestMiddleware() {
       store.dispatch(InterestRequestStoreAction(payload: response));
     } catch (e) {
       store.dispatch(InterestRequestFailureAction(error: e.toString()));
-      //debugPrint(e.toString());
+      //print(e.toString());
 
       return;
     }

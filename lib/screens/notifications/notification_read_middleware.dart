@@ -15,7 +15,7 @@ ThunkAction<AppState> notificationReadMiddleware() {
         store.dispatch(notificationGetMiddleware());
       }
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

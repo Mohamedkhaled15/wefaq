@@ -1,12 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
+
 import 'package:wesall_app/components/common_input.dart';
+
 import 'package:wesall_app/components/common_widget.dart';
+
 import 'package:wesall_app/const/my_theme.dart';
+
 import 'package:wesall_app/const/style.dart';
+
 import 'package:wesall_app/helpers/device_info.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
+
 import 'package:wesall_app/screens/core.dart';
+
 
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_update_middlewares.dart';
 
@@ -21,13 +29,7 @@ class _ResidencyInformationState extends State<ResidencyInformation> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _immigration_status = TextEditingController(
     text:
-        store
-                    .state
-                    .manageProfileCombineState!
-                    .residencyState!
-                    .residencyGetResponse!
-                    .data ==
-                null
+        store.state.manageProfileCombineState!.residencyState!.residencyGetResponse!.data == null
             ? ""
             : store
                 .state
@@ -53,12 +55,7 @@ class _ResidencyInformationState extends State<ResidencyInformation> {
     // TODO: implement initState
     super.initState();
 
-    if (store
-            .state
-            .manageProfileCombineState!
-            .residencyState!
-            .residencyGetResponse!
-            .result !=
+    if (store.state.manageProfileCombineState!.residencyState!.residencyGetResponse!.result !=
         false) {
       for (var element
           in store
@@ -120,14 +117,10 @@ class _ResidencyInformationState extends State<ResidencyInformation> {
       converter: (store) => store.state,
       builder:
           (_, state) =>
-              state.manageProfileCombineState!.residencyState!.isloading ==
-                      false
+              state.manageProfileCombineState!.residencyState!.isloading == false
                   ? Scaffold(
                     appBar: CommonAppBarManageProfile(
-                      text:
-                          AppLocalizations.of(
-                            context,
-                          )!.public_profile_residency_info,
+                      text: AppLocalizations.of(context)!.public_profile_residency_info,
                     ).build(context),
                     body: SafeArea(
                       child: SingleChildScrollView(
@@ -136,10 +129,7 @@ class _ResidencyInformationState extends State<ResidencyInformation> {
                             horizontal: Const.kPaddingHorizontal,
                             vertical: Const.kPaddingVertical,
                           ),
-                          child: Form(
-                            key: _formKey,
-                            child: build_body(context, state),
-                          ),
+                          child: Form(key: _formKey, child: build_body(context, state)),
                         ),
                       ),
                     ),
@@ -172,23 +162,13 @@ class _ResidencyInformationState extends State<ResidencyInformation> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(
-                Icons.keyboard_arrow_down,
-                color: MyTheme.gull_grey,
-              ),
+              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
             ),
             initialValue: country_value,
             items:
-                state
-                    .manageProfileCombineState!
-                    .profiledropdownResponseData!
-                    .data!
-                    .countryList!
+                state.manageProfileCombineState!.profiledropdownResponseData!.data!.countryList!
                     .map<DropdownMenuItem<dynamic>>((e) {
-                      return DropdownMenuItem<dynamic>(
-                        value: e.name,
-                        child: Text(e.name!),
-                      );
+                      return DropdownMenuItem<dynamic>(value: e.name, child: Text(e.name!));
                     })
                     .toList(),
             onChanged: (dynamic newValue) {
@@ -240,23 +220,13 @@ class _ResidencyInformationState extends State<ResidencyInformation> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(
-                Icons.keyboard_arrow_down,
-                color: MyTheme.gull_grey,
-              ),
+              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
             ),
             initialValue: residency_country_value,
             items:
-                state
-                    .manageProfileCombineState!
-                    .profiledropdownResponseData!
-                    .data!
-                    .countryList!
+                state.manageProfileCombineState!.profiledropdownResponseData!.data!.countryList!
                     .map<DropdownMenuItem<dynamic>>((e) {
-                      return DropdownMenuItem<dynamic>(
-                        value: e.name,
-                        child: Text(e.name!),
-                      );
+                      return DropdownMenuItem<dynamic>(value: e.name, child: Text(e.name!));
                     })
                     .toList(),
             onChanged: (dynamic newValue) {
@@ -289,9 +259,7 @@ class _ResidencyInformationState extends State<ResidencyInformation> {
         const SizedBox(height: 5),
         TextFormField(
           controller: _immigration_status,
-          decoration: InputStyle.inputDecoration_text_field(
-            hint: "Immigration Status",
-          ),
+          decoration: InputStyle.inputDecoration_text_field(hint: "Immigration Status"),
         ),
         const SizedBox(height: 40),
       ],
@@ -322,23 +290,13 @@ class _ResidencyInformationState extends State<ResidencyInformation> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(
-                Icons.keyboard_arrow_down,
-                color: MyTheme.gull_grey,
-              ),
+              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
             ),
             initialValue: grow_up_country_value,
             items:
-                state
-                    .manageProfileCombineState!
-                    .profiledropdownResponseData!
-                    .data!
-                    .countryList!
+                state.manageProfileCombineState!.profiledropdownResponseData!.data!.countryList!
                     .map<DropdownMenuItem<dynamic>>((e) {
-                      return DropdownMenuItem<dynamic>(
-                        value: e.name,
-                        child: Text(e.name!),
-                      );
+                      return DropdownMenuItem<dynamic>(value: e.name, child: Text(e.name!));
                     })
                     .toList(),
             onChanged: (dynamic newValue) {
@@ -398,17 +356,12 @@ class _ResidencyInformationState extends State<ResidencyInformation> {
             ),
             child: Center(
               child:
-                  state.manageProfileCombineState!.residencyState!.pageloader ==
-                          false
+                  state.manageProfileCombineState!.residencyState!.pageloader == false
                       ? Text(
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,
                       )
-                      : Center(
-                        child: CircularProgressIndicator(
-                          color: MyTheme.storm_grey,
-                        ),
-                      ),
+                      : Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
             ),
           ),
         ),

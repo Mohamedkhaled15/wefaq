@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../const/const.dart';
 import '../const/my_theme.dart';
@@ -67,22 +67,13 @@ class NotificationListCard extends StatelessWidget {
           boxShadow: [CommonWidget.box_shadow()],
         ),
         child: Padding(
-          padding: const EdgeInsets.only(
-            left: 10,
-            top: 14,
-            bottom: 14,
-            right: 10,
-          ),
+          padding: const EdgeInsets.only(left: 10, top: 14, bottom: 14, right: 10),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(25.0),
-                child: SizedBox(
-                  height: 50,
-                  width: 50,
-                  child: MyImages.normalImage(photo),
-                ),
+                child: SizedBox(height: 50, width: 50, child: MyImages.normalImage(photo)),
               ),
               const SizedBox(width: 10),
               Column(
@@ -94,13 +85,7 @@ class NotificationListCard extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          time!,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
-                        ),
+                        Text(time!, style: const TextStyle(fontSize: 12, color: Colors.grey)),
                         readAt != "read"
                             ? Container(
                               height: 7,

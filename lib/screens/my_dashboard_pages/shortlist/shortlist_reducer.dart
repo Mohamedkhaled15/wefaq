@@ -1,5 +1,5 @@
 import 'package:wesall_app/main.dart';
-import 'package:wesall_app/screens/my_dashboard_pages/shortlist/removeFromShortlistMiddleware.dart';
+import 'package:wesall_app/screens/my_dashboard_pages/shortlist/remove_from_shortlist_middleware.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/shortlist/shortlist_action.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/shortlist/shortlist_state.dart';
 

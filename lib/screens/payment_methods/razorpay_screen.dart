@@ -1,14 +1,22 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:one_context/one_context.dart';
+
 import 'package:webview_flutter/webview_flutter.dart';
+
 import 'package:wesall_app/app_config.dart';
+
 import 'package:wesall_app/components/common_app_bar.dart';
+
 import 'package:wesall_app/helpers/navigator_push.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
+
 import 'package:wesall_app/screens/my_dashboard_pages/wallet/my_wallet.dart';
+
 import 'package:wesall_app/screens/package/package_history.dart';
+
 
 import '../../helpers/main_helpers.dart';
 import '../../main.dart';
@@ -16,12 +24,12 @@ import '../../redux/libs/helpers/show_message_state.dart';
 import '../account/account_middleware.dart';
 
 class RazorpayScreen extends StatefulWidget {
-  var amount;
-  String? payment_type;
-  String? payment_method_key;
-  String? package_id;
+  final amount;
+  final String? payment_type;
+  final String? payment_method_key;
+  final String? package_id;
 
-  RazorpayScreen({
+  const RazorpayScreen({
     super.key,
     this.amount,
     this.payment_type,
@@ -45,12 +53,12 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
     super.initState();
 
     if (accessToken == null) {
-      print("Access Token is null");
+      debugPrint("Access Token is null");
       return;
     }
     var authState = store.state.authState;
     if (authState?.userData?.id == null) {
-      print("User ID is null");
+      debugPrint("User ID is null");
       return;
     }
     userId = authState!.userData!.id!;
@@ -61,7 +69,7 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
           ..setNavigationDelegate(
             NavigationDelegate(
               onWebResourceError: (error) {
-                print("Web resource error: ${error.description}");
+                debugPrint("Web resource error: ${error.description}");
               },
               onPageFinished: (page) {
                 if (page.contains("/razorpay/success")) {
@@ -83,13 +91,13 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
     accessToken = getToken;
 
     if (accessToken == null) {
-      print("Access Token is still null after fetch");
+      debugPrint("Access Token is still null after fetch");
       return;
     }
   }
 
   void razorpay() {
-    print("Loading URL: $initialUrl");
+    debugPrint("Loading URL: $initialUrl");
 
     _webViewController.loadRequest(
       Uri.parse(initialUrl),
@@ -112,6 +120,7 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
         .replaceAll("\"{", "{")
         .replaceAll("}\"", "}");
 
+    if (!mounted) return;
     try {
       Map<String, dynamic> responseJSON = jsonDecode(rawData);
 
@@ -123,7 +132,7 @@ class _RazorpayScreenState extends State<RazorpayScreen> {
         handleNavigation();
       }
     } catch (e) {
-      print("Error parsing JSON: $e");
+      debugPrint("Error parsing JSON: $e");
     }
   }
 

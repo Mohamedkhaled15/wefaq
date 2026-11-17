@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../localization/app_language.dart';
 import '../../localization/locale_cubit.dart';
@@ -75,12 +75,7 @@ class WefaqMainHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        WefaqStyle.pagePadding,
-        10,
-        WefaqStyle.pagePadding,
-        10,
-      ),
+      padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 10, WefaqStyle.pagePadding, 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -167,12 +162,7 @@ class WefaqPageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        WefaqStyle.pagePadding,
-        14,
-        WefaqStyle.pagePadding,
-        12,
-      ),
+      padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 14, WefaqStyle.pagePadding, 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -241,12 +231,7 @@ class WefaqSubHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        WefaqStyle.pagePadding,
-        10,
-        WefaqStyle.pagePadding,
-        10,
-      ),
+      padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 10, WefaqStyle.pagePadding, 10),
       child: Row(
         children: [
           if (showBack) ...[

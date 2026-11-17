@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:wesall_app/core/ui/flutter_cupertino.dart';
 import 'package:wesall_app/screens/auth/signup/signup_action.dart';
 import 'package:wesall_app/screens/auth/signup/signup_state.dart';
 
@@ -44,8 +44,7 @@ SignUpState sign_up_reducer(SignUpState state, dynamic action) {
 
     var emailOrPhoneText = isPhone ? "phone" : "email";
 
-    var emailOrPhoneValue =
-        isPhone ? action.phoneNumber?.phoneNumber : state.emailController!.text;
+    var emailOrPhoneValue = isPhone ? action.phoneNumber?.phoneNumber : state.emailController!.text;
 
     if (emailOrPhoneValue == null || emailOrPhoneValue.isEmpty) {
       store.dispatch(ShowMessageAction(msg: 'Email or Phone cannot be empty!'));

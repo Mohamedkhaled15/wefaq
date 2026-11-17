@@ -1,6 +1,6 @@
-import 'package:wesall_app/models_response/common_models/member_data.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:wesall_app/models_response/common_models/member_data.dart';
 
 import '../../../models_response/Explore/review_response.dart';
 

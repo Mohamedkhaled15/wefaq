@@ -2,7 +2,7 @@ import '../../app_config.dart';
 
 /// Every backend path in one place.
 abstract final class ApiEndpoints {
-  static const String baseUrl = AppConfig.BASE_URL;
+  static const String baseUrl = '${AppConfig.BASE_URL}/';
 
   static const Duration connectTimeout = Duration(seconds: 30);
   static const Duration receiveTimeout = Duration(seconds: 30);

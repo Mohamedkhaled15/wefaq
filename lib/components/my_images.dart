@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class MyImages {
   static Widget normalImage(String? url, {BoxFit fit = BoxFit.cover}) {
@@ -16,7 +16,7 @@ class MyImages {
         return Image.asset(
           'assets/logo/app_logo.png',
           fit: fit,
-          color: Colors.grey.withOpacity(0.4),
+          color: Colors.grey.withValues(alpha: 0.4),
         );
       },
     );

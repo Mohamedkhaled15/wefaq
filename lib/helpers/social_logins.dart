@@ -1,8 +1,12 @@
 // import 'package:wesall_app/redux/libs/auth/social_login_middleware.dart';
 // import 'package:wesall_app/social_config.dart';
-// import 'package:flutter/cupertino.dart';
+
+// import 'package:wesall_app/core/ui/flutter_cupertino.dart';
+
 // import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
+
 // import 'package:google_sign_in/google_sign_in.dart';
+
 
 // import '../main.dart';
 
@@ -71,9 +75,12 @@
 
 // }
 
-import 'package:flutter/cupertino.dart';
+import 'package:wesall_app/core/ui/flutter_cupertino.dart';
+
 import 'package:google_sign_in/google_sign_in.dart';
+
 import 'package:wesall_app/redux/libs/auth/social_login_middleware.dart';
+
 
 import '../main.dart';
 
@@ -88,23 +95,23 @@ class SocialLogins {
 
       // 3. Handle if the user cancelled the sign-in
       if (googleUser == null) {
-        print("Google Sign-In was cancelled by the user.");
+        debugPrint("Google Sign-In was cancelled by the user.");
         return; // Exit the function if sign-in was cancelled
       }
 
       // 4. Get the authentication tokens
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
       final String? accessToken =
           googleAuth.accessToken; // This is the correct way to get the token
 
       // Ensure you have an access token before proceeding
       if (accessToken == null) {
-        print("Failed to retrieve Google access token.");
+        debugPrint("Failed to retrieve Google access token.");
         return;
       }
 
       // 5. Dispatch your Redux action
+      if (!context.mounted) return;
       store.dispatch(
         socialLoginMiddleware(
           context: context,
@@ -116,7 +123,7 @@ class SocialLogins {
         ),
       );
     } catch (e) {
-      print("Google Sign-In Error: $e");
+      debugPrint("Google Sign-In Error: $e");
     }
   }
 

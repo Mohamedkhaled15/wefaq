@@ -1,5 +1,6 @@
 import 'package:wesall_app/components/common_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
+
 import 'package:http/http.dart' as http;
 
 import '../../../app_config.dart';
@@ -78,7 +79,7 @@ class VerifyPage extends StatelessWidget {
       if (res.result) {
         store.dispatch(getUserIsApproveAction());
 
-        Navigator.pop(context);
+        if (context.mounted) Navigator.pop(context);
       }
     });
   }
@@ -213,7 +214,7 @@ class VerifyPage extends StatelessWidget {
         color: MyTheme.white,
         boxShadow: [
           BoxShadow(
-            color: MyTheme.black.withOpacity(0.15),
+            color: MyTheme.black.withValues(alpha: 0.15),
             blurRadius: 20,
             spreadRadius: 0.0,
             offset: const Offset(0.0, 10.0),
@@ -234,7 +235,7 @@ class VerifyPage extends StatelessWidget {
           ),
           focusedBorder: OutlineInputBorder(
             borderSide: BorderSide(
-              color: MyTheme.white.withOpacity(0.5),
+              color: MyTheme.white.withValues(alpha: 0.5),
               width: 1,
             ),
             borderRadius: const BorderRadius.all(Radius.circular(10.0)),
@@ -254,14 +255,12 @@ class VerifyPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         color: MyTheme.white,
         boxShadow: [
-          true
-              ? BoxShadow(
-                color: MyTheme.black.withOpacity(0.15),
-                blurRadius: 20,
-                spreadRadius: 0.0,
-                offset: const Offset(0.0, 10.0),
-              )
-              : const BoxShadow(),
+          BoxShadow(
+            color: MyTheme.black.withValues(alpha: 0.15),
+            blurRadius: 20,
+            spreadRadius: 0.0,
+            offset: const Offset(0.0, 10.0),
+          ),
         ],
       ),
       child: DropdownButton<String>(
@@ -299,14 +298,12 @@ class VerifyPage extends StatelessWidget {
             borderRadius: BorderRadius.circular(6),
             color: MyTheme.white,
             boxShadow: [
-              true
-                  ? BoxShadow(
-                    color: MyTheme.black.withOpacity(0.15),
-                    blurRadius: 20,
-                    spreadRadius: 0.0,
-                    offset: const Offset(0.0, 10.0),
-                  )
-                  : const BoxShadow(),
+              BoxShadow(
+                color: MyTheme.black.withValues(alpha: 0.15),
+                blurRadius: 20,
+                spreadRadius: 0.0,
+                offset: const Offset(0.0, 10.0),
+              ),
             ],
           ),
           child: DropdownButton<String>(
@@ -376,25 +373,27 @@ class VerifyPage extends StatelessWidget {
   Widget radio(index, subIndex) {
     return Radio<String>(
       value: store.state.userVerifyState!.formList![index].options![subIndex],
+    );
+  }
+
+  Widget buildRadio(index) {
+    return RadioGroup<String>(
       groupValue: store.state.userVerifyState!.formList![index].data,
       onChanged: (String? value) {
         store.dispatch(SetSelectValueAction(index: index, payload: value));
       },
-    );
-  }
-
-  Column buildRadio(index) {
-    return Column(
-      children: List.generate(
-        store.state.userVerifyState!.formList![index].options!.length,
-        (subIndex) => Row(
-          children: [
-            radio(index, subIndex),
-            Text(
-              store.state.userVerifyState!.formList![index].options![subIndex],
-              style: const TextStyle(fontSize: 14, color: MyTheme.black),
-            ),
-          ],
+      child: Column(
+        children: List.generate(
+          store.state.userVerifyState!.formList![index].options!.length,
+          (subIndex) => Row(
+            children: [
+              radio(index, subIndex),
+              Text(
+                store.state.userVerifyState!.formList![index].options![subIndex],
+                style: const TextStyle(fontSize: 14, color: MyTheme.black),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -414,7 +413,7 @@ class VerifyPage extends StatelessWidget {
               color: MyTheme.white,
               boxShadow: [
                 BoxShadow(
-                  color: MyTheme.black.withOpacity(0.15),
+                  color: MyTheme.black.withValues(alpha: 0.15),
                   blurRadius: 20,
                   spreadRadius: 0.0,
                   offset: const Offset(0.0, 10.0),

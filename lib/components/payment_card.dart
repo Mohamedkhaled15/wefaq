@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../const/my_theme.dart';
 import '../const/style.dart';
@@ -12,13 +12,7 @@ class PaymentCard extends StatelessWidget {
   final String? image;
   final String? title;
 
-  const PaymentCard({
-    super.key,
-    this.index,
-    this.paymentType,
-    this.image,
-    this.title,
-  });
+  const PaymentCard({super.key, this.index, this.paymentType, this.image, this.title});
 
   void onPaymentMethodItemTap(index) {
     if (store.state.paymentTypesState!.selected_payment_method !=
@@ -27,12 +21,7 @@ class PaymentCard extends StatelessWidget {
         UpdatePaymentMethodKeyAction(
           index: store.state.paymentTypesState!.paymentTypes![index],
           method: paymentType,
-          key:
-              store
-                  .state
-                  .paymentTypesState!
-                  .paymentTypes![index]
-                  .paymentTypeKey,
+          key: store.state.paymentTypesState!.paymentTypes![index].paymentTypeKey,
           type: store.state.paymentTypesState!.paymentTypes![index].paymentType,
         ),
       );
@@ -46,10 +35,7 @@ class PaymentCard extends StatelessWidget {
       child: Container(
         height: 16,
         width: 16,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16.0),
-          color: Colors.green,
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16.0), color: Colors.green),
         child: const Padding(
           padding: EdgeInsets.all(3),
           child: Icon(Icons.check, color: Colors.white, size: 10),
@@ -112,11 +98,7 @@ class PaymentCard extends StatelessWidget {
               top: 16,
               child: buildPaymentMethodCheckContainer(
                 store.state.paymentTypesState!.selected_payment_method_key ==
-                    store
-                        .state
-                        .paymentTypesState!
-                        .paymentTypes![index!]
-                        .paymentTypeKey,
+                    store.state.paymentTypesState!.paymentTypes![index!].paymentTypeKey,
               ),
             ),
           ],

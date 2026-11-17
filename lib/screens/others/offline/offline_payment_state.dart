@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:image_picker/image_picker.dart';
 
 class OfflinePaymentState {
@@ -12,12 +12,7 @@ class OfflinePaymentState {
   String? imgName;
   bool? isSubmit;
 
-  OfflinePaymentState({
-    this.idController,
-    this.detailController,
-    this.imgName,
-    this.isSubmit,
-  });
+  OfflinePaymentState({this.idController, this.detailController, this.imgName, this.isSubmit});
 
   OfflinePaymentState.initialState()
     : idController = TextEditingController(text: ''),

@@ -1,13 +1,22 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+
 import 'package:wesall_app/components/common_widget.dart';
+
 import 'package:wesall_app/components/gallery_extended_box.dart';
+
 import 'package:wesall_app/const/my_theme.dart';
+
 import 'package:wesall_app/const/style.dart';
+
 import 'package:wesall_app/helpers/device_info.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
+
 import 'package:wesall_app/screens/core.dart';
+
 import 'package:wesall_app/screens/my_dashboard_pages/gallery/gallery_image_middleware.dart';
+
 
 import '../../../components/full_screen_image_viewer.dart';
 import 'gallery_image_reducer.dart';
@@ -30,17 +39,11 @@ class _MyGalleryState extends State<MyGallery> {
               {
                 OneContext().pop(),
                 store.dispatch(
-                  ShowMessageAction(
-                    msg: "Please verify your account",
-                    color: MyTheme.failure,
-                  ),
+                  ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure),
                 ),
               }
             else
-              {
-                store.dispatch(Reset.myGallery),
-                store.dispatch(galleryImageMiddleware()),
-              },
+              {store.dispatch(Reset.myGallery), store.dispatch(galleryImageMiddleware())},
           ],
       builder:
           (_, state) => Scaffold(
@@ -103,10 +106,7 @@ class _MyGalleryState extends State<MyGallery> {
                 MaterialPageRoute(
                   builder:
                       (context) => FullScreenImageViewer(
-                        state
-                            .galleryImageState!
-                            .galleryImageList![index]
-                            .imagePath,
+                        state.galleryImageState!.galleryImageList![index].imagePath,
                       ),
                 ),
               );
@@ -132,19 +132,13 @@ class _MyGalleryState extends State<MyGallery> {
                     onPressed: () {
                       buildDeleteShowDialog(
                         state,
-                        state
-                            .galleryImageState!
-                            .galleryImageList![index]
-                            .imageId,
+                        state.galleryImageState!.galleryImageList![index].imageId,
                       );
                     },
                     icon: Container(
                       height: 27,
                       width: 27,
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                      ),
+                      decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
                       child: const Icon(
                         Icons.delete_outline,
                         size: 22.0,
@@ -177,9 +171,7 @@ class _MyGalleryState extends State<MyGallery> {
           ),
           actions: [
             TextButton(
-              style: TextButton.styleFrom(
-                textStyle: Theme.of(context).textTheme.labelLarge,
-              ),
+              style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
               child: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
@@ -193,19 +185,14 @@ class _MyGalleryState extends State<MyGallery> {
               },
             ),
             TextButton(
-              style: TextButton.styleFrom(
-                textStyle: Theme.of(context).textTheme.labelLarge,
-              ),
+              style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
               child: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),
                   color: const Color.fromRGBO(201, 227, 202, 1),
                 ),
-                child: Text(
-                  'Confirm',
-                  style: TextStyle(color: MyTheme.arsenic),
-                ),
+                child: Text('Confirm', style: TextStyle(color: MyTheme.arsenic)),
               ),
               onPressed: () {
                 store.dispatch(galleryImageDeleteMiddleware(id: id));
@@ -246,12 +233,7 @@ class _MyGalleryState extends State<MyGallery> {
                   children: [
                     Expanded(
                       child: GalleryExtendedBox(
-                        text:
-                            state
-                                .accountState!
-                                .profileData!
-                                .remainingPhotoGallery
-                                .toString(),
+                        text: state.accountState!.profileData!.remainingPhotoGallery.toString(),
                         icon: 'assets/icon/icon_gallery.png',
                       ),
                     ),
@@ -276,14 +258,8 @@ class _MyGalleryState extends State<MyGallery> {
   }
 
   void _addNewImage() async {
-    print('add new image fnc');
-    if (store
-                .state
-                .accountState!
-                .profileData!
-                .currentPackageInfo!
-                .packageExpiry !=
-            "Expired" &&
+    debugPrint('add new image fnc');
+    if (store.state.accountState!.profileData!.currentPackageInfo!.packageExpiry != "Expired" &&
         (store.state.accountState!.profileData!.remainingPhotoGallery != 0)) {
       return browseImageDialog();
     } else {
@@ -292,7 +268,7 @@ class _MyGalleryState extends State<MyGallery> {
   }
 
   Future<dynamic> browseImageDialog() async {
-    print('browse image dialog');
+    debugPrint('browse image dialog');
     return OneContext().showDialog(
       builder:
           (context) => StatefulBuilder(
@@ -302,30 +278,21 @@ class _MyGalleryState extends State<MyGallery> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      AppLocalizations.of(
-                        context,
-                      )!.gallery_1_screen_add_new_image,
+                      AppLocalizations.of(context)!.gallery_1_screen_add_new_image,
                       style: Styles.bold_arsenic_14,
                     ),
                     IconButton(
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                       onPressed: () => OneContext().popDialog(),
-                      icon: Image.asset(
-                        'assets/icon/icon_cross.png',
-                        height: 16,
-                        width: 16,
-                      ),
+                      icon: Image.asset('assets/icon/icon_cross.png', height: 16, width: 16),
                     ),
                   ],
                 ),
                 content: TextButton(
-                  onPressed:
-                      () => store.dispatch(getGalleryImageAction(setState)),
+                  onPressed: () => store.dispatch(getGalleryImageAction(setState)),
                   style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all<Color>(
-                      MyTheme.solitude,
-                    ),
+                    backgroundColor: WidgetStateProperty.all<Color>(MyTheme.solitude),
                     shape: WidgetStateProperty.all(
                       const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(12)),
@@ -338,8 +305,7 @@ class _MyGalleryState extends State<MyGallery> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          store.state.galleryImageState!.imgName ??
-                              'Choose file...',
+                          store.state.galleryImageState!.imgName ?? 'Choose file...',
                           style: Styles.regular_gull_grey_12,
                         ),
                         Container(
@@ -365,9 +331,7 @@ class _MyGalleryState extends State<MyGallery> {
                   TextButton(
                     onPressed: () {
                       store.dispatch(
-                        gallery_image_save(
-                          photo: store.state.galleryImageState!.image,
-                        ),
+                        gallery_image_save(photo: store.state.galleryImageState!.image),
                       );
                       Navigator.of(context).pop();
                     },
@@ -378,9 +342,7 @@ class _MyGalleryState extends State<MyGallery> {
                           begin: Alignment.centerLeft,
                           end: Alignment.centerRight,
                         ),
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(12),
-                        ),
+                        borderRadius: const BorderRadius.all(Radius.circular(12)),
                       ),
                       padding: const EdgeInsets.all(14),
                       child: Center(
@@ -406,11 +368,7 @@ class _MyGalleryState extends State<MyGallery> {
           children: [
             InkWell(
               onTap: () => Navigator.pop(context),
-              child: Image.asset(
-                'assets/icon/icon_pop_white.png',
-                height: 20,
-                width: 20,
-              ),
+              child: Image.asset('assets/icon/icon_pop_white.png', height: 20, width: 20),
             ),
             const SizedBox(width: 10),
             if (state.accountState!.profileData?.memberPhoto == null)
@@ -421,22 +379,14 @@ class _MyGalleryState extends State<MyGallery> {
             else
               CircleAvatar(
                 radius: 25,
-                foregroundImage: NetworkImage(
-                  state.accountState!.profileData!.memberPhoto!,
-                ),
+                foregroundImage: NetworkImage(state.accountState!.profileData!.memberPhoto!),
               ),
             const SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  store.state.authState?.userData?.name ?? "",
-                  style: Styles.bold_white_14,
-                ),
-                Text(
-                  store.state.authState?.userData?.email ?? "",
-                  style: Styles.regular_white_12,
-                ),
+                Text(store.state.authState?.userData?.name ?? "", style: Styles.bold_white_14),
+                Text(store.state.authState?.userData?.email ?? "", style: Styles.regular_white_12),
               ],
             ),
           ],

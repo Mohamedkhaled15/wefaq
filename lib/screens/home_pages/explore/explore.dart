@@ -14,13 +14,13 @@
 // import 'package:wesall_app/screens/notifications/notifications.dart';
 // import 'package:wesall_app/screens/search_screens/search.dart';
 // import 'package:carousel_slider/carousel_slider.dart';
-// import 'package:flutter/material.dart';
+// import 'package:wesall_app/core/ui/flutter_material.dart';
 // import 'package:wesall_app/l10n/app_localizations.dart';
 //
 // import '../../../components/banner_widget.dart';
 // import '../../../components/blog_card.dart';
 // import '../../../components/custom_popup.dart';
-// import '../../../components/deactivate_Massage.dart';
+// import '../../../components/deactivate_message.dart';
 // import '../../../components/happy_stories_card.dart';
 // import '../../../components/member_card.dart';
 // import '../../../components/my_images.dart';
@@ -676,13 +676,13 @@ import 'package:wesall_app/screens/happy_story/happy_stories.dart';
 import 'package:wesall_app/screens/notifications/notifications.dart';
 import 'package:wesall_app/screens/search_screens/search.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../../components/banner_widget.dart';
 import '../../../components/blog_card.dart';
 import '../../../components/custom_popup.dart';
-import '../../../components/deactivate_Massage.dart';
+import '../../../components/deactivate_message.dart';
 import '../../../components/happy_stories_card.dart';
 import '../../../components/member_card.dart';
 import '../../../components/my_images.dart';
@@ -948,9 +948,7 @@ class _ExploreState extends State<Explore> {
             decoration: BoxDecoration(
               image: DecorationImage(
                 fit: BoxFit.cover,
-                image:
-                    MyImage.imageProvider(vm.reviews?.bgImage) ??
-                    const AssetImage('assets/images/real_review_back_img.png'),
+                image: MyImage.imageProvider(vm.reviews?.bgImage),
               ),
             ),
             child: Column(

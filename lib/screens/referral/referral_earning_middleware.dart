@@ -13,7 +13,7 @@ ThunkAction<AppState> referralEarningMiddleware() {
       store.dispatch(ReferralEarningStoreAction(payload: data));
     } catch (e) {
       store.dispatch(ReferralEarningFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

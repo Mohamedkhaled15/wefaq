@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../app_config.dart';
@@ -21,7 +22,7 @@ class SupportTicketRepository {
     );
 
     var data = myTicketResponseFromJson(response.body);
-    print('my_supppppoooo--${response.body}');
+    debugPrint('my_supppppoooo--${response.body}');
     return data;
   }
 

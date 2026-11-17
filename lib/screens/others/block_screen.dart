@@ -5,7 +5,7 @@ import 'package:wesall_app/helpers/get_context.dart';
 import 'package:wesall_app/helpers/localization.dart';
 import 'package:wesall_app/main.dart';
 import 'package:wesall_app/redux/libs/auth/signout_middleware.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class BlockScreen extends StatefulWidget {
   const BlockScreen({super.key});
@@ -24,8 +24,8 @@ class _BlockScreenState extends State<BlockScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () => Future(() => false),
+    return PopScope(
+      canPop: false,
       child: Scaffold(
         body: SizedBox(
           width: DeviceInfo(context).width,
@@ -51,11 +51,7 @@ class _BlockScreenState extends State<BlockScreen> {
                 },
                 text: Text(
                   LangText(context: SystemHelper.context).getLocal().logout,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: MyTheme.white,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: TextStyle(fontSize: 16, color: MyTheme.white, fontWeight: FontWeight.w500),
                 ),
               ),
             ],

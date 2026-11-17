@@ -1,9 +1,12 @@
 import 'dart:convert';
 
 import 'package:wesall_app/models_response/others/common_response.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:wesall_app/helpers/aiz_api_request.dart';
+
 
 import '../app_config.dart';
 import '../helpers/main_helpers.dart';
@@ -431,7 +434,7 @@ class ManageProfileRepository {
 
     var data = educationGetResponseFromJson(response.body);
     debugPrint("Education data fetched: ${data.data}");
-    print("education data:${response.body}");
+    debugPrint("education data:${response.body}");
 
     return data;
   }

@@ -61,18 +61,13 @@ void _merge(String path, int languageIndex) {
   final lines = <String>[];
   for (final entry in _messages.entries) {
     if (decoded.containsKey(entry.key)) continue;
-    lines.add(
-      '  ${jsonEncode(entry.key)}: ${jsonEncode(entry.value[languageIndex])},',
-    );
+    lines.add('  ${jsonEncode(entry.key)}: ${jsonEncode(entry.value[languageIndex])},');
   }
 
   var merged = contents;
   for (final entry in _updates.entries) {
     final encodedKey = jsonEncode(entry.key);
-    final pattern = RegExp(
-      '^  ${RegExp.escape(encodedKey)}: .*,\$',
-      multiLine: true,
-    );
+    final pattern = RegExp('^  ${RegExp.escape(encodedKey)}: .*,\$', multiLine: true);
     if (!pattern.hasMatch(merged)) {
       throw StateError('Missing key ${entry.key} in $path');
     }
@@ -87,14 +82,11 @@ void _merge(String path, int languageIndex) {
     final closing = trimmed.lastIndexOf('}');
     final before = trimmed.substring(0, closing).trimRight();
     final prefix = before.endsWith(',') ? before : '$before,';
-    merged =
-        '${prefix}\n${lines.join('\n').replaceFirst(RegExp(r',$'), '')}\n}\n';
+    merged = '$prefix\n${lines.join('\n').replaceFirst(RegExp(r',$'), '')}\n}\n';
   }
 
   final validated = jsonDecode(merged) as Map<String, dynamic>;
-  final expected =
-      decoded.length +
-      lines.length;
+  final expected = decoded.length + lines.length;
   if (validated.length != expected) {
     throw StateError('Unexpected key count for $path: ${validated.length}');
   }

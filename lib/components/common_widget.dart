@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:one_context/one_context.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
@@ -24,7 +24,7 @@ class CommonWidget {
         width: width,
         height: height,
         decoration: BoxDecoration(
-          color: color?.withOpacity(opacity),
+          color: color?.withValues(alpha: opacity),
           gradient: color == null ? gradient : null,
           borderRadius: BorderRadius.all(Radius.circular(radius)),
         ),
@@ -75,9 +75,7 @@ class CommonWidget {
       decoration: InputDecoration(
         hintText: "Select one",
         isDense: true,
-        hintStyle: Styles.regular_gull_grey_12.copyWith(
-          fontSize: screenWidth * 0.035,
-        ),
+        hintStyle: Styles.regular_gull_grey_12.copyWith(fontSize: screenWidth * 0.035),
         border: const OutlineInputBorder(borderSide: BorderSide.none),
         suffixIcon: Icon(
           Icons.keyboard_arrow_down,
@@ -126,9 +124,7 @@ class CommonWidget {
               value: e,
               child: Text(
                 e.name!,
-                style: Styles.regular_gull_grey_12.copyWith(
-                  color: MyTheme.black,
-                ),
+                style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
               ),
             );
           }).toList(),
@@ -140,7 +136,7 @@ class CommonWidget {
 
   static BoxShadow box_shadow() {
     return BoxShadow(
-      color: Colors.grey.withOpacity(0.2),
+      color: Colors.grey.withValues(alpha: 0.2),
       spreadRadius: 2,
       blurRadius: 10,
       offset: const Offset(0, 5.0),
@@ -157,10 +153,7 @@ class CommonWidget {
     child: CircularProgressIndicator(color: MyTheme.storm_grey),
   );
 
-  static Widget divider = Divider(
-    thickness: 1,
-    color: Colors.white.withOpacity(0.50),
-  );
+  static Widget divider = Divider(thickness: 1, color: Colors.white.withValues(alpha: 0.50));
 
   static Widget dialogCrossBtn = IconButton(
     padding: EdgeInsets.zero,

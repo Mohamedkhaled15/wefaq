@@ -1,6 +1,6 @@
 // import 'package:wesall_app/helpers/aiz_route.dart';
 // import 'package:wesall_app/middleware/profile_view_middleware.dart';
-// import 'package:flutter/material.dart';
+// import 'package:wesall_app/core/ui/flutter_material.dart';
 // import 'package:wesall_app/l10n/app_localizations.dart';
 //
 // import '../const/const.dart';
@@ -176,7 +176,7 @@
 //     );
 //   }
 // }
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/helpers/aiz_route.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/middleware/profile_view_middleware.dart';
@@ -190,14 +190,14 @@ import 'common_widget.dart';
 import 'my_smooth_indicator.dart';
 
 class MatchedProfileWidget extends StatelessWidget {
-  MatchedProfileWidget({
+  const MatchedProfileWidget({
     super.key,
     required this.matched_profile_controller,
     required this.state,
   });
 
   final PageController matched_profile_controller;
-  AppState state;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {

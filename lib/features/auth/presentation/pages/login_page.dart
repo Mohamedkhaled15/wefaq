@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/router/app_routes.dart';
@@ -52,8 +52,7 @@ class _LoginPageState extends State<LoginPage> {
 
     return BlocConsumer<AuthCubit, AuthState>(
       listenWhen:
-          (previous, current) =>
-              current is AuthErrorState || current is AuthAuthenticatedState,
+          (previous, current) => current is AuthErrorState || current is AuthAuthenticatedState,
       listener: (context, state) {
         if (state is AuthErrorState) {
           AppToast.showError(context, message: state.message);
@@ -82,13 +81,7 @@ class _LoginPageState extends State<LoginPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      children: [
-                        const _BackButton(),
-                        const Spacer(),
-                        const WefaqLanguagePill(),
-                      ],
-                    ),
+                    Row(children: [const _BackButton(), const Spacer(), const WefaqLanguagePill()]),
                     const SizedBox(height: 18),
                     const _AuthBrandLockup(),
                     const SizedBox(height: 26),
@@ -157,11 +150,7 @@ class _LoginPageState extends State<LoginPage> {
                       },
                     ),
                     const SizedBox(height: 22),
-                    AppButton(
-                      title: l10n.wf_sign_in,
-                      isLoading: isSubmitting,
-                      onPressed: _submit,
-                    ),
+                    AppButton(title: l10n.wf_sign_in, isLoading: isSubmitting, onPressed: _submit),
                     const SizedBox(height: 20),
                     _OrDivider(label: l10n.wf_or_continue_with),
                     const SizedBox(height: 16),
@@ -188,10 +177,7 @@ class _LoginPageState extends State<LoginPage> {
                         GestureDetector(
                           onTap: () => context.push(AppRoutes.register),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 8,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
                             child: Text(
                               l10n.wf_sign_up,
                               style: const TextStyle(

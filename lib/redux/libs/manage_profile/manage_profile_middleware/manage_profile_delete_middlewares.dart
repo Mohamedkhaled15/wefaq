@@ -1,9 +1,15 @@
 import 'package:wesall_app/const/my_theme.dart';
+import 'package:flutter/foundation.dart';
 import 'package:wesall_app/redux/app/app_state.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/education_reducer.dart';
+
 import 'package:wesall_app/repository/manage_profile_repository.dart';
+
 import 'package:redux/redux.dart';
+
 import 'package:redux_thunk/redux_thunk.dart';
+
 
 import '../../helpers/show_message_state.dart';
 import '../manage_profile_reducer/career_reducer.dart';
@@ -24,7 +30,7 @@ ThunkAction<AppState> eudcationDeleteMiddleware({dynamic id}) {
 
       store.dispatch(educationGetMiddleware());
     } catch (e) {
-      print("error ${e.toString()}");
+      debugPrint("error ${e.toString()}");
       return;
     }
     store.dispatch(EducationLoader.delete);
@@ -47,7 +53,7 @@ ThunkAction<AppState> careerDeleteMiddleware({dynamic id}) {
         ),
       );
     } catch (e) {
-      print("error ${e.toString()}");
+      debugPrint("error ${e.toString()}");
       return;
     }
     store.dispatch(CareerLoader.delete);

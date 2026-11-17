@@ -1,7 +1,11 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
+// NOTE: PhonePe SDK integration is pending - the fields, locals and the
+// transaction helper below are kept for that work, hence the ignores.
+// ignore_for_file: unused_field, unused_local_variable, unused_element
+
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:flutter_redux/flutter_redux.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/components/common_app_bar.dart';

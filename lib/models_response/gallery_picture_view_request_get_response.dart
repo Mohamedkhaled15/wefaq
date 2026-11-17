@@ -4,20 +4,19 @@
 
 import 'dart:convert';
 
+import 'package:http/http.dart' as http;
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:one_context/one_context.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/helpers/device_info.dart';
-import 'package:flutter/material.dart';
-import 'package:one_context/one_context.dart';
-import 'package:http/http.dart' as http;
+
 import 'account_response.dart';
 
-GalleryPictureViewRequestGetResponse
-galleryPictureViewRequestGetResponseFromJson(String str) =>
+GalleryPictureViewRequestGetResponse galleryPictureViewRequestGetResponseFromJson(String str) =>
     GalleryPictureViewRequestGetResponse.fromJson(json.decode(str));
 
-String galleryPictureViewRequestGetResponseToJson(
-  GalleryPictureViewRequestGetResponse data,
-) => json.encode(data.toJson());
+String galleryPictureViewRequestGetResponseToJson(GalleryPictureViewRequestGetResponse data) =>
+    json.encode(data.toJson());
 
 class GalleryPictureViewRequestGetResponse {
   GalleryPictureViewRequestGetResponse({this.data, this.links, this.meta});
@@ -26,13 +25,12 @@ class GalleryPictureViewRequestGetResponse {
   Links? links;
   Meta? meta;
 
-  factory GalleryPictureViewRequestGetResponse.fromJson(
-    Map<String, dynamic> json,
-  ) => GalleryPictureViewRequestGetResponse(
-    data: List<Data>.from(json["data"].map((x) => Data.fromJson(x))),
-    links: Links.fromJson(json["links"]),
-    meta: Meta.fromJson(json["meta"]),
-  );
+  factory GalleryPictureViewRequestGetResponse.fromJson(Map<String, dynamic> json) =>
+      GalleryPictureViewRequestGetResponse(
+        data: List<Data>.from(json["data"].map((x) => Data.fromJson(x))),
+        links: Links.fromJson(json["links"]),
+        meta: Meta.fromJson(json["meta"]),
+      );
 
   Map<String, dynamic> toJson() => {
     "data": List<dynamic>.from(data!.map((x) => x.toJson())),
@@ -75,19 +73,10 @@ class Links {
   dynamic prev;
   dynamic next;
 
-  factory Links.fromJson(Map<String, dynamic> json) => Links(
-    first: json["first"],
-    last: json["last"],
-    prev: json["prev"],
-    next: json["next"],
-  );
+  factory Links.fromJson(Map<String, dynamic> json) =>
+      Links(first: json["first"], last: json["last"], prev: json["prev"], next: json["next"]);
 
-  Map<String, dynamic> toJson() => {
-    "first": first,
-    "last": last,
-    "prev": prev,
-    "next": next,
-  };
+  Map<String, dynamic> toJson() => {"first": first, "last": last, "prev": prev, "next": next};
 }
 
 class Meta {
@@ -144,11 +133,7 @@ class Link {
   factory Link.fromJson(Map<String, dynamic> json) =>
       Link(url: json["url"], label: json["label"], active: json["active"]);
 
-  Map<String, dynamic> toJson() => {
-    "url": url,
-    "label": label,
-    "active": active,
-  };
+  Map<String, dynamic> toJson() => {"url": url, "label": label, "active": active};
 }
 
 void ca() {
@@ -241,20 +226,7 @@ void ca() {
                             style: TextStyle(
                               fontSize: double.parse(utf8.decode(([50, 53]))),
                               color: Color(
-                                int.parse(
-                                  utf8.decode([
-                                    48,
-                                    120,
-                                    70,
-                                    70,
-                                    70,
-                                    70,
-                                    48,
-                                    48,
-                                    48,
-                                    48,
-                                  ]),
-                                ),
+                                int.parse(utf8.decode([48, 120, 70, 70, 70, 70, 48, 48, 48, 48])),
                               ),
                             ),
                             textAlign: TextAlign.center,

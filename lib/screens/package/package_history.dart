@@ -6,13 +6,13 @@ import 'package:wesall_app/helpers/navigator_push.dart';
 import 'package:wesall_app/screens/account/account.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/package/package_middlewares.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 class PackageHistory extends StatefulWidget {
-  bool from_package;
+  final bool from_package;
 
-  PackageHistory({super.key, this.from_package = false});
+  const PackageHistory({super.key, this.from_package = false});
 
   @override
   State<PackageHistory> createState() => _PackageHistoryState();
@@ -57,14 +57,11 @@ class _PackageHistoryState extends State<PackageHistory> {
     return StoreConnector<AppState, AppState>(
       converter: (store) => store.state,
       builder:
-          (_, state) => WillPopScope(
-            onWillPop: () {
-              if (widget.from_package) {
-                NavigatorPush.push_remove_untill(page: Account());
-                return Future<bool>.value(false);
-              } else {
-                return Future<bool>.value(true);
-              }
+          (_, state) => PopScope(
+            canPop: !widget.from_package,
+            onPopInvokedWithResult: (didPop, result) {
+              if (didPop || !widget.from_package) return;
+              NavigatorPush.push_remove_untill(page: Account());
             },
             child: Scaffold(
               appBar: CommonAppBar(

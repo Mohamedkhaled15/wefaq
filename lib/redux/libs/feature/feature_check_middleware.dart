@@ -13,7 +13,7 @@ ThunkAction<AppState> featureCheckMiddleware() {
         store.dispatch(FetchFeatureAction(payload: data));
       }
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

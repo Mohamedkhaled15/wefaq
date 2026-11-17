@@ -84,7 +84,7 @@ ThunkAction<AppState> fetchLandingSliderAction() {
       store.dispatch(LandingSliderStoreAction(payload: data));
     } catch (e) {
       store.dispatch(LandingSliderFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

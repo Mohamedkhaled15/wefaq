@@ -50,7 +50,7 @@ ThunkAction<AppState> postContactView({id}) {
         );
       }
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
     }
   };
 }

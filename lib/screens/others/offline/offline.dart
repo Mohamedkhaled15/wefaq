@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
@@ -8,7 +8,7 @@ class Offline extends StatefulWidget {
   const Offline({super.key});
 
   @override
-  _OfflineState createState() => _OfflineState();
+  State<Offline> createState() => _OfflineState();
 }
 
 class _OfflineState extends State<Offline> {
@@ -34,10 +34,7 @@ class _OfflineState extends State<Offline> {
               padding: const EdgeInsets.only(top: 200),
               child: Column(
                 children: [
-                  SizedBox(
-                    width: 75,
-                    child: Image.asset("assets/logo/app_logo.png"),
-                  ),
+                  SizedBox(width: 75, child: Image.asset("assets/logo/app_logo.png")),
                   const SizedBox(height: 17),
                   Text(AppConfig.app_name, style: Styles.medium_white_22),
                 ],
@@ -45,27 +42,17 @@ class _OfflineState extends State<Offline> {
             ),
             Padding(
               padding: const EdgeInsets.only(top: 80),
-              child: SizedBox(
-                width: 120,
-                child: Image.asset("assets/icon/offline_cloud.png"),
-              ),
+              child: SizedBox(width: 120, child: Image.asset("assets/icon/offline_cloud.png")),
             ),
             Padding(
               padding: const EdgeInsets.only(top: 40),
-              child: Text(
-                "Your app is now",
-                style: TextStyle(fontSize: 22, color: Colors.white),
-              ),
+              child: Text("Your app is now", style: TextStyle(fontSize: 22, color: Colors.white)),
             ),
             Padding(
               padding: const EdgeInsets.only(top: 10),
               child: Text(
                 "Offline",
-                style: TextStyle(
-                  fontSize: 28,
-                  color: Colors.white,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 28, color: Colors.white, fontWeight: FontWeight.w600),
               ),
             ),
             Padding(

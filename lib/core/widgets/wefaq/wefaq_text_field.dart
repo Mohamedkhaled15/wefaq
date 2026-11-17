@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
@@ -101,10 +101,7 @@ class _WefaqTextFieldState extends State<WefaqTextField> {
                 widget.prefixIcon == null && widget.leadingText == null
                     ? null
                     : Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                        start: 14,
-                        end: 10,
-                      ),
+                      padding: const EdgeInsetsDirectional.only(start: 14, end: 10),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -119,11 +116,7 @@ class _WefaqTextFieldState extends State<WefaqTextField> {
                               ),
                             ),
                           if (widget.prefixIcon != null)
-                            Icon(
-                              widget.prefixIcon,
-                              size: 18,
-                              color: AppColors.primary,
-                            ),
+                            Icon(widget.prefixIcon, size: 18, color: AppColors.primary),
                         ],
                       ),
                     ),
@@ -133,9 +126,7 @@ class _WefaqTextFieldState extends State<WefaqTextField> {
                     ? IconButton(
                       onPressed: () => setState(() => _obscured = !_obscured),
                       icon: Icon(
-                        _obscured
-                            ? Icons.visibility_off_outlined
-                            : Icons.visibility_outlined,
+                        _obscured ? Icons.visibility_off_outlined : Icons.visibility_outlined,
                         size: 19,
                         color: AppColors.gullGrey,
                       ),
@@ -144,10 +135,7 @@ class _WefaqTextFieldState extends State<WefaqTextField> {
             filled: true,
             fillColor: AppColors.white,
             isDense: true,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 17,
-            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
               borderSide: const BorderSide(color: AppColors.hairline),
@@ -158,10 +146,7 @@ class _WefaqTextFieldState extends State<WefaqTextField> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
-              borderSide: const BorderSide(
-                color: AppColors.primary,
-                width: 1.3,
-              ),
+              borderSide: const BorderSide(color: AppColors.primary, width: 1.3),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),

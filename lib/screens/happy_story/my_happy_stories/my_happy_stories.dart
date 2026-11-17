@@ -1,18 +1,30 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_summernote/flutter_summernote.dart';
+
 import 'package:image_picker/image_picker.dart';
+
+import 'package:wesall_app/core/ui/flutter_material.dart';
+
 import 'package:webview_flutter/webview_flutter.dart';
+
 import 'package:wesall_app/components/common_input.dart';
+
 import 'package:wesall_app/components/common_widget.dart';
+
 import 'package:wesall_app/const/my_theme.dart';
+
 import 'package:wesall_app/const/style.dart';
+
 import 'package:wesall_app/helpers/device_info.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
+
 import 'package:wesall_app/screens/core.dart';
+
 import 'package:wesall_app/screens/happy_story/my_happy_stories/get_happy_story_middleware.dart';
+
 
 import '../../../components/group_item_with_child.dart';
 import 'post_happy_story_middleware.dart';
@@ -37,12 +49,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
 
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(
-        ShowMessageAction(
-          msg: "Please verify your account",
-          color: MyTheme.failure,
-        ),
-      );
+      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
     } else {
       store.dispatch(happyStoryCheckMiddleware());
 
@@ -53,34 +60,26 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
 
       if (videoProvider != null) {
         if (videoProvider == 'youtube') {
-          var data = store.state.myHappyStoryState!.myHappyStory!.videoLink!
-              .split("=");
+          var data = store.state.myHappyStoryState!.myHappyStory!.videoLink!.split("=");
           var videoLink = "";
           // print(data.length);
           if (data.length > 1) {
             videoLink = data[1];
           }
 
-          store.state.myHappyStoryState!.src =
-              "https://www.youtube.com/embed/$videoLink";
+          store.state.myHappyStoryState!.src = "https://www.youtube.com/embed/$videoLink";
         }
         if (videoProvider == 'dailymotion') {
           var videoLink =
-              store.state.myHappyStoryState!.myHappyStory!.videoLink!.split(
-                "video/",
-              )[1];
+              store.state.myHappyStoryState!.myHappyStory!.videoLink!.split("video/")[1];
 
-          store.state.myHappyStoryState!.src =
-              "https://www.dailymotion.com/embed/video/$videoLink";
+          store.state.myHappyStoryState!.src = "https://www.dailymotion.com/embed/video/$videoLink";
         }
         if (videoProvider == 'vimeo') {
           var videoLink =
-              store.state.myHappyStoryState!.myHappyStory!.videoLink!.split(
-                "vimeo.com/",
-              )[1];
+              store.state.myHappyStoryState!.myHappyStory!.videoLink!.split("vimeo.com/")[1];
 
-          store.state.myHappyStoryState!.src =
-              "https://player.vimeo.com/video/$videoLink";
+          store.state.myHappyStoryState!.src = "https://player.vimeo.com/video/$videoLink";
         }
       }
     }
@@ -88,10 +87,8 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
 
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _story_titleController = TextEditingController();
-  final TextEditingController _story_partnerNameController =
-      TextEditingController();
-  final TextEditingController _story_videoLinkController =
-      TextEditingController();
+  final TextEditingController _story_partnerNameController = TextEditingController();
+  final TextEditingController _story_videoLinkController = TextEditingController();
   var videoProvider =
       store.state.myHappyStoryState!.result == false
           ? null
@@ -112,23 +109,26 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
 
       final imageTemporay = File(image.path);
 
+      if (!mounted) return;
       setState(() {
         _image = imageTemporay;
         _img_name = imageTemporay.path.split('/').last;
       });
     } on PlatformException catch (e) {
-      print("Failed to pick Image: $e");
+      debugPrint("Failed to pick Image: $e");
     }
   }
 
   Future<void> send() async {
     if (!_formKey.currentState!.validate()) {
     } else {
+      final details = await descriptionKey.currentState?.getText() ?? '';
+      if (!mounted) return;
       store.dispatch(
         happystorystoreMiddleware(
           context: context,
           title: _story_titleController.text,
-          details: await descriptionKey.currentState?.getText() ?? '',
+          details: details,
           partner_name: _story_partnerNameController.text,
           photos: _image,
           video_provider: video_provider_value,
@@ -155,26 +155,16 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
     );
   }
 
-  Widget buildSingleChildScrollViewForForm(
-    BuildContext context,
-    AppState state,
-  ) {
+  Widget buildSingleChildScrollViewForForm(BuildContext context, AppState state) {
     return SingleChildScrollView(
       child: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: Const.kPaddingHorizontal,
-            vertical: 11,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal, vertical: 11),
           child: Column(
             children: [
               Form(
                 key: _formKey,
-                child: Column(
-                  children: [
-                    buildHappyStoriesFormContainer(context, _formKey, state),
-                  ],
-                ),
+                child: Column(children: [buildHappyStoriesFormContainer(context, _formKey, state)]),
               ),
             ],
           ),
@@ -183,16 +173,10 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
     );
   }
 
-  Widget buildSingleChildScrollViewForData(
-    BuildContext context,
-    AppState state,
-  ) {
+  Widget buildSingleChildScrollViewForData(BuildContext context, AppState state) {
     return SingleChildScrollView(
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: Const.kPaddingHorizontal,
-          vertical: 10.0,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal, vertical: 10.0),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,10 +195,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
                 ),
               ),
               const SizedBox(height: 20),
-              Text(
-                state.myHappyStoryState!.myHappyStory!.title!,
-                style: Styles.bold_arsenic_14,
-              ),
+              Text(state.myHappyStoryState!.myHappyStory!.title!, style: Styles.bold_arsenic_14),
               const SizedBox(height: 10),
               Text(
                 state.myHappyStoryState!.myHappyStory!.date!,
@@ -241,11 +222,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
     );
   }
 
-  Widget buildHappyStoriesFormContainer(
-    BuildContext context,
-    fKey,
-    AppState state,
-  ) {
+  Widget buildHappyStoriesFormContainer(BuildContext context, fKey, AppState state) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -295,9 +272,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
                   right: 5,
                   child: TextButton(
                     style: ButtonStyle(
-                      backgroundColor: WidgetStateProperty.all<Color>(
-                        MyTheme.zircon,
-                      ),
+                      backgroundColor: WidgetStateProperty.all<Color>(MyTheme.zircon),
                       shape: WidgetStateProperty.all(
                         const RoundedRectangleBorder(
                           borderRadius: BorderRadius.only(
@@ -310,10 +285,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
                     onPressed: () {
                       getImage();
                     },
-                    child: Text(
-                      'Browse',
-                      style: TextStyle(color: MyTheme.gull_grey),
-                    ),
+                    child: Text('Browse', style: TextStyle(color: MyTheme.gull_grey)),
                   ),
                 ),
               ],
@@ -324,8 +296,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
 
         /// video provider
         GroupItemWithChild(
-          title:
-              AppLocalizations.of(context)!.happy_stories_form_video_provider,
+          title: AppLocalizations.of(context)!.happy_stories_form_video_provider,
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
@@ -346,10 +317,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
                 isDense: true,
                 hintStyle: Styles.regular_gull_grey_12,
                 border: const OutlineInputBorder(borderSide: BorderSide.none),
-                suffixIcon: Icon(
-                  Icons.keyboard_arrow_down,
-                  color: MyTheme.gull_grey,
-                ),
+                suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
                 // helperText: 'Helper text',
               ),
               initialValue: video_provider_value,
@@ -378,10 +346,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
         Const.height20,
 
         state.myHappyStoryState!.happyloader == false
-            ? InkWell(
-              onTap: send,
-              child: CommonWidget.manage_profile_update_box(context: context),
-            )
+            ? InkWell(onTap: send, child: CommonWidget.manage_profile_update_box(context: context))
             : CommonWidget.circularIndicator,
       ],
     );
@@ -446,10 +411,7 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 15),
-        Text(
-          "$title ${isMandatory! ? "*" : ""}",
-          style: Styles.bold_arsenic_12,
-        ),
+        Text("$title ${isMandatory! ? "*" : ""}", style: Styles.bold_arsenic_12),
         const SizedBox(height: 5),
         TextFormField(
           controller: controller,

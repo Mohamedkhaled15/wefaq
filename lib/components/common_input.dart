@@ -1,14 +1,15 @@
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/const/my_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart' as material;
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 class InputStyle {
-  static InputDecoration inputDecoratio_password({
+  static material.InputDecoration inputDecoratio_password({
     String? hint,
     Widget suffixIcon = const SizedBox(),
   }) {
-    return InputDecoration(
+    return material.InputDecoration(
       filled: true,
       fillColor: MyTheme.solitude,
       enabledBorder: OutlineInputBorder(
@@ -27,11 +28,11 @@ class InputStyle {
     );
   }
 
-  static InputDecoration inputDecoration_text_field({
+  static material.InputDecoration inputDecoration_text_field({
     String? hint,
     Widget suffixIcon = const SizedBox(),
   }) {
-    return InputDecoration(
+    return material.InputDecoration(
       filled: true,
       fillColor: MyTheme.solitude,
 
@@ -48,9 +49,7 @@ class InputStyle {
       contentPadding: EdgeInsets.symmetric(horizontal: 8),
       hintText: hint,
       hintStyle: Styles.regular_gull_grey_12,
-      border: const OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(12)),
-      ),
+      border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
 
       suffixIcon: suffixIcon,
 
@@ -65,9 +64,7 @@ class InputStyle {
         children: [
           Text(AppLocalizations.of(context)!.manage_profile_f_name),
           const SizedBox(height: 5),
-          TextFormField(
-            decoration: InputStyle.inputDecoration_text_field(hint: "Sara B."),
-          ),
+          TextFormField(decoration: InputStyle.inputDecoration_text_field(hint: "Sara B.")),
         ],
       ),
     );

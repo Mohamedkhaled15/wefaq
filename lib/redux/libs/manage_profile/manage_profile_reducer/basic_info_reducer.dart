@@ -1,11 +1,16 @@
 import 'dart:io';
 
-import 'package:wesall_app/models_response/manage_profile/get_manage_profile/basic_Info_get_response.dart';
-import 'package:wesall_app/redux/libs/auth/auth_middleware.dart';
-import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/basic_info_state.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+
+import 'package:wesall_app/core/ui/flutter_material.dart';
+
+import 'package:wesall_app/models_response/manage_profile/get_manage_profile/basic_Info_get_response.dart';
+
+import 'package:wesall_app/redux/libs/auth/auth_middleware.dart';
+
+import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/basic_info_state.dart';
+
 
 import '../../../../models_response/drop_down/profile_dropdown_response.dart';
 import '../../../../screens/core.dart';
@@ -21,7 +26,7 @@ BasicInfoState? basic_info_reducer(BasicInfoState? state, dynamic action) {
     bir_basic_info_get_response(state!, action);
   }
   if (action is SetBasicGalImage) {
-    print('setting basic gal image');
+    debugPrint('setting basic gal image');
     state!.image = action.image;
     state.imageName = action.imageName;
     return state;
@@ -56,22 +61,14 @@ BasicInfoState? basic_info_reducer(BasicInfoState? state, dynamic action) {
   return state;
 }
 
-BasicInfoState bir_basic_info_get_response(
-  BasicInfoState state,
-  BasicInfoStoreAction action,
-) {
+BasicInfoState bir_basic_info_get_response(BasicInfoState state, BasicInfoStoreAction action) {
   // store data to store
   state.basicInfo = action.payload!.data;
 
   store.dispatch(authMiddleware());
 
   for (var element
-      in store
-          .state
-          .manageProfileCombineState!
-          .profiledropdownResponseData!
-          .data!
-          .onbehalfList!) {
+      in store.state.manageProfileCombineState!.profiledropdownResponseData!.data!.onbehalfList!) {
     if (state.basicInfo!.onbehalf.id == element.id) {
       state.on_behalves_value = element;
     }
@@ -94,7 +91,7 @@ BasicInfoState bir_basic_info_get_response(
 }
 
 void setBasicInfo(BasicInfoState state) {
-  print(state.basicInfo);
+  debugPrint(state.basicInfo.toString());
   state.f_nameController!.text = state.basicInfo!.firsName!;
 
   state.l_nameController!.text = state.basicInfo!.lastName!;
@@ -113,22 +110,14 @@ void setBasicInfo(BasicInfoState state) {
 ThunkAction<AppState> getBasicGalleryImageAction() {
   return (Store<AppState> store) async {
     try {
-      final image = await store
-          .state
-          .manageProfileCombineState!
-          .basicInfoState!
-          .picker
-          .pickImage(source: ImageSource.gallery);
+      final image = await store.state.manageProfileCombineState!.basicInfoState!.picker.pickImage(
+        source: ImageSource.gallery,
+      );
       if (image == null) return;
       final tmpImage = File(image.path);
-      store.dispatch(
-        SetBasicGalImage(
-          imageName: tmpImage.path.split('/').last,
-          image: tmpImage,
-        ),
-      );
+      store.dispatch(SetBasicGalImage(imageName: tmpImage.path.split('/').last, image: tmpImage));
     } on PlatformException catch (e) {
-      print("Failed to pick Image: $e");
+      debugPrint("Failed to pick Image: $e");
     }
   };
 }

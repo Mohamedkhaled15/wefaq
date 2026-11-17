@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
+
 import 'consultation_middleware.dart';
 import 'consultation_state.dart';
 
@@ -72,14 +73,15 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
                   child: Column(
                     children: [
                       Expanded(
-                        child: messages.isEmpty
-                            ? Center(child: Text(loc.consultation_send_message))
-                            : ListView.builder(
-                                controller: _scrollController,
-                                padding: const EdgeInsets.all(12),
-                                itemCount: messages.length,
-                                itemBuilder: (_, i) => buildMessageBubble(messages[i], userId),
-                              ),
+                        child:
+                            messages.isEmpty
+                                ? Center(child: Text(loc.consultation_send_message))
+                                : ListView.builder(
+                                  controller: _scrollController,
+                                  padding: const EdgeInsets.all(12),
+                                  itemCount: messages.length,
+                                  itemBuilder: (_, i) => buildMessageBubble(messages[i], userId),
+                                ),
                       ),
                       buildMessageInput(loc, state),
                     ],
@@ -121,11 +123,15 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${booking.consultant?.firstName ?? ''} ${booking.consultant?.lastName ?? ''}',
-                    style: Styles.bold_arsenic_14),
+                Text(
+                  '${booking.consultant?.firstName ?? ''} ${booking.consultant?.lastName ?? ''}',
+                  style: Styles.bold_arsenic_14,
+                ),
                 const SizedBox(height: 4),
-                Text('${booking.amount ?? 0} ${booking.currency ?? 'SAR'}',
-                    style: Styles.bold_arsenic_12),
+                Text(
+                  '${booking.amount ?? 0} ${booking.currency ?? 'SAR'}',
+                  style: Styles.bold_arsenic_12,
+                ),
                 if (booking.sessionDate != null)
                   Text(booking.sessionDate!, style: Styles.regular_gull_grey_12),
               ],
@@ -137,7 +143,10 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
               color: statusColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Text(booking.status ?? '', style: TextStyle(color: statusColor, fontWeight: FontWeight.bold)),
+            child: Text(
+              booking.status ?? '',
+              style: TextStyle(color: statusColor, fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
@@ -155,20 +164,21 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
           onPressed: () {
             showDialog(
               context: context,
-              builder: (ctx) => AlertDialog(
-                title: Text(loc.consultation_cancel),
-                content: const Text('هل أنت متأكد من إلغاء هذه الاستشارة؟'),
-                actions: [
-                  TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(ctx);
-                      store.dispatch(cancelConsultationMiddleware(widget.bookingId));
-                    },
-                    child: const Text('تأكيد', style: TextStyle(color: Colors.red)),
+              builder:
+                  (ctx) => AlertDialog(
+                    title: Text(loc.consultation_cancel),
+                    content: const Text('هل أنت متأكد من إلغاء هذه الاستشارة؟'),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pop(ctx);
+                          store.dispatch(cancelConsultationMiddleware(widget.bookingId));
+                        },
+                        child: const Text('تأكيد', style: TextStyle(color: Colors.red)),
+                      ),
+                    ],
                   ),
-                ],
-              ),
             );
           },
         ),
@@ -177,8 +187,8 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
   }
 
   Widget buildReviewButton(AppLocalizations loc, int bookingId) {
-    int _rating = 5;
-    final _reviewController = TextEditingController();
+    int rating = 5;
+    final reviewController = TextEditingController();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -190,52 +200,62 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
           onPressed: () {
             showDialog(
               context: context,
-              builder: (ctx) => StatefulBuilder(
-                builder: (ctx, setDialogState) => AlertDialog(
-                  title: Text(loc.consultation_review),
-                  content: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: List.generate(5, (i) {
-                          return IconButton(
-                            icon: Icon(
-                              i < _rating ? Icons.star : Icons.star_border,
-                              color: Colors.amber,
-                              size: 32,
+              builder:
+                  (ctx) => StatefulBuilder(
+                    builder:
+                        (ctx, setDialogState) => AlertDialog(
+                          title: Text(loc.consultation_review),
+                          content: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: List.generate(5, (i) {
+                                  return IconButton(
+                                    icon: Icon(
+                                      i < rating ? Icons.star : Icons.star_border,
+                                      color: Colors.amber,
+                                      size: 32,
+                                    ),
+                                    onPressed: () => setDialogState(() => rating = i + 1),
+                                  );
+                                }),
+                              ),
+                              TextField(
+                                controller: reviewController,
+                                decoration: const InputDecoration(
+                                  hintText: 'اكتب تقييمك (اختياري)',
+                                  border: OutlineInputBorder(),
+                                ),
+                                maxLines: 3,
+                              ),
+                            ],
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(ctx),
+                              child: const Text('إلغاء'),
                             ),
-                            onPressed: () => setDialogState(() => _rating = i + 1),
-                          );
-                        }),
-                      ),
-                      TextField(
-                        controller: _reviewController,
-                        decoration: const InputDecoration(
-                          hintText: 'اكتب تقييمك (اختياري)',
-                          border: OutlineInputBorder(),
+                            ElevatedButton(
+                              onPressed: () {
+                                Navigator.pop(ctx);
+                                store.dispatch(
+                                  submitReviewMiddleware(
+                                    bookingId: bookingId,
+                                    rating: rating,
+                                    review:
+                                        reviewController.text.isNotEmpty
+                                            ? reviewController.text
+                                            : null,
+                                  ),
+                                );
+                                store.dispatch(getBookingDetailMiddleware(widget.bookingId));
+                              },
+                              child: Text(loc.consultation_review),
+                            ),
+                          ],
                         ),
-                        maxLines: 3,
-                      ),
-                    ],
                   ),
-                  actions: [
-                    TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(ctx);
-                        store.dispatch(submitReviewMiddleware(
-                          bookingId: bookingId,
-                          rating: _rating,
-                          review: _reviewController.text.isNotEmpty ? _reviewController.text : null,
-                        ));
-                        store.dispatch(getBookingDetailMiddleware(widget.bookingId));
-                      },
-                      child: Text(loc.consultation_review),
-                    ),
-                  ],
-                ),
-              ),
             );
           },
         ),
@@ -305,20 +325,28 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
           ),
           const SizedBox(width: 8),
           IconButton(
-            icon: state.isSendingMessage == true
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                : Icon(Icons.send, color: MyTheme.app_accent_color),
-            onPressed: state.isSendingMessage == true
-                ? null
-                : () {
-                    final text = _messageController.text.trim();
-                    if (text.isEmpty) return;
-                    _messageController.clear();
-                    store.dispatch(sendConsultationMessageMiddleware(
-                      bookingId: widget.bookingId,
-                      message: text,
-                    ));
-                  },
+            icon:
+                state.isSendingMessage == true
+                    ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                    : Icon(Icons.send, color: MyTheme.app_accent_color),
+            onPressed:
+                state.isSendingMessage == true
+                    ? null
+                    : () {
+                      final text = _messageController.text.trim();
+                      if (text.isEmpty) return;
+                      _messageController.clear();
+                      store.dispatch(
+                        sendConsultationMessageMiddleware(
+                          bookingId: widget.bookingId,
+                          message: text,
+                        ),
+                      );
+                    },
           ),
         ],
       ),

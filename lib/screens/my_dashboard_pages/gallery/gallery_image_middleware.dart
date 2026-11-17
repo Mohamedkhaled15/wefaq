@@ -13,7 +13,7 @@ ThunkAction<AppState> galleryImageMiddleware() {
       var data = await GalleryRepository().fetchGalleryImage();
       store.dispatch(GalleryImageStoreAction(payload: data));
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       store.dispatch(GalleryImageFailureAction(error: e.toString()));
       return;
     }
@@ -33,7 +33,7 @@ ThunkAction<AppState> galleryImageDeleteMiddleware({id}) {
           );
       store.dispatch(GalleryImageDeleteSuccessAction());
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       store.dispatch(
         ShowMessageAction(msg: "Something went wrong.", color: MyTheme.failure),
       );

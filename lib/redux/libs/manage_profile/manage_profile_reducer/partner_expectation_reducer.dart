@@ -1,13 +1,23 @@
 import 'package:wesall_app/enums/enums.dart';
+import 'package:flutter/foundation.dart';
 import 'package:wesall_app/main.dart';
+
 import 'package:wesall_app/models_response/common_models/ddown.dart';
+
 import 'package:wesall_app/models_response/drop_down/caste.dart';
+
 import 'package:wesall_app/models_response/drop_down/state.dart';
+
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/partner_expectation_get_response.dart';
+
 import 'package:wesall_app/redux/libs/drop_down/caste_middleware.dart';
+
 import 'package:wesall_app/redux/libs/drop_down/state_middleware.dart';
+
 import 'package:wesall_app/redux/libs/drop_down/sub_caste_middleware.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/partner_expectation_state.dart';
+
 
 class Pexloader {}
 
@@ -377,9 +387,9 @@ PartnerExpectationState pexprofile_drop_down_response(
             .profiledropdownResponseData!
             .data!
             .maritialStatus!) {
-      print(
-        element.name ==
-            state.partnerExpectationGetResponse!.data!.maritalStatusId,
+      debugPrint(
+        '${element.name ==
+            state.partnerExpectationGetResponse!.data!.maritalStatusId}',
       );
       // print(element.name == store.state.manageProfileCombineState.partnerExpectationState.partnerExpectationGetResponse.data.preferredCountryId);
       if (element.name ==

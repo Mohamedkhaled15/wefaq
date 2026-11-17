@@ -28,18 +28,12 @@ const Map<String, List<String>> _messages = {
   'wf_block': ['Block', 'حظر'],
 
   // Notifications
-  'wf_notification_match': [
-    'You have a new 94% match',
-    'لديك توافق جديد بنسبة ٩٤٪',
-  ],
+  'wf_notification_match': ['You have a new 94% match', 'لديك توافق جديد بنسبة ٩٤٪'],
   'wf_notification_like': [
     'Someone new showed interest in your profile',
     'شخص جديد أبدى اهتمامه بملفك',
   ],
-  'wf_notification_photo': [
-    'Your photo reveal request was accepted',
-    'تم قبول طلب إظهار الصورة',
-  ],
+  'wf_notification_photo': ['Your photo reveal request was accepted', 'تم قبول طلب إظهار الصورة'],
   'wf_notification_safety': [
     'Safety tip: keep the conversation inside Wefaq',
     'نصيحة أمان: أبقي التواصل داخل وفاق',
@@ -55,20 +49,14 @@ const Map<String, List<String>> _messages = {
   'wf_feat_likes_50': ['50 likes per day', '٥٠ إعجاباً يومياً'],
   'wf_feat_messages': ['Messages', 'الرسائل'],
   'wf_feat_advanced_search': ['Advanced search', 'بحث متقدم'],
-  'wf_feat_views_likes': [
-    'Who viewed or liked me',
-    'من شاهدني أو أعجب بي',
-  ],
+  'wf_feat_views_likes': ['Who viewed or liked me', 'من شاهدني أو أعجب بي'],
   'wf_feat_compat_score': ['Compatibility score', 'درجة التوافق'],
   'wf_feat_incognito': ['Incognito browsing', 'التصفح الخفي'],
   'wf_feat_unlimited_likes': ['Unlimited likes', 'إعجابات غير محدودة'],
   'wf_feat_priority_search': ['Priority in search', 'أولوية في البحث'],
   'wf_feat_vip_badge': ['VIP badge', 'شارة VIP'],
   'wf_feat_priority_support': ['Priority support', 'دعم ذو أولوية'],
-  'wf_feat_consult_discount': [
-    'Discount on consultations',
-    'خصم على الاستشارات',
-  ],
+  'wf_feat_consult_discount': ['Discount on consultations', 'خصم على الاستشارات'],
   'wf_feat_analytics': ['Detailed analytics', 'تحليلات مفصلة'],
   'wf_feat_match_expert': ['Personal match expert', 'خبير توافق شخصي'],
 
@@ -97,10 +85,7 @@ const Map<String, List<String>> _messages = {
     'Hello Sara, it was a pleasure to match with you',
     'أهلاً سارة، سررت بالتوافق معك',
   ],
-  'wf_chat_thanks': [
-    'Thank you for your honesty and clarity',
-    'شكراً على صراحتك ووضوحك',
-  ],
+  'wf_chat_thanks': ['Thank you for your honesty and clarity', 'شكراً على صراحتك ووضوحك'],
 
   // Support
   'wf_support_message_1': [
@@ -132,9 +117,7 @@ void _merge(String path, int languageIndex) {
   final lines = <String>[];
   for (final entry in _messages.entries) {
     if (decoded.containsKey(entry.key)) continue;
-    lines.add(
-      '  ${jsonEncode(entry.key)}: ${jsonEncode(entry.value[languageIndex])},',
-    );
+    lines.add('  ${jsonEncode(entry.key)}: ${jsonEncode(entry.value[languageIndex])},');
   }
 
   if (lines.isEmpty) {
@@ -147,8 +130,7 @@ void _merge(String path, int languageIndex) {
   final before = trimmed.substring(0, closing).trimRight();
   final prefix = before.endsWith(',') ? before : '$before,';
 
-  final merged =
-      '${prefix}\n${lines.join('\n').replaceFirst(RegExp(r',$'), '')}\n}\n';
+  final merged = '$prefix\n${lines.join('\n').replaceFirst(RegExp(r',$'), '')}\n}\n';
   final validated = jsonDecode(merged) as Map<String, dynamic>;
   if (validated.length != decoded.length + lines.length) {
     throw StateError('Merge changed the key count unexpectedly for $path');

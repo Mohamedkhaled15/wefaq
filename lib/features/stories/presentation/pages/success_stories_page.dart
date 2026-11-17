@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -17,10 +17,7 @@ class SuccessStoriesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
-    final yearFormat = NumberFormat(
-      '0',
-      Localizations.localeOf(context).toLanguageTag(),
-    );
+    final yearFormat = NumberFormat('0', Localizations.localeOf(context).toLanguageTag());
 
     final stories = [
       _StoryData(
@@ -50,10 +47,7 @@ class SuccessStoriesPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 28),
         children: [
-          WefaqPageHeader(
-            title: l10n.wf_stories_title,
-            subtitle: l10n.wf_stories_subtitle,
-          ),
+          WefaqPageHeader(title: l10n.wf_stories_title, subtitle: l10n.wf_stories_subtitle),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               WefaqStyle.pagePadding,
@@ -70,11 +64,7 @@ class SuccessStoriesPage extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
-                    Icons.shield_outlined,
-                    size: 14,
-                    color: AppColors.primary,
-                  ),
+                  const Icon(Icons.shield_outlined, size: 14, color: AppColors.primary),
                   const SizedBox(width: 7),
                   Expanded(
                     child: Text(
@@ -101,10 +91,7 @@ class SuccessStoriesPage extends StatelessWidget {
                 WefaqStyle.pagePadding,
                 12,
               ),
-              child: _StoryCard(
-                story: story,
-                onRead: () => _showStory(context, story),
-              ),
+              child: _StoryCard(story: story, onRead: () => _showStory(context, story)),
             ),
           ],
         ],

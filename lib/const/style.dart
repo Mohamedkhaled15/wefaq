@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 
@@ -30,23 +30,14 @@ class Styles {
 
   /// styles 11
 
-  static var regular_arsenic_11 = TextStyle(
-    color: arsenic,
-    fontSize: 11,
-  ); // regular
+  static var regular_arsenic_11 = TextStyle(color: arsenic, fontSize: 11); // regular
 
   /// styles 12
 
   static var regular_white_12 = TextStyle(color: white, fontSize: 12);
   static var regular_gull_grey_12 = TextStyle(color: gull_grey, fontSize: 12);
-  static var regular_app_accent_12 = TextStyle(
-    color: app_accent_color,
-    fontSize: 12,
-  );
-  static var regular_arsenic_12 = TextStyle(
-    color: arsenic,
-    fontSize: 12,
-  ); // regular
+  static var regular_app_accent_12 = TextStyle(color: app_accent_color, fontSize: 12);
+  static var regular_arsenic_12 = TextStyle(color: arsenic, fontSize: 12); // regular
   static var regular_storm_grey_12 = TextStyle(color: storm_grey, fontSize: 12);
   static var regular_light_grey_12 = TextStyle(color: light_grey, fontSize: 12);
   static var regular_solitude_12 = TextStyle(color: solitude, fontSize: 12);
@@ -62,11 +53,7 @@ class Styles {
     decoration: TextDecoration.lineThrough,
     decorationColor: white,
   );
-  static var bold_white_12 = TextStyle(
-    color: white,
-    fontSize: 12,
-    fontWeight: FontWeight.bold,
-  );
+  static var bold_white_12 = TextStyle(color: white, fontSize: 12, fontWeight: FontWeight.bold);
   static var bold_light_grey_12 = TextStyle(
     color: light_grey,
     fontSize: 12,
@@ -77,11 +64,7 @@ class Styles {
     fontSize: 12,
     fontWeight: FontWeight.bold,
   );
-  static var medium_white_12 = TextStyle(
-    color: white,
-    fontSize: 12,
-    fontWeight: FontWeight.w500,
-  );
+  static var medium_white_12 = TextStyle(color: white, fontSize: 12, fontWeight: FontWeight.w500);
   static var medium_arsenic_12_line_through = TextStyle(
     color: MyTheme.arsenic,
     fontSize: 12,
@@ -133,14 +116,8 @@ class Styles {
   );
 
   /// style 14
-  static var regular_white_14 = TextStyle(
-    color: Color.fromRGBO(255, 255, 255, 0.8),
-    fontSize: 14,
-  );
-  static var regular_app_accent_14 = TextStyle(
-    color: app_accent_color,
-    fontSize: 14,
-  );
+  static var regular_white_14 = TextStyle(color: Color.fromRGBO(255, 255, 255, 0.8), fontSize: 14);
+  static var regular_app_accent_14 = TextStyle(color: app_accent_color, fontSize: 14);
   static var regular_arsenic_14 = TextStyle(color: arsenic, fontSize: 14);
   static var regular_arsenic_14_line_through = TextStyle(
     color: arsenic,
@@ -149,11 +126,7 @@ class Styles {
     decorationColor: Colors.black,
   );
 
-  static var italic_white_14 = TextStyle(
-    color: white,
-    fontSize: 14,
-    fontStyle: FontStyle.italic,
-  );
+  static var italic_white_14 = TextStyle(color: white, fontSize: 14, fontStyle: FontStyle.italic);
 
   static var medium_arsenic_14 = TextStyle(
     color: arsenic,
@@ -173,16 +146,8 @@ class Styles {
     fontWeight: FontWeight.w400,
   );
 
-  static var bold_arsenic_14 = TextStyle(
-    color: arsenic,
-    fontSize: 14,
-    fontWeight: FontWeight.bold,
-  );
-  static var bold_white_14 = TextStyle(
-    color: white,
-    fontSize: 14,
-    fontWeight: FontWeight.bold,
-  );
+  static var bold_arsenic_14 = TextStyle(color: arsenic, fontSize: 14, fontWeight: FontWeight.bold);
+  static var bold_white_14 = TextStyle(color: white, fontSize: 14, fontWeight: FontWeight.bold);
   static var bold_white_14_line_through = TextStyle(
     color: white,
     fontSize: 14,
@@ -191,32 +156,18 @@ class Styles {
     decorationColor: Colors.black,
     decorationStyle: TextDecorationStyle.solid,
   );
-  static var bold_app_accent_14 = TextStyle(
-    color: app_accent_color,
-    fontWeight: FontWeight.bold,
-  );
+  static var bold_app_accent_14 = TextStyle(color: app_accent_color, fontWeight: FontWeight.bold);
 
   /// style 16
 
-  static var regular_gull_grey_16 = TextStyle(
-    color: MyTheme.gull_grey,
-    fontSize: 16,
-  );
-  static var bold_white_16 = TextStyle(
-    color: white,
-    fontWeight: FontWeight.bold,
-    fontSize: 16,
-  );
+  static var regular_gull_grey_16 = TextStyle(color: MyTheme.gull_grey, fontSize: 16);
+  static var bold_white_16 = TextStyle(color: white, fontWeight: FontWeight.bold, fontSize: 16);
   static var bold_app_accent_16 = TextStyle(
     color: app_accent_color,
     fontWeight: FontWeight.bold,
     fontSize: 16,
   );
-  static var bold_arsenic_16 = TextStyle(
-    color: arsenic,
-    fontWeight: FontWeight.bold,
-    fontSize: 16,
-  );
+  static var bold_arsenic_16 = TextStyle(color: arsenic, fontWeight: FontWeight.bold, fontSize: 16);
   static var medium_white_16 = TextStyle(
     letterSpacing: 3,
     color: Colors.white,
@@ -234,16 +185,8 @@ class Styles {
 
   /// style 22
 
-  static var medium_white_22 = TextStyle(
-    color: white,
-    fontSize: 22,
-    fontWeight: FontWeight.w600,
-  );
-  static var bold_white_22 = TextStyle(
-    color: white,
-    fontSize: 22,
-    fontWeight: FontWeight.bold,
-  );
+  static var medium_white_22 = TextStyle(color: white, fontSize: 22, fontWeight: FontWeight.w600);
+  static var bold_white_22 = TextStyle(color: white, fontSize: 22, fontWeight: FontWeight.bold);
   static var bold_app_accent_22 = TextStyle(
     color: app_accent_color,
     fontSize: 22,
@@ -252,11 +195,7 @@ class Styles {
 
   /// style 30
 
-  static var bold_white_30 = TextStyle(
-    color: white,
-    fontSize: 30,
-    fontWeight: FontWeight.bold,
-  );
+  static var bold_white_30 = TextStyle(color: white, fontSize: 30, fontWeight: FontWeight.bold);
   static var bold_app_accent_30 = TextStyle(
     color: app_accent_color,
     fontSize: 30,
@@ -270,11 +209,7 @@ class Styles {
 
   /// style 36
 
-  static var bold_white_36 = TextStyle(
-    color: white,
-    fontSize: 36,
-    fontWeight: FontWeight.w500,
-  );
+  static var bold_white_36 = TextStyle(color: white, fontSize: 36, fontWeight: FontWeight.w500);
 
   static LinearGradient buildLinearGradient({required begin, required end}) {
     return LinearGradient(
@@ -286,14 +221,11 @@ class Styles {
 
   //responsive
 
-  static TextStyle regularWhite(BuildContext context, double size) => TextStyle(
+  static TextStyle regularWhite(BuildContext context, double size) =>
+      TextStyle(color: white, fontSize: DeviceInfo(context).width! / 100 * size);
+  static TextStyle regularWhiteBold(BuildContext context, double size) => TextStyle(
     color: white,
     fontSize: DeviceInfo(context).width! / 100 * size,
+    fontWeight: FontWeight.bold,
   );
-  static TextStyle regularWhiteBold(BuildContext context, double size) =>
-      TextStyle(
-        color: white,
-        fontSize: DeviceInfo(context).width! / 100 * size,
-        fontWeight: FontWeight.bold,
-      );
 }

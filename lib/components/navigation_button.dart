@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../const/style.dart';
 
@@ -7,12 +7,7 @@ class NavigationButton extends StatelessWidget {
   final text;
   final bool showBorder;
 
-  const NavigationButton({
-    super.key,
-    this.color,
-    this.text,
-    this.showBorder = true,
-  });
+  const NavigationButton({super.key, this.color, this.text, this.showBorder = true});
 
   @override
   Widget build(BuildContext context) {

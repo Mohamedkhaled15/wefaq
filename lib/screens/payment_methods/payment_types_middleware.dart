@@ -11,7 +11,7 @@ ThunkAction<AppState> paymentTypesMiddleware() {
       store.dispatch(PaymentTypesStoreAction(payload: data));
     } catch (e) {
       store.dispatch(PaymentTypesFailureAction(error: e.toString()));
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
@@ -54,7 +54,7 @@ class _FamilyInformationState extends State<FamilyInformation> {
         ),
         const SizedBox(height: 15),
         GroupItemWithChild(
-          title: "${AppLocalizations.of(context)!.manage_profile_father}",
+          title: AppLocalizations.of(context)!.manage_profile_father,
           child: TextFormField(
             controller:
                 state.manageProfileCombineState!.familyState!.fatherController!,
@@ -77,7 +77,7 @@ class _FamilyInformationState extends State<FamilyInformation> {
         ),
         Const.height20,
         GroupItemWithChild(
-          title: "${AppLocalizations.of(context)!.manage_profile_mother}",
+          title: AppLocalizations.of(context)!.manage_profile_mother,
           child: TextFormField(
             controller:
                 state.manageProfileCombineState!.familyState!.motherController!,

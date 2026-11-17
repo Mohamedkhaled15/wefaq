@@ -1,16 +1,28 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:multiselect/multiselect.dart';
+
 import 'package:toast/toast.dart';
+
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
+
 import 'package:wesall_app/components/common_widget.dart';
+
 import 'package:wesall_app/components/toast_component.dart';
+
 import 'package:wesall_app/const/my_theme.dart';
+
 import 'package:wesall_app/const/style.dart';
+
 import 'package:wesall_app/helpers/main_helpers.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/language_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/language_state.dart';
+
 import 'package:wesall_app/screens/core.dart';
+
 
 import '../../helpers/device_info.dart';
 import '../../models_response/common_models/ddown.dart';
@@ -190,7 +202,7 @@ class _LanguageState extends State<Language> {
               return Row(
                 children: List.generate(
                   list.length,
-                  (index) => Text("${list[index].name} " ?? ""),
+                  (index) => Text("${list[index].name} "),
                 ),
               );
             },

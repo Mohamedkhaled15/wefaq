@@ -1,20 +1,17 @@
+import 'package:http/http.dart' as http;
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:redux/redux.dart';
+import 'package:redux_thunk/redux_thunk.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/enums/enums.dart';
 import 'package:wesall_app/models_response/drop_down/state.dart';
 import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/permanent_address_reducer.dart';
-import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'package:redux/redux.dart';
-import 'package:redux_thunk/redux_thunk.dart';
 
 import '../../../helpers/shared_pref.dart';
 import '../../../screens/search_screens/search_action.dart';
 
-ThunkAction<AppState> stateMiddleware(
-  country, {
-  AppStates state = AppStates.presentAddress,
-}) {
+ThunkAction<AppState> stateMiddleware(country, {AppStates state = AppStates.presentAddress}) {
   return (Store<AppState> store) async {
     var baseUrl = "${AppConfig.BASE_URL}/member/states/$country";
     var accessToken = SharedPref().accessToken;

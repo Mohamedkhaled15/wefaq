@@ -46,7 +46,7 @@ import 'package:wesall_app/screens/support_ticket/support_ticket.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket_create_state.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket_state.dart';
 import 'package:wesall_app/screens/user_pages/public_profile_state.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../screens/auth/verify/verify_state.dart';
 import '../../screens/my_dashboard_pages/interest_request/interest_request_state.dart';
@@ -107,12 +107,12 @@ class AppState {
   final ReferralWithdrawRequestHistoryState?
   referralWithdrawRequestHistoryState;
   final PackagePaymentWithWalletState? packagePaymentWithWalletState;
-  CommonState? commonState;
+  final CommonState? commonState;
   final OfflinePaymentState? offlinePaymentState;
   final ConsultationState? consultationState;
   final GuardianState? guardianState;
 
-  AppState({
+  const AppState({
     this.staticPageState,
     this.userVerifyState,
     this.contactUsState,

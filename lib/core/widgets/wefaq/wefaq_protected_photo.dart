@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
@@ -36,9 +36,7 @@ class ProtectedPhoto extends StatelessWidget {
                   height: 210,
                   decoration: BoxDecoration(
                     color: AppColors.primary.withValues(alpha: 0.42),
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(120),
-                    ),
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(120)),
                   ),
                 ),
               ),

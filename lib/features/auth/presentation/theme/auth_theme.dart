@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/theme/global_theme_ext.dart';
 
@@ -32,9 +32,8 @@ class AuthTheme {
     color: context.colorScheme.onSurface,
   );
 
-  TextStyle? get subtitleStyle => context.textTheme.bodyMedium?.copyWith(
-    color: context.semanticColors.mutedText,
-  );
+  TextStyle? get subtitleStyle =>
+      context.textTheme.bodyMedium?.copyWith(color: context.semanticColors.mutedText);
 
   BoxDecoration get logoBadgeDecoration => BoxDecoration(
     color: Colors.white.withValues(alpha: 0.14),

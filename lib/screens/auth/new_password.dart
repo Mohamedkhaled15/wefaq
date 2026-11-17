@@ -1,17 +1,28 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:pinput/pinput.dart';
+
 import 'package:wesall_app/components/common_input.dart';
+
 import 'package:wesall_app/components/group_item_with_child.dart';
+
 import 'package:wesall_app/components/my_gradient_container.dart';
+
 import 'package:wesall_app/const/my_theme.dart';
+
 import 'package:wesall_app/const/style.dart';
+
 import 'package:wesall_app/helpers/device_info.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
+
 import 'package:wesall_app/redux/libs/auth/reset_password_middleware.dart';
+
 import 'package:wesall_app/redux/libs/auth/reset_password_reducer.dart';
+
 import 'package:wesall_app/screens/core.dart';
+
 
 import 'forgetPassword/forgetpassword_middleware.dart';
 
@@ -74,7 +85,7 @@ class _NewPasswordState extends State<NewPassword> {
   }
 
   void confirm(context) {
-    print('on confirm');
+    debugPrint('on confirm');
     FocusManager.instance.primaryFocus?.unfocus();
     if (!requiredFieldVerification()) {
       return;
