@@ -32,7 +32,11 @@ class FullScreenErrorWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon ?? Icons.error_outline_rounded, size: 72, color: theme.colorScheme.error),
+              Icon(
+                icon ?? Icons.error_outline_rounded,
+                size: 72,
+                color: theme.colorScheme.error,
+              ),
               const SizedBox(height: 16),
               Text(
                 title ?? AppStrings.errorTitle(context),

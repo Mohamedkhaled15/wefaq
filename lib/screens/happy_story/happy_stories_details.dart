@@ -66,7 +66,10 @@ class _HappyStoriesDetailsState extends State<HappyStoriesDetails> {
       ).build(context),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal, vertical: 10.0),
+          padding: EdgeInsets.symmetric(
+            horizontal: Const.kPaddingHorizontal,
+            vertical: 10.0,
+          ),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

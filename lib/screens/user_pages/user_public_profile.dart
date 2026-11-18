@@ -39,7 +39,12 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
     super.initState();
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
     } else {
       store.dispatch(Reset.publicProfile);
       store.dispatch(publicProfileMiddleware(userId: widget.userId));
@@ -49,7 +54,8 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
   }
 
   void expressLove(AppState state) {
-    if (state.accountState!.profileData!.currentPackageInfo!.packageExpiry != "Expired" &&
+    if (state.accountState!.profileData!.currentPackageInfo!.packageExpiry !=
+            "Expired" &&
         state.accountState!.profileData!.remainingInterest != 0) {
       store.dispatch(expressInterestMiddleware(userId: widget.userId));
     } else {
@@ -87,7 +93,9 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
           ),
           actions: [
             TextButton(
-              style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
               child: Text(
                 AppLocalizations.of(context)!.common_cancel,
                 style: Styles.regular_arsenic_14,
@@ -95,14 +103,19 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
               onPressed: () => Navigator.of(context).pop(),
             ),
             TextButton(
-              style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
               child: Text(
                 AppLocalizations.of(context)!.common_report,
                 style: Styles.regular_arsenic_14,
               ),
               onPressed: () {
                 store.dispatch(
-                  reportMiddleware(userId: widget.userId, reason: _reportController.text),
+                  reportMiddleware(
+                    userId: widget.userId,
+                    reason: _reportController.text,
+                  ),
                 );
                 Navigator.of(context).pop();
                 _reportController.clear();
@@ -115,7 +128,8 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
   }
 
   void galleryViewPermission(AppState state) {
-    if (state.accountState!.profileData!.currentPackageInfo!.packageExpiry == "Expired" ||
+    if (state.accountState!.profileData!.currentPackageInfo!.packageExpiry ==
+            "Expired" ||
         state.accountState!.profileData!.remainingProfileImageView == 0) {
       store.dispatch(ShowMessageAction(msg: "Please Upgrade your Package"));
     } else {
@@ -153,11 +167,16 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
                   textStyle: Theme.of(context).textTheme.labelLarge,
                   backgroundColor: MyTheme.zircon,
                 ),
-                child: const Text('Close', style: TextStyle(color: Colors.black)),
+                child: const Text(
+                  'Close',
+                  style: TextStyle(color: Colors.black),
+                ),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               TextButton(
-                style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
+                style: TextButton.styleFrom(
+                  textStyle: Theme.of(context).textTheme.labelLarge,
+                ),
                 child: Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
@@ -167,11 +186,16 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
                       end: Alignment.centerRight,
                     ),
                   ),
-                  child: const Text('Confirm', style: TextStyle(color: MyTheme.white)),
+                  child: const Text(
+                    'Confirm',
+                    style: TextStyle(color: MyTheme.white),
+                  ),
                 ),
                 onPressed: () {
                   pleaseWaitDialog();
-                  store.dispatch(sendProfilePictureViewRequestAction(id: widget.userId));
+                  store.dispatch(
+                    sendProfilePictureViewRequestAction(id: widget.userId),
+                  );
                   Navigator.of(context).pop();
                 },
               ),
@@ -202,7 +226,8 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
           ),
         ),
         child:
-            state.memberInfoState!.memberInfo!.profileViewRequestStatus! != false
+            state.memberInfoState!.memberInfo!.profileViewRequestStatus! !=
+                    false
                 ? Container()
                 : Align(
                   alignment: Alignment.center,
@@ -251,11 +276,15 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
       converter: (store) => store.state,
       builder: (_, state) {
         return DefaultTabController(
-          length: settingIsActive("member_partner_expectation_section", "on") ? 3 : 2,
+          length:
+              settingIsActive("member_partner_expectation_section", "on")
+                  ? 3
+                  : 2,
           child: Scaffold(
             key: _scaffoldKey,
             body:
-                state.publicProfileState!.isFetching! || state.memberInfoState!.isFetching!
+                state.publicProfileState!.isFetching! ||
+                        state.memberInfoState!.isFetching!
                     ? CommonWidget.circularIndicator
                     : Column(
                       children: [
@@ -264,7 +293,10 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
                           child: TabBarView(
                             children: [
                               ExpandableLists(userId: widget.userId),
-                              if (settingIsActive("member_partner_expectation_section", "on"))
+                              if (settingIsActive(
+                                "member_partner_expectation_section",
+                                "on",
+                              ))
                                 const PpPartnerExpectation(),
                               UserGallery(
                                 state: state,
@@ -319,7 +351,10 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
   Row _buildProfileHeaderRow(AppState state, BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [_buildProfileInfo(state), if (!isAuthUser) _buildInterestButton(state)],
+      children: [
+        _buildProfileInfo(state),
+        if (!isAuthUser) _buildInterestButton(state),
+      ],
     );
   }
 
@@ -328,10 +363,15 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
       children: [
         InkWell(
           onTap: () => Navigator.pop(context),
-          child: Image.asset('assets/icon/icon_pop_white.png', height: 20, width: 20),
+          child: Image.asset(
+            'assets/icon/icon_pop_white.png',
+            height: 20,
+            width: 20,
+          ),
         ),
         const SizedBox(width: 10),
-        if (state.publicProfileState != null && state.publicProfileState!.profilePicRequest)
+        if (state.publicProfileState != null &&
+            state.publicProfileState!.profilePicRequest)
           showProfileLockIcon(state)
         else
           _buildProfileImage(state),
@@ -356,11 +396,17 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(state.publicProfileState!.basic?.firsName ?? '', style: Styles.bold_white_14),
+        Text(
+          state.publicProfileState!.basic?.firsName ?? '',
+          style: Styles.bold_white_14,
+        ),
         Row(
           children: [
             Text("Member ID ", style: Styles.regular_light_grey_12),
-            Text(state.publicProfileState!.basic?.code ?? '--', style: Styles.regular_white_12),
+            Text(
+              state.publicProfileState!.basic?.code ?? '--',
+              style: Styles.regular_white_12,
+            ),
           ],
         ),
       ],
@@ -383,8 +429,12 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
           width: 18,
           child:
               state.myInterestState!.isLoading!
-                  ? const CircularProgressIndicator(color: MyTheme.white, strokeWidth: 1)
-                  : state.memberInfoState!.memberInfo!.interestStatus == "received interest"
+                  ? const CircularProgressIndicator(
+                    color: MyTheme.white,
+                    strokeWidth: 1,
+                  )
+                  : state.memberInfoState!.memberInfo!.interestStatus ==
+                      "received interest"
                   ? Image.asset('assets/icon/icon_love_full.png')
                   : Image.asset('assets/icon/icon_love.png'),
         ),
@@ -414,8 +464,14 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(AppLocalizations.of(context)!.public_profile, style: Styles.regular_white_12),
-              Text("${state.publicProfileState!.profilematch ?? 0} %", style: Styles.bold_white_30),
+              Text(
+                AppLocalizations.of(context)!.public_profile,
+                style: Styles.regular_white_12,
+              ),
+              Text(
+                "${state.publicProfileState!.profilematch ?? 0} %",
+                style: Styles.bold_white_30,
+              ),
             ],
           ),
       ],
@@ -454,7 +510,10 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
               icon: 'icon_report.png',
             ),
             UserProfileActionButton(
-              onTap: () => store.dispatch(addShortlistMiddleware(userId: widget.userId)),
+              onTap:
+                  () => store.dispatch(
+                    addShortlistMiddleware(userId: widget.userId),
+                  ),
               text:
                   state.memberInfoState!.memberInfo!.shortlistStatus == 1
                       ? AppLocalizations.of(context)!.common_shortlisted
@@ -464,7 +523,10 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
             UserProfileActionButton(
               onTap:
                   () => store.dispatch(
-                    addIgnoreMiddleware(userId: widget.userId, from: 'userprofile'),
+                    addIgnoreMiddleware(
+                      userId: widget.userId,
+                      from: 'userprofile',
+                    ),
                   ),
               text: AppLocalizations.of(context)!.my_profile_ignore_user,
               icon: 'icon_ignore_users.png',

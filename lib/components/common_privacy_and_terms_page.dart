@@ -5,7 +5,6 @@ import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import 'package:webview_flutter/webview_flutter.dart';
 
-
 class CommonPrivacyAndTerms extends StatefulWidget {
   final String? title;
   final String? content;
@@ -46,7 +45,10 @@ $body
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: CommonAppBar(text: widget.title).build(context), body: buildBody());
+    return Scaffold(
+      appBar: CommonAppBar(text: widget.title).build(context),
+      body: buildBody(),
+    );
   }
 
   Widget buildBody() {

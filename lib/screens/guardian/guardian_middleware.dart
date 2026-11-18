@@ -63,16 +63,25 @@ ThunkAction<AppState> sendGuardianRequestMiddleware({
       );
 
       if (data.result == true) {
-        store.dispatch(ShowMessageAction(
+        store.dispatch(
+          ShowMessageAction(
             msg: data.message ?? 'تم إرسال الطلب بنجاح',
-            color: MyTheme.success));
+            color: MyTheme.success,
+          ),
+        );
         store.dispatch(getMyRequestsMiddleware());
       } else {
-        store.dispatch(ShowMessageAction(
-            msg: data.message ?? 'حدث خطأ', color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(
+            msg: data.message ?? 'حدث خطأ',
+            color: MyTheme.failure,
+          ),
+        );
       }
     } catch (e) {
-      store.dispatch(ShowMessageAction(msg: e.toString(), color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: e.toString(), color: MyTheme.failure),
+      );
     }
   };
 }
@@ -89,17 +98,26 @@ ThunkAction<AppState> respondToRequestMiddleware({
       );
 
       if (data.result == true) {
-        store.dispatch(ShowMessageAction(
+        store.dispatch(
+          ShowMessageAction(
             msg: data.message ?? 'تم الرد على الطلب',
-            color: MyTheme.success));
+            color: MyTheme.success,
+          ),
+        );
         store.dispatch(getRequestsMiddleware());
         store.dispatch(getMyGuardianMiddleware());
       } else {
-        store.dispatch(ShowMessageAction(
-            msg: data.message ?? 'حدث خطأ', color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(
+            msg: data.message ?? 'حدث خطأ',
+            color: MyTheme.failure,
+          ),
+        );
       }
     } catch (e) {
-      store.dispatch(ShowMessageAction(msg: e.toString(), color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: e.toString(), color: MyTheme.failure),
+      );
     }
   };
 }
@@ -110,16 +128,25 @@ ThunkAction<AppState> removeGuardianMiddleware() {
       var data = await GuardianRepository().removeGuardian();
 
       if (data.result == true) {
-        store.dispatch(ShowMessageAction(
+        store.dispatch(
+          ShowMessageAction(
             msg: data.message ?? 'تم إزالة الوصي بنجاح',
-            color: MyTheme.success));
+            color: MyTheme.success,
+          ),
+        );
         store.dispatch(getMyGuardianMiddleware());
       } else {
-        store.dispatch(ShowMessageAction(
-            msg: data.message ?? 'حدث خطأ', color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(
+            msg: data.message ?? 'حدث خطأ',
+            color: MyTheme.failure,
+          ),
+        );
       }
     } catch (e) {
-      store.dispatch(ShowMessageAction(msg: e.toString(), color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: e.toString(), color: MyTheme.failure),
+      );
     }
   };
 }
@@ -130,16 +157,25 @@ ThunkAction<AppState> cancelRequestMiddleware(int id) {
       var data = await GuardianRepository().cancelRequest(id);
 
       if (data.result == true) {
-        store.dispatch(ShowMessageAction(
+        store.dispatch(
+          ShowMessageAction(
             msg: data.message ?? 'تم إلغاء الطلب',
-            color: MyTheme.success));
+            color: MyTheme.success,
+          ),
+        );
         store.dispatch(getMyRequestsMiddleware());
       } else {
-        store.dispatch(ShowMessageAction(
-            msg: data.message ?? 'حدث خطأ', color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(
+            msg: data.message ?? 'حدث خطأ',
+            color: MyTheme.failure,
+          ),
+        );
       }
     } catch (e) {
-      store.dispatch(ShowMessageAction(msg: e.toString(), color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: e.toString(), color: MyTheme.failure),
+      );
     }
   };
 }

@@ -14,7 +14,9 @@ class GalleryViewCard extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => FullScreenImageViewer(imagePath)),
+          MaterialPageRoute(
+            builder: (context) => FullScreenImageViewer(imagePath),
+          ),
         );
       },
       child: ClipRRect(

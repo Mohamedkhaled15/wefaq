@@ -29,14 +29,20 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
     super.initState();
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
     } else {
       store.dispatch(Reset.referralHistoryRequestList);
       store.dispatch(walletBalanceMiddleware());
       store.dispatch(referralWithdrawRequestHistoryMiddleware());
     }
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent == scrollController.offset) {
+      if (scrollController.position.maxScrollExtent ==
+          scrollController.offset) {
         if (store.state.referralWithdrawRequestHistoryState!.hasMore!) {
           store.dispatch(walletBalanceMiddleware());
           store.dispatch(referralWithdrawRequestHistoryMiddleware());
@@ -67,9 +73,15 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Const.kPaddingHorizontal,
+                    ),
                     child: Row(
-                      children: [buildWalletBalance(state), Const.width15, buildWalletRecharge()],
+                      children: [
+                        buildWalletBalance(state),
+                        Const.width15,
+                        buildWalletRecharge(),
+                      ],
                     ),
                   ),
                   Const.height20,
@@ -91,7 +103,10 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
       controller: scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
       child:
-          state.referralWithdrawRequestHistoryState!.referralWithdrawRequestHistoryList!.isNotEmpty
+          state
+                  .referralWithdrawRequestHistoryState!
+                  .referralWithdrawRequestHistoryList!
+                  .isNotEmpty
               ? ListView.separated(
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
@@ -101,7 +116,8 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
                         .referralWithdrawRequestHistoryList!
                         .length +
                     1,
-                separatorBuilder: (BuildContext context, int index) => Const.height15,
+                separatorBuilder:
+                    (BuildContext context, int index) => Const.height15,
                 itemBuilder: (BuildContext context, int index) {
                   if (index ==
                       state
@@ -111,27 +127,40 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
                     return Center(
                       child:
                           state.referralWithdrawRequestHistoryState!.hasMore!
-                              ? CircularProgressIndicator(color: MyTheme.storm_grey)
+                              ? CircularProgressIndicator(
+                                color: MyTheme.storm_grey,
+                              )
                               : const Text('No more data'),
                     );
                   }
                   return Container(
                     /// box decoration
-                    margin: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
+                    margin: EdgeInsets.symmetric(
+                      horizontal: Const.kPaddingHorizontal,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: const BorderRadius.all(Radius.circular(12.0)),
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(12.0),
+                      ),
                       boxShadow: [CommonWidget.box_shadow()],
                     ),
 
                     // child0
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 20, top: 14, bottom: 14),
+                      padding: const EdgeInsets.only(
+                        left: 20,
+                        top: 14,
+                        bottom: 14,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           NameDataRow(
-                            name: AppLocalizations.of(context)!.wallet_screen_date,
+                            name:
+                                AppLocalizations.of(
+                                  context,
+                                )!.wallet_screen_date,
                             data:
                                 state
                                     .referralWithdrawRequestHistoryState!
@@ -140,7 +169,10 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
                           ),
                           Const.height5,
                           NameDataRow(
-                            name: AppLocalizations.of(context)!.wallet_screen_amount,
+                            name:
+                                AppLocalizations.of(
+                                  context,
+                                )!.wallet_screen_amount,
                             data:
                                 state
                                     .referralWithdrawRequestHistoryState!
@@ -149,7 +181,10 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
                           ),
                           Const.height5,
                           NameDataRow(
-                            name: AppLocalizations.of(context)!.wallet_screen_details,
+                            name:
+                                AppLocalizations.of(
+                                  context,
+                                )!.wallet_screen_details,
                             data:
                                 state
                                     .referralWithdrawRequestHistoryState!
@@ -159,7 +194,10 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
                           ),
                           Const.height5,
                           NameDataRow(
-                            name: AppLocalizations.of(context)!.wallet_screen_status,
+                            name:
+                                AppLocalizations.of(
+                                  context,
+                                )!.wallet_screen_status,
                             data:
                                 state
                                     .referralWithdrawRequestHistoryState!
@@ -202,7 +240,10 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
               Const.height5,
               Text(
                 AppLocalizations.of(context)!.wallet_screen_my_wallet,
-                style: const TextStyle(color: Color.fromRGBO(225, 227, 230, 1), fontSize: 12),
+                style: const TextStyle(
+                  color: Color.fromRGBO(225, 227, 230, 1),
+                  fontSize: 12,
+                ),
               ),
             ],
           ),
@@ -274,7 +315,9 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: MyTheme.app_accent_color),
+                          borderSide: const BorderSide(
+                            color: MyTheme.app_accent_color,
+                          ),
                         ),
 
                         isDense: true,
@@ -314,7 +357,9 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
-                            borderSide: const BorderSide(color: MyTheme.app_accent_color),
+                            borderSide: const BorderSide(
+                              color: MyTheme.app_accent_color,
+                            ),
                           ),
                           hintStyle: Styles.regular_gull_grey_12,
                           border: const OutlineInputBorder(
@@ -348,7 +393,10 @@ class _ReferralEarningsWalletState extends State<ReferralEarningsWallet> {
   void _submit() {
     if (_amount.text != '' && _details.text != '') {
       store.dispatch(
-        referralWithdrawRequestMiddleware(amount: _amount.text, details: _details.text),
+        referralWithdrawRequestMiddleware(
+          amount: _amount.text,
+          details: _details.text,
+        ),
       );
     } else {
       // store.dispatch(

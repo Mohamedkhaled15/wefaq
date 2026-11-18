@@ -44,15 +44,22 @@ HomeState _setCurrentIndex(HomeState state, SetCurrentIndex action) {
 }
 
 HomeState _goNextPage(HomeState state, GoNextPage action) {
-  if (state.homeDataList != null && state.currentIndex! < state.homeDataList!.length - 1) {
-    state.controller!.nextPage(duration: const Duration(milliseconds: 500), curve: Curves.ease);
+  if (state.homeDataList != null &&
+      state.currentIndex! < state.homeDataList!.length - 1) {
+    state.controller!.nextPage(
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.ease,
+    );
   }
   return state;
 }
 
 HomeState _goPrevPage(HomeState state, GoPrevPage action) {
   if (state.currentIndex! > 0) {
-    state.controller!.previousPage(duration: const Duration(milliseconds: 500), curve: Curves.ease);
+    state.controller!.previousPage(
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.ease,
+    );
   }
   return state;
 }

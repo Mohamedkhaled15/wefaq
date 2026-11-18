@@ -25,14 +25,20 @@ class _ReferralState extends State<Referral> {
     super.initState();
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
     } else {
       store.dispatch(Reset.referralUserList);
       store.dispatch(referralCodeMiddleware());
       store.dispatch(referralUsersMiddleware());
     }
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent == scrollController.offset) {
+      if (scrollController.position.maxScrollExtent ==
+          scrollController.offset) {
         if (store.state.referralState!.hasMore!) {
           store.dispatch(referralCodeMiddleware());
           store.dispatch(referralUsersMiddleware());
@@ -59,7 +65,9 @@ class _ReferralState extends State<Referral> {
             body: Column(
               children: [
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Const.kPaddingHorizontal,
+                  ),
                   child: buildReferralCode(context, state),
                 ),
                 Const.height20,
@@ -85,12 +93,17 @@ class _ReferralState extends State<Referral> {
               AppLocalizations.of(context)!.referral_screen_referral_code,
               style: Styles.regular_arsenic_14,
             ),
-            Text(' ${state.referralState!.referralCode}', style: Styles.bold_arsenic_14),
+            Text(
+              ' ${state.referralState!.referralCode}',
+              style: Styles.bold_arsenic_14,
+            ),
           ],
         ),
         IconButton(
           onPressed: () {
-            Clipboard.setData(ClipboardData(text: state.referralState!.referralCode!)).then((_) {
+            Clipboard.setData(
+              ClipboardData(text: state.referralState!.referralCode!),
+            ).then((_) {
               if (!context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
@@ -125,42 +138,68 @@ class _ReferralState extends State<Referral> {
                   physics: const NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
                   itemCount: state.referralState!.referralUserList!.length + 1,
-                  separatorBuilder: (BuildContext context, int index) => Const.height15,
+                  separatorBuilder:
+                      (BuildContext context, int index) => Const.height15,
                   itemBuilder: (BuildContext context, int index) {
-                    if (index == state.referralState!.referralUserList!.length) {
+                    if (index ==
+                        state.referralState!.referralUserList!.length) {
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Center(
                           child:
                               state.referralState!.hasMore!
-                                  ? CircularProgressIndicator(color: MyTheme.storm_grey)
+                                  ? CircularProgressIndicator(
+                                    color: MyTheme.storm_grey,
+                                  )
                                   : const Text('No more data'),
                         ),
                       );
                     }
                     return Container(
                       /// box decoration
-                      margin: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
+                      margin: EdgeInsets.symmetric(
+                        horizontal: Const.kPaddingHorizontal,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: const BorderRadius.all(Radius.circular(12.0)),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(12.0),
+                        ),
                         boxShadow: [CommonWidget.box_shadow()],
                       ),
 
                       // child0
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 20, top: 14, bottom: 14),
+                        padding: const EdgeInsets.only(
+                          left: 20,
+                          top: 14,
+                          bottom: 14,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             NameDataRow(
-                              name: AppLocalizations.of(context)!.referral_screen_name,
-                              data: state.referralState!.referralUserList![index].name,
+                              name:
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.referral_screen_name,
+                              data:
+                                  state
+                                      .referralState!
+                                      .referralUserList![index]
+                                      .name,
                             ),
                             Const.height5,
                             NameDataRow(
-                              name: AppLocalizations.of(context)!.referral_screen_date,
-                              data: state.referralState!.referralUserList![index].date,
+                              name:
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.referral_screen_date,
+                              data:
+                                  state
+                                      .referralState!
+                                      .referralUserList![index]
+                                      .date,
                             ),
                           ],
                         ),

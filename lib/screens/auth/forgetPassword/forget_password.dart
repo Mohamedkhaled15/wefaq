@@ -53,12 +53,18 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                         SizedBox(height: screenSize.height * 0.02),
                         Text(
                           AppLocalizations.of(context)!.forget_screen_title,
-                          style: Styles.bold_white_22.copyWith(fontSize: screenSize.width * 0.06),
+                          style: Styles.bold_white_22.copyWith(
+                            fontSize: screenSize.width * 0.06,
+                          ),
                         ),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: screenSize.width * 0.1),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: screenSize.width * 0.1,
+                          ),
                           child: Text(
-                            AppLocalizations.of(context)!.forget_screen_subtitle,
+                            AppLocalizations.of(
+                              context,
+                            )!.forget_screen_subtitle,
                             style: Styles.regular_white_14.copyWith(
                               fontSize: screenSize.width * 0.035,
                             ),
@@ -94,7 +100,9 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                               children: [
                                 GroupItemWithChild(
                                   title:
-                                      state.forgetPasswordState!.valueChanger! ? "Phone" : "Email",
+                                      state.forgetPasswordState!.valueChanger!
+                                          ? "Phone"
+                                          : "Email",
                                   style: Styles.bold_app_accent_12.copyWith(
                                     fontSize: screenSize.width * 0.035,
                                   ),
@@ -103,76 +111,107 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                           ? Container(
                                             decoration: BoxDecoration(
                                               color: MyTheme.solitude,
-                                              borderRadius: const BorderRadius.all(
-                                                Radius.circular(12.0),
-                                              ),
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                    Radius.circular(12.0),
+                                                  ),
                                             ),
                                             child:
                                                 isOtpSystem!
                                                     ? InternationalPhoneNumberInput(
-                                                      onInputChanged: (PhoneNumber number) {
+                                                      onInputChanged: (
+                                                        PhoneNumber number,
+                                                      ) {
                                                         store.dispatch(
                                                           SetForgetPasswordPhoneNumberAction(
-                                                            payload: number.phoneNumber,
+                                                            payload:
+                                                                number
+                                                                    .phoneNumber,
                                                           ),
                                                         );
                                                       },
-                                                      spaceBetweenSelectorAndTextField: 0,
+                                                      spaceBetweenSelectorAndTextField:
+                                                          0,
                                                       countries:
-                                                          store.state.commonState!
+                                                          store
+                                                              .state
+                                                              .commonState!
                                                               .countriesToString(),
-                                                      selectorConfig: const SelectorConfig(
-                                                        selectorType: PhoneInputSelectorType.DIALOG,
-                                                      ),
+                                                      selectorConfig:
+                                                          const SelectorConfig(
+                                                            selectorType:
+                                                                PhoneInputSelectorType
+                                                                    .DIALOG,
+                                                          ),
                                                       inputDecoration:
                                                           InputStyle.inputDecoration_text_field(
-                                                            hint: "01XXX XXX XXX",
+                                                            hint:
+                                                                "01XXX XXX XXX",
                                                           ),
                                                       textStyle: TextStyle(
-                                                        fontSize: screenSize.width * 0.04,
+                                                        fontSize:
+                                                            screenSize.width *
+                                                            0.04,
                                                       ),
                                                     )
                                                     : const SizedBox.shrink(),
                                           )
                                           : TextFormField(
                                             controller:
-                                                state.forgetPasswordState!.forgetpasswordController,
+                                                state
+                                                    .forgetPasswordState!
+                                                    .forgetpasswordController,
                                             validator: (value) {
-                                              if (value == null || value.isEmpty) {
+                                              if (value == null ||
+                                                  value.isEmpty) {
                                                 return 'Please enter email address';
                                               }
-                                              if (!RegExp(r'\S+@\S+\.\S+').hasMatch(value)) {
+                                              if (!RegExp(
+                                                r'\S+@\S+\.\S+',
+                                              ).hasMatch(value)) {
                                                 return "Please enter a valid email address";
                                               }
                                               return null;
                                             },
-                                            decoration: InputStyle.inputDecoration_text_field(
-                                              hint: "johndoe@example.com",
-                                            ),
+                                            decoration:
+                                                InputStyle.inputDecoration_text_field(
+                                                  hint: "johndoe@example.com",
+                                                ),
                                           ),
                                 ),
                                 SizedBox(height: screenSize.height * 0.01),
                                 InkWell(
-                                  onTap: () => store.dispatch(ForgetPasswordEmailOrPhoneAction()),
+                                  onTap:
+                                      () => store.dispatch(
+                                        ForgetPasswordEmailOrPhoneAction(),
+                                      ),
                                   child: SizedBox(
                                     width: screenSize.width,
                                     child: Text(
                                       state.forgetPasswordState!.valueChanger!
-                                          ? AppLocalizations.of(context)!.common_screen_use_email
+                                          ? AppLocalizations.of(
+                                            context,
+                                          )!.common_screen_use_email
                                           : isOtpSystem!
-                                          ? AppLocalizations.of(context)!.common_screen_use_phone
+                                          ? AppLocalizations.of(
+                                            context,
+                                          )!.common_screen_use_phone
                                           : '',
                                       textAlign: TextAlign.right,
-                                      style: Styles.italic_app_accent_10_underline.copyWith(
-                                        fontSize: screenSize.width * 0.03,
-                                      ),
+                                      style: Styles
+                                          .italic_app_accent_10_underline
+                                          .copyWith(
+                                            fontSize: screenSize.width * 0.03,
+                                          ),
                                     ),
                                   ),
                                 ),
                                 SizedBox(height: screenSize.height * 0.05),
                                 InkWell(
                                   onTap:
-                                      () => store.dispatch(SendCodeAction(payloadContext: context)),
+                                      () => store.dispatch(
+                                        SendCodeAction(payloadContext: context),
+                                      ),
                                   child: Container(
                                     height: screenSize.height * 0.06,
                                     width: screenSize.width,
@@ -181,18 +220,26 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                         begin: Alignment.centerLeft,
                                         end: Alignment.centerRight,
                                       ),
-                                      borderRadius: const BorderRadius.all(Radius.circular(12)),
+                                      borderRadius: const BorderRadius.all(
+                                        Radius.circular(12),
+                                      ),
                                     ),
                                     child: Center(
                                       child:
-                                          state.forgetPasswordState!.fp_loader == false
+                                          state
+                                                      .forgetPasswordState!
+                                                      .fp_loader ==
+                                                  false
                                               ? Text(
                                                 AppLocalizations.of(
                                                   context,
                                                 )!.forget_screen_send_code,
-                                                style: Styles.bold_white_14.copyWith(
-                                                  fontSize: screenSize.width * 0.04,
-                                                ),
+                                                style: Styles.bold_white_14
+                                                    .copyWith(
+                                                      fontSize:
+                                                          screenSize.width *
+                                                          0.04,
+                                                    ),
                                               )
                                               : CircularProgressIndicator(
                                                 color: MyTheme.storm_grey,
@@ -205,18 +252,23 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
-                                      AppLocalizations.of(context)!.forget_screen_or_back_to,
-                                      style: Styles.regular_gull_grey_12.copyWith(
-                                        fontSize: screenSize.width * 0.035,
-                                      ),
+                                      AppLocalizations.of(
+                                        context,
+                                      )!.forget_screen_or_back_to,
+                                      style: Styles.regular_gull_grey_12
+                                          .copyWith(
+                                            fontSize: screenSize.width * 0.035,
+                                          ),
                                     ),
                                     InkWell(
                                       onTap: () => Navigator.pop(context),
                                       child: Text(
                                         ' ${AppLocalizations.of(context)!.forget_screen_login}',
-                                        style: Styles.bold_app_accent_12.copyWith(
-                                          fontSize: screenSize.width * 0.035,
-                                        ),
+                                        style: Styles.bold_app_accent_12
+                                            .copyWith(
+                                              fontSize:
+                                                  screenSize.width * 0.035,
+                                            ),
                                       ),
                                     ),
                                   ],

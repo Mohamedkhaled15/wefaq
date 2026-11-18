@@ -32,7 +32,8 @@ class _InterestRequestState extends State<InterestRequest> {
     store.dispatch(interestRequestMiddleware());
 
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent == scrollController.offset) {
+      if (scrollController.position.maxScrollExtent ==
+          scrollController.offset) {
         if (store.state.interestRequestState!.hasMore!) {
           store.dispatch(interestRequestMiddleware());
         }
@@ -53,7 +54,10 @@ class _InterestRequestState extends State<InterestRequest> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBar(
-              text: AppLocalizations.of(context)!.interest_request_screen_appbar_title,
+              text:
+                  AppLocalizations.of(
+                    context,
+                  )!.interest_request_screen_appbar_title,
             ).build(context),
             body: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -83,25 +87,42 @@ class _InterestRequestState extends State<InterestRequest> {
                   ? ListView.separated(
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount: state.interestRequestState!.interestRequestList!.length + 1,
+                    itemCount:
+                        state
+                            .interestRequestState!
+                            .interestRequestList!
+                            .length +
+                        1,
                     separatorBuilder:
                         (BuildContext context, int index) =>
-                            state.interestRequestState!.interestRequestList![index] == null
+                            state
+                                        .interestRequestState!
+                                        .interestRequestList![index] ==
+                                    null
                                 ? Const.heightShrink
                                 : Const.height15,
                     itemBuilder: (BuildContext context, int index) {
-                      if (index == state.interestRequestState!.interestRequestList!.length) {
+                      if (index ==
+                          state
+                              .interestRequestState!
+                              .interestRequestList!
+                              .length) {
                         return Padding(
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Center(
                             child:
                                 state.interestRequestState!.hasMore!
-                                    ? CircularProgressIndicator(color: MyTheme.storm_grey)
+                                    ? CircularProgressIndicator(
+                                      color: MyTheme.storm_grey,
+                                    )
                                     : const Text('No more data'),
                           ),
                         );
                       }
-                      if (state.interestRequestState!.interestRequestList![index] == null) {
+                      if (state
+                              .interestRequestState!
+                              .interestRequestList![index] ==
+                          null) {
                         return Const.heightShrink;
                       }
                       return GestureDetector(
@@ -110,7 +131,10 @@ class _InterestRequestState extends State<InterestRequest> {
                             context,
                             UserPublicProfile(
                               userId:
-                                  state.interestRequestState!.interestRequestList![index].userId!,
+                                  state
+                                      .interestRequestState!
+                                      .interestRequestList![index]
+                                      .userId!,
                             ),
                             middleware: ProfileViewMiddleware(
                               context: context,
@@ -119,12 +143,17 @@ class _InterestRequestState extends State<InterestRequest> {
                           );
                         },
                         child: Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 17, vertical: 3),
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: 17,
+                            vertical: 3,
+                          ),
 
                           /// box decoration
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: const BorderRadius.all(Radius.circular(12.0)),
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(12.0),
+                            ),
                             boxShadow: [CommonWidget.box_shadow()],
                           ),
 
@@ -140,7 +169,10 @@ class _InterestRequestState extends State<InterestRequest> {
                                     bottomLeft: Radius.circular(12.0),
                                   ),
                                   child: MyImages.normalImage(
-                                    state.interestRequestState!.interestRequestList![index].photo,
+                                    state
+                                        .interestRequestState!
+                                        .interestRequestList![index]
+                                        .photo,
                                   ),
                                 ),
                               ),
@@ -153,10 +185,12 @@ class _InterestRequestState extends State<InterestRequest> {
                                     bottom: 16.0,
                                   ),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
                                             state
@@ -179,17 +213,21 @@ class _InterestRequestState extends State<InterestRequest> {
                                                                   .interestRequestList![index]
                                                                   .status ==
                                                               "Approved"
-                                                          ? MyTheme.medium_sea_green
-                                                          : MyTheme.very_light_grey,
-                                                  borderRadius: const BorderRadius.all(
-                                                    Radius.circular(4.0),
-                                                  ),
+                                                          ? MyTheme
+                                                              .medium_sea_green
+                                                          : MyTheme
+                                                              .very_light_grey,
+                                                  borderRadius:
+                                                      const BorderRadius.all(
+                                                        Radius.circular(4.0),
+                                                      ),
                                                 ),
                                                 child: Padding(
-                                                  padding: const EdgeInsets.symmetric(
-                                                    horizontal: 10,
-                                                    vertical: 5,
-                                                  ),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 10,
+                                                        vertical: 5,
+                                                      ),
                                                   child: Text(
                                                     state
                                                         .interestRequestState!
@@ -203,7 +241,9 @@ class _InterestRequestState extends State<InterestRequest> {
                                                 children: [
                                                   InkWell(
                                                     onTap: () {
-                                                      state.interestRequestState!.index = index;
+                                                      state
+                                                          .interestRequestState!
+                                                          .index = index;
 
                                                       store.dispatch(
                                                         acceptInterestMiddleware(
@@ -218,12 +258,22 @@ class _InterestRequestState extends State<InterestRequest> {
                                                     child: Container(
                                                       height: 30,
                                                       width: 30,
-                                                      decoration: const BoxDecoration(
-                                                        color: Color.fromRGBO(201, 227, 202, 1),
-                                                        borderRadius: BorderRadius.all(
-                                                          Radius.circular(32.0),
-                                                        ),
-                                                      ),
+                                                      decoration:
+                                                          const BoxDecoration(
+                                                            color:
+                                                                Color.fromRGBO(
+                                                                  201,
+                                                                  227,
+                                                                  202,
+                                                                  1,
+                                                                ),
+                                                            borderRadius:
+                                                                BorderRadius.all(
+                                                                  Radius.circular(
+                                                                    32.0,
+                                                                  ),
+                                                                ),
+                                                          ),
                                                       child: Center(
                                                         child:
                                                             state
@@ -237,18 +287,20 @@ class _InterestRequestState extends State<InterestRequest> {
                                                                   height: 15,
                                                                   width: 15,
                                                                   child: CircularProgressIndicator(
-                                                                    strokeWidth: 1,
+                                                                    strokeWidth:
+                                                                        1,
                                                                   ),
                                                                 )
                                                                 : const Icon(
                                                                   Icons.check,
                                                                   size: 15,
-                                                                  color: Color.fromRGBO(
-                                                                    0,
-                                                                    169,
-                                                                    57,
-                                                                    1,
-                                                                  ),
+                                                                  color:
+                                                                      Color.fromRGBO(
+                                                                        0,
+                                                                        169,
+                                                                        57,
+                                                                        1,
+                                                                      ),
                                                                 ),
                                                       ),
                                                     ),
@@ -269,17 +321,32 @@ class _InterestRequestState extends State<InterestRequest> {
                                                     child: Container(
                                                       height: 30,
                                                       width: 30,
-                                                      decoration: const BoxDecoration(
-                                                        color: Color.fromRGBO(255, 221, 218, 1),
-                                                        borderRadius: BorderRadius.all(
-                                                          Radius.circular(32.0),
-                                                        ),
-                                                      ),
+                                                      decoration:
+                                                          const BoxDecoration(
+                                                            color:
+                                                                Color.fromRGBO(
+                                                                  255,
+                                                                  221,
+                                                                  218,
+                                                                  1,
+                                                                ),
+                                                            borderRadius:
+                                                                BorderRadius.all(
+                                                                  Radius.circular(
+                                                                    32.0,
+                                                                  ),
+                                                                ),
+                                                          ),
                                                       child: const Center(
                                                         child: Icon(
                                                           Icons.close,
                                                           size: 15,
-                                                          color: Color.fromRGBO(255, 75, 62, 1),
+                                                          color: Color.fromRGBO(
+                                                            255,
+                                                            75,
+                                                            62,
+                                                            1,
+                                                          ),
                                                         ),
                                                       ),
                                                     ),
@@ -291,7 +358,8 @@ class _InterestRequestState extends State<InterestRequest> {
                                       const SizedBox(height: 14),
                                       Row(
                                         mainAxisSize: MainAxisSize.max,
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
                                           Expanded(
                                             child: Text(
@@ -312,7 +380,8 @@ class _InterestRequestState extends State<InterestRequest> {
                                       ),
                                       const SizedBox(height: 14),
                                       Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
                                           Expanded(
                                             child: Text(
@@ -344,7 +413,10 @@ class _InterestRequestState extends State<InterestRequest> {
                       );
                     },
                   )
-                  : SizedBox(height: DeviceInfo(context).height, child: CommonWidget.noData),
+                  : SizedBox(
+                    height: DeviceInfo(context).height,
+                    child: CommonWidget.noData,
+                  ),
         ),
       ),
     );

@@ -49,7 +49,10 @@ class GridSquareCard extends StatelessWidget {
               width: 90,
               child: Text(
                 text,
-                style: isSmallScreen ? Styles.regular_arsenic_11 : Styles.regular_arsenic_12,
+                style:
+                    isSmallScreen
+                        ? Styles.regular_arsenic_11
+                        : Styles.regular_arsenic_12,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

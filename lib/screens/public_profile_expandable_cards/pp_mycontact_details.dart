@@ -18,26 +18,38 @@ class PpMyContactDetails extends StatelessWidget {
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(context)!.public_profile_contact_number,
-                        data: "${state.publicProfileState!.contact.phone ?? ''}",
+                            AppLocalizations.of(
+                              context,
+                            )!.public_profile_contact_number,
+                        data:
+                            "${state.publicProfileState!.contact.phone ?? ''}",
                       ),
                       const SizedBox(height: 10),
                       buildRow(
                         context: context,
-                        localization_text: AppLocalizations.of(context)!.public_profile_email,
+                        localization_text:
+                            AppLocalizations.of(context)!.public_profile_email,
                         data: "${state.publicProfileState!.contact.email}",
                       ),
                     ],
                   )
-                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
+                  : Center(
+                    child: Text(AppLocalizations.of(context)!.common_no_data),
+                  ),
     );
   }
 
-  Row buildRow({BuildContext? context, required localization_text, required data}) {
+  Row buildRow({
+    BuildContext? context,
+    required localization_text,
+    required data,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(child: Text(localization_text, style: Styles.regular_gull_grey_12)),
+        Expanded(
+          child: Text(localization_text, style: Styles.regular_gull_grey_12),
+        ),
         Expanded(child: Text(data)),
       ],
     );

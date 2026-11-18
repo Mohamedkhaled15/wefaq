@@ -23,7 +23,6 @@ import 'package:wesall_app/redux/libs/auth/reset_password_reducer.dart';
 
 import 'package:wesall_app/screens/core.dart';
 
-
 import 'forgetPassword/forgetpassword_middleware.dart';
 
 class NewPassword extends StatefulWidget {

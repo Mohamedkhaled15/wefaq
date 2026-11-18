@@ -32,7 +32,11 @@ class _IntroductionState extends State<Introduction> {
                   vertical: Const.kPaddingVertical,
                 ),
                 child: Form(
-                  key: state.manageProfileCombineState!.introductionState!.formKey,
+                  key:
+                      state
+                          .manageProfileCombineState!
+                          .introductionState!
+                          .formKey,
                   child: buildBody(context, state),
                 ),
               ),
@@ -58,7 +62,11 @@ class _IntroductionState extends State<Introduction> {
           padding: const EdgeInsets.all(10),
           constraints: const BoxConstraints(minHeight: 150),
           child: TextFormField(
-            controller: state.manageProfileCombineState!.introductionState!.textController,
+            controller:
+                state
+                    .manageProfileCombineState!
+                    .introductionState!
+                    .textController,
             decoration: const InputDecoration.collapsed(hintText: "Text..."),
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -83,7 +91,8 @@ class _IntroductionState extends State<Introduction> {
               borderRadius: const BorderRadius.all(Radius.circular(6.0)),
             ),
             child:
-                state.manageProfileCombineState!.introductionState!.isLoading == false
+                state.manageProfileCombineState!.introductionState!.isLoading ==
+                        false
                     ? Center(
                       child: Text(
                         AppLocalizations.of(context)!.save_change_btn_text,

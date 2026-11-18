@@ -2,6 +2,7 @@ import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/global_theme_ext.dart';
 import 'wefaq_style.dart';
 
 enum WefaqIconButtonStyle { surface, plum, ghost }
@@ -34,17 +35,19 @@ class WefaqIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+
     final (background, foreground, border) = switch (style) {
-      WefaqIconButtonStyle.plum => (AppColors.primary, AppColors.white, Colors.transparent),
+      WefaqIconButtonStyle.plum => (scheme.primary, scheme.onPrimary, null),
       WefaqIconButtonStyle.ghost => (
         Colors.transparent,
-        isSelected ? AppColors.primary : AppColors.stormGrey,
-        Colors.transparent,
+        isSelected ? scheme.primary : context.mutedColor,
+        null,
       ),
       WefaqIconButtonStyle.surface => (
-        AppColors.white,
-        isSelected ? AppColors.primary : AppColors.primary,
-        AppColors.hairline,
+        context.cardColor,
+        scheme.primary,
+        context.hairlineColor,
       ),
     };
 
@@ -68,8 +71,10 @@ class WefaqIconButton extends StatelessWidget {
                   onTap: onPressed,
                   child: Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(WefaqStyle.tileRadius + 2),
-                      border: Border.all(color: border),
+                      borderRadius: BorderRadius.circular(
+                        WefaqStyle.tileRadius + 2,
+                      ),
+                      border: border == null ? null : Border.all(color: border),
                     ),
                     child: Icon(icon, size: iconSize, color: foreground),
                   ),
@@ -88,7 +93,7 @@ class WefaqIconButton extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.accent,
                     borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
-                    border: Border.all(color: AppColors.white, width: 1.5),
+                    border: Border.all(color: context.canvasColor, width: 1.5),
                   ),
                   child: Text(
                     badgeCount! > 9 ? '9+' : '$badgeCount',

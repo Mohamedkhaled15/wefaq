@@ -10,19 +10,35 @@ abstract final class AppToast {
   static final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
       GlobalKey<ScaffoldMessengerState>();
 
-  static void showSuccess(BuildContext? context, {required String message, String? title}) {
+  static void showSuccess(
+    BuildContext? context, {
+    required String message,
+    String? title,
+  }) {
     _show(context, message: message, title: title, type: ToastType.success);
   }
 
-  static void showError(BuildContext? context, {required String message, String? title}) {
+  static void showError(
+    BuildContext? context, {
+    required String message,
+    String? title,
+  }) {
     _show(context, message: message, title: title, type: ToastType.error);
   }
 
-  static void showWarning(BuildContext? context, {required String message, String? title}) {
+  static void showWarning(
+    BuildContext? context, {
+    required String message,
+    String? title,
+  }) {
     _show(context, message: message, title: title, type: ToastType.warning);
   }
 
-  static void showInfo(BuildContext? context, {required String message, String? title}) {
+  static void showInfo(
+    BuildContext? context, {
+    required String message,
+    String? title,
+  }) {
     _show(context, message: message, title: title, type: ToastType.info);
   }
 
@@ -33,7 +49,9 @@ abstract final class AppToast {
     String? title,
   }) {
     final messenger =
-        context != null ? ScaffoldMessenger.maybeOf(context) : scaffoldMessengerKey.currentState;
+        context != null
+            ? ScaffoldMessenger.maybeOf(context)
+            : scaffoldMessengerKey.currentState;
 
     if (messenger == null) return;
 
@@ -54,7 +72,12 @@ abstract final class AppToast {
 }
 
 class ToastCard extends StatelessWidget {
-  const ToastCard({super.key, required this.message, required this.type, this.title});
+  const ToastCard({
+    super.key,
+    required this.message,
+    required this.type,
+    this.title,
+  });
 
   final String? title;
   final String message;
@@ -71,7 +94,11 @@ class ToastCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.border),
         boxShadow: const [
-          BoxShadow(color: Color(0x14000000), blurRadius: 12, offset: Offset(0, 4)),
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 12,
+            offset: Offset(0, 4),
+          ),
         ],
       ),
       child: Row(
@@ -87,11 +114,18 @@ class ToastCard extends StatelessWidget {
                 if (title != null) ...[
                   Text(
                     title!,
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: colors.text),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                      color: colors.text,
+                    ),
                   ),
                   const SizedBox(height: 2),
                 ],
-                Text(message, style: TextStyle(fontSize: 13, color: colors.text)),
+                Text(
+                  message,
+                  style: TextStyle(fontSize: 13, color: colors.text),
+                ),
               ],
             ),
           ),

@@ -1,52 +1,56 @@
 import 'package:flutter/services.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-import '../../theme/app_colors.dart';
+import '../../theme/global_theme_ext.dart';
 
-/// Cream page shell used by every Wefaq screen.
+/// Page shell used by every Wefaq screen.
 ///
-/// It also owns the system overlay style: the cream canvas needs dark status
-/// bar icons (they were white-on-cream before), while plum headers switch to
-/// light icons automatically because the style is derived from the background
-/// luminance.
+/// It owns two things every screen needs:
+/// * the canvas color — the warm cream in light mode, the deep plum in dark
+///   mode, resolved from the active theme so [ThemeMode] actually switches;
+/// * the system overlay style, derived from the background luminance, so
+///   status/navigation bar icons stay readable on both.
 class WefaqScaffold extends StatelessWidget {
   const WefaqScaffold({
     super.key,
     required this.child,
     this.bottomNavigationBar,
     this.safeArea = true,
-    this.backgroundColor = AppColors.brandCream,
+    this.backgroundColor,
     this.floatingActionButton,
   });
 
   final Widget child;
   final Widget? bottomNavigationBar;
   final bool safeArea;
-  final Color backgroundColor;
+
+  /// Overrides the themed canvas (used by the plum brand headers).
+  final Color? backgroundColor;
   final Widget? floatingActionButton;
 
   @override
   Widget build(BuildContext context) {
-    final isLightCanvas = backgroundColor.computeLuminance() > 0.5;
+    final canvas = backgroundColor ?? context.canvasColor;
+    final isLightCanvas = canvas.computeLuminance() > 0.5;
     final overlayStyle =
         isLightCanvas
             ? SystemUiOverlayStyle.dark.copyWith(
               statusBarColor: Colors.transparent,
-              systemNavigationBarColor: backgroundColor,
-              systemNavigationBarDividerColor: backgroundColor,
+              systemNavigationBarColor: canvas,
+              systemNavigationBarDividerColor: canvas,
               systemNavigationBarIconBrightness: Brightness.dark,
             )
             : SystemUiOverlayStyle.light.copyWith(
               statusBarColor: Colors.transparent,
-              systemNavigationBarColor: backgroundColor,
-              systemNavigationBarDividerColor: backgroundColor,
+              systemNavigationBarColor: canvas,
+              systemNavigationBarDividerColor: canvas,
               systemNavigationBarIconBrightness: Brightness.light,
             );
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: overlayStyle,
       child: Scaffold(
-        backgroundColor: backgroundColor,
+        backgroundColor: canvas,
         resizeToAvoidBottomInset: true,
         floatingActionButton: floatingActionButton,
         body: safeArea ? SafeArea(bottom: false, child: child) : child,

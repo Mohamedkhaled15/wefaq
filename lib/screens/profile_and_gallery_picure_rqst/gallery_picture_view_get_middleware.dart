@@ -11,7 +11,6 @@ import 'package:wesall_app/redux/app/app_state.dart';
 
 import 'package:wesall_app/screens/profile_and_gallery_picure_rqst/gallery_picture_view_reducer.dart';
 
-
 import '../../helpers/main_helpers.dart';
 
 ThunkAction<AppState> getGalleryPictureViewRequestMiddleware({page = 1}) {

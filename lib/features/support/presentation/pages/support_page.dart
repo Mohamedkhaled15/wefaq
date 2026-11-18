@@ -1,6 +1,8 @@
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/theme/global_theme_ext.dart';
+
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -24,8 +26,18 @@ class _SupportPageState extends State<SupportPage> {
 
   late final List<_SupportMessage> _messages = [
     _SupportMessage(text: '', time: '10:00', fromUser: false, isWelcome: true),
-    _SupportMessage(text: '', time: '10:02', fromUser: true, isDemoQuestion: true),
-    _SupportMessage(text: '', time: '10:03', fromUser: false, isDemoReply: true),
+    _SupportMessage(
+      text: '',
+      time: '10:02',
+      fromUser: true,
+      isDemoQuestion: true,
+    ),
+    _SupportMessage(
+      text: '',
+      time: '10:03',
+      fromUser: false,
+      isDemoReply: true,
+    ),
   ];
 
   @override
@@ -49,7 +61,9 @@ class _SupportPageState extends State<SupportPage> {
     if (text.isEmpty) return;
 
     setState(() {
-      _messages.add(_SupportMessage(text: text, time: _timeNow, fromUser: true));
+      _messages.add(
+        _SupportMessage(text: text, time: _timeNow, fromUser: true),
+      );
       _controller.clear();
     });
 
@@ -71,7 +85,7 @@ class _SupportPageState extends State<SupportPage> {
       child: Column(
         children: [
           WefaqSubHeader(title: l10n.wf_support_title),
-          const Divider(height: 1, color: AppColors.hairline),
+          Divider(height: 1, color: context.hairlineColor),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               WefaqStyle.pagePadding,
@@ -85,7 +99,7 @@ class _SupportPageState extends State<SupportPage> {
                   width: 30,
                   height: 30,
                   decoration: BoxDecoration(
-                    color: AppColors.lightSurfaceVariant,
+                    color: context.tileColor,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Icon(
@@ -97,11 +111,11 @@ class _SupportPageState extends State<SupportPage> {
                 const SizedBox(width: 8),
                 Text(
                   l10n.wf_support_agent,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.brandInk,
+                    color: context.inkColor,
                   ),
                 ),
               ],
@@ -117,16 +131,17 @@ class _SupportPageState extends State<SupportPage> {
                 12,
               ),
               children: [
-                for (final message in _messages) _MessageBubble(message: message, l10n: l10n),
+                for (final message in _messages)
+                  _MessageBubble(message: message, l10n: l10n),
                 const SizedBox(height: 4),
                 Text(
                   l10n.wf_support_demo,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 7,
                     height: 1.6,
-                    color: AppColors.gullGrey,
+                    color: context.mutedColor,
                   ),
                 ),
               ],
@@ -149,34 +164,40 @@ class _SupportPageState extends State<SupportPage> {
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _send(),
                       cursorColor: AppColors.primary,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 11,
                         height: 1.5,
-                        color: AppColors.brandInk,
+                        color: context.inkColor,
                       ),
                       decoration: InputDecoration(
                         filled: true,
-                        fillColor: AppColors.white,
+                        fillColor: context.cardColor,
                         isDense: true,
                         hintText: l10n.wf_message_hint,
-                        hintStyle: const TextStyle(
+                        hintStyle: TextStyle(
                           fontFamily: AppTypography.fontFamily,
                           fontSize: 11,
-                          color: AppColors.gullGrey,
+                          color: context.mutedColor,
                         ),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: AppColors.hairline),
+                          borderSide: BorderSide(color: context.hairlineColor),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: AppColors.hairline),
+                          borderSide: BorderSide(color: context.hairlineColor),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: AppColors.primary, width: 1.2),
+                          borderSide: BorderSide(
+                            color: AppColors.primary,
+                            width: 1.2,
+                          ),
                         ),
                       ),
                     ),
@@ -194,7 +215,11 @@ class _SupportPageState extends State<SupportPage> {
                     ),
                     child: Transform.flip(
                       flipX: Directionality.of(context) == TextDirection.rtl,
-                      child: const Icon(Icons.send_rounded, size: 18, color: AppColors.white),
+                      child: const Icon(
+                        Icons.send_rounded,
+                        size: 18,
+                        color: AppColors.white,
+                      ),
                     ),
                   ),
                 ),
@@ -245,20 +270,26 @@ class _MessageBubble extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Align(
-        alignment: fromUser ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+        alignment:
+            fromUser
+                ? AlignmentDirectional.centerEnd
+                : AlignmentDirectional.centerStart,
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.82),
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.sizeOf(context).width * 0.82,
+          ),
           child: Container(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 7),
             decoration: BoxDecoration(
-              color: fromUser ? AppColors.primary : AppColors.white,
+              color: fromUser ? AppColors.primary : context.cardColor,
               borderRadius: BorderRadiusDirectional.only(
                 topStart: const Radius.circular(14),
                 topEnd: const Radius.circular(14),
                 bottomStart: Radius.circular(fromUser ? 14 : 4),
                 bottomEnd: Radius.circular(fromUser ? 4 : 14),
               ),
-              border: fromUser ? null : Border.all(color: AppColors.hairline),
+              border:
+                  fromUser ? null : Border.all(color: context.hairlineColor),
               boxShadow: fromUser ? null : WefaqStyle.cardShadow,
             ),
             child: Column(
@@ -271,7 +302,7 @@ class _MessageBubble extends StatelessWidget {
                     fontSize: 10,
                     height: 1.8,
                     fontWeight: FontWeight.w500,
-                    color: fromUser ? AppColors.white : AppColors.brandInk,
+                    color: fromUser ? AppColors.white : context.inkColor,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -282,7 +313,10 @@ class _MessageBubble extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 7,
-                      color: fromUser ? AppColors.white.withValues(alpha: 0.7) : AppColors.gullGrey,
+                      color:
+                          fromUser
+                              ? AppColors.white.withValues(alpha: 0.7)
+                              : context.mutedColor,
                     ),
                   ),
                 ),

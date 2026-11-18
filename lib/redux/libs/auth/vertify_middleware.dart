@@ -18,10 +18,14 @@ ThunkAction<AppState> verifyMiddleware({code, var fromPage}) {
       var data = await AuthRepository().verify(code: code);
 
       if (data.result) {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.success));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
         NavigatorPush.push_remove_untill(page: AppNavigation());
       } else {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.failure),
+        );
       }
     } catch (e) {
       debugPrint(e.toString());
@@ -35,9 +39,13 @@ ThunkAction<AppState> resendVerifyCodeMiddleware() {
   return (Store<AppState> store) async {
     var data = await AuthRepository().resendVerifyCode();
     if (data.result) {
-      store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.success));
+      store.dispatch(
+        ShowMessageAction(msg: data.message, color: MyTheme.success),
+      );
     } else {
-      store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: data.message, color: MyTheme.failure),
+      );
     }
   };
 }

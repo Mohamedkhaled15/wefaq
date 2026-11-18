@@ -35,7 +35,9 @@ class _ConsultantListScreenState extends State<ConsultantListScreen> {
         final consultants = state.consultants ?? [];
 
         return Scaffold(
-          appBar: CommonAppBar(text: AppLocalizations.of(context)!.consultations).build(context),
+          appBar: CommonAppBar(
+            text: AppLocalizations.of(context)!.consultations,
+          ).build(context),
           body: Column(
             children: [
               buildCategoryFilter(state),
@@ -48,8 +50,10 @@ class _ConsultantListScreenState extends State<ConsultantListScreen> {
                         : ListView.separated(
                           padding: const EdgeInsets.all(16),
                           itemCount: consultants.length,
-                          separatorBuilder: (_, _) => const SizedBox(height: 12),
-                          itemBuilder: (_, i) => buildConsultantCard(consultants[i]),
+                          separatorBuilder:
+                              (_, _) => const SizedBox(height: 12),
+                          itemBuilder:
+                              (_, i) => buildConsultantCard(consultants[i]),
                         ),
               ),
             ],
@@ -100,7 +104,11 @@ class _ConsultantListScreenState extends State<ConsultantListScreen> {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => AIZRoute.push(context, ConsultantBookingScreen(consultantId: consultant.id!)),
+        onTap:
+            () => AIZRoute.push(
+              context,
+              ConsultantBookingScreen(consultantId: consultant.id!),
+            ),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
@@ -123,14 +131,20 @@ class _ConsultantListScreenState extends State<ConsultantListScreen> {
                       style: Styles.bold_arsenic_14,
                     ),
                     if (consultant.title != null)
-                      Text(consultant.title!, style: Styles.regular_gull_grey_12),
+                      Text(
+                        consultant.title!,
+                        style: Styles.regular_gull_grey_12,
+                      ),
                     const SizedBox(height: 4),
                     Row(
                       children: [
                         if (consultant.isVerified == true)
                           Icon(Icons.verified, color: MyTheme.green, size: 16),
                         const SizedBox(width: 4),
-                        Text('${consultant.ratingAvg ?? 0}', style: Styles.regular_gull_grey_12),
+                        Text(
+                          '${consultant.ratingAvg ?? 0}',
+                          style: Styles.regular_gull_grey_12,
+                        ),
                         const Icon(Icons.star, color: Colors.amber, size: 16),
                         const SizedBox(width: 8),
                         Text(

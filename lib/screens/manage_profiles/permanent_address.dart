@@ -60,19 +60,31 @@ class _PermanentAddressState extends State<PermanentAddress> {
                     .permanentGetResponse!
                     .data!
                     .country) {
-              store.state.manageProfileCombineState!.permanentAddressState!.selected_country =
-                  element;
+              store
+                  .state
+                  .manageProfileCombineState!
+                  .permanentAddressState!
+                  .selected_country = element;
             }
           }
           store.dispatch(
             stateMiddleware(
-              store.state.manageProfileCombineState!.permanentAddressState!.selected_country!.id,
+              store
+                  .state
+                  .manageProfileCombineState!
+                  .permanentAddressState!
+                  .selected_country!
+                  .id,
               state: AppStates.permanentAddress,
             ),
           );
 
-          store.state.manageProfileCombineState!.permanentAddressState!.postalCodeController.text =
-              store
+          store
+              .state
+              .manageProfileCombineState!
+              .permanentAddressState!
+              .postalCodeController
+              .text = store
                   .state
                   .manageProfileCombineState!
                   .permanentAddressState!
@@ -85,11 +97,18 @@ class _PermanentAddressState extends State<PermanentAddress> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBarManageProfile(
-              text: AppLocalizations.of(context)!.manage_profile_permanent_address,
+              text:
+                  AppLocalizations.of(
+                    context,
+                  )!.manage_profile_permanent_address,
             ).build(context),
             body: SingleChildScrollView(
               child:
-                  state.manageProfileCombineState!.permanentAddressState!.is_loading == false
+                  state
+                              .manageProfileCombineState!
+                              .permanentAddressState!
+                              .is_loading ==
+                          false
                       ? SafeArea(
                         child: Padding(
                           padding: EdgeInsets.symmetric(
@@ -100,13 +119,19 @@ class _PermanentAddressState extends State<PermanentAddress> {
                             children: [
                               Form(
                                 key: _formKey,
-                                child: Column(children: [build_body(context, state)]),
+                                child: Column(
+                                  children: [build_body(context, state)],
+                                ),
                               ),
                             ],
                           ),
                         ),
                       )
-                      : Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
+                      : Center(
+                        child: CircularProgressIndicator(
+                          color: MyTheme.storm_grey,
+                        ),
+                      ),
             ),
           ),
     );
@@ -132,9 +157,23 @@ class _PermanentAddressState extends State<PermanentAddress> {
               store.dispatch(
                 permanentAddressUpdateMiddleware(
                   country:
-                      state.manageProfileCombineState!.permanentAddressState!.selected_country!.id,
-                  state: state.manageProfileCombineState!.permanentAddressState!.selected_state!.id,
-                  city: state.manageProfileCombineState!.permanentAddressState!.selected_city?.id,
+                      state
+                          .manageProfileCombineState!
+                          .permanentAddressState!
+                          .selected_country!
+                          .id,
+                  state:
+                      state
+                          .manageProfileCombineState!
+                          .permanentAddressState!
+                          .selected_state!
+                          .id,
+                  city:
+                      state
+                          .manageProfileCombineState!
+                          .permanentAddressState!
+                          .selected_city
+                          ?.id,
                   postal_code:
                       state
                           .manageProfileCombineState!
@@ -167,7 +206,11 @@ class _PermanentAddressState extends State<PermanentAddress> {
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,
                       )
-                      : Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
+                      : Center(
+                        child: CircularProgressIndicator(
+                          color: MyTheme.storm_grey,
+                        ),
+                      ),
             ),
           ),
         ),
@@ -191,7 +234,10 @@ class _PermanentAddressState extends State<PermanentAddress> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context)!.manage_profile_country, style: Styles.bold_arsenic_12),
+        Text(
+          AppLocalizations.of(context)!.manage_profile_country,
+          style: Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -208,17 +254,34 @@ class _PermanentAddressState extends State<PermanentAddress> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
             ),
-            initialValue: state.manageProfileCombineState!.permanentAddressState!.selected_country,
+            initialValue:
+                state
+                    .manageProfileCombineState!
+                    .permanentAddressState!
+                    .selected_country,
             items:
-                state.manageProfileCombineState!.profiledropdownResponseData!.data!.countryList!
+                state
+                    .manageProfileCombineState!
+                    .profiledropdownResponseData!
+                    .data!
+                    .countryList!
                     .map<DropdownMenuItem<dynamic>>((e) {
-                      return DropdownMenuItem<dynamic>(value: e, child: Text(e.name!));
+                      return DropdownMenuItem<dynamic>(
+                        value: e,
+                        child: Text(e.name!),
+                      );
                     })
                     .toList(),
             onChanged: (dynamic newValue) {
-              state.manageProfileCombineState!.permanentAddressState!.selected_country = newValue;
+              state
+                  .manageProfileCombineState!
+                  .permanentAddressState!
+                  .selected_country = newValue;
               if (state
                   .manageProfileCombineState!
                   .permanentAddressState!
@@ -235,7 +298,9 @@ class _PermanentAddressState extends State<PermanentAddress> {
                   .isNotEmpty) {
                 store.dispatch(PEmptyCityValueAction());
               }
-              store.dispatch(stateMiddleware(newValue.id, state: AppStates.permanentAddress));
+              store.dispatch(
+                stateMiddleware(newValue.id, state: AppStates.permanentAddress),
+              );
             },
           ),
         ),
@@ -248,7 +313,10 @@ class _PermanentAddressState extends State<PermanentAddress> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context)!.manage_profile_state, style: Styles.bold_arsenic_12),
+        Text(
+          AppLocalizations.of(context)!.manage_profile_state,
+          style: Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -265,18 +333,35 @@ class _PermanentAddressState extends State<PermanentAddress> {
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
               // helperText: 'Helper text',
             ),
-            initialValue: state.manageProfileCombineState!.permanentAddressState!.selected_state,
+            initialValue:
+                state
+                    .manageProfileCombineState!
+                    .permanentAddressState!
+                    .selected_state,
             items:
-                state.manageProfileCombineState!.permanentAddressState!.stateResponse!.data!
+                state
+                    .manageProfileCombineState!
+                    .permanentAddressState!
+                    .stateResponse!
+                    .data!
                     .map<DropdownMenuItem<dynamic>>((e) {
-                      return DropdownMenuItem<dynamic>(value: e, child: Text(e.name!));
+                      return DropdownMenuItem<dynamic>(
+                        value: e,
+                        child: Text(e.name!),
+                      );
                     })
                     .toList(),
             onChanged: (dynamic newValue) {
-              state.manageProfileCombineState!.permanentAddressState!.selected_state = newValue;
+              state
+                  .manageProfileCombineState!
+                  .permanentAddressState!
+                  .selected_state = newValue;
               if (state
                   .manageProfileCombineState!
                   .permanentAddressState!
@@ -287,7 +372,11 @@ class _PermanentAddressState extends State<PermanentAddress> {
               }
               store.dispatch(
                 cityMiddleware(
-                  state.manageProfileCombineState!.permanentAddressState!.selected_state!.id,
+                  state
+                      .manageProfileCombineState!
+                      .permanentAddressState!
+                      .selected_state!
+                      .id,
                   AppStates.permanentAddress,
                 ),
               );
@@ -303,7 +392,10 @@ class _PermanentAddressState extends State<PermanentAddress> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context)!.manage_profile_city, style: Styles.bold_arsenic_12),
+        Text(
+          AppLocalizations.of(context)!.manage_profile_city,
+          style: Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -315,23 +407,40 @@ class _PermanentAddressState extends State<PermanentAddress> {
           child: DropdownButtonFormField<dynamic>(
             isExpanded: true,
             iconSize: 0.0,
-            initialValue: state.manageProfileCombineState!.permanentAddressState!.selected_city,
+            initialValue:
+                state
+                    .manageProfileCombineState!
+                    .permanentAddressState!
+                    .selected_city,
             decoration: InputDecoration(
               hintText: "Select One",
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
               // helperText: 'Helper text',
             ),
             items:
-                state.manageProfileCombineState!.permanentAddressState!.cityResponse!.data!
+                state
+                    .manageProfileCombineState!
+                    .permanentAddressState!
+                    .cityResponse!
+                    .data!
                     .map<DropdownMenuItem<dynamic>>((e) {
-                      return DropdownMenuItem<dynamic>(value: e, child: Text(e.name!));
+                      return DropdownMenuItem<dynamic>(
+                        value: e,
+                        child: Text(e.name!),
+                      );
                     })
                     .toList(),
             onChanged: (dynamic newValue) {
-              state.manageProfileCombineState!.permanentAddressState!.selected_city = newValue;
+              state
+                  .manageProfileCombineState!
+                  .permanentAddressState!
+                  .selected_city = newValue;
             },
           ),
         ),
@@ -357,8 +466,14 @@ class _PermanentAddressState extends State<PermanentAddress> {
             }
             return null;
           },
-          controller: state.manageProfileCombineState!.permanentAddressState!.postalCodeController,
-          decoration: InputStyle.inputDecoration_text_field(hint: "Postal Code"),
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .permanentAddressState!
+                  .postalCodeController,
+          decoration: InputStyle.inputDecoration_text_field(
+            hint: "Postal Code",
+          ),
         ),
         const SizedBox(height: 40),
       ],

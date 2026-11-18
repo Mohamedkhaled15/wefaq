@@ -18,10 +18,10 @@ class GuardianState {
   });
 
   GuardianState.initialState()
-      : isFetching = false,
-        myGuardian = null,
-        wards = [],
-        requests = [],
-        myRequests = [],
-        error = '';
+    : isFetching = false,
+      myGuardian = null,
+      wards = [],
+      requests = [],
+      myRequests = [],
+      error = '';
 }

@@ -29,13 +29,22 @@ class WefaqAccountTabs extends StatelessWidget {
         labelSize: 12,
         iconSize: 18,
         items: [
-          WefaqSegmentItem(label: l10n.wf_tab_profile, icon: Icons.person_outline_rounded),
-          WefaqSegmentItem(label: l10n.wf_tab_packages, icon: Icons.auto_awesome),
+          WefaqSegmentItem(
+            label: l10n.wf_tab_profile,
+            icon: Icons.person_outline_rounded,
+          ),
+          WefaqSegmentItem(
+            label: l10n.wf_tab_packages,
+            icon: Icons.auto_awesome,
+          ),
           WefaqSegmentItem(
             label: l10n.wf_tab_notifications,
             icon: Icons.notifications_none_rounded,
           ),
-          WefaqSegmentItem(label: l10n.wf_tab_settings, icon: Icons.settings_outlined),
+          WefaqSegmentItem(
+            label: l10n.wf_tab_settings,
+            icon: Icons.settings_outlined,
+          ),
         ],
         onChanged: (index) {
           final tab = WefaqAccountTab.values[index];

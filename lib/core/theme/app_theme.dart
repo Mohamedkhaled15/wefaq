@@ -19,8 +19,8 @@ abstract final class AppTheme {
     final scheme =
         isDark
             ? const ColorScheme.dark(
-              primary: AppColors.primaryLight,
-              onPrimary: AppColors.white,
+              primary: AppColors.primaryOnDark,
+              onPrimary: AppColors.brandInk,
               secondary: AppColors.accent,
               onSecondary: AppColors.brandInk,
               surface: AppColors.darkSurface,
@@ -43,10 +43,13 @@ abstract final class AppTheme {
               outline: AppColors.lightBorder,
             );
 
-    final background = isDark ? AppColors.darkBackground : AppColors.lightBackground;
-    final surfaceVariant = isDark ? AppColors.darkSurfaceVariant : AppColors.lightSurfaceVariant;
+    final background =
+        isDark ? AppColors.darkBackground : AppColors.lightBackground;
+    final surfaceVariant =
+        isDark ? AppColors.darkSurfaceVariant : AppColors.lightSurfaceVariant;
     final border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
-    final mutedText = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final mutedText =
+        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
 
     final textTheme = AppTypography.textTheme.apply(
       bodyColor: scheme.onSurface,
@@ -74,7 +77,11 @@ abstract final class AppTheme {
         iconTheme: IconThemeData(color: scheme.onSurface),
         titleTextStyle: textTheme.titleLarge,
       ),
-      dividerTheme: DividerThemeData(color: border.withValues(alpha: 0.7), thickness: 1, space: 1),
+      dividerTheme: DividerThemeData(
+        color: border.withValues(alpha: 0.7),
+        thickness: 1,
+        space: 1,
+      ),
       cardTheme: CardThemeData(
         color: scheme.surface,
         surfaceTintColor: Colors.transparent,
@@ -98,7 +105,10 @@ abstract final class AppTheme {
           fontWeight: FontWeight.w600,
         ),
         errorStyle: textTheme.bodySmall?.copyWith(color: scheme.error),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 15,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: border),
@@ -128,7 +138,9 @@ abstract final class AppTheme {
           disabledForegroundColor: scheme.onPrimary.withValues(alpha: 0.7),
           elevation: 0,
           minimumSize: const Size(64, 52),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           textStyle: textTheme.labelLarge,
         ),
       ),
@@ -138,7 +150,9 @@ abstract final class AppTheme {
           foregroundColor: scheme.primary,
           minimumSize: const Size(64, 52),
           side: BorderSide(color: border),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           textStyle: textTheme.labelLarge,
         ),
       ),
@@ -150,7 +164,9 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: isDark ? AppColors.darkSurface : AppColors.brandInk,
-        contentTextStyle: textTheme.bodyMedium?.copyWith(color: AppColors.white),
+        contentTextStyle: textTheme.bodyMedium?.copyWith(
+          color: AppColors.white,
+        ),
         behavior: SnackBarBehavior.floating,
         elevation: 6,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -178,7 +194,10 @@ abstract final class AppTheme {
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
-          return IconThemeData(color: selected ? scheme.primary : mutedText, size: 23);
+          return IconThemeData(
+            color: selected ? scheme.primary : mutedText,
+            size: 23,
+          );
         }),
       ),
       dialogTheme: DialogThemeData(
@@ -208,27 +227,37 @@ abstract final class AppTheme {
         disabledColor: surfaceVariant.withValues(alpha: 0.5),
         side: BorderSide(color: border),
         labelStyle: textTheme.labelMedium?.copyWith(color: scheme.onSurface),
-        secondaryLabelStyle: textTheme.labelMedium?.copyWith(color: scheme.primary),
+        secondaryLabelStyle: textTheme.labelMedium?.copyWith(
+          color: scheme.primary,
+        ),
         shape: const StadiumBorder(),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? scheme.onPrimary : scheme.surface,
+          (states) =>
+              states.contains(WidgetState.selected)
+                  ? scheme.onPrimary
+                  : scheme.surface,
         ),
         trackColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? scheme.primary : border,
+          (states) =>
+              states.contains(WidgetState.selected) ? scheme.primary : border,
         ),
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
       ),
       radioTheme: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? scheme.primary : border,
+          (states) =>
+              states.contains(WidgetState.selected) ? scheme.primary : border,
         ),
       ),
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? scheme.primary : Colors.transparent,
+          (states) =>
+              states.contains(WidgetState.selected)
+                  ? scheme.primary
+                  : Colors.transparent,
         ),
         checkColor: const WidgetStatePropertyAll(AppColors.white),
         side: BorderSide(color: border, width: 1.4),

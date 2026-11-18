@@ -1,5 +1,7 @@
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/theme/global_theme_ext.dart';
+
 import '../../../../core/localization/app_language.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -35,14 +37,22 @@ class _LikesPageState extends State<LikesPage> {
             showLogo: false,
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
+            padding: const EdgeInsets.symmetric(
+              horizontal: WefaqStyle.pagePadding,
+            ),
             child: WefaqSegment(
               index: _segment,
               layout: WefaqSegmentLayout.stacked,
               onChanged: (value) => setState(() => _segment = value),
               items: [
-                WefaqSegmentItem(label: l10n.wf_liked_me, icon: Icons.favorite_border_rounded),
-                WefaqSegmentItem(label: l10n.wf_viewed_me, icon: Icons.visibility_outlined),
+                WefaqSegmentItem(
+                  label: l10n.wf_liked_me,
+                  icon: Icons.favorite_border_rounded,
+                ),
+                WefaqSegmentItem(
+                  label: l10n.wf_viewed_me,
+                  icon: Icons.visibility_outlined,
+                ),
               ],
             ),
           ),
@@ -64,7 +74,9 @@ class _LikesPageState extends State<LikesPage> {
             ),
           const SizedBox(height: 6),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
+            padding: const EdgeInsets.symmetric(
+              horizontal: WefaqStyle.pagePadding,
+            ),
             child: WefaqCard(
               padding: const EdgeInsets.all(14),
               child: Row(
@@ -74,10 +86,14 @@ class _LikesPageState extends State<LikesPage> {
                     width: 34,
                     height: 34,
                     decoration: BoxDecoration(
-                      color: AppColors.lightSurfaceVariant,
+                      color: context.tileColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(Icons.shield_outlined, size: 18, color: AppColors.primary),
+                    child: const Icon(
+                      Icons.shield_outlined,
+                      size: 18,
+                      color: AppColors.primary,
+                    ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -86,21 +102,21 @@ class _LikesPageState extends State<LikesPage> {
                       children: [
                         Text(
                           l10n.wf_safe_space_title,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: AppTypography.fontFamily,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.brandInk,
+                            color: context.inkColor,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           l10n.wf_safe_space_body,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: AppTypography.fontFamily,
                             fontSize: 10,
                             height: 1.6,
-                            color: AppColors.stormGrey,
+                            color: context.mutedColor,
                           ),
                         ),
                       ],
@@ -144,7 +160,7 @@ class _WefaqPlusCard extends StatelessWidget {
                   children: [
                     Text(
                       l10n.wf_wefaq_plus,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -153,12 +169,21 @@ class _WefaqPlusCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 6),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.premium,
-                        borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
+                        borderRadius: BorderRadius.circular(
+                          WefaqStyle.pillRadius,
+                        ),
                       ),
-                      child: const Icon(Icons.star_rounded, size: 9, color: AppColors.white),
+                      child: const Icon(
+                        Icons.star_rounded,
+                        size: 9,
+                        color: AppColors.white,
+                      ),
                     ),
                   ],
                 ),
@@ -175,7 +200,7 @@ class _WefaqPlusCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   l10n.wf_likes_quota('3', '5'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 9,
                     fontWeight: FontWeight.w600,
@@ -186,7 +211,11 @@ class _WefaqPlusCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          const Icon(Icons.chevron_left_rounded, size: 18, color: AppColors.white),
+          const Icon(
+            Icons.chevron_left_rounded,
+            size: 18,
+            color: AppColors.white,
+          ),
         ],
       ),
     );
@@ -209,7 +238,11 @@ class _LikeTile extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: const SizedBox(width: 76, height: 84, child: ProtectedPhoto(showSheen: false)),
+            child: const SizedBox(
+              width: 76,
+              height: 84,
+              child: ProtectedPhoto(showSheen: false),
+            ),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -217,14 +250,17 @@ class _LikeTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.wf_name_age(profile.name.resolve(isArabic), '${profile.age}'),
+                  l10n.wf_name_age(
+                    profile.name.resolve(isArabic),
+                    '${profile.age}',
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.brandInk,
+                    color: context.inkColor,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -233,20 +269,28 @@ class _LikeTile extends StatelessWidget {
                   '${l10n.wf_match_percent('${profile.matchPercent}')}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 9,
-                    color: AppColors.stormGrey,
+                    color: context.mutedColor,
                   ),
                 ),
                 const SizedBox(height: 6),
-                WefaqPill(text: l10n.wf_interested_in_you, tone: WefaqPillTone.soft, dense: true),
+                WefaqPill(
+                  text: l10n.wf_interested_in_you,
+                  tone: WefaqPillTone.soft,
+                  dense: true,
+                ),
               ],
             ),
           ),
           const SizedBox(width: 8),
           GestureDetector(
-            onTap: () => AppToast.showSuccess(context, message: l10n.wf_express_interest),
+            onTap:
+                () => AppToast.showSuccess(
+                  context,
+                  message: l10n.wf_express_interest,
+                ),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
@@ -255,7 +299,7 @@ class _LikeTile extends StatelessWidget {
               ),
               child: Text(
                 l10n.wf_express_interest,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppTypography.fontFamily,
                   fontSize: 9,
                   fontWeight: FontWeight.w700,

@@ -29,13 +29,19 @@ class _MyShortlistState extends State<MyShortlist> {
 
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
     } else {
       store.dispatch(ShortListReset());
       store.dispatch(shortlistMiddleware());
     }
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent == scrollController.offset) {
+      if (scrollController.position.maxScrollExtent ==
+          scrollController.offset) {
         if (store.state.shortlistState!.hasMore) {
           store.dispatch(shortlistMiddleware());
         }
@@ -56,7 +62,10 @@ class _MyShortlistState extends State<MyShortlist> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBar(
-              text: AppLocalizations.of(context)!.my_shortlist_screen_appbar_title,
+              text:
+                  AppLocalizations.of(
+                    context,
+                  )!.my_shortlist_screen_appbar_title,
             ).build(context),
             body: Column(
               children: [
@@ -90,7 +99,8 @@ class _MyShortlistState extends State<MyShortlist> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: state.shortlistState!.shortlistData!.length + 1,
-                    separatorBuilder: (BuildContext context, int index) => Const.height15,
+                    separatorBuilder:
+                        (BuildContext context, int index) => Const.height15,
                     itemBuilder: (BuildContext context, int index) {
                       if (index < state.shortlistState!.shortlistData!.length) {
                         return GestureDetector(
@@ -98,7 +108,11 @@ class _MyShortlistState extends State<MyShortlist> {
                             AIZRoute.push(
                               context,
                               UserPublicProfile(
-                                userId: state.shortlistState!.shortlistData![index].userId!,
+                                userId:
+                                    state
+                                        .shortlistState!
+                                        .shortlistData![index]
+                                        .userId!,
                               ),
                               middleware: ProfileViewMiddleware(
                                 context: context,
@@ -126,7 +140,10 @@ class _MyShortlistState extends State<MyShortlist> {
                   : state.shortlistState!.fullReset!
                   ? Container()
                   : Visibility(
-                    child: SizedBox(height: DeviceInfo(context).height, child: CommonWidget.noData),
+                    child: SizedBox(
+                      height: DeviceInfo(context).height,
+                      child: CommonWidget.noData,
+                    ),
                   ),
         ),
       ),

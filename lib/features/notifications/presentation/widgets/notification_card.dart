@@ -1,5 +1,7 @@
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/theme/global_theme_ext.dart';
+
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/app_notification.dart';
@@ -32,7 +34,7 @@ class NotificationCard extends StatelessWidget {
           decoration: BoxDecoration(
             border:
                 showDivider
-                    ? const Border(top: BorderSide(color: AppColors.hairline))
+                    ? Border(top: BorderSide(color: context.hairlineColor))
                     : null,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
@@ -42,7 +44,7 @@ class NotificationCard extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.lightSurfaceVariant,
+                  color: context.tileColor,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
@@ -66,7 +68,7 @@ class NotificationCard extends StatelessWidget {
                         height: 1.7,
                         fontWeight:
                             isUnread ? FontWeight.w700 : FontWeight.w500,
-                        color: AppColors.brandInk,
+                        color: context.inkColor,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -74,11 +76,11 @@ class NotificationCard extends StatelessWidget {
                       notification.timeLabel,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 7,
                         height: 1.5,
-                        color: AppColors.gullGrey,
+                        color: context.mutedColor,
                       ),
                     ),
                   ],
@@ -89,7 +91,7 @@ class NotificationCard extends StatelessWidget {
                 Container(
                   width: 7,
                   height: 7,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.primary,
                     shape: BoxShape.circle,
                   ),

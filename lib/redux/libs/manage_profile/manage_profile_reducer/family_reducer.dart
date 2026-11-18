@@ -49,9 +49,11 @@ FamilyState? family_reducer(FamilyState? state, dynamic action) {
 
 void setFamily(FamilyState? state) {
   state!.fatherController!.text = state.familyData!.father ?? '';
-  state.fatherOccupationController!.text = state.familyData!.fatherOccupation ?? '';
+  state.fatherOccupationController!.text =
+      state.familyData!.fatherOccupation ?? '';
   state.motherController!.text = state.familyData!.mother ?? '';
-  state.motherOccupationController!.text = state.familyData!.motherOccupation ?? '';
+  state.motherOccupationController!.text =
+      state.familyData!.motherOccupation ?? '';
   state.siblingController!.text = state.familyData!.sibling ?? '';
   state.noOfBrothersController!.text = state.familyData!.noOfBrothers ?? '';
   state.noOfSistersController!.text = state.familyData!.noOfSisters ?? '';

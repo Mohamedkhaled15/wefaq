@@ -24,13 +24,19 @@ class _NotificationsState extends State<Notifications> {
     super.initState();
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
     } else {
       store.dispatch(Reset.notification);
       store.dispatch(notificationGetMiddleware());
     }
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent == scrollController.offset) {
+      if (scrollController.position.maxScrollExtent ==
+          scrollController.offset) {
         if (store.state.notificationState!.hasMore!) {
           store.dispatch(notificationGetMiddleware());
         }
@@ -78,7 +84,9 @@ class _NotificationsState extends State<Notifications> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 controller: scrollController,
                 itemCount: vm.listofdata.length + 1,
-                separatorBuilder: (BuildContext context, int index) => const SizedBox(height: 14),
+                separatorBuilder:
+                    (BuildContext context, int index) =>
+                        const SizedBox(height: 14),
                 itemBuilder: (BuildContext context, int index) {
                   if (index == vm.listofdata.length) {
                     return Padding(
@@ -86,7 +94,9 @@ class _NotificationsState extends State<Notifications> {
                       child: Center(
                         child:
                             vm.hasMore
-                                ? CircularProgressIndicator(color: MyTheme.storm_grey)
+                                ? CircularProgressIndicator(
+                                  color: MyTheme.storm_grey,
+                                )
                                 : const Text('No more data'),
                       ),
                     );

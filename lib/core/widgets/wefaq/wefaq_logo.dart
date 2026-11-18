@@ -2,6 +2,7 @@ import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/global_theme_ext.dart';
 
 enum WefaqLogoVariant { color, white }
 
@@ -50,7 +51,7 @@ class WefaqLogo extends StatelessWidget {
               fontSize: height * 0.88,
               height: 1.0,
               fontWeight: FontWeight.w700,
-              color: isWhite ? AppColors.white : AppColors.primary,
+              color: isWhite ? AppColors.white : context.colorScheme.primary,
             ),
           ),
         ],
@@ -61,7 +62,11 @@ class WefaqLogo extends StatelessWidget {
 
 /// Mark only — used as a watermark and inside compact badges.
 class WefaqLogoMark extends StatelessWidget {
-  const WefaqLogoMark({super.key, this.size = 32, this.variant = WefaqLogoVariant.color});
+  const WefaqLogoMark({
+    super.key,
+    this.size = 32,
+    this.variant = WefaqLogoVariant.color,
+  });
 
   final double size;
   final WefaqLogoVariant variant;

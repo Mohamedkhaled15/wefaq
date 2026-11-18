@@ -12,7 +12,6 @@ import 'package:wesall_app/redux/libs/drop_down/city_middleware.dart';
 
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/present_addres_state.dart';
 
-
 class PresentAddressStoreAction {
   PresentAddressGetResponse? payload;
 

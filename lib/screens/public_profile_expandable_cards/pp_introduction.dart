@@ -12,8 +12,12 @@ class PpInformation extends StatelessWidget {
       builder:
           (_, state) =>
               state.publicProfileState!.intro != null
-                  ? Text('${state.publicProfileState!.intro.introduction ?? ''}')
-                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
+                  ? Text(
+                    '${state.publicProfileState!.intro.introduction ?? ''}',
+                  )
+                  : Center(
+                    child: Text(AppLocalizations.of(context)!.common_no_data),
+                  ),
     );
   }
 }

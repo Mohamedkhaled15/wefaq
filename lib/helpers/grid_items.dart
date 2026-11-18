@@ -40,7 +40,10 @@ class GridItems {
       if (isDeactivated && isRestricted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(loc.deactivated_account_message, textAlign: TextAlign.center),
+            content: Text(
+              loc.deactivated_account_message,
+              textAlign: TextAlign.center,
+            ),
             backgroundColor: Colors.red,
             duration: Duration(seconds: 1),
           ),
@@ -64,7 +67,9 @@ class GridItems {
           text: loc.grid_my_wallet,
         ),
       GridSquareCard(
-        onpressed: _handleNavigation(screen: ChatList(backButtonAppearance: true)),
+        onpressed: _handleNavigation(
+          screen: ChatList(backButtonAppearance: true),
+        ),
         icon: "icon_messages.png",
         text: loc.grid_messages,
       ),
@@ -130,17 +135,26 @@ class GridItems {
           text: loc.grid_support_ticket,
         ),
       GridSquareCard(
-        onpressed: _handleNavigation(screen: ConsultantListScreen(), isRestricted: false),
+        onpressed: _handleNavigation(
+          screen: ConsultantListScreen(),
+          isRestricted: false,
+        ),
         icon: "icon_support.png",
         text: loc.consultations,
       ),
       GridSquareCard(
-        onpressed: _handleNavigation(screen: const MyConsultationsScreen(), isRestricted: false),
+        onpressed: _handleNavigation(
+          screen: const MyConsultationsScreen(),
+          isRestricted: false,
+        ),
         icon: "icon_messages.png",
         text: loc.consultation_my_bookings,
       ),
       GridSquareCard(
-        onpressed: _handleNavigation(screen: const GuardianScreen(), isRestricted: false),
+        onpressed: _handleNavigation(
+          screen: const GuardianScreen(),
+          isRestricted: false,
+        ),
         icon: "icon_support.png",
         text: 'ولي الأمر',
       ),

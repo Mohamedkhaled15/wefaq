@@ -1,7 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/global_theme_ext.dart';
+
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/wefaq/wefaq_logo.dart';
 
@@ -30,11 +31,11 @@ class AuthPageScaffold extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(
         statusBarColor: Colors.transparent,
-        systemNavigationBarColor: AppColors.brandCream,
+        systemNavigationBarColor: context.canvasColor,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
-        backgroundColor: AppColors.brandCream,
+        backgroundColor: context.canvasColor,
         resizeToAvoidBottomInset: true,
         body: SafeArea(
           top: false,
@@ -57,24 +58,24 @@ class AuthPageScaffold extends StatelessWidget {
                           Text(
                             title,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: AppTypography.fontFamily,
                               fontSize: 22,
                               height: 1.4,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.brandInk,
+                              color: context.inkColor,
                             ),
                           ),
                           const SizedBox(height: 6),
                           Text(
                             subtitle,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: AppTypography.fontFamily,
                               fontSize: 13,
                               height: 1.75,
                               fontWeight: FontWeight.w400,
-                              color: AppColors.stormGrey,
+                              color: context.mutedColor,
                             ),
                           ),
                         ],
@@ -88,9 +89,9 @@ class AuthPageScaffold extends StatelessWidget {
                           width: 42,
                           height: 42,
                           decoration: BoxDecoration(
-                            color: AppColors.white,
+                            color: context.cardColor,
                             borderRadius: BorderRadius.circular(13),
-                            border: Border.all(color: AppColors.hairline),
+                            border: Border.all(color: context.hairlineColor),
                           ),
                           child: IconButton(
                             onPressed: onBack,
@@ -100,7 +101,7 @@ class AuthPageScaffold extends StatelessWidget {
                                   ? Icons.arrow_forward_rounded
                                   : Icons.arrow_back_rounded,
                               size: 20,
-                              color: AppColors.brandInk,
+                              color: context.inkColor,
                             ),
                           ),
                         ),
@@ -113,9 +114,9 @@ class AuthPageScaffold extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(16, 20, 16, 28),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: context.cardColor,
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: AppColors.hairline),
+                      border: Border.all(color: context.hairlineColor),
                     ),
                     padding: const EdgeInsets.fromLTRB(22, 24, 22, 26),
                     child: Center(

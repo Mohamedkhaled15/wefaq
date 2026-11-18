@@ -1,6 +1,8 @@
 import 'package:intl/intl.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/theme/global_theme_ext.dart';
+
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -13,7 +15,12 @@ import '../../domain/entities/chat_thread.dart';
 /// tile itself paints no background; [showDivider] draws the hairline that
 /// separates consecutive conversations.
 class ChatThreadTile extends StatelessWidget {
-  const ChatThreadTile({super.key, required this.thread, this.onTap, this.showDivider = false});
+  const ChatThreadTile({
+    super.key,
+    required this.thread,
+    this.onTap,
+    this.showDivider = false,
+  });
 
   final ChatThread thread;
   final VoidCallback? onTap;
@@ -24,7 +31,9 @@ class ChatThreadTile extends StatelessWidget {
     final l10n = AppStrings.of(context);
     final timeLabel = _timeLabel(context);
     final preview =
-        thread.lastMessage.trim().isEmpty ? l10n.chat_list_last_message_empty : thread.lastMessage;
+        thread.lastMessage.trim().isEmpty
+            ? l10n.chat_list_last_message_empty
+            : thread.lastMessage;
 
     return Material(
       color: Colors.transparent,
@@ -32,7 +41,10 @@ class ChatThreadTile extends StatelessWidget {
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            border: showDivider ? const Border(top: BorderSide(color: AppColors.hairline)) : null,
+            border:
+                showDivider
+                    ? Border(top: BorderSide(color: context.hairlineColor))
+                    : null,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
           child: Row(
@@ -51,12 +63,12 @@ class ChatThreadTile extends StatelessWidget {
                             thread.memberName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: AppTypography.fontFamily,
                               fontSize: 14,
                               height: 1.4,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.brandInk,
+                              color: context.inkColor,
                             ),
                           ),
                         ),
@@ -65,19 +77,22 @@ class ChatThreadTile extends StatelessWidget {
                           SizedBox(
                             width: 18,
                             height: 16,
-                            child: AppImage(path: thread.packageImage, fit: BoxFit.contain),
+                            child: AppImage(
+                              path: thread.packageImage,
+                              fit: BoxFit.contain,
+                            ),
                           ),
                         ],
                         const SizedBox(width: 8),
                         Text(
                           timeLabel ?? '',
                           maxLines: 1,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: AppTypography.fontFamily,
                             fontSize: 10,
                             height: 1.4,
                             fontWeight: FontWeight.w500,
-                            color: AppColors.gullGrey,
+                            color: context.mutedColor,
                           ),
                         ),
                       ],
@@ -94,8 +109,14 @@ class ChatThreadTile extends StatelessWidget {
                               fontFamily: AppTypography.fontFamily,
                               fontSize: 11,
                               height: 1.5,
-                              fontWeight: thread.hasUnread ? FontWeight.w600 : FontWeight.w400,
-                              color: thread.hasUnread ? AppColors.brandInk : AppColors.stormGrey,
+                              fontWeight:
+                                  thread.hasUnread
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                              color:
+                                  thread.hasUnread
+                                      ? context.inkColor
+                                      : context.mutedColor,
                             ),
                           ),
                         ),
@@ -154,7 +175,7 @@ class _Avatar extends StatelessWidget {
               child:
                   thread.memberPhoto.trim().isEmpty
                       ? Container(
-                        color: AppColors.lightSurfaceVariant,
+                        color: context.tileColor,
                         alignment: Alignment.center,
                         child: const Icon(
                           Icons.person_outline_rounded,
@@ -177,7 +198,7 @@ class _Avatar extends StatelessWidget {
               width: 11,
               height: 11,
               decoration: BoxDecoration(
-                color: thread.isOnline ? AppColors.success : AppColors.gullGrey,
+                color: thread.isOnline ? AppColors.success : context.mutedColor,
                 shape: BoxShape.circle,
                 border: Border.all(color: AppColors.white, width: 2),
               ),
@@ -214,7 +235,7 @@ class _UnreadBadge extends StatelessWidget {
         child: Text(
           label,
           maxLines: 1,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppTypography.fontFamily,
             fontSize: 10,
             height: 1,

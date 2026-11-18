@@ -18,18 +18,14 @@ class GuardianResponse {
 
   GuardianResponse({this.result, this.data});
 
-  factory GuardianResponse.fromJson(Map<String, dynamic> json) =>
-      GuardianResponse(
-        result: json["result"],
-        data: json["data"] == null
-            ? null
-            : GuardianUserData.fromJson(json["data"]),
-      );
+  factory GuardianResponse.fromJson(
+    Map<String, dynamic> json,
+  ) => GuardianResponse(
+    result: json["result"],
+    data: json["data"] == null ? null : GuardianUserData.fromJson(json["data"]),
+  );
 
-  Map<String, dynamic> toJson() => {
-        "result": result,
-        "data": data?.toJson(),
-      };
+  Map<String, dynamic> toJson() => {"result": result, "data": data?.toJson()};
 }
 
 class GuardianListResponse {
@@ -41,18 +37,19 @@ class GuardianListResponse {
   factory GuardianListResponse.fromJson(Map<String, dynamic> json) =>
       GuardianListResponse(
         result: json["result"],
-        data: json["data"] == null
-            ? null
-            : List<GuardianUserData>.from(
-                json["data"].map((x) => GuardianUserData.fromJson(x))),
+        data:
+            json["data"] == null
+                ? null
+                : List<GuardianUserData>.from(
+                  json["data"].map((x) => GuardianUserData.fromJson(x)),
+                ),
       );
 
   Map<String, dynamic> toJson() => {
-        "result": result,
-        "data": data == null
-            ? null
-            : List<dynamic>.from(data!.map((x) => x.toJson())),
-      };
+    "result": result,
+    "data":
+        data == null ? null : List<dynamic>.from(data!.map((x) => x.toJson())),
+  };
 }
 
 class GuardianUserData {
@@ -92,26 +89,28 @@ class GuardianUserData {
         photo: json["photo"],
         relation: json["relation"],
         status: json["status"],
-        requester: json["requester"] == null
-            ? null
-            : GuardianUserData.fromJson(json["requester"]),
-        guardian: json["guardian"] == null
-            ? null
-            : GuardianUserData.fromJson(json["guardian"]),
+        requester:
+            json["requester"] == null
+                ? null
+                : GuardianUserData.fromJson(json["requester"]),
+        guardian:
+            json["guardian"] == null
+                ? null
+                : GuardianUserData.fromJson(json["guardian"]),
         createdAt: json["created_at"],
       );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "first_name": firstName,
-        "last_name": lastName,
-        "email": email,
-        "phone": phone,
-        "photo": photo,
-        "relation": relation,
-        "status": status,
-        "requester": requester?.toJson(),
-        "guardian": guardian?.toJson(),
-        "created_at": createdAt,
-      };
+    "id": id,
+    "first_name": firstName,
+    "last_name": lastName,
+    "email": email,
+    "phone": phone,
+    "photo": photo,
+    "relation": relation,
+    "status": status,
+    "requester": requester?.toJson(),
+    "guardian": guardian?.toJson(),
+    "created_at": createdAt,
+  };
 }

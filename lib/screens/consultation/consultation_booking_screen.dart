@@ -15,7 +15,8 @@ class ConsultantBookingScreen extends StatefulWidget {
   const ConsultantBookingScreen({super.key, required this.consultantId});
 
   @override
-  State<ConsultantBookingScreen> createState() => _ConsultantBookingScreenState();
+  State<ConsultantBookingScreen> createState() =>
+      _ConsultantBookingScreenState();
 }
 
 class _ConsultantBookingScreenState extends State<ConsultantBookingScreen> {
@@ -92,9 +93,13 @@ class _ConsultantBookingScreenState extends State<ConsultantBookingScreen> {
             CircleAvatar(
               radius: 30,
               backgroundImage:
-                  consultant.user?.photo != null ? NetworkImage(consultant.user!.photo!) : null,
+                  consultant.user?.photo != null
+                      ? NetworkImage(consultant.user!.photo!)
+                      : null,
               child:
-                  consultant.user?.photo == null ? Icon(Icons.person, color: Colors.white) : null,
+                  consultant.user?.photo == null
+                      ? Icon(Icons.person, color: Colors.white)
+                      : null,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -105,7 +110,10 @@ class _ConsultantBookingScreenState extends State<ConsultantBookingScreen> {
                     '${consultant.user?.firstName ?? ''} ${consultant.user?.lastName ?? ''}',
                     style: Styles.bold_arsenic_14,
                   ),
-                  Text(consultant.title ?? '', style: Styles.regular_gull_grey_12),
+                  Text(
+                    consultant.title ?? '',
+                    style: Styles.regular_gull_grey_12,
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     '${consultant.pricePerSession ?? 0} ${consultant.currency ?? 'SAR'} / ${loc.consultation_type}',
@@ -174,7 +182,10 @@ class _ConsultantBookingScreenState extends State<ConsultantBookingScreen> {
   Widget buildTimePicker(AppLocalizations loc) {
     return InkWell(
       onTap: () async {
-        final picked = await showTimePicker(context: context, initialTime: _selectedTime);
+        final picked = await showTimePicker(
+          context: context,
+          initialTime: _selectedTime,
+        );
         if (picked != null) setState(() => _selectedTime = picked);
       },
       child: InputDecorator(
@@ -234,11 +245,16 @@ class _ConsultantBookingScreenState extends State<ConsultantBookingScreen> {
                     bookSessionMiddleware(
                       consultantId: widget.consultantId,
                       type: _selectedType,
-                      sessionDate: DateFormat('yyyy-MM-dd').format(_selectedDate),
+                      sessionDate: DateFormat(
+                        'yyyy-MM-dd',
+                      ).format(_selectedDate),
                       sessionTime:
                           '${_selectedTime.hour.toString().padLeft(2, '0')}:${_selectedTime.minute.toString().padLeft(2, '0')}',
                       problemDescription: _problemController.text,
-                      notes: _notesController.text.isNotEmpty ? _notesController.text : null,
+                      notes:
+                          _notesController.text.isNotEmpty
+                              ? _notesController.text
+                              : null,
                     ),
                   );
                   Navigator.pop(context);
@@ -249,7 +265,10 @@ class _ConsultantBookingScreenState extends State<ConsultantBookingScreen> {
                 ? const SizedBox(
                   width: 24,
                   height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
                 )
                 : Text(loc.consultation_book),
       ),

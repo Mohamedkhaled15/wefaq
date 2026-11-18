@@ -10,11 +10,14 @@ import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/get_current_user_usecase.dart';
+import '../../features/auth/domain/usecases/confirm_registration_code_usecase.dart';
 import '../../features/auth/domain/usecases/request_password_reset_usecase.dart';
 import '../../features/auth/domain/usecases/reset_password_usecase.dart';
+import '../../features/auth/domain/usecases/send_registration_code_usecase.dart';
 import '../../features/auth/domain/usecases/sign_in_usecase.dart';
 import '../../features/auth/domain/usecases/sign_out_usecase.dart';
 import '../../features/auth/presentation/controllers/forgot_password_cubit.dart';
+import '../../features/auth/presentation/controllers/registration_cubit.dart';
 import '../../features/auth/presentation/controllers/reset_password_cubit.dart';
 import '../../features/chat/data/datasources/chat_remote_data_source.dart';
 import '../../features/chat/data/repositories/chat_repository_impl.dart';
@@ -32,6 +35,14 @@ import '../../features/notifications/domain/repositories/notifications_repositor
 import '../../features/notifications/domain/usecases/get_notifications_usecase.dart';
 import '../../features/notifications/domain/usecases/mark_all_notifications_read_usecase.dart';
 import '../../features/notifications/presentation/controllers/notifications_cubit.dart';
+import '../../features/profile_builder/data/datasources/profile_draft_local_data_source.dart';
+import '../../features/profile_builder/data/repositories/profile_draft_repository_impl.dart';
+import '../../features/profile_builder/domain/repositories/profile_draft_repository.dart';
+import '../../features/profile_builder/domain/usecases/load_profile_draft_usecase.dart';
+import '../../features/profile_builder/domain/usecases/save_profile_draft_usecase.dart';
+import '../../features/profile_builder/domain/usecases/submit_profile_usecase.dart';
+import '../../features/profile_builder/presentation/controllers/profile_builder_cubit.dart';
+import '../../features/profile_builder/presentation/controllers/profile_status_cubit.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -69,6 +80,7 @@ Future<void> configureDependencies({void Function()? onSessionExpired}) async {
   _registerAuthFeature();
   _registerChatFeature();
   _registerNotificationsFeature();
+  _registerProfileBuilderFeature();
 }
 
 void _registerStartupFeature() {
@@ -107,6 +119,16 @@ void _registerAuthFeature() {
   sl.registerFactory(() => GetCurrentUserUseCase(sl<AuthRepository>()));
   sl.registerFactory(() => RequestPasswordResetUseCase(sl<AuthRepository>()));
   sl.registerFactory(() => ResetPasswordUseCase(sl<AuthRepository>()));
+  sl.registerFactory(() => SendRegistrationCodeUseCase(sl<AuthRepository>()));
+  sl.registerFactory(
+    () => ConfirmRegistrationCodeUseCase(sl<AuthRepository>()),
+  );
+  sl.registerFactory(
+    () => RegistrationCubit(
+      sendRegistrationCode: sl<SendRegistrationCodeUseCase>(),
+      confirmRegistrationCode: sl<ConfirmRegistrationCodeUseCase>(),
+    ),
+  );
   sl.registerFactory(
     () => ForgotPasswordCubit(
       requestPasswordReset: sl<RequestPasswordResetUseCase>(),
@@ -161,5 +183,35 @@ void _registerNotificationsFeature() {
       getNotificationsUseCase: sl<GetNotificationsUseCase>(),
       markAllNotificationsReadUseCase: sl<MarkAllNotificationsReadUseCase>(),
     ),
+  );
+}
+
+void _registerProfileBuilderFeature() {
+  if (sl.isRegistered<ProfileDraftRepository>()) return;
+
+  sl.registerLazySingleton<ProfileDraftLocalDataSource>(
+    () => ProfileDraftLocalDataSourceImpl(),
+  );
+  sl.registerLazySingleton<ProfileDraftRepository>(
+    () => ProfileDraftRepositoryImpl(
+      localDataSource: sl<ProfileDraftLocalDataSource>(),
+    ),
+  );
+  sl.registerFactory(
+    () => LoadProfileDraftUseCase(sl<ProfileDraftRepository>()),
+  );
+  sl.registerFactory(
+    () => SaveProfileDraftUseCase(sl<ProfileDraftRepository>()),
+  );
+  sl.registerFactory(() => SubmitProfileUseCase(sl<ProfileDraftRepository>()));
+  sl.registerFactory(
+    () => ProfileBuilderCubit(
+      loadDraft: sl<LoadProfileDraftUseCase>(),
+      saveDraft: sl<SaveProfileDraftUseCase>(),
+      submitProfile: sl<SubmitProfileUseCase>(),
+    ),
+  );
+  sl.registerFactory(
+    () => ProfileStatusCubit(loadDraft: sl<LoadProfileDraftUseCase>()),
   );
 }

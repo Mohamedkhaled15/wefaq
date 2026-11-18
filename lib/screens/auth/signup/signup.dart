@@ -37,7 +37,10 @@ class SignUp extends StatefulWidget {
 }
 
 class _SignUpState extends State<SignUp> {
-  final bool _isRecaptchaActive = settingIsActive('recaptcha_user_register', '1');
+  final bool _isRecaptchaActive = settingIsActive(
+    'recaptcha_user_register',
+    '1',
+  );
 
   late final WebViewController _controller;
   final String _recaptchaUrl = "${AppConfig.BASE_URL}/google-recaptcha";
@@ -57,7 +60,8 @@ class _SignUpState extends State<SignUp> {
   bool? isTwitter = settingIsActive('twitter_login_activation', "1");
 
   bool? isOtpSystem = store.state.addonState!.data!.otpSystem ?? false;
-  bool? isReferralSystem = store.state.addonState!.data!.referralSystem ?? false;
+  bool? isReferralSystem =
+      store.state.addonState!.data!.referralSystem ?? false;
 
   @override
   void initState() {
@@ -83,7 +87,9 @@ class _SignUpState extends State<SignUp> {
             onMessageReceived: (JavaScriptMessage message) {
               log("reCAPTCHA v3 Token Received: ${message.message}");
               if (message.message.isNotEmpty && message.message != "error") {
-                store.dispatch(SetKeyValueAction(keyValuePayload: message.message));
+                store.dispatch(
+                  SetKeyValueAction(keyValuePayload: message.message),
+                );
               }
             },
           )
@@ -108,9 +114,9 @@ class _SignUpState extends State<SignUp> {
       log('Could not launch $url');
 
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Could not open the page.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open the page.')),
+        );
       }
     }
   }
@@ -133,10 +139,18 @@ class _SignUpState extends State<SignUp> {
             String minAgeString = '0';
             if (initialGender == 'Male') {
               minAgeString =
-                  state.systemSettingState!.settingResponse!.data!['male_min_age'] ?? '0';
+                  state
+                      .systemSettingState!
+                      .settingResponse!
+                      .data!['male_min_age'] ??
+                  '0';
             } else if (initialGender == 'Female') {
               minAgeString =
-                  state.systemSettingState!.settingResponse!.data!['female_min_age'] ?? '0';
+                  state
+                      .systemSettingState!
+                      .settingResponse!
+                      .data!['female_min_age'] ??
+                  '0';
             }
 
             final int minimumAge = int.tryParse(minAgeString) ?? 0;
@@ -177,31 +191,46 @@ class _SignUpState extends State<SignUp> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     GroupItemWithChild(
-                                      title: AppLocalizations.of(context)!.signup_screen_onbehalf,
+                                      title:
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.signup_screen_onbehalf,
                                       style: Styles.bold_app_accent_12,
                                       child: SizedBox(
                                         height: 49,
                                         child: DropdownButtonFormField<dynamic>(
                                           iconSize: 0.0,
-                                          decoration: InputStyle.inputDecoration_text_field(
-                                            suffixIcon: const Icon(Icons.keyboard_arrow_down),
-                                          ),
-                                          initialValue: state.signUpState!.on_behalves_value,
+                                          decoration:
+                                              InputStyle.inputDecoration_text_field(
+                                                suffixIcon: const Icon(
+                                                  Icons.keyboard_arrow_down,
+                                                ),
+                                              ),
+                                          initialValue:
+                                              state
+                                                  .signUpState!
+                                                  .on_behalves_value,
                                           items:
-                                              state.signUpState!.onBehalfList!
-                                                  .map<DropdownMenuItem<dynamic>>((e) {
-                                                    return DropdownMenuItem<dynamic>(
-                                                      value: e.id,
-                                                      child: Text(
-                                                        e.name!,
-                                                        style: Styles.regular_arsenic_14,
-                                                      ),
-                                                    );
-                                                  })
-                                                  .toList(),
+                                              state.signUpState!.onBehalfList!.map<
+                                                DropdownMenuItem<dynamic>
+                                              >((e) {
+                                                return DropdownMenuItem<
+                                                  dynamic
+                                                >(
+                                                  value: e.id,
+                                                  child: Text(
+                                                    e.name!,
+                                                    style:
+                                                        Styles
+                                                            .regular_arsenic_14,
+                                                  ),
+                                                );
+                                              }).toList(),
                                           onChanged: (dynamic newValue) {
                                             store.dispatch(
-                                              SignupSetOnBehalvesAction(payload: newValue),
+                                              SignupSetOnBehalvesAction(
+                                                payload: newValue,
+                                              ),
                                             );
                                           },
                                         ),
@@ -209,41 +238,66 @@ class _SignUpState extends State<SignUp> {
                                     ),
                                     Const.height18,
                                     GroupItemWithChild(
-                                      title: AppLocalizations.of(context)!.signup_screen_first_name,
+                                      title:
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.signup_screen_first_name,
                                       style: Styles.bold_app_accent_12,
                                       child: TextFormField(
-                                        controller: store.state.signUpState?.firstNameController,
+                                        controller:
+                                            store
+                                                .state
+                                                .signUpState
+                                                ?.firstNameController,
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
                                             return 'Please enter First Name';
                                           }
                                           return null;
                                         },
-                                        decoration: InputStyle.inputDecoration_text_field(
-                                          hint: AppLocalizations.of(context)!.wf_first_name_hint,
-                                        ),
+                                        decoration:
+                                            InputStyle.inputDecoration_text_field(
+                                              hint:
+                                                  AppLocalizations.of(
+                                                    context,
+                                                  )!.wf_first_name_hint,
+                                            ),
                                       ),
                                     ),
                                     Const.height18,
                                     GroupItemWithChild(
-                                      title: AppLocalizations.of(context)!.signup_screen_last_name,
+                                      title:
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.signup_screen_last_name,
                                       style: Styles.bold_app_accent_12,
                                       child: TextFormField(
-                                        controller: store.state.signUpState?.lastNameController,
+                                        controller:
+                                            store
+                                                .state
+                                                .signUpState
+                                                ?.lastNameController,
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
                                             return 'Please enter Last Name';
                                           }
                                           return null;
                                         },
-                                        decoration: InputStyle.inputDecoration_text_field(
-                                          hint: AppLocalizations.of(context)!.wf_last_name_hint,
-                                        ),
+                                        decoration:
+                                            InputStyle.inputDecoration_text_field(
+                                              hint:
+                                                  AppLocalizations.of(
+                                                    context,
+                                                  )!.wf_last_name_hint,
+                                            ),
                                       ),
                                     ),
                                     Const.height18,
                                     GroupItemWithChild(
-                                      title: AppLocalizations.of(context)!.signup_screen_gender,
+                                      title:
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.signup_screen_gender,
                                       style: Styles.bold_app_accent_12,
                                       child: SizedBox(
                                         height: 49,
@@ -255,27 +309,38 @@ class _SignUpState extends State<SignUp> {
                                             return null;
                                           },
                                           iconSize: 0.0,
-                                          decoration: InputStyle.inputDecoration_text_field(
-                                            suffixIcon: const Icon(Icons.keyboard_arrow_down),
-                                          ),
-                                          initialValue: state.signUpState!.currentGender,
+                                          decoration:
+                                              InputStyle.inputDecoration_text_field(
+                                                suffixIcon: const Icon(
+                                                  Icons.keyboard_arrow_down,
+                                                ),
+                                              ),
+                                          initialValue:
+                                              state.signUpState!.currentGender,
                                           items:
-                                              state.signUpState!.genderItems!
-                                                  .map<DropdownMenuItem<dynamic>>((e) {
-                                                    return DropdownMenuItem<dynamic>(
-                                                      value: e,
-                                                      child: Text(
-                                                        _genderLabel(context, e),
-                                                        style: Styles.regular_arsenic_14,
-                                                      ),
-                                                    );
-                                                  })
-                                                  .toList(),
+                                              state.signUpState!.genderItems!.map<
+                                                DropdownMenuItem<dynamic>
+                                              >((e) {
+                                                return DropdownMenuItem<
+                                                  dynamic
+                                                >(
+                                                  value: e,
+                                                  child: Text(
+                                                    _genderLabel(context, e),
+                                                    style:
+                                                        Styles
+                                                            .regular_arsenic_14,
+                                                  ),
+                                                );
+                                              }).toList(),
                                           onChanged: (dynamic newValue) {
                                             store.dispatch(
-                                              SignupSetGenderAction(payload: newValue),
+                                              SignupSetGenderAction(
+                                                payload: newValue,
+                                              ),
                                             );
-                                            String? selectedGender = newValue as String?;
+                                            String? selectedGender =
+                                                newValue as String?;
                                             if (selectedGender != null &&
                                                 selectedGender.isNotEmpty) {
                                               String minAgeString = '0';
@@ -286,7 +351,8 @@ class _SignUpState extends State<SignUp> {
                                                         ?.settingResponse
                                                         ?.data?['male_min_age'] ??
                                                     '0';
-                                              } else if (selectedGender == 'Female') {
+                                              } else if (selectedGender ==
+                                                  'Female') {
                                                 minAgeString =
                                                     state
                                                         .systemSettingState
@@ -295,10 +361,13 @@ class _SignUpState extends State<SignUp> {
                                                     '0';
                                               }
                                               final int minimumAge =
-                                                  int.tryParse(minAgeString) ?? 0;
+                                                  int.tryParse(minAgeString) ??
+                                                  0;
 
-                                              final DateTime lastSelectableDate = DateTime(
-                                                DateTime.now().year - minimumAge,
+                                              final DateTime
+                                              lastSelectableDate = DateTime(
+                                                DateTime.now().year -
+                                                    minimumAge,
                                                 DateTime.now().month,
                                                 DateTime.now().day,
                                               );
@@ -314,22 +383,33 @@ class _SignUpState extends State<SignUp> {
                                     ),
                                     Const.height18,
                                     GroupItemWithChild(
-                                      title: AppLocalizations.of(context)!.signup_screen_dob,
+                                      title:
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.signup_screen_dob,
                                       style: Styles.bold_app_accent_12,
                                       child: TextButton(
                                         style: TextButton.styleFrom(
                                           backgroundColor: MyTheme.solitude,
                                           shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(8),
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
                                           ),
                                         ),
                                         onPressed: () async {
-                                          String? selectedGender = state.signUpState!.currentGender;
+                                          String? selectedGender =
+                                              state.signUpState!.currentGender;
 
-                                          if (selectedGender == null || selectedGender.isEmpty) {
-                                            ScaffoldMessenger.of(context).showSnackBar(
+                                          if (selectedGender == null ||
+                                              selectedGender.isEmpty) {
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
                                               const SnackBar(
-                                                content: Text('Please select a gender first.'),
+                                                content: Text(
+                                                  'Please select a gender first.',
+                                                ),
                                               ),
                                             );
                                             return;
@@ -343,7 +423,8 @@ class _SignUpState extends State<SignUp> {
                                                     ?.settingResponse
                                                     ?.data?['male_min_age'] ??
                                                 '0';
-                                          } else if (selectedGender == 'Female') {
+                                          } else if (selectedGender ==
+                                              'Female') {
                                             minAgeString =
                                                 state
                                                     .systemSettingState
@@ -352,50 +433,70 @@ class _SignUpState extends State<SignUp> {
                                                 '0';
                                           }
 
-                                          final int minimumAge = int.tryParse(minAgeString) ?? 0;
+                                          final int minimumAge =
+                                              int.tryParse(minAgeString) ?? 0;
 
-                                          final DateTime lastSelectableDate = DateTime(
-                                            DateTime.now().year - minimumAge,
-                                            DateTime.now().month,
-                                            DateTime.now().day,
-                                          );
+                                          final DateTime lastSelectableDate =
+                                              DateTime(
+                                                DateTime.now().year -
+                                                    minimumAge,
+                                                DateTime.now().month,
+                                                DateTime.now().day,
+                                              );
 
                                           DateTime initialDate =
-                                              state.signUpState!.date ?? lastSelectableDate;
+                                              state.signUpState!.date ??
+                                              lastSelectableDate;
 
-                                          if (initialDate.isAfter(lastSelectableDate)) {
+                                          if (initialDate.isAfter(
+                                            lastSelectableDate,
+                                          )) {
                                             initialDate = lastSelectableDate;
                                           }
 
-                                          DateTime? newDate = await showDatePicker(
-                                            context: context,
-                                            initialDate: initialDate,
-                                            firstDate: DateTime(1900),
-                                            lastDate: lastSelectableDate,
-                                          );
+                                          DateTime? newDate =
+                                              await showDatePicker(
+                                                context: context,
+                                                initialDate: initialDate,
+                                                firstDate: DateTime(1900),
+                                                lastDate: lastSelectableDate,
+                                              );
 
                                           if (newDate == null) return;
-                                          store.dispatch(SignupSetDateTimeAction(payload: newDate));
+                                          store.dispatch(
+                                            SignupSetDateTimeAction(
+                                              payload: newDate,
+                                            ),
+                                          );
                                         },
                                         child: Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                          ),
                                           height: 35,
                                           child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
                                             children: [
                                               Center(
                                                 child: Text(
-                                                  state.signUpState!.date != null
+                                                  state.signUpState!.date !=
+                                                          null
                                                       ? DateFormat(
                                                         'd MMMM yyyy',
                                                         Localizations.localeOf(
                                                           context,
                                                         ).toLanguageTag(),
-                                                      ).format(state.signUpState!.date!)
+                                                      ).format(
+                                                        state
+                                                            .signUpState!
+                                                            .date!,
+                                                      )
                                                       : AppLocalizations.of(
                                                         context,
                                                       )!.wf_select_date,
-                                                  style: Styles.regular_arsenic_14,
+                                                  style:
+                                                      Styles.regular_arsenic_14,
                                                 ),
                                               ),
                                               Icon(
@@ -411,10 +512,17 @@ class _SignUpState extends State<SignUp> {
                                     _buildEmailOrOtpSection(state),
                                     Const.height18,
                                     GroupItemWithChild(
-                                      title: AppLocalizations.of(context)!.common_password_text,
+                                      title:
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.common_password_text,
                                       style: Styles.bold_app_accent_12,
                                       child: TextFormField(
-                                        controller: store.state.signUpState?.passwordController,
+                                        controller:
+                                            store
+                                                .state
+                                                .signUpState
+                                                ?.passwordController,
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
                                             return 'Please enter password';
@@ -425,16 +533,19 @@ class _SignUpState extends State<SignUp> {
                                           return null;
                                         },
                                         obscureText: _isObscure,
-                                        decoration: InputStyle.inputDecoratio_password(
-                                          hint: ". . . . . . .",
-                                        ),
+                                        decoration:
+                                            InputStyle.inputDecoratio_password(
+                                              hint: ". . . . . . .",
+                                            ),
                                       ),
                                     ),
                                     const SizedBox(height: 5),
                                     SizedBox(
                                       width: DeviceInfo(context).width,
                                       child: Text(
-                                        AppLocalizations.of(context)!.common_screen_8_or_more_char,
+                                        AppLocalizations.of(
+                                          context,
+                                        )!.common_screen_8_or_more_char,
                                         style: Styles.regular_gull_grey_10,
                                         textAlign: TextAlign.right,
                                       ),
@@ -448,12 +559,19 @@ class _SignUpState extends State<SignUp> {
                                       style: Styles.bold_app_accent_12,
                                       child: TextFormField(
                                         controller:
-                                            store.state.signUpState?.confirmPasswordController,
+                                            store
+                                                .state
+                                                .signUpState
+                                                ?.confirmPasswordController,
                                         validator: (value) {
                                           if (value == null || value.isEmpty) {
                                             return 'Please Enter Confirm Password';
                                           }
-                                          if (store.state.signUpState?.passwordController!.text
+                                          if (store
+                                                  .state
+                                                  .signUpState
+                                                  ?.passwordController!
+                                                  .text
                                                   .toString() !=
                                               store
                                                   .state
@@ -466,22 +584,30 @@ class _SignUpState extends State<SignUp> {
                                           return null;
                                         },
                                         obscureText: _isObscure,
-                                        decoration: InputStyle.inputDecoratio_password(
-                                          hint: ". . . . . . .",
-                                        ),
+                                        decoration:
+                                            InputStyle.inputDecoratio_password(
+                                              hint: ". . . . . . .",
+                                            ),
                                       ),
                                     ),
                                     Const.height18,
                                     if (isReferralSystem!)
                                       GroupItemWithChild(
                                         title:
-                                            AppLocalizations.of(context)!.signup_screen_refer_code,
+                                            AppLocalizations.of(
+                                              context,
+                                            )!.signup_screen_refer_code,
                                         style: Styles.bold_app_accent_12,
                                         child: TextFormField(
-                                          controller: store.state.signUpState?.referController,
-                                          decoration: InputStyle.inputDecoration_text_field(
-                                            hint: "Type your refer code",
-                                          ),
+                                          controller:
+                                              store
+                                                  .state
+                                                  .signUpState
+                                                  ?.referController,
+                                          decoration:
+                                              InputStyle.inputDecoration_text_field(
+                                                hint: "Type your refer code",
+                                              ),
                                         ),
                                       ),
                                     Const.height18,
@@ -490,27 +616,37 @@ class _SignUpState extends State<SignUp> {
                                       child: SizedBox(
                                         width: DeviceInfo(context).width,
                                         child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
                                           children: [
                                             SizedBox(
                                               height: 20,
                                               width: 20,
                                               child: Checkbox(
                                                 shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(6.0),
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                        6.0,
+                                                      ),
                                                 ),
-                                                value: state.signUpState!.checkBox,
-                                                activeColor: MyTheme.app_accent_color,
+                                                value:
+                                                    state.signUpState!.checkBox,
+                                                activeColor:
+                                                    MyTheme.app_accent_color,
                                                 onChanged: (bool? value) {
                                                   store.dispatch(
-                                                    SignupCheckBoxAction(payload: value),
+                                                    SignupCheckBoxAction(
+                                                      payload: value,
+                                                    ),
                                                   );
                                                 },
                                               ),
                                             ),
                                             const SizedBox(width: 10),
                                             SizedBox(
-                                              width: DeviceInfo(context).width! / 2,
+                                              width:
+                                                  DeviceInfo(context).width! /
+                                                  2,
                                               child: RichText(
                                                 text: TextSpan(
                                                   children: <TextSpan>[
@@ -519,7 +655,9 @@ class _SignUpState extends State<SignUp> {
                                                           AppLocalizations.of(
                                                             context,
                                                           )!.signup_screen_terms_part1,
-                                                      style: Styles.regular_app_accent_12,
+                                                      style:
+                                                          Styles
+                                                              .regular_app_accent_12,
                                                     ),
                                                     TextSpan(
                                                       recognizer:
@@ -528,7 +666,8 @@ class _SignUpState extends State<SignUp> {
                                                               NavigatorPush.push(
                                                                 context,
                                                                 CommonPrivacyAndTerms(
-                                                                  title: "Term Conditions Page",
+                                                                  title:
+                                                                      "Term Conditions Page",
                                                                   content:
                                                                       state
                                                                           .staticPageState!
@@ -540,14 +679,18 @@ class _SignUpState extends State<SignUp> {
                                                           AppLocalizations.of(
                                                             context,
                                                           )!.signup_screen_terms_part2,
-                                                      style: Styles.bold_app_accent_12,
+                                                      style:
+                                                          Styles
+                                                              .bold_app_accent_12,
                                                     ),
                                                     TextSpan(
                                                       text:
                                                           AppLocalizations.of(
                                                             context,
                                                           )!.signup_screen_terms_part3,
-                                                      style: Styles.regular_app_accent_12,
+                                                      style:
+                                                          Styles
+                                                              .regular_app_accent_12,
                                                     ),
                                                     TextSpan(
                                                       recognizer:
@@ -556,7 +699,8 @@ class _SignUpState extends State<SignUp> {
                                                               NavigatorPush.push(
                                                                 context,
                                                                 CommonPrivacyAndTerms(
-                                                                  title: "Privacy Policy Page",
+                                                                  title:
+                                                                      "Privacy Policy Page",
                                                                   content:
                                                                       state
                                                                           .staticPageState!
@@ -568,7 +712,9 @@ class _SignUpState extends State<SignUp> {
                                                           AppLocalizations.of(
                                                             context,
                                                           )!.signup_screen_terms_part4,
-                                                      style: Styles.bold_app_accent_12,
+                                                      style:
+                                                          Styles
+                                                              .bold_app_accent_12,
                                                     ),
                                                   ],
                                                 ),
@@ -582,24 +728,29 @@ class _SignUpState extends State<SignUp> {
                                     Const.height40,
                                     InkWell(
                                       onTap: () {
-                                        final bool regVerification = settingIsActive(
-                                          'registration_verification',
-                                          '1',
-                                        );
+                                        final bool regVerification =
+                                            settingIsActive(
+                                              'registration_verification',
+                                              '1',
+                                            );
 
                                         if (regVerification && !_isVerified) {
-                                          ScaffoldMessenger.of(context).showSnackBar(
+                                          ScaffoldMessenger.of(
+                                            context,
+                                          ).showSnackBar(
                                             SnackBar(
                                               backgroundColor: Colors.red,
                                               content:
                                                   isOtpSystem!
                                                       ? const Text(
                                                         'Please verify your email or phone first.',
-                                                        textAlign: TextAlign.center,
+                                                        textAlign:
+                                                            TextAlign.center,
                                                       )
                                                       : const Text(
                                                         'Please verify your email first.',
-                                                        textAlign: TextAlign.center,
+                                                        textAlign:
+                                                            TextAlign.center,
                                                       ),
                                             ),
                                           );
@@ -621,10 +772,13 @@ class _SignUpState extends State<SignUp> {
                                             begin: Alignment.centerLeft,
                                             end: Alignment.centerRight,
                                           ),
-                                          borderRadius: const BorderRadius.all(Radius.circular(12)),
+                                          borderRadius: const BorderRadius.all(
+                                            Radius.circular(12),
+                                          ),
                                         ),
                                         child:
-                                            state.signUpState!.isLoading == false
+                                            state.signUpState!.isLoading ==
+                                                    false
                                                 ? Center(
                                                   child: Text(
                                                     AppLocalizations.of(
@@ -633,7 +787,8 @@ class _SignUpState extends State<SignUp> {
                                                     style: Styles.bold_white_14,
                                                   ),
                                                 )
-                                                : CommonWidget.circularIndicator,
+                                                : CommonWidget
+                                                    .circularIndicator,
                                       ),
                                     ),
                                     Const.height40,
@@ -669,21 +824,22 @@ class _SignUpState extends State<SignUp> {
   }
 
   void _sendVerificationCode(AppState state) async {
-    final bool isPhone = isOtpSystem! && (state.signUpState!.emailOrPhone ?? false);
+    final bool isPhone =
+        isOtpSystem! && (state.signUpState!.emailOrPhone ?? false);
     final String sendBy = isPhone ? "phone" : "email";
 
     if (isPhone) {
       if ((_selectedPhoneNumber.phoneNumber ?? '').isEmpty) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Please enter your phone number')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please enter your phone number')),
+        );
         return;
       }
     } else {
       if (state.signUpState!.emailController!.text.isEmpty) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Please enter your email')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please enter your email')),
+        );
         return;
       }
     }
@@ -695,7 +851,10 @@ class _SignUpState extends State<SignUp> {
     try {
       var response =
           isPhone
-              ? await AuthRepository().sendCode(phoneNumber: _selectedPhoneNumber, sendBy: sendBy)
+              ? await AuthRepository().sendCode(
+                phoneNumber: _selectedPhoneNumber,
+                sendBy: sendBy,
+              )
               : await AuthRepository().sendCode(
                 identifier: state.signUpState!.emailController!.text,
                 sendBy: sendBy,
@@ -716,9 +875,9 @@ class _SignUpState extends State<SignUp> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('An error occurred. Please try again.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('An error occurred. Please try again.')),
+        );
       }
     } finally {
       if (mounted) {
@@ -732,14 +891,15 @@ class _SignUpState extends State<SignUp> {
   void _verifyOtpCode(AppState state) async {
     if (_isVerified || _isVerifyingCode) return;
 
-    final bool isPhone = isOtpSystem! && (state.signUpState!.emailOrPhone ?? false);
+    final bool isPhone =
+        isOtpSystem! && (state.signUpState!.emailOrPhone ?? false);
     final String sendBy = isPhone ? "phone" : "email";
     final String code = _otpController.text;
 
     if (code.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please enter the OTP code.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter the OTP code.')),
+      );
       return;
     }
 
@@ -791,9 +951,9 @@ class _SignUpState extends State<SignUp> {
           _isVerified = false;
           _verificationFailed = true;
         });
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('An error occurred. Please try again.')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('An error occurred. Please try again.')),
+        );
       }
     } finally {
       if (mounted) {
@@ -812,7 +972,10 @@ class _SignUpState extends State<SignUp> {
         child: SizedBox(
           height: 16,
           width: 16,
-          child: CircularProgressIndicator(color: MyTheme.app_accent_color, strokeWidth: 2),
+          child: CircularProgressIndicator(
+            color: MyTheme.app_accent_color,
+            strokeWidth: 2,
+          ),
         ),
       );
     }
@@ -827,8 +990,12 @@ class _SignUpState extends State<SignUp> {
   }
 
   Widget _buildEmailOrOtpSection(AppState state) {
-    final bool regVerification = settingIsActive('registration_verification', '1');
-    final bool isPhone = isOtpSystem! && (state.signUpState!.emailOrPhone ?? false);
+    final bool regVerification = settingIsActive(
+      'registration_verification',
+      '1',
+    );
+    final bool isPhone =
+        isOtpSystem! && (state.signUpState!.emailOrPhone ?? false);
 
     Widget inputSection;
     Widget? toggleLink;
@@ -877,8 +1044,12 @@ class _SignUpState extends State<SignUp> {
                   },
                   spaceBetweenSelectorAndTextField: 0,
                   countries: store.state.commonState!.countriesToString(),
-                  selectorConfig: const SelectorConfig(selectorType: PhoneInputSelectorType.DIALOG),
-                  inputDecoration: InputStyle.inputDecoration_text_field(hint: "01XXX XXX XXX"),
+                  selectorConfig: const SelectorConfig(
+                    selectorType: PhoneInputSelectorType.DIALOG,
+                  ),
+                  inputDecoration: InputStyle.inputDecoration_text_field(
+                    hint: "01XXX XXX XXX",
+                  ),
                 )
                 : TextFormField(
                   controller: store.state.signUpState?.emailController,
@@ -920,7 +1091,9 @@ class _SignUpState extends State<SignUp> {
                     selectorConfig: const SelectorConfig(
                       selectorType: PhoneInputSelectorType.DIALOG,
                     ),
-                    inputDecoration: InputStyle.inputDecoration_text_field(hint: "01XXX XXX XXX"),
+                    inputDecoration: InputStyle.inputDecoration_text_field(
+                      hint: "01XXX XXX XXX",
+                    ),
                   )
                   : TextFormField(
                     controller: state.signUpState!.emailController,
@@ -943,17 +1116,25 @@ class _SignUpState extends State<SignUp> {
                   width: 90,
                   height: 40,
                   child: TextButton(
-                    onPressed: _isSendingCode ? null : () => _sendVerificationCode(state),
+                    onPressed:
+                        _isSendingCode
+                            ? null
+                            : () => _sendVerificationCode(state),
                     style: TextButton.styleFrom(
                       backgroundColor: MyTheme.app_accent_color,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
                     ),
                     child:
                         _isSendingCode
                             ? const SizedBox(
                               height: 16,
                               width: 16,
-                              child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
+                              ),
                             )
                             : Text("Verify", style: Styles.bold_white_12),
                   ),
@@ -987,7 +1168,10 @@ class _SignUpState extends State<SignUp> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.0),
-                borderSide: const BorderSide(color: MyTheme.app_accent_color, width: 1.5),
+                borderSide: const BorderSide(
+                  color: MyTheme.app_accent_color,
+                  width: 1.5,
+                ),
               ),
               contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),
               suffixIcon: Padding(

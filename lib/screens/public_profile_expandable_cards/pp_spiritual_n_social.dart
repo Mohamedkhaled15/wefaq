@@ -19,53 +19,77 @@ class PpSpiritualSocial extends StatelessWidget {
                     children: [
                       buildRow(
                         context: context,
-                        localization_text: AppLocalizations.of(context)!.public_profile_religion,
-                        data: "${state.publicProfileState!.spiritual.religionId ?? ''}",
-                      ),
-                      Const.height10,
-                      buildRow(
-                        context: context,
-                        localization_text: AppLocalizations.of(context)!.manage_profile_sub_caste,
-                        data: "${state.publicProfileState!.spiritual.subCasteId ?? ''}",
+                        localization_text:
+                            AppLocalizations.of(
+                              context,
+                            )!.public_profile_religion,
+                        data:
+                            "${state.publicProfileState!.spiritual.religionId ?? ''}",
                       ),
                       Const.height10,
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(context)!.manage_profile_personal_value,
-                        data: "${state.publicProfileState!.spiritual.personalValue ?? ''}",
+                            AppLocalizations.of(
+                              context,
+                            )!.manage_profile_sub_caste,
+                        data:
+                            "${state.publicProfileState!.spiritual.subCasteId ?? ''}",
                       ),
                       Const.height10,
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(context)!.manage_profile_community_val,
-                        data: "${state.publicProfileState!.spiritual.communityValue ?? ''}",
-                      ),
-                      Const.height10,
-                      buildRow(
-                        context: context,
-                        localization_text: AppLocalizations.of(context)!.manage_profile_caste,
-                        data: "${state.publicProfileState!.spiritual.casteId ?? ''}",
-                      ),
-                      Const.height10,
-                      buildRow(
-                        context: context,
-                        localization_text: AppLocalizations.of(context)!.manage_profile_ethnicity,
-                        data: "${state.publicProfileState!.spiritual.ethnicity ?? ''}",
+                            AppLocalizations.of(
+                              context,
+                            )!.manage_profile_personal_value,
+                        data:
+                            "${state.publicProfileState!.spiritual.personalValue ?? ''}",
                       ),
                       Const.height10,
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(context)!.manage_profile_family_value,
-                        data: "${state.publicProfileState!.spiritual.familyValueId ?? ''}",
+                            AppLocalizations.of(
+                              context,
+                            )!.manage_profile_community_val,
+                        data:
+                            "${state.publicProfileState!.spiritual.communityValue ?? ''}",
+                      ),
+                      Const.height10,
+                      buildRow(
+                        context: context,
+                        localization_text:
+                            AppLocalizations.of(context)!.manage_profile_caste,
+                        data:
+                            "${state.publicProfileState!.spiritual.casteId ?? ''}",
+                      ),
+                      Const.height10,
+                      buildRow(
+                        context: context,
+                        localization_text:
+                            AppLocalizations.of(
+                              context,
+                            )!.manage_profile_ethnicity,
+                        data:
+                            "${state.publicProfileState!.spiritual.ethnicity ?? ''}",
+                      ),
+                      Const.height10,
+                      buildRow(
+                        context: context,
+                        localization_text:
+                            AppLocalizations.of(
+                              context,
+                            )!.manage_profile_family_value,
+                        data:
+                            "${state.publicProfileState!.spiritual.familyValueId ?? ''}",
                       ),
                       Const.height10,
                       buildRow(
                         context: context,
                         localization_text: "Religious Level",
-                        data: "${state.publicProfileState!.spiritual.religiousLevel ?? ''}",
+                        data:
+                            "${state.publicProfileState!.spiritual.religiousLevel ?? ''}",
                       ),
                     ],
                   )
@@ -73,11 +97,17 @@ class PpSpiritualSocial extends StatelessWidget {
     );
   }
 
-  Row buildRow({BuildContext? context, required localization_text, required data}) {
+  Row buildRow({
+    BuildContext? context,
+    required localization_text,
+    required data,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(child: Text(localization_text, style: Styles.regular_gull_grey_12)),
+        Expanded(
+          child: Text(localization_text, style: Styles.regular_gull_grey_12),
+        ),
         Expanded(child: Text(data)),
       ],
     );

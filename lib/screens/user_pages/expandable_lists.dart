@@ -39,7 +39,8 @@ class ExpandableLists extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
 
-    final onBehalfName = store.state.publicProfileState!.basic?.onbehalf?.name ?? '';
+    final onBehalfName =
+        store.state.publicProfileState!.basic?.onbehalf?.name ?? '';
 
     return ListView(
       padding: EdgeInsets.only(
@@ -129,7 +130,10 @@ class ExpandableLists extends StatelessWidget {
               pp2: const PpHobbiesInterest(),
             ),
           ),
-        if (settingIsActive("member_personal_attitude_and_behavior_section", "on"))
+        if (settingIsActive(
+          "member_personal_attitude_and_behavior_section",
+          "on",
+        ))
           _section(
             context,
             MyProfileListData(
@@ -147,7 +151,10 @@ class ExpandableLists extends StatelessWidget {
               pp2: const PpResidencyInfo(),
             ),
           ),
-        if (settingIsActive("member_spiritual_and_social_background_section", "on"))
+        if (settingIsActive(
+          "member_spiritual_and_social_background_section",
+          "on",
+        ))
           _section(
             context,
             MyProfileListData(

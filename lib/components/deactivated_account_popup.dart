@@ -23,14 +23,21 @@ class DeactivatedAccountPopup {
             TextButton(
               style: TextButton.styleFrom(
                 backgroundColor: MyTheme.app_accent_color,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(4),
+                ),
               ),
-              child: const Text('Reactivate', style: TextStyle(color: Colors.white)),
+              child: const Text(
+                'Reactivate',
+                style: TextStyle(color: Colors.white),
+              ),
               onPressed: () {
                 Navigator.of(context).pop();
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(const SnackBar(content: Text("Account reactivation request sent.")));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text("Account reactivation request sent."),
+                  ),
+                );
               },
             ),
           ],
@@ -46,7 +53,11 @@ class DeactivatedAccountPopup {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.visibility_off_outlined, size: 60, color: MyTheme.storm_grey),
+            Icon(
+              Icons.visibility_off_outlined,
+              size: 60,
+              color: MyTheme.storm_grey,
+            ),
             const SizedBox(height: 20),
             Text(
               'Your Account is Deactivated',
@@ -63,11 +74,19 @@ class DeactivatedAccountPopup {
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: MyTheme.app_accent_color,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 30,
+                  vertical: 12,
+                ),
               ),
               onPressed: () => show(context), // This opens the dialog
-              child: const Text('Reactivate Now', style: TextStyle(color: Colors.white)),
+              child: const Text(
+                'Reactivate Now',
+                style: TextStyle(color: Colors.white),
+              ),
             ),
           ],
         ),

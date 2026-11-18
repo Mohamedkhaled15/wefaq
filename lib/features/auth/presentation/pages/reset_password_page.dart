@@ -123,14 +123,20 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
         }
 
         if (state is ResetPasswordCodeSentState) {
-          final message = state.message.trim().isEmpty ? l10n.auth_code_sent : state.message;
+          final message =
+              state.message.trim().isEmpty
+                  ? l10n.auth_code_sent
+                  : state.message;
           AppToast.showSuccess(context, message: message);
           _restartResendCooldown();
           return;
         }
 
         if (state is ResetPasswordSuccessState) {
-          final message = state.message.trim().isEmpty ? l10n.auth_reset_success : state.message;
+          final message =
+              state.message.trim().isEmpty
+                  ? l10n.auth_reset_success
+                  : state.message;
           AppToast.showSuccess(context, message: message);
           context.go(AppRoutes.login);
         }
@@ -187,7 +193,9 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                   label: l10n.common_password_text,
                   helperText: l10n.common_screen_8_or_more_char,
                   obscure: _obscurePassword,
-                  onToggle: () => setState(() => _obscurePassword = !_obscurePassword),
+                  onToggle:
+                      () =>
+                          setState(() => _obscurePassword = !_obscurePassword),
                   validator: (value) {
                     final text = value ?? '';
                     if (text.isEmpty) return l10n.auth_password_required;
@@ -203,7 +211,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                   label: l10n.common_screen_confim_password,
                   obscure: _obscureConfirmPassword,
                   onToggle:
-                      () => setState(() => _obscureConfirmPassword = !_obscureConfirmPassword),
+                      () => setState(
+                        () =>
+                            _obscureConfirmPassword = !_obscureConfirmPassword,
+                      ),
                   textInputAction: TextInputAction.done,
                   onSubmitted: _submit,
                   validator: (value) {
@@ -218,15 +229,25 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                   },
                 ),
                 const SizedBox(height: 24),
-                AppButton(title: l10n.common_confirm, isLoading: isSubmitting, onPressed: _submit),
+                AppButton(
+                  title: l10n.common_confirm,
+                  isLoading: isSubmitting,
+                  onPressed: _submit,
+                ),
                 const SizedBox(height: 16),
                 Wrap(
                   alignment: WrapAlignment.center,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Text(l10n.auth_didnt_receive_code, style: authTheme.subtitleStyle),
+                    Text(
+                      l10n.auth_didnt_receive_code,
+                      style: authTheme.subtitleStyle,
+                    ),
                     TextButton(
-                      onPressed: _secondsRemaining == 0 && !isResending ? _resendCode : null,
+                      onPressed:
+                          _secondsRemaining == 0 && !isResending
+                              ? _resendCode
+                              : null,
                       child: Text(
                         _secondsRemaining > 0
                             ? l10n.auth_resend_in(_secondsRemaining)
@@ -267,7 +288,9 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
         prefixIcon: const Icon(Icons.lock_outline_rounded),
         suffixIcon: IconButton(
           onPressed: onToggle,
-          icon: Icon(obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+          icon: Icon(
+            obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+          ),
         ),
       ),
       validator: validator,

@@ -25,14 +25,21 @@ class BlogCard extends StatelessWidget {
               ? CommonWidget.circularIndicator
               : blogList!.isNotEmpty
               ? ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Const.kPaddingHorizontal,
+                ),
                 scrollDirection: Axis.horizontal,
                 itemCount: blogList!.length,
-                separatorBuilder: (BuildContext context, int index) => const SizedBox(width: 15),
+                separatorBuilder:
+                    (BuildContext context, int index) =>
+                        const SizedBox(width: 15),
                 itemBuilder: (BuildContext context, int index) {
                   return InkWell(
                     onTap: () {
-                      NavigatorPush.push(context, BlogDetails(blog: blogList![index]));
+                      NavigatorPush.push(
+                        context,
+                        BlogDetails(blog: blogList![index]),
+                      );
                     },
                     child: Stack(
                       children: [
@@ -40,7 +47,9 @@ class BlogCard extends StatelessWidget {
                           height: 360,
                           width: 220,
                           child: ClipRRect(
-                            borderRadius: const BorderRadius.all(Radius.circular(16.0)),
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(16.0),
+                            ),
                             child: FadeInImage.assetNetwork(
                               placeholder: 'assets/images/220x320.png',
                               image: blogList![index].banner,
@@ -52,7 +61,10 @@ class BlogCard extends StatelessWidget {
                         Positioned(
                           bottom: 20,
                           child: Padding(
-                            padding: const EdgeInsets.only(left: 14.0, right: 14.0),
+                            padding: const EdgeInsets.only(
+                              left: 14.0,
+                              right: 14.0,
+                            ),
                             child: SizedBox(
                               width: DeviceInfo(context).width! * .5,
                               child: Column(
@@ -75,7 +87,10 @@ class BlogCard extends StatelessWidget {
                                       Navigator.push(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) => BlogDetails(blog: blogList![index]),
+                                          builder:
+                                              (context) => BlogDetails(
+                                                blog: blogList![index],
+                                              ),
                                         ),
                                       );
                                     },
@@ -83,14 +98,20 @@ class BlogCard extends StatelessWidget {
                                       backgroundColor: WidgetStateProperty.all(
                                         MyTheme.app_accent_color,
                                       ),
-                                      fixedSize: WidgetStateProperty.all(const Size(90.0, 30.0)),
+                                      fixedSize: WidgetStateProperty.all(
+                                        const Size(90.0, 30.0),
+                                      ),
                                       overlayColor: WidgetStateProperty.all(
                                         MyTheme.app_accent_color,
                                       ),
                                       shape: WidgetStateProperty.all(
                                         const RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                                          side: BorderSide(color: MyTheme.app_accent_color),
+                                          borderRadius: BorderRadius.all(
+                                            Radius.circular(8.0),
+                                          ),
+                                          side: BorderSide(
+                                            color: MyTheme.app_accent_color,
+                                          ),
                                         ),
                                       ),
                                     ),

@@ -27,7 +27,9 @@ ThunkAction<AppState> resetPasswordMiddleware({
       );
 
       if (data.result) {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.success));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
 
         if (!context.mounted) return;
         Navigator.pushReplacement<void, void>(
@@ -35,7 +37,9 @@ ThunkAction<AppState> resetPasswordMiddleware({
           MaterialPageRoute<void>(builder: (BuildContext context) => Login()),
         );
       } else {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.failure),
+        );
       }
     } catch (e) {
       debugPrint(e.toString());

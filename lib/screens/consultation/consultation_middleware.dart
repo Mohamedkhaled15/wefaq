@@ -7,7 +7,10 @@ import '../../redux/libs/helpers/show_message_state.dart';
 import '../../repository/consultation_repository.dart';
 import 'consultation_action.dart';
 
-ThunkAction<AppState> getConsultantsMiddleware({int? categoryId, String? search}) {
+ThunkAction<AppState> getConsultantsMiddleware({
+  int? categoryId,
+  String? search,
+}) {
   return (Store<AppState> store) async {
     try {
       var data = await ConsultationRepository().fetchConsultants(
@@ -46,7 +49,9 @@ ThunkAction<AppState> getConsultantDetailMiddleware(int id) {
 ThunkAction<AppState> getMyConsultationsMiddleware({String? status}) {
   return (Store<AppState> store) async {
     try {
-      var data = await ConsultationRepository().fetchMyConsultations(status: status);
+      var data = await ConsultationRepository().fetchMyConsultations(
+        status: status,
+      );
       store.dispatch(MyBookingsStoreAction(payload: data));
     } catch (e) {
       store.dispatch(MyBookingsFailureAction(error: e.toString()));
@@ -76,12 +81,24 @@ ThunkAction<AppState> bookSessionMiddleware({
       store.dispatch(BookingStoreAction(payload: data));
 
       if (data.result == true) {
-        store.dispatch(ShowMessageAction(msg: data.message ?? 'تم الحجز بنجاح', color: MyTheme.success));
+        store.dispatch(
+          ShowMessageAction(
+            msg: data.message ?? 'تم الحجز بنجاح',
+            color: MyTheme.success,
+          ),
+        );
       } else {
-        store.dispatch(ShowMessageAction(msg: data.message ?? 'حدث خطأ', color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(
+            msg: data.message ?? 'حدث خطأ',
+            color: MyTheme.failure,
+          ),
+        );
       }
     } catch (e) {
-      store.dispatch(ShowMessageAction(msg: e.toString(), color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: e.toString(), color: MyTheme.failure),
+      );
     }
   };
 }
@@ -95,7 +112,9 @@ ThunkAction<AppState> getBookingDetailMiddleware(int id) {
         store.dispatch(MessagesStoreAction(payload: data.data!.messages));
       }
     } catch (e) {
-      store.dispatch(ShowMessageAction(msg: e.toString(), color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: e.toString(), color: MyTheme.failure),
+      );
     }
   };
 }
@@ -106,7 +125,9 @@ ThunkAction<AppState> getMessagesMiddleware(int bookingId) {
       var data = await ConsultationRepository().fetchMessages(bookingId);
       store.dispatch(MessagesStoreAction(payload: data));
     } catch (e) {
-      store.dispatch(ShowMessageAction(msg: e.toString(), color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: e.toString(), color: MyTheme.failure),
+      );
     }
   };
 }
@@ -126,7 +147,9 @@ ThunkAction<AppState> sendConsultationMessageMiddleware({
         store.dispatch(getMessagesMiddleware(bookingId));
       }
     } catch (e) {
-      store.dispatch(ShowMessageAction(msg: e.toString(), color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: e.toString(), color: MyTheme.failure),
+      );
     }
   };
 }
@@ -138,13 +161,22 @@ ThunkAction<AppState> cancelConsultationMiddleware(int bookingId) {
 
       if (data.result == true) {
         store.dispatch(BookingCancelSuccessAction(bookingId: bookingId));
-        store.dispatch(ShowMessageAction(msg: 'تم إلغاء الاستشارة', color: MyTheme.success));
+        store.dispatch(
+          ShowMessageAction(msg: 'تم إلغاء الاستشارة', color: MyTheme.success),
+        );
         store.dispatch(getMyConsultationsMiddleware());
       } else {
-        store.dispatch(ShowMessageAction(msg: data.message ?? 'حدث خطأ', color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(
+            msg: data.message ?? 'حدث خطأ',
+            color: MyTheme.failure,
+          ),
+        );
       }
     } catch (e) {
-      store.dispatch(ShowMessageAction(msg: e.toString(), color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: e.toString(), color: MyTheme.failure),
+      );
     }
   };
 }
@@ -164,12 +196,21 @@ ThunkAction<AppState> submitReviewMiddleware({
 
       if (data.result == true) {
         store.dispatch(ReviewStoreAction(payload: data));
-        store.dispatch(ShowMessageAction(msg: 'تم إضافة التقييم', color: MyTheme.success));
+        store.dispatch(
+          ShowMessageAction(msg: 'تم إضافة التقييم', color: MyTheme.success),
+        );
       } else {
-        store.dispatch(ShowMessageAction(msg: data.message ?? 'حدث خطأ', color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(
+            msg: data.message ?? 'حدث خطأ',
+            color: MyTheme.failure,
+          ),
+        );
       }
     } catch (e) {
-      store.dispatch(ShowMessageAction(msg: e.toString(), color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: e.toString(), color: MyTheme.failure),
+      );
     }
   };
 }

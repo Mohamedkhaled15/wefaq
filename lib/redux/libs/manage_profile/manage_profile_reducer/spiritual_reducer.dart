@@ -9,7 +9,6 @@ import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/spiri
 
 import 'package:wesall_app/screens/core.dart';
 
-
 class SLoader {}
 
 class SpiritualSaveChanges {}
@@ -99,7 +98,10 @@ SpiritualSocialState add_family_value(
   return state;
 }
 
-SpiritualSocialState add_religious_level(SpiritualSocialState state, AddReligiousLevelAction action) {
+SpiritualSocialState add_religious_level(
+  SpiritualSocialState state,
+  AddReligiousLevelAction action,
+) {
   state.religiousLevel = action.value;
   return state;
 }

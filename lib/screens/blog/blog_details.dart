@@ -15,7 +15,6 @@ import 'package:wesall_app/helpers/device_info.dart';
 
 import 'package:wesall_app/l10n/app_localizations.dart';
 
-
 class BlogDetails extends StatefulWidget {
   final blog;
 
@@ -35,7 +34,10 @@ class _BlogDetailsState extends State<BlogDetails> {
         text: AppLocalizations.of(context)!.blog_details_screen_appbar_title,
       ).build(context),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal, vertical: 10.0),
+        padding: EdgeInsets.symmetric(
+          horizontal: Const.kPaddingHorizontal,
+          vertical: 10.0,
+        ),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

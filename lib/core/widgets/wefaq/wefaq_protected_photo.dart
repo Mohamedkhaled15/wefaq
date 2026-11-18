@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-import '../../../../core/theme/app_colors.dart';
+import '../../theme/global_theme_ext.dart';
 
 /// Placeholder art for the "protected photo" state in the design.
 ///
@@ -15,12 +15,18 @@ class ProtectedPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final dark = context.isDarkMode;
+
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFDCC3DA), Color(0xFFF3DED2)],
+          colors:
+              dark
+                  ? const [Color(0xFF3A2B3C), Color(0xFF34262A)]
+                  : const [Color(0xFFDCC3DA), Color(0xFFF3DED2)],
         ),
       ),
       child: Stack(
@@ -35,8 +41,10 @@ class ProtectedPhoto extends StatelessWidget {
                 child: Container(
                   height: 210,
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.42),
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(120)),
+                    color: scheme.primary.withValues(alpha: dark ? 0.55 : 0.42),
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(120),
+                    ),
                   ),
                 ),
               ),
@@ -50,19 +58,22 @@ class ProtectedPhoto extends StatelessWidget {
                 width: 104,
                 height: 104,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.55),
+                  color: scheme.primary.withValues(alpha: dark ? 0.7 : 0.55),
                   shape: BoxShape.circle,
                 ),
               ),
             ),
           ),
           if (showSheen)
-            const DecoratedBox(
+            DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.center,
-                  colors: [Color(0x33FFFFFF), Color(0x00FFFFFF)],
+                  colors: [
+                    Colors.white.withValues(alpha: dark ? 0.08 : 0.2),
+                    Colors.transparent,
+                  ],
                 ),
               ),
             ),

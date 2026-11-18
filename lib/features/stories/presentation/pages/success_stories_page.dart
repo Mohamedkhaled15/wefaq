@@ -1,6 +1,8 @@
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/theme/global_theme_ext.dart';
+
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -17,7 +19,10 @@ class SuccessStoriesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
-    final yearFormat = NumberFormat('0', Localizations.localeOf(context).toLanguageTag());
+    final yearFormat = NumberFormat(
+      '0',
+      Localizations.localeOf(context).toLanguageTag(),
+    );
 
     final stories = [
       _StoryData(
@@ -47,7 +52,10 @@ class SuccessStoriesPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 28),
         children: [
-          WefaqPageHeader(title: l10n.wf_stories_title, subtitle: l10n.wf_stories_subtitle),
+          WefaqPageHeader(
+            title: l10n.wf_stories_title,
+            subtitle: l10n.wf_stories_subtitle,
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               WefaqStyle.pagePadding,
@@ -58,18 +66,22 @@ class SuccessStoriesPage extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                color: AppColors.lightSurfaceVariant,
+                color: context.tileColor,
                 borderRadius: BorderRadius.circular(WefaqStyle.tileRadius),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.shield_outlined, size: 14, color: AppColors.primary),
+                  const Icon(
+                    Icons.shield_outlined,
+                    size: 14,
+                    color: AppColors.primary,
+                  ),
                   const SizedBox(width: 7),
                   Expanded(
                     child: Text(
                       l10n.wf_stories_disclaimer,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 9,
                         height: 1.6,
@@ -91,7 +103,10 @@ class SuccessStoriesPage extends StatelessWidget {
                 WefaqStyle.pagePadding,
                 12,
               ),
-              child: _StoryCard(story: story, onRead: () => _showStory(context, story)),
+              child: _StoryCard(
+                story: story,
+                onRead: () => _showStory(context, story),
+              ),
             ),
           ],
         ],
@@ -105,7 +120,7 @@ class SuccessStoriesPage extends StatelessWidget {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppColors.brandCream,
+      backgroundColor: context.canvasColor,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -122,7 +137,7 @@ class SuccessStoriesPage extends StatelessWidget {
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: AppColors.hairline,
+                        color: context.hairlineColor,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
@@ -130,48 +145,48 @@ class SuccessStoriesPage extends StatelessWidget {
                   const SizedBox(height: 18),
                   Text(
                     story.title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.brandInk,
+                      color: context.inkColor,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     l10n.wf_story_place_year(story.place, story.year),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 10,
-                      color: AppColors.stormGrey,
+                      color: context.mutedColor,
                     ),
                   ),
                   const SizedBox(height: 14),
                   Text(
                     story.body,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 12,
                       height: 1.9,
-                      color: AppColors.stormGrey,
+                      color: context.mutedColor,
                     ),
                   ),
                   const SizedBox(height: 14),
                   Text(
                     l10n.wf_stories_disclaimer,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 9,
                       height: 1.6,
-                      color: AppColors.gullGrey,
+                      color: context.mutedColor,
                     ),
                   ),
                   const SizedBox(height: 16),
                   AppButton(
                     title: l10n.wf_close,
                     type: AppButtonType.outlined,
-                    backgroundColor: AppColors.white,
-                    borderColor: AppColors.lightBorder,
+                    backgroundColor: context.cardColor,
+                    borderColor: context.hairlineColor,
                     onPressed: () => Navigator.of(sheetContext).pop(),
                   ),
                 ],
@@ -218,12 +233,12 @@ class _StoryCard extends StatelessWidget {
             height: 46,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.lightSurfaceVariant,
+              color: context.tileColor,
               borderRadius: BorderRadius.circular(14),
             ),
             child: Text(
               story.number,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTypography.fontFamily,
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -240,12 +255,12 @@ class _StoryCard extends StatelessWidget {
                   story.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 14,
                     height: 1.4,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.brandInk,
+                    color: context.inkColor,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -253,21 +268,21 @@ class _StoryCard extends StatelessWidget {
                   l10n.wf_story_place_year(story.place, story.year),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 9,
                     fontWeight: FontWeight.w500,
-                    color: AppColors.stormGrey,
+                    color: context.mutedColor,
                   ),
                 ),
                 const SizedBox(height: 7),
                 Text(
                   story.body,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 10,
                     height: 1.75,
-                    color: AppColors.stormGrey,
+                    color: context.mutedColor,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -281,7 +296,7 @@ class _StoryCard extends StatelessWidget {
                       children: [
                         Text(
                           l10n.wf_read_full_story,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: AppTypography.fontFamily,
                             fontSize: 9,
                             fontWeight: FontWeight.w700,

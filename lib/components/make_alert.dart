@@ -21,9 +21,15 @@ class MakeAlert {
                       ? Colors.red
                       : Colors.grey,
               width: DeviceInfo(context).width! * 0.5,
-              child: Text(title, style: const TextStyle(fontSize: 14, color: MyTheme.white)),
+              child: Text(
+                title,
+                style: const TextStyle(fontSize: 14, color: MyTheme.white),
+              ),
             ),
-            content: SizedBox(width: DeviceInfo(context).width! * 0.5, child: Text(message)),
+            content: SizedBox(
+              width: DeviceInfo(context).width! * 0.5,
+              child: Text(message),
+            ),
             actions: [
               ButtonPaddingZero(
                 text: Text(LangText(context: context).getLocal().ok),

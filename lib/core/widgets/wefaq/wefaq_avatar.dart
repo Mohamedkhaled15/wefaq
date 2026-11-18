@@ -1,7 +1,7 @@
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/global_theme_ext.dart';
 import '../images/app_image.dart';
 
 /// Circular avatar for member photos and profile headers.
@@ -28,6 +28,7 @@ class WefaqAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final trimmedName = name?.trim() ?? '';
     final initial = trimmedName.isEmpty ? null : trimmedName.substring(0, 1);
+    final scheme = context.colorScheme;
 
     final avatar = ClipOval(
       child: SizedBox(
@@ -35,16 +36,21 @@ class WefaqAvatar extends StatelessWidget {
         height: size,
         child:
             imageUrl != null && imageUrl!.trim().isNotEmpty
-                ? AppImage(path: imageUrl!, width: size, height: size, fit: BoxFit.cover)
+                ? AppImage(
+                  path: imageUrl!,
+                  width: size,
+                  height: size,
+                  fit: BoxFit.cover,
+                )
                 : Container(
-                  color: AppColors.lightSurfaceVariant,
+                  color: context.brandTint,
                   alignment: Alignment.center,
                   child:
                       initial == null
                           ? Icon(
                             Icons.person_outline_rounded,
                             size: size * 0.5,
-                            color: AppColors.primary,
+                            color: scheme.primary,
                           )
                           : Text(
                             initial,
@@ -52,7 +58,7 @@ class WefaqAvatar extends StatelessWidget {
                               fontFamily: AppTypography.fontFamily,
                               fontSize: size * 0.38,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
+                              color: scheme.primary,
                             ),
                           ),
                 ),
@@ -71,7 +77,7 @@ class WefaqAvatar extends StatelessWidget {
               height: size + 6,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.lightSurfaceVariant, width: 2),
+                border: Border.all(color: context.tileColor, width: 2),
               ),
             ),
           avatar,
@@ -83,9 +89,9 @@ class WefaqAvatar extends StatelessWidget {
                 width: size * 0.26,
                 height: size * 0.26,
                 decoration: BoxDecoration(
-                  color: AppColors.success,
+                  color: context.semanticColors.success,
                   shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.white, width: 2),
+                  border: Border.all(color: context.canvasColor, width: 2),
                 ),
               ),
             ),

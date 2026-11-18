@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:go_router/go_router.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/theme/global_theme_ext.dart';
+
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -20,35 +22,46 @@ class LandingPage extends StatelessWidget {
 
     return WefaqScaffold(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 8, WefaqStyle.pagePadding, 20),
+        padding: const EdgeInsets.fromLTRB(
+          WefaqStyle.pagePadding,
+          8,
+          WefaqStyle.pagePadding,
+          20,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(children: [const WefaqLogo(height: 28), const Spacer(), const WefaqLanguagePill()]),
+            Row(
+              children: [
+                const WefaqLogo(height: 28),
+                const Spacer(),
+                const WefaqLanguagePill(),
+              ],
+            ),
             const SizedBox(height: 18),
             const _LandingHero(),
             const SizedBox(height: 24),
             Text(
               l10n.wf_landing_title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTypography.fontFamily,
                 fontSize: 26,
                 height: 1.35,
                 fontWeight: FontWeight.w700,
-                color: AppColors.brandInk,
+                color: context.inkColor,
               ),
             ),
             const SizedBox(height: 6),
             Text(
               l10n.wf_landing_subtitle,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTypography.fontFamily,
                 fontSize: 14,
                 height: 1.7,
                 fontWeight: FontWeight.w400,
-                color: AppColors.stormGrey,
+                color: context.mutedColor,
               ),
             ),
             const SizedBox(height: 24),
@@ -60,19 +73,19 @@ class LandingPage extends StatelessWidget {
             AppButton(
               title: l10n.wf_sign_in,
               type: AppButtonType.outlined,
-              backgroundColor: AppColors.white,
-              borderColor: AppColors.lightBorder,
+              backgroundColor: context.cardColor,
+              borderColor: context.hairlineColor,
               onPressed: () => context.push(AppRoutes.login),
             ),
             const SizedBox(height: 32),
             Text(
               l10n.wf_terms_consent,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTypography.fontFamily,
                 fontSize: 9,
                 height: 1.5,
-                color: AppColors.gullGrey,
+                color: context.mutedColor,
               ),
             ),
           ],
@@ -93,7 +106,7 @@ class _LandingHero extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(24),
         child: DecoratedBox(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
@@ -128,7 +141,10 @@ class _LandingHero extends StatelessWidget {
                   child: Transform.rotate(
                     angle: -math.pi / 4,
                     child: const Center(
-                      child: WefaqLogoMark(size: 62, variant: WefaqLogoVariant.white),
+                      child: WefaqLogoMark(
+                        size: 62,
+                        variant: WefaqLogoVariant.white,
+                      ),
                     ),
                   ),
                 ),
@@ -168,7 +184,10 @@ class _HeroArch extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.vertical(top: Radius.circular(size / 2)),
-            border: Border.all(color: AppColors.white.withValues(alpha: opacity), width: 1.4),
+            border: Border.all(
+              color: AppColors.white.withValues(alpha: opacity),
+              width: 1.4,
+            ),
           ),
         ),
       ),
@@ -189,7 +208,10 @@ class _DiamondDot extends StatelessWidget {
       child: Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(3),
+        ),
       ),
     );
   }

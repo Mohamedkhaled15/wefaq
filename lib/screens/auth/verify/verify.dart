@@ -69,7 +69,11 @@ class _VerifyState extends State<Verify> {
                               SizedBox(height: screenSize.height * 0.02),
                               buildPinPutContainer(context, screenSize),
                               SizedBox(height: screenSize.height * 0.05),
-                              buildVerifyButtonContainer(context, state, screenSize),
+                              buildVerifyButtonContainer(
+                                context,
+                                state,
+                                screenSize,
+                              ),
                               SizedBox(height: screenSize.height * 0.04),
                               InkWell(
                                 onTap: () {
@@ -91,9 +95,13 @@ class _VerifyState extends State<Verify> {
                                     store.dispatch(signOutMiddleware(context));
                                   },
                                   child: Text(
-                                    LangText(context: SystemHelper.context).getLocal().or_logout,
+                                    LangText(
+                                      context: SystemHelper.context,
+                                    ).getLocal().or_logout,
                                     style: TextStyle(
-                                      fontSize: screenSize.width * 0.04, // Responsive font
+                                      fontSize:
+                                          screenSize.width *
+                                          0.04, // Responsive font
                                       color: MyTheme.app_accent_color,
                                       fontWeight: FontWeight.w500,
                                       decoration: TextDecoration.underline,
@@ -130,7 +138,9 @@ class _VerifyState extends State<Verify> {
         defaultPinTheme: PinTheme(
           height: pinSize,
           width: pinSize,
-          textStyle: TextStyle(fontSize: screenSize.width * 0.05), // Responsive font
+          textStyle: TextStyle(
+            fontSize: screenSize.width * 0.05,
+          ), // Responsive font
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(12.0)),
             color: MyTheme.solitude,
@@ -140,7 +150,11 @@ class _VerifyState extends State<Verify> {
     );
   }
 
-  Widget buildVerifyButtonContainer(BuildContext context, AppState state, Size screenSize) {
+  Widget buildVerifyButtonContainer(
+    BuildContext context,
+    AppState state,
+    Size screenSize,
+  ) {
     return InkWell(
       onTap: () {
         FocusManager.instance.primaryFocus?.unfocus();
@@ -149,7 +163,9 @@ class _VerifyState extends State<Verify> {
         } else if (_verifyController.text.length < 6) {
           store.dispatch(ShowMessageAction(msg: 'Code must be 6 digits.'));
         } else {
-          store.dispatch(verifyMiddleware(code: _verifyController.text, fromPage: "verify"));
+          store.dispatch(
+            verifyMiddleware(code: _verifyController.text, fromPage: "verify"),
+          );
           SharedPref().resetVerificationCode = _verifyController.text;
         }
       },
@@ -183,7 +199,12 @@ class _VerifyState extends State<Verify> {
       height: screenSize.height * 0.40,
       width: double.infinity,
       color: AppColors.brandCream,
-      padding: EdgeInsets.fromLTRB(24, screenSize.height * 0.075, 24, screenSize.height * 0.02),
+      padding: EdgeInsets.fromLTRB(
+        24,
+        screenSize.height * 0.075,
+        24,
+        screenSize.height * 0.02,
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [

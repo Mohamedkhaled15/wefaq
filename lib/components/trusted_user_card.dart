@@ -9,7 +9,11 @@ class TrustedUserCard extends StatelessWidget {
   final bool isFetching;
   final List cardList;
 
-  const TrustedUserCard({super.key, required this.isFetching, required this.cardList});
+  const TrustedUserCard({
+    super.key,
+    required this.isFetching,
+    required this.cardList,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +24,14 @@ class TrustedUserCard extends StatelessWidget {
               ? CommonWidget.circularIndicator
               : cardList.isNotEmpty
               ? ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Const.kPaddingHorizontal,
+                ),
                 scrollDirection: Axis.horizontal,
                 itemCount: cardList.length,
-                separatorBuilder: (BuildContext context, int index) => const SizedBox(width: 20),
+                separatorBuilder:
+                    (BuildContext context, int index) =>
+                        const SizedBox(width: 20),
                 itemBuilder: (BuildContext context, int index) {
                   return Container(
                     height: 130,
@@ -41,10 +49,16 @@ class TrustedUserCard extends StatelessWidget {
                             child:
                                 cardList[index].icon != null
                                     ? Image.network(cardList[index].icon)
-                                    : const Icon(Icons.error, color: Colors.white),
+                                    : const Icon(
+                                      Icons.error,
+                                      color: Colors.white,
+                                    ),
                           ),
                           const SizedBox(height: 8),
-                          Text(cardList[index].title, style: Styles.medium_zircon_14),
+                          Text(
+                            cardList[index].title,
+                            style: Styles.medium_zircon_14,
+                          ),
                         ],
                       ),
                     ),

@@ -23,7 +23,12 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
 
   final TextEditingController _sunController = TextEditingController(
     text:
-        store.state.manageProfileCombineState!.astronomicState!.astronomicGetResponse!.result ==
+        store
+                    .state
+                    .manageProfileCombineState!
+                    .astronomicState!
+                    .astronomicGetResponse!
+                    .result ==
                 false
             ? ""
             : store
@@ -37,7 +42,12 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
   );
   final TextEditingController _moonController = TextEditingController(
     text:
-        store.state.manageProfileCombineState!.astronomicState!.astronomicGetResponse!.result ==
+        store
+                    .state
+                    .manageProfileCombineState!
+                    .astronomicState!
+                    .astronomicGetResponse!
+                    .result ==
                 false
             ? ""
             : store
@@ -52,7 +62,12 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
 
   final TextEditingController _timeController = TextEditingController(
     text:
-        store.state.manageProfileCombineState!.astronomicState!.astronomicGetResponse!.result ==
+        store
+                    .state
+                    .manageProfileCombineState!
+                    .astronomicState!
+                    .astronomicGetResponse!
+                    .result ==
                 false
             ? ""
             : store
@@ -67,7 +82,12 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
 
   final TextEditingController _cityofBirthController = TextEditingController(
     text:
-        store.state.manageProfileCombineState!.astronomicState!.astronomicGetResponse!.result ==
+        store
+                    .state
+                    .manageProfileCombineState!
+                    .astronomicState!
+                    .astronomicGetResponse!
+                    .result ==
                 false
             ? ""
             : store
@@ -87,11 +107,13 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBarManageProfile(
-              text: AppLocalizations.of(context)!.manage_profile_astronomic_info,
+              text:
+                  AppLocalizations.of(context)!.manage_profile_astronomic_info,
             ).build(context),
             body: SingleChildScrollView(
               child:
-                  state.manageProfileCombineState!.astronomicState!.isloading == false
+                  state.manageProfileCombineState!.astronomicState!.isloading ==
+                          false
                       ? SafeArea(
                         child: Padding(
                           padding: EdgeInsets.symmetric(
@@ -103,7 +125,9 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
                               Form(
                                 key: _formKey,
                                 child: Column(
-                                  children: [buildAstronomicInformation(context, state)],
+                                  children: [
+                                    buildAstronomicInformation(context, state),
+                                  ],
                                 ),
                               ),
                             ],
@@ -157,7 +181,11 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
             ),
             child: Center(
               child:
-                  state.manageProfileCombineState!.astronomicState!.pageloader == false
+                  state
+                              .manageProfileCombineState!
+                              .astronomicState!
+                              .pageloader ==
+                          false
                       ? Text(
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,
@@ -257,7 +285,9 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
             }
             return null;
           },
-          decoration: InputStyle.inputDecoration_text_field(hint: "Time Of Birth"),
+          decoration: InputStyle.inputDecoration_text_field(
+            hint: "Time Of Birth",
+          ),
         ),
         /*TextButton(
           style: TextButton.styleFrom(
@@ -323,7 +353,9 @@ class _AstronomicInformationState extends State<AstronomicInformation> {
             }
             return null;
           },
-          decoration: InputStyle.inputDecoration_text_field(hint: "City of Birth"),
+          decoration: InputStyle.inputDecoration_text_field(
+            hint: "City of Birth",
+          ),
         ),
       ],
     );

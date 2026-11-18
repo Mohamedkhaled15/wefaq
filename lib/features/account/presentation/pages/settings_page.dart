@@ -7,6 +7,7 @@ import '../../../../core/localization/locale_cubit.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/global_theme_ext.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
@@ -23,7 +24,8 @@ class SettingsPage extends StatelessWidget {
     final locale = context.watch<LocaleCubit>().state;
     final themeMode = context.watch<ThemeCubit>().state;
     final authState = context.watch<AuthCubit>().state;
-    final email = authState is AuthAuthenticatedState ? authState.user.email : '';
+    final email =
+        authState is AuthAuthenticatedState ? authState.user.email : '';
 
     final isArabic = locale.languageCode == 'ar';
     final isDark = themeMode == ThemeMode.dark;
@@ -32,11 +34,16 @@ class SettingsPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 28),
         children: [
-          WefaqPageHeader(title: l10n.wf_settings_title, subtitle: l10n.wf_settings_subtitle),
+          WefaqPageHeader(
+            title: l10n.wf_settings_title,
+            subtitle: l10n.wf_settings_subtitle,
+          ),
           const WefaqAccountTabs(current: WefaqAccountTab.settings),
           const SizedBox(height: 16),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
+            padding: const EdgeInsets.symmetric(
+              horizontal: WefaqStyle.pagePadding,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -69,14 +76,22 @@ class SettingsPage extends StatelessWidget {
                       icon: Icons.person_outline_rounded,
                       label: l10n.wf_account_data,
                       value: email,
-                      onTap: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
+                      onTap:
+                          () => AppToast.showInfo(
+                            context,
+                            message: l10n.wf_coming_soon,
+                          ),
                     ),
                     _SettingsRow(
                       icon: Icons.shield_outlined,
                       label: l10n.wf_devices_sessions,
                       value: l10n.wf_devices_two,
                       showDivider: true,
-                      onTap: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
+                      onTap:
+                          () => AppToast.showInfo(
+                            context,
+                            message: l10n.wf_coming_soon,
+                          ),
                     ),
                     _SettingsRow(
                       icon: Icons.lock_outline_rounded,
@@ -93,7 +108,11 @@ class SettingsPage extends StatelessWidget {
                     _SettingsRow(
                       icon: Icons.auto_awesome,
                       label: l10n.wf_explore_features,
-                      onTap: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
+                      onTap:
+                          () => AppToast.showInfo(
+                            context,
+                            message: l10n.wf_coming_soon,
+                          ),
                     ),
                     _SettingsRow(
                       icon: Icons.support_agent_rounded,
@@ -105,25 +124,41 @@ class SettingsPage extends StatelessWidget {
                       icon: Icons.send_outlined,
                       label: l10n.wf_invite_friends,
                       showDivider: true,
-                      onTap: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
+                      onTap:
+                          () => AppToast.showInfo(
+                            context,
+                            message: l10n.wf_coming_soon,
+                          ),
                     ),
                     _SettingsRow(
                       icon: Icons.star_outline_rounded,
                       label: l10n.wf_rate_app,
                       showDivider: true,
-                      onTap: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
+                      onTap:
+                          () => AppToast.showInfo(
+                            context,
+                            message: l10n.wf_coming_soon,
+                          ),
                     ),
                     _SettingsRow(
                       icon: Icons.privacy_tip_outlined,
                       label: l10n.wf_privacy_policy,
                       showDivider: true,
-                      onTap: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
+                      onTap:
+                          () => AppToast.showInfo(
+                            context,
+                            message: l10n.wf_coming_soon,
+                          ),
                     ),
                     _SettingsRow(
                       icon: Icons.description_outlined,
                       label: l10n.wf_terms,
                       showDivider: true,
-                      onTap: () => AppToast.showInfo(context, message: l10n.wf_coming_soon),
+                      onTap:
+                          () => AppToast.showInfo(
+                            context,
+                            message: l10n.wf_coming_soon,
+                          ),
                     ),
                     _SettingsRow(
                       icon: Icons.logout_rounded,
@@ -139,10 +174,17 @@ class SettingsPage extends StatelessWidget {
                 const SizedBox(height: 14),
                 Center(
                   child: TextButton(
-                    onPressed: () => AppToast.showWarning(context, message: l10n.wf_coming_soon),
+                    onPressed:
+                        () => AppToast.showWarning(
+                          context,
+                          message: l10n.wf_coming_soon,
+                        ),
                     style: TextButton.styleFrom(
                       foregroundColor: AppColors.error,
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
                     ),
                     child: Text(
                       l10n.wf_delete_account,
@@ -182,14 +224,18 @@ class _Section extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsetsDirectional.only(start: 4, end: 4, bottom: 8),
+          padding: const EdgeInsetsDirectional.only(
+            start: 4,
+            end: 4,
+            bottom: 8,
+          ),
           child: Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: AppColors.brandInk,
+              color: context.inkColor,
             ),
           ),
         ),
@@ -220,7 +266,7 @@ class _SettingsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final foreground = danger ? AppColors.error : AppColors.brandInk;
+    final foreground = danger ? AppColors.error : context.inkColor;
 
     return Material(
       color: Colors.transparent,
@@ -228,7 +274,10 @@ class _SettingsRow extends StatelessWidget {
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            border: showDivider ? const Border(top: BorderSide(color: AppColors.hairline)) : null,
+            border:
+                showDivider
+                    ? Border(top: BorderSide(color: context.hairlineColor))
+                    : null,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
           child: Row(
@@ -240,10 +289,14 @@ class _SettingsRow extends StatelessWidget {
                   color:
                       danger
                           ? AppColors.error.withValues(alpha: 0.1)
-                          : AppColors.lightSurfaceVariant,
+                          : context.tileColor,
                   borderRadius: BorderRadius.circular(11),
                 ),
-                child: Icon(icon, size: 16, color: danger ? AppColors.error : AppColors.primary),
+                child: Icon(
+                  icon,
+                  size: 16,
+                  color: danger ? AppColors.error : AppColors.primary,
+                ),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -268,10 +321,10 @@ class _SettingsRow extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 9,
-                      color: AppColors.gullGrey,
+                      color: context.mutedColor,
                     ),
                   ),
                 ),
@@ -286,7 +339,7 @@ class _SettingsRow extends StatelessWidget {
                       ? Icons.chevron_left_rounded
                       : Icons.chevron_right_rounded,
                   size: 17,
-                  color: AppColors.gullGrey,
+                  color: context.mutedColor,
                 ),
               ],
             ],
@@ -312,7 +365,11 @@ class _SecurityNote extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.verified_user_outlined, size: 14, color: AppColors.success),
+          const Icon(
+            Icons.verified_user_outlined,
+            size: 14,
+            color: AppColors.success,
+          ),
           const SizedBox(width: 7),
           Expanded(
             child: Text(

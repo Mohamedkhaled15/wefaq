@@ -9,6 +9,11 @@ abstract final class AppColors {
   // Brand
   static const Color primary = Color(0xFF5B2A5E);
   static const Color primaryLight = Color(0xFF7B4A7E);
+
+  /// Plum lifted for dark surfaces. `primaryLight` is a *fill* tone and only
+  /// reaches ~2.4:1 against `darkBackground`; text, icons and filled actions
+  /// need this lighter tint to stay legible.
+  static const Color primaryOnDark = Color(0xFFD3ADDA);
   static const Color accent = Color(0xFFD98A6C);
   static const Color premium = Color(0xFFE3A857);
 

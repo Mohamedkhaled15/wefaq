@@ -25,13 +25,19 @@ class _IgnoreState extends State<Ignore> {
 
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
     } else {
       store.dispatch(Reset.ignoreList);
       store.dispatch(ignoreMiddleware());
     }
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent == scrollController.offset) {
+      if (scrollController.position.maxScrollExtent ==
+          scrollController.offset) {
         if (store.state.ignoreState!.hasMore) {
           store.dispatch(ignoreMiddleware());
         }
@@ -58,7 +64,11 @@ class _IgnoreState extends State<Ignore> {
               children: [
                 state.ignoreState!.isFetching
                     ? Expanded(
-                      child: Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: MyTheme.storm_grey,
+                        ),
+                      ),
                     )
                     : buildListViewSeparated(context, state),
               ],
@@ -87,7 +97,9 @@ class _IgnoreState extends State<Ignore> {
                       child: Center(
                         child:
                             state.ignoreState!.hasMore
-                                ? CircularProgressIndicator(color: MyTheme.storm_grey)
+                                ? CircularProgressIndicator(
+                                  color: MyTheme.storm_grey,
+                                )
                                 : const Text('No more data'),
                       ),
                     );
@@ -96,12 +108,17 @@ class _IgnoreState extends State<Ignore> {
                     return Const.heightShrink;
                   }
                   return Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 3),
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 3,
+                    ),
 
                     /// box decoration
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: const BorderRadius.all(Radius.circular(12.0)),
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(12.0),
+                      ),
                       boxShadow: [CommonWidget.box_shadow()],
                     ),
 
@@ -120,7 +137,8 @@ class _IgnoreState extends State<Ignore> {
                                   bottomLeft: Radius.circular(12.0),
                                 ),
                                 child: Image.network(
-                                  state.ignoreState!.ignoreList![index].photo ?? '',
+                                  state.ignoreState!.ignoreList![index].photo ??
+                                      '',
                                   fit: BoxFit.cover,
                                   // width: 84.0,
                                 ),
@@ -144,12 +162,17 @@ class _IgnoreState extends State<Ignore> {
                                     onTap: () {
                                       store.dispatch(
                                         IgnoreItemRemoveAction(
-                                          data: state.ignoreState!.ignoreList![index],
+                                          data:
+                                              state
+                                                  .ignoreState!
+                                                  .ignoreList![index],
                                         ),
                                       );
                                     },
                                     child: Text(
-                                      AppLocalizations.of(context)!.ignore_screen_remove,
+                                      AppLocalizations.of(
+                                        context,
+                                      )!.ignore_screen_remove,
                                       style: Styles.bold_white_12,
                                     ),
                                   ),
@@ -176,7 +199,8 @@ class _IgnoreState extends State<Ignore> {
                                 const SizedBox(height: 14),
                                 Row(
                                   mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Expanded(
                                       child: Text(
@@ -186,7 +210,10 @@ class _IgnoreState extends State<Ignore> {
                                     ),
                                     Expanded(
                                       child: Text(
-                                        state.ignoreState!.ignoreList![index].country,
+                                        state
+                                            .ignoreState!
+                                            .ignoreList![index]
+                                            .country,
                                         maxLines: 1,
                                         style: Styles.regular_arsenic_14,
                                       ),
@@ -195,17 +222,24 @@ class _IgnoreState extends State<Ignore> {
                                 ),
                                 const SizedBox(height: 14),
                                 Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        state.ignoreState!.ignoreList![index].religion,
+                                        state
+                                            .ignoreState!
+                                            .ignoreList![index]
+                                            .religion,
                                         style: Styles.regular_arsenic_14,
                                       ),
                                     ),
                                     Expanded(
                                       child: Text(
-                                        state.ignoreState!.ignoreList![index].mothereTongue,
+                                        state
+                                            .ignoreState!
+                                            .ignoreList![index]
+                                            .mothereTongue,
                                         style: Styles.regular_arsenic_14,
                                       ),
                                     ),

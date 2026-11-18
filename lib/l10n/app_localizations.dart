@@ -4724,6 +4724,1980 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter verification code'**
   String get wf_verification_code_hint;
+
+  /// No description provided for @wf_edit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get wf_edit_title;
+
+  /// No description provided for @wf_edit_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your details and choose what others see.'**
+  String get wf_edit_subtitle;
+
+  /// No description provided for @wf_edit_completion.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile completion'**
+  String get wf_edit_completion;
+
+  /// No description provided for @wf_edit_updates.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates as you progress'**
+  String get wf_edit_updates;
+
+  /// No description provided for @wf_edit_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get wf_edit_save;
+
+  /// No description provided for @wf_edit_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes are saved'**
+  String get wf_edit_saved;
+
+  /// No description provided for @wf_edit_not_set.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added yet'**
+  String get wf_edit_not_set;
+
+  /// No description provided for @wf_edit_complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get wf_edit_complete;
+
+  /// No description provided for @wf_edit_incomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete'**
+  String get wf_edit_incomplete;
+
+  /// No description provided for @wf_edit_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview as others see it'**
+  String get wf_edit_preview;
+
+  /// No description provided for @wf_edit_private_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact details and documents never appear on your public profile.'**
+  String get wf_edit_private_note;
+
+  /// No description provided for @wf_edit_discard_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get wf_edit_discard_title;
+
+  /// No description provided for @wf_edit_discard_body.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t saved the changes in this section.'**
+  String get wf_edit_discard_body;
+
+  /// No description provided for @wf_edit_discard_keep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get wf_edit_discard_keep;
+
+  /// No description provided for @wf_edit_discard_leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get wf_edit_discard_leave;
+
+  /// No description provided for @wf_edit_section_basic.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic information'**
+  String get wf_edit_section_basic;
+
+  /// No description provided for @wf_edit_section_basic_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, age, location and marital status'**
+  String get wf_edit_section_basic_sub;
+
+  /// No description provided for @wf_edit_section_education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education and work'**
+  String get wf_edit_section_education;
+
+  /// No description provided for @wf_edit_section_education_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification and career'**
+  String get wf_edit_section_education_sub;
+
+  /// No description provided for @wf_edit_section_appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get wf_edit_section_appearance;
+
+  /// No description provided for @wf_edit_section_appearance_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Height, build and features'**
+  String get wf_edit_section_appearance_sub;
+
+  /// No description provided for @wf_edit_section_lifestyle_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits and interests'**
+  String get wf_edit_section_lifestyle_sub;
+
+  /// No description provided for @wf_edit_section_values_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal choices, privately'**
+  String get wf_edit_section_values_sub;
+
+  /// No description provided for @wf_edit_section_partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Life partner'**
+  String get wf_edit_section_partner;
+
+  /// No description provided for @wf_edit_section_partner_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'What you prefer and what is essential'**
+  String get wf_edit_section_partner_sub;
+
+  /// No description provided for @wf_edit_section_guardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian or companion'**
+  String get wf_edit_section_guardian;
+
+  /// No description provided for @wf_edit_section_guardian_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Family support at your choice'**
+  String get wf_edit_section_guardian_sub;
+
+  /// No description provided for @wf_edit_section_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and visibility'**
+  String get wf_edit_section_privacy;
+
+  /// No description provided for @wf_edit_section_privacy_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Control what appears on your profile'**
+  String get wf_edit_section_privacy_sub;
+
+  /// No description provided for @wf_edit_photos_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and identity'**
+  String get wf_edit_photos_title;
+
+  /// No description provided for @wf_edit_identity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verification'**
+  String get wf_edit_identity;
+
+  /// No description provided for @wf_edit_housing.
+  ///
+  /// In en, this message translates to:
+  /// **'Living arrangement'**
+  String get wf_edit_housing;
+
+  /// No description provided for @wf_edit_degree.
+  ///
+  /// In en, this message translates to:
+  /// **'Degree'**
+  String get wf_edit_degree;
+
+  /// No description provided for @wf_edit_major.
+  ///
+  /// In en, this message translates to:
+  /// **'Major'**
+  String get wf_edit_major;
+
+  /// No description provided for @wf_edit_university.
+  ///
+  /// In en, this message translates to:
+  /// **'University or institution'**
+  String get wf_edit_university;
+
+  /// No description provided for @wf_edit_job.
+  ///
+  /// In en, this message translates to:
+  /// **'Job title'**
+  String get wf_edit_job;
+
+  /// No description provided for @wf_edit_sector.
+  ///
+  /// In en, this message translates to:
+  /// **'Work sector'**
+  String get wf_edit_sector;
+
+  /// No description provided for @wf_edit_employment.
+  ///
+  /// In en, this message translates to:
+  /// **'Employment status'**
+  String get wf_edit_employment;
+
+  /// No description provided for @wf_edit_height.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get wf_edit_height;
+
+  /// No description provided for @wf_edit_weight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight range'**
+  String get wf_edit_weight;
+
+  /// No description provided for @wf_edit_build.
+  ///
+  /// In en, this message translates to:
+  /// **'Body build'**
+  String get wf_edit_build;
+
+  /// No description provided for @wf_edit_skin.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin tone'**
+  String get wf_edit_skin;
+
+  /// No description provided for @wf_edit_eyes.
+  ///
+  /// In en, this message translates to:
+  /// **'Eye color'**
+  String get wf_edit_eyes;
+
+  /// No description provided for @wf_edit_smoking.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoking'**
+  String get wf_edit_smoking;
+
+  /// No description provided for @wf_edit_hobbies.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies and interests'**
+  String get wf_edit_hobbies;
+
+  /// No description provided for @wf_edit_sport.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical activity'**
+  String get wf_edit_sport;
+
+  /// No description provided for @wf_edit_travel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get wf_edit_travel;
+
+  /// No description provided for @wf_edit_sect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sect'**
+  String get wf_edit_sect;
+
+  /// No description provided for @wf_edit_show_sect.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my sect on my profile'**
+  String get wf_edit_show_sect;
+
+  /// No description provided for @wf_edit_partner_marital.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted marital status'**
+  String get wf_edit_partner_marital;
+
+  /// No description provided for @wf_edit_partner_age.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred age'**
+  String get wf_edit_partner_age;
+
+  /// No description provided for @wf_edit_partner_height.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred height'**
+  String get wf_edit_partner_height;
+
+  /// No description provided for @wf_edit_partner_children.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get wf_edit_partner_children;
+
+  /// No description provided for @wf_edit_partner_readiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness for marriage'**
+  String get wf_edit_partner_readiness;
+
+  /// No description provided for @wf_edit_guardian_enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a guardian or companion'**
+  String get wf_edit_guardian_enabled;
+
+  /// No description provided for @wf_edit_guardian_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get wf_edit_guardian_name;
+
+  /// No description provided for @wf_edit_guardian_relation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get wf_edit_guardian_relation;
+
+  /// No description provided for @wf_edit_guardian_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get wf_edit_guardian_phone;
+
+  /// No description provided for @wf_edit_contact_owner.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number owner'**
+  String get wf_edit_contact_owner;
+
+  /// No description provided for @wf_edit_contact_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number'**
+  String get wf_edit_contact_phone;
+
+  /// No description provided for @wf_edit_contact_phone_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown only after both sides agree to a serious match.'**
+  String get wf_edit_contact_phone_hint;
+
+  /// No description provided for @wf_edit_health_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Health and access needs'**
+  String get wf_edit_health_note;
+
+  /// No description provided for @wf_edit_routine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily routine'**
+  String get wf_edit_routine;
+
+  /// No description provided for @wf_edit_routine_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Work hours, sleep, and how your week usually looks.'**
+  String get wf_edit_routine_hint;
+
+  /// No description provided for @wf_edit_traits.
+  ///
+  /// In en, this message translates to:
+  /// **'Traits that describe you'**
+  String get wf_edit_traits;
+
+  /// No description provided for @wf_edit_communication.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred way to communicate'**
+  String get wf_edit_communication;
+
+  /// No description provided for @wf_edit_readiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness for marriage'**
+  String get wf_edit_readiness;
+
+  /// No description provided for @wf_edit_children.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get wf_edit_children;
+
+  /// No description provided for @wf_edit_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family involvement'**
+  String get wf_edit_family;
+
+  /// No description provided for @wf_edit_partner_nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred nationality'**
+  String get wf_edit_partner_nationality;
+
+  /// No description provided for @wf_edit_partner_city.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred city'**
+  String get wf_edit_partner_city;
+
+  /// No description provided for @wf_edit_photo_visibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo visibility'**
+  String get wf_edit_photo_visibility;
+
+  /// No description provided for @wf_edit_allow_photo_requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow photo reveal requests'**
+  String get wf_edit_allow_photo_requests;
+
+  /// No description provided for @wf_edit_show_in_public.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my profile in search results'**
+  String get wf_edit_show_in_public;
+
+  /// No description provided for @wf_opt_saudi.
+  ///
+  /// In en, this message translates to:
+  /// **'Saudi'**
+  String get wf_opt_saudi;
+
+  /// No description provided for @wf_opt_egyptian.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian'**
+  String get wf_opt_egyptian;
+
+  /// No description provided for @wf_opt_jordanian.
+  ///
+  /// In en, this message translates to:
+  /// **'Jordanian'**
+  String get wf_opt_jordanian;
+
+  /// No description provided for @wf_opt_syrian.
+  ///
+  /// In en, this message translates to:
+  /// **'Syrian'**
+  String get wf_opt_syrian;
+
+  /// No description provided for @wf_opt_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get wf_opt_other;
+
+  /// No description provided for @wf_opt_housing_family.
+  ///
+  /// In en, this message translates to:
+  /// **'With family'**
+  String get wf_opt_housing_family;
+
+  /// No description provided for @wf_opt_housing_alone.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent'**
+  String get wf_opt_housing_alone;
+
+  /// No description provided for @wf_opt_housing_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get wf_opt_housing_other;
+
+  /// No description provided for @wf_opt_never.
+  ///
+  /// In en, this message translates to:
+  /// **'Never married'**
+  String get wf_opt_never;
+
+  /// No description provided for @wf_opt_diploma.
+  ///
+  /// In en, this message translates to:
+  /// **'Diploma'**
+  String get wf_opt_diploma;
+
+  /// No description provided for @wf_opt_bachelor.
+  ///
+  /// In en, this message translates to:
+  /// **'Bachelor'**
+  String get wf_opt_bachelor;
+
+  /// No description provided for @wf_opt_master.
+  ///
+  /// In en, this message translates to:
+  /// **'Master'**
+  String get wf_opt_master;
+
+  /// No description provided for @wf_opt_phd.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctorate'**
+  String get wf_opt_phd;
+
+  /// No description provided for @wf_opt_sector_private.
+  ///
+  /// In en, this message translates to:
+  /// **'Private sector'**
+  String get wf_opt_sector_private;
+
+  /// No description provided for @wf_opt_sector_public.
+  ///
+  /// In en, this message translates to:
+  /// **'Public sector'**
+  String get wf_opt_sector_public;
+
+  /// No description provided for @wf_opt_sector_nonprofit.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-profit'**
+  String get wf_opt_sector_nonprofit;
+
+  /// No description provided for @wf_opt_emp_employed.
+  ///
+  /// In en, this message translates to:
+  /// **'Employed'**
+  String get wf_opt_emp_employed;
+
+  /// No description provided for @wf_opt_emp_freelance.
+  ///
+  /// In en, this message translates to:
+  /// **'Freelance'**
+  String get wf_opt_emp_freelance;
+
+  /// No description provided for @wf_opt_emp_student.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get wf_opt_emp_student;
+
+  /// No description provided for @wf_opt_emp_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get wf_opt_emp_other;
+
+  /// No description provided for @wf_opt_build_slim.
+  ///
+  /// In en, this message translates to:
+  /// **'Slim'**
+  String get wf_opt_build_slim;
+
+  /// No description provided for @wf_opt_build_average.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get wf_opt_build_average;
+
+  /// No description provided for @wf_opt_build_athletic.
+  ///
+  /// In en, this message translates to:
+  /// **'Athletic'**
+  String get wf_opt_build_athletic;
+
+  /// No description provided for @wf_opt_build_full.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get wf_opt_build_full;
+
+  /// No description provided for @wf_opt_skin_fair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get wf_opt_skin_fair;
+
+  /// No description provided for @wf_opt_skin_wheat.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat'**
+  String get wf_opt_skin_wheat;
+
+  /// No description provided for @wf_opt_skin_tan.
+  ///
+  /// In en, this message translates to:
+  /// **'Tan'**
+  String get wf_opt_skin_tan;
+
+  /// No description provided for @wf_opt_skin_brown.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown'**
+  String get wf_opt_skin_brown;
+
+  /// No description provided for @wf_opt_eye_brown.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown'**
+  String get wf_opt_eye_brown;
+
+  /// No description provided for @wf_opt_eye_hazel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazel'**
+  String get wf_opt_eye_hazel;
+
+  /// No description provided for @wf_opt_eye_green.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get wf_opt_eye_green;
+
+  /// No description provided for @wf_opt_eye_blue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get wf_opt_eye_blue;
+
+  /// No description provided for @wf_opt_smoke_no.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-smoker'**
+  String get wf_opt_smoke_no;
+
+  /// No description provided for @wf_opt_smoke_yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoker'**
+  String get wf_opt_smoke_yes;
+
+  /// No description provided for @wf_opt_smoke_quit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit smoking'**
+  String get wf_opt_smoke_quit;
+
+  /// No description provided for @wf_opt_hobby_sport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports'**
+  String get wf_opt_hobby_sport;
+
+  /// No description provided for @wf_opt_hobby_travel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get wf_opt_hobby_travel;
+
+  /// No description provided for @wf_opt_hobby_reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get wf_opt_hobby_reading;
+
+  /// No description provided for @wf_opt_hobby_cooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking'**
+  String get wf_opt_hobby_cooking;
+
+  /// No description provided for @wf_opt_hobby_nature.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get wf_opt_hobby_nature;
+
+  /// No description provided for @wf_opt_hobby_art.
+  ///
+  /// In en, this message translates to:
+  /// **'Arts'**
+  String get wf_opt_hobby_art;
+
+  /// No description provided for @wf_opt_sport_3x.
+  ///
+  /// In en, this message translates to:
+  /// **'3 times a week'**
+  String get wf_opt_sport_3x;
+
+  /// No description provided for @wf_opt_sport_daily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get wf_opt_sport_daily;
+
+  /// No description provided for @wf_opt_sport_rarely.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasionally'**
+  String get wf_opt_sport_rarely;
+
+  /// No description provided for @wf_opt_travel_often.
+  ///
+  /// In en, this message translates to:
+  /// **'Often'**
+  String get wf_opt_travel_often;
+
+  /// No description provided for @wf_opt_travel_sometimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sometimes'**
+  String get wf_opt_travel_sometimes;
+
+  /// No description provided for @wf_opt_travel_rarely.
+  ///
+  /// In en, this message translates to:
+  /// **'Rarely'**
+  String get wf_opt_travel_rarely;
+
+  /// No description provided for @wf_opt_religion_christian.
+  ///
+  /// In en, this message translates to:
+  /// **'Christian'**
+  String get wf_opt_religion_christian;
+
+  /// No description provided for @wf_opt_religion_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get wf_opt_religion_other;
+
+  /// No description provided for @wf_opt_sect_sunni.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunni'**
+  String get wf_opt_sect_sunni;
+
+  /// No description provided for @wf_opt_sect_shia.
+  ///
+  /// In en, this message translates to:
+  /// **'Shia'**
+  String get wf_opt_sect_shia;
+
+  /// No description provided for @wf_opt_sect_ibadi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ibadi'**
+  String get wf_opt_sect_ibadi;
+
+  /// No description provided for @wf_opt_sect_private.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get wf_opt_sect_private;
+
+  /// No description provided for @wf_opt_children_yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, God willing'**
+  String get wf_opt_children_yes;
+
+  /// No description provided for @wf_opt_children_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get wf_opt_children_later;
+
+  /// No description provided for @wf_opt_ready_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Within 6–12 months'**
+  String get wf_opt_ready_soon;
+
+  /// No description provided for @wf_opt_ready_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to the right time'**
+  String get wf_opt_ready_open;
+
+  /// No description provided for @wf_opt_ready_unsure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not decided yet'**
+  String get wf_opt_ready_unsure;
+
+  /// No description provided for @wf_opt_rel_father.
+  ///
+  /// In en, this message translates to:
+  /// **'Father'**
+  String get wf_opt_rel_father;
+
+  /// No description provided for @wf_opt_rel_mother.
+  ///
+  /// In en, this message translates to:
+  /// **'Mother'**
+  String get wf_opt_rel_mother;
+
+  /// No description provided for @wf_opt_rel_brother.
+  ///
+  /// In en, this message translates to:
+  /// **'Brother'**
+  String get wf_opt_rel_brother;
+
+  /// No description provided for @wf_opt_rel_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get wf_opt_rel_other;
+
+  /// No description provided for @wf_opt_photo_public.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible to everyone'**
+  String get wf_opt_photo_public;
+
+  /// No description provided for @wf_opt_photo_blurred.
+  ///
+  /// In en, this message translates to:
+  /// **'Blurred until I approve'**
+  String get wf_opt_photo_blurred;
+
+  /// No description provided for @wf_opt_photo_hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get wf_opt_photo_hidden;
+
+  /// No description provided for @wf_demo_major.
+  ///
+  /// In en, this message translates to:
+  /// **'Interior design'**
+  String get wf_demo_major;
+
+  /// No description provided for @wf_demo_university.
+  ///
+  /// In en, this message translates to:
+  /// **'King Saud University'**
+  String get wf_demo_university;
+
+  /// No description provided for @wf_demo_guardian_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Mohammed Alotaibi'**
+  String get wf_demo_guardian_name;
+
+  /// No description provided for @wf_unit_cm.
+  ///
+  /// In en, this message translates to:
+  /// **'cm'**
+  String get wf_unit_cm;
+
+  /// No description provided for @wf_unit_kg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get wf_unit_kg;
+
+  /// No description provided for @wf_unit_year.
+  ///
+  /// In en, this message translates to:
+  /// **'yrs'**
+  String get wf_unit_year;
+
+  /// No description provided for @wf_opt_flexible.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexible'**
+  String get wf_opt_flexible;
+
+  /// No description provided for @wf_reg_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get wf_reg_title;
+
+  /// No description provided for @wf_reg_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contact details are never shown to anyone.'**
+  String get wf_reg_subtitle;
+
+  /// No description provided for @wf_reg_phone_tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get wf_reg_phone_tab;
+
+  /// No description provided for @wf_reg_email_tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get wf_reg_email_tab;
+
+  /// No description provided for @wf_reg_phone_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get wf_reg_phone_label;
+
+  /// No description provided for @wf_reg_phone_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'5X XXX XXXX'**
+  String get wf_reg_phone_hint;
+
+  /// No description provided for @wf_reg_email_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get wf_reg_email_label;
+
+  /// No description provided for @wf_reg_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get wf_reg_continue;
+
+  /// No description provided for @wf_reg_have_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get wf_reg_have_account;
+
+  /// No description provided for @wf_reg_sign_in_link.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get wf_reg_sign_in_link;
+
+  /// No description provided for @wf_reg_google.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get wf_reg_google;
+
+  /// No description provided for @wf_reg_apple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get wf_reg_apple;
+
+  /// No description provided for @wf_reg_invalid_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid mobile number'**
+  String get wf_reg_invalid_phone;
+
+  /// No description provided for @wf_reg_invalid_email.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get wf_reg_invalid_email;
+
+  /// No description provided for @wf_reg_code_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code sent'**
+  String get wf_reg_code_sent;
+
+  /// No description provided for @wf_reg_send_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the verification code'**
+  String get wf_reg_send_failed;
+
+  /// No description provided for @wf_otp_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify the code'**
+  String get wf_otp_title;
+
+  /// No description provided for @wf_otp_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to'**
+  String get wf_otp_subtitle;
+
+  /// No description provided for @wf_otp_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get wf_otp_change;
+
+  /// No description provided for @wf_otp_verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify and continue'**
+  String get wf_otp_verify;
+
+  /// No description provided for @wf_otp_no_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t receive the code?'**
+  String get wf_otp_no_code;
+
+  /// No description provided for @wf_otp_resend_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {time}'**
+  String wf_otp_resend_in(String time);
+
+  /// No description provided for @wf_otp_resend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend the code'**
+  String get wf_otp_resend;
+
+  /// No description provided for @wf_otp_privacy_note.
+  ///
+  /// In en, this message translates to:
+  /// **'The Wefaq team will never ask you to share this code.'**
+  String get wf_otp_privacy_note;
+
+  /// No description provided for @wf_otp_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code'**
+  String get wf_otp_invalid;
+
+  /// No description provided for @wf_otp_resend_done.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code has been sent'**
+  String get wf_otp_resend_done;
+
+  /// No description provided for @wf_otp_missing_args.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again from the sign-up screen'**
+  String get wf_otp_missing_args;
+
+  /// No description provided for @wf_consent_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Before we start'**
+  String get wf_consent_title;
+
+  /// No description provided for @wf_consent_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Wefaq community is built on clarity and mutual respect.'**
+  String get wf_consent_subtitle;
+
+  /// No description provided for @wf_consent_age.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm that I am 18 years or older'**
+  String get wf_consent_age;
+
+  /// No description provided for @wf_consent_age_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Wefaq is for adults only.'**
+  String get wf_consent_age_note;
+
+  /// No description provided for @wf_consent_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and agree to the Terms of Use.'**
+  String get wf_consent_terms;
+
+  /// No description provided for @wf_consent_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and agree to the Privacy Policy.'**
+  String get wf_consent_privacy;
+
+  /// No description provided for @wf_consent_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree and continue'**
+  String get wf_consent_accept;
+
+  /// No description provided for @wf_consent_secure.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is encrypted and protected'**
+  String get wf_consent_secure;
+
+  /// No description provided for @wf_consent_must_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept all the statements to continue'**
+  String get wf_consent_must_accept;
+
+  /// No description provided for @wf_covenant_title.
+  ///
+  /// In en, this message translates to:
+  /// **'The covenant and charter of legitimate marriage'**
+  String get wf_covenant_title;
+
+  /// No description provided for @wf_covenant_bismillah.
+  ///
+  /// In en, this message translates to:
+  /// **'In the name of Allah, the Most Gracious, the Most Merciful'**
+  String get wf_covenant_bismillah;
+
+  /// No description provided for @wf_covenant_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'I swear by Allah the Almighty, and pledge to Allah, to be truthful and trustworthy in all the information and data I provide through this app. I affirm that my purpose in using the app is to seriously seek legitimate marriage in accordance with Islamic law, aiming to build a family founded on affection, mercy and respect.'**
+  String get wf_covenant_intro;
+
+  /// No description provided for @wf_covenant_commitments_title.
+  ///
+  /// In en, this message translates to:
+  /// **'I pledge to the following:'**
+  String get wf_covenant_commitments_title;
+
+  /// No description provided for @wf_covenant_point_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Commit to honesty and never provide misleading or false information, photos or data.'**
+  String get wf_covenant_point_1;
+
+  /// No description provided for @wf_covenant_point_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Be serious in communication and never use the app for entertainment, games or exploiting others.'**
+  String get wf_covenant_point_2;
+
+  /// No description provided for @wf_covenant_point_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Respect all members and protect their dignity and privacy.'**
+  String get wf_covenant_point_3;
+
+  /// No description provided for @wf_covenant_point_4.
+  ///
+  /// In en, this message translates to:
+  /// **'Never use the app for unlawful purposes or anything contrary to Islamic morals and etiquette.'**
+  String get wf_covenant_point_4;
+
+  /// No description provided for @wf_covenant_point_5.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay within the limits of legitimate interaction and observe Islamic guidelines in communication and getting acquainted.'**
+  String get wf_covenant_point_5;
+
+  /// No description provided for @wf_covenant_point_6.
+  ///
+  /// In en, this message translates to:
+  /// **'Never insult, blackmail, delete, or exploit the trust of others in any way.'**
+  String get wf_covenant_point_6;
+
+  /// No description provided for @wf_covenant_point_7.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledge that marriage is a responsibility and a solemn covenant, not a passing relationship.'**
+  String get wf_covenant_point_7;
+
+  /// No description provided for @wf_covenant_closing.
+  ///
+  /// In en, this message translates to:
+  /// **'Allah is my witness to what I say. I pledge to abide by the above and take responsibility for the accuracy of my data.'**
+  String get wf_covenant_closing;
+
+  /// No description provided for @wf_covenant_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree and commit'**
+  String get wf_covenant_accept;
+
+  /// No description provided for @wf_covenant_must_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to agree to the covenant to continue'**
+  String get wf_covenant_must_accept;
+
+  /// No description provided for @wf_pb_step_of.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String wf_pb_step_of(String current, String total);
+
+  /// No description provided for @wf_pb_save_draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as draft'**
+  String get wf_pb_save_draft;
+
+  /// No description provided for @wf_pb_draft_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved'**
+  String get wf_pb_draft_saved;
+
+  /// No description provided for @wf_pb_completion.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile completion'**
+  String get wf_pb_completion;
+
+  /// No description provided for @wf_pb_completion_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates as you progress'**
+  String get wf_pb_completion_hint;
+
+  /// No description provided for @wf_pb_finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Review profile'**
+  String get wf_pb_finish;
+
+  /// No description provided for @wf_pb_publish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish my profile'**
+  String get wf_pb_publish;
+
+  /// No description provided for @wf_pb_send_for_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Send for review'**
+  String get wf_pb_send_for_review;
+
+  /// No description provided for @wf_pb_publish_note.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep editing while your profile is under review.'**
+  String get wf_pb_publish_note;
+
+  /// No description provided for @wf_pb_published.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile was sent for review'**
+  String get wf_pb_published;
+
+  /// No description provided for @wf_pb_save_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the draft'**
+  String get wf_pb_save_failed;
+
+  /// No description provided for @wf_pb_required.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get wf_pb_required;
+
+  /// No description provided for @wf_pb_optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get wf_pb_optional;
+
+  /// No description provided for @wf_pb_select.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get wf_pb_select;
+
+  /// No description provided for @wf_pb_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get wf_pb_clear;
+
+  /// No description provided for @wf_pb_any.
+  ///
+  /// In en, this message translates to:
+  /// **'No preference'**
+  String get wf_pb_any;
+
+  /// No description provided for @wf_pb_from.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get wf_pb_from;
+
+  /// No description provided for @wf_pb_to.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get wf_pb_to;
+
+  /// No description provided for @wf_pb_add_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Add later'**
+  String get wf_pb_add_later;
+
+  /// No description provided for @wf_pb_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get wf_pb_edit;
+
+  /// No description provided for @wf_pb_not_set.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added yet'**
+  String get wf_pb_not_set;
+
+  /// No description provided for @wf_pb_step1_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s get to know you'**
+  String get wf_pb_step1_title;
+
+  /// No description provided for @wf_pb_step1_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'A few details that help us find the right match.'**
+  String get wf_pb_step1_sub;
+
+  /// No description provided for @wf_pb_step2_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Education and work'**
+  String get wf_pb_step2_title;
+
+  /// No description provided for @wf_pb_step2_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your studies and career path.'**
+  String get wf_pb_step2_sub;
+
+  /// No description provided for @wf_pb_step3_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional details'**
+  String get wf_pb_step3_title;
+
+  /// No description provided for @wf_pb_step3_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Share only what you are comfortable with.'**
+  String get wf_pb_step3_sub;
+
+  /// No description provided for @wf_pb_step4_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lifestyle'**
+  String get wf_pb_step4_title;
+
+  /// No description provided for @wf_pb_step4_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits and interests that shape your day.'**
+  String get wf_pb_step4_sub;
+
+  /// No description provided for @wf_pb_step5_title.
+  ///
+  /// In en, this message translates to:
+  /// **'What sets you apart'**
+  String get wf_pb_step5_title;
+
+  /// No description provided for @wf_pb_step5_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'The qualities and intentions that matter to you.'**
+  String get wf_pb_step5_sub;
+
+  /// No description provided for @wf_pb_step6_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Values and faith'**
+  String get wf_pb_step6_title;
+
+  /// No description provided for @wf_pb_step6_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal choices stay private.'**
+  String get wf_pb_step6_sub;
+
+  /// No description provided for @wf_pb_step7_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Life partner preferences'**
+  String get wf_pb_step7_title;
+
+  /// No description provided for @wf_pb_step7_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'The qualities you look for in a partner.'**
+  String get wf_pb_step7_sub;
+
+  /// No description provided for @wf_pb_step8_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian or companion'**
+  String get wf_pb_step8_title;
+
+  /// No description provided for @wf_pb_step8_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Family support, only if you choose it.'**
+  String get wf_pb_step8_sub;
+
+  /// No description provided for @wf_pb_step9_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos and privacy'**
+  String get wf_pb_step9_title;
+
+  /// No description provided for @wf_pb_step9_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'You decide who sees your photos.'**
+  String get wf_pb_step9_sub;
+
+  /// No description provided for @wf_pb_step10_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verification'**
+  String get wf_pb_step10_title;
+
+  /// No description provided for @wf_pb_step10_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'A private step to keep the community trusted.'**
+  String get wf_pb_step10_sub;
+
+  /// No description provided for @wf_pb_step11_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your profile'**
+  String get wf_pb_step11_title;
+
+  /// No description provided for @wf_pb_step11_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'One last look before publishing.'**
+  String get wf_pb_step11_sub;
+
+  /// No description provided for @wf_pb_nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationality'**
+  String get wf_pb_nationality;
+
+  /// No description provided for @wf_pb_housing.
+  ///
+  /// In en, this message translates to:
+  /// **'Living arrangement'**
+  String get wf_pb_housing;
+
+  /// No description provided for @wf_pb_contact_card_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact details after a serious agreement'**
+  String get wf_pb_contact_card_title;
+
+  /// No description provided for @wf_pb_contact_card_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This number stays private and is only shared after both sides agree and exchange contact details.'**
+  String get wf_pb_contact_card_body;
+
+  /// No description provided for @wf_pb_contact_owner.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number owner'**
+  String get wf_pb_contact_owner;
+
+  /// No description provided for @wf_pb_contact_mine.
+  ///
+  /// In en, this message translates to:
+  /// **'My personal number'**
+  String get wf_pb_contact_mine;
+
+  /// No description provided for @wf_pb_contact_guardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian\'s number'**
+  String get wf_pb_contact_guardian;
+
+  /// No description provided for @wf_pb_contact_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number'**
+  String get wf_pb_contact_number;
+
+  /// No description provided for @wf_pb_contact_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contact number never appears on your public profile or in normal chats.'**
+  String get wf_pb_contact_note;
+
+  /// No description provided for @wf_pb_health_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Health and accessibility needs'**
+  String get wf_pb_health_title;
+
+  /// No description provided for @wf_pb_health_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional and private'**
+  String get wf_pb_health_sub;
+
+  /// No description provided for @wf_pb_health_field.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything we should know?'**
+  String get wf_pb_health_field;
+
+  /// No description provided for @wf_pb_routine.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily routine'**
+  String get wf_pb_routine;
+
+  /// No description provided for @wf_pb_routine_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'How does your usual day look?'**
+  String get wf_pb_routine_hint;
+
+  /// No description provided for @wf_pb_traits.
+  ///
+  /// In en, this message translates to:
+  /// **'Traits that describe you'**
+  String get wf_pb_traits;
+
+  /// No description provided for @wf_pb_traits_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to 5'**
+  String get wf_pb_traits_hint;
+
+  /// No description provided for @wf_pb_max_traits.
+  ///
+  /// In en, this message translates to:
+  /// **'You can choose up to 5 traits'**
+  String get wf_pb_max_traits;
+
+  /// No description provided for @wf_pb_trait_faith.
+  ///
+  /// In en, this message translates to:
+  /// **'Committed to faith'**
+  String get wf_pb_trait_faith;
+
+  /// No description provided for @wf_pb_trait_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family first'**
+  String get wf_pb_trait_family;
+
+  /// No description provided for @wf_pb_trait_ambitious.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambitious'**
+  String get wf_pb_trait_ambitious;
+
+  /// No description provided for @wf_pb_trait_kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind-hearted'**
+  String get wf_pb_trait_kind;
+
+  /// No description provided for @wf_pb_trait_honest.
+  ///
+  /// In en, this message translates to:
+  /// **'Honest'**
+  String get wf_pb_trait_honest;
+
+  /// No description provided for @wf_pb_trait_humorous.
+  ///
+  /// In en, this message translates to:
+  /// **'Humorous'**
+  String get wf_pb_trait_humorous;
+
+  /// No description provided for @wf_pb_trait_calm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get wf_pb_trait_calm;
+
+  /// No description provided for @wf_pb_trait_cultured.
+  ///
+  /// In en, this message translates to:
+  /// **'Well-read'**
+  String get wf_pb_trait_cultured;
+
+  /// No description provided for @wf_pb_trait_responsible.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible'**
+  String get wf_pb_trait_responsible;
+
+  /// No description provided for @wf_pb_trait_patient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get wf_pb_trait_patient;
+
+  /// No description provided for @wf_pb_communication.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred communication'**
+  String get wf_pb_communication;
+
+  /// No description provided for @wf_pb_comm_messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages first'**
+  String get wf_pb_comm_messages;
+
+  /// No description provided for @wf_pb_comm_calls.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone calls'**
+  String get wf_pb_comm_calls;
+
+  /// No description provided for @wf_pb_comm_meetings.
+  ///
+  /// In en, this message translates to:
+  /// **'Family meetings'**
+  String get wf_pb_comm_meetings;
+
+  /// No description provided for @wf_pb_family_involvement.
+  ///
+  /// In en, this message translates to:
+  /// **'Family involvement'**
+  String get wf_pb_family_involvement;
+
+  /// No description provided for @wf_pb_family_from_start.
+  ///
+  /// In en, this message translates to:
+  /// **'From the start'**
+  String get wf_pb_family_from_start;
+
+  /// No description provided for @wf_pb_family_after.
+  ///
+  /// In en, this message translates to:
+  /// **'After we agree'**
+  String get wf_pb_family_after;
+
+  /// No description provided for @wf_pb_family_private.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it private for now'**
+  String get wf_pb_family_private;
+
+  /// No description provided for @wf_pb_partner_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family and marriage'**
+  String get wf_pb_partner_family;
+
+  /// No description provided for @wf_pb_partner_appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Age and appearance'**
+  String get wf_pb_partner_appearance;
+
+  /// No description provided for @wf_pb_partner_location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location and nationality'**
+  String get wf_pb_partner_location;
+
+  /// No description provided for @wf_pb_partner_age_range.
+  ///
+  /// In en, this message translates to:
+  /// **'Age range'**
+  String get wf_pb_partner_age_range;
+
+  /// No description provided for @wf_pb_partner_height_range.
+  ///
+  /// In en, this message translates to:
+  /// **'Height range'**
+  String get wf_pb_partner_height_range;
+
+  /// No description provided for @wf_pb_partner_nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred nationality'**
+  String get wf_pb_partner_nationality;
+
+  /// No description provided for @wf_pb_partner_city.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred city'**
+  String get wf_pb_partner_city;
+
+  /// No description provided for @wf_pb_guardian_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Your guardian is only contacted with your approval.'**
+  String get wf_pb_guardian_note;
+
+  /// No description provided for @wf_pb_guardian_off_note.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add a guardian at any time from your profile settings.'**
+  String get wf_pb_guardian_off_note;
+
+  /// No description provided for @wf_pb_photos_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your photos'**
+  String get wf_pb_photos_title;
+
+  /// No description provided for @wf_pb_photos_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 6 photos. The first is your main photo.'**
+  String get wf_pb_photos_hint;
+
+  /// No description provided for @wf_pb_add_photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get wf_pb_add_photo;
+
+  /// No description provided for @wf_pb_photo_main.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get wf_pb_photo_main;
+
+  /// No description provided for @wf_pb_photo_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get wf_pb_photo_remove;
+
+  /// No description provided for @wf_pb_photo_permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo library access is needed to add photos.'**
+  String get wf_pb_photo_permission;
+
+  /// No description provided for @wf_pb_photo_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add the photo'**
+  String get wf_pb_photo_failed;
+
+  /// No description provided for @wf_pb_max_photos.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 6 photos'**
+  String get wf_pb_max_photos;
+
+  /// No description provided for @wf_pb_identity_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity document'**
+  String get wf_pb_identity_type;
+
+  /// No description provided for @wf_pb_identity_national.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID'**
+  String get wf_pb_identity_national;
+
+  /// No description provided for @wf_pb_identity_iqama.
+  ///
+  /// In en, this message translates to:
+  /// **'Iqama'**
+  String get wf_pb_identity_iqama;
+
+  /// No description provided for @wf_pb_identity_passport.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport'**
+  String get wf_pb_identity_passport;
+
+  /// No description provided for @wf_pb_identity_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Document number'**
+  String get wf_pb_identity_number;
+
+  /// No description provided for @wf_pb_identity_front.
+  ///
+  /// In en, this message translates to:
+  /// **'Document photo'**
+  String get wf_pb_identity_front;
+
+  /// No description provided for @wf_pb_identity_selfie.
+  ///
+  /// In en, this message translates to:
+  /// **'Selfie with the document'**
+  String get wf_pb_identity_selfie;
+
+  /// No description provided for @wf_pb_upload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get wf_pb_upload;
+
+  /// No description provided for @wf_pb_replace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get wf_pb_replace;
+
+  /// No description provided for @wf_pb_identity_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents are private and reviewed only by the Wefaq team.'**
+  String get wf_pb_identity_note;
+
+  /// No description provided for @wf_pb_review_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure everything looks right before publishing.'**
+  String get wf_pb_review_hint;
+
+  /// No description provided for @wf_pb_review_about.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get wf_pb_review_about;
+
+  /// No description provided for @wf_pb_review_education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education and work'**
+  String get wf_pb_review_education;
+
+  /// No description provided for @wf_pb_review_lifestyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle'**
+  String get wf_pb_review_lifestyle;
+
+  /// No description provided for @wf_pb_review_values.
+  ///
+  /// In en, this message translates to:
+  /// **'Values and faith'**
+  String get wf_pb_review_values;
+
+  /// No description provided for @wf_pb_review_partner.
+  ///
+  /// In en, this message translates to:
+  /// **'Life partner'**
+  String get wf_pb_review_partner;
+
+  /// No description provided for @wf_pb_review_guardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian'**
+  String get wf_pb_review_guardian;
+
+  /// No description provided for @wf_pb_review_photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get wf_pb_review_photos;
+
+  /// No description provided for @wf_pb_review_identity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get wf_pb_review_identity;
+
+  /// No description provided for @wf_pb_status_file.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile status'**
+  String get wf_pb_status_file;
+
+  /// No description provided for @wf_pb_status_draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get wf_pb_status_draft;
+
+  /// No description provided for @wf_pb_status_draft_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is still a draft. Finish the steps to send it for review.'**
+  String get wf_pb_status_draft_body;
+
+  /// No description provided for @wf_pb_status_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get wf_pb_status_review;
+
+  /// No description provided for @wf_pb_status_review_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile was sent successfully and is waiting for review. You can keep browsing the app meanwhile.'**
+  String get wf_pb_status_review_body;
+
+  /// No description provided for @wf_pb_status_published.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get wf_pb_status_published;
+
+  /// No description provided for @wf_pb_status_published_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is live. Members can now find you.'**
+  String get wf_pb_status_published_body;
+
+  /// No description provided for @wf_pb_status_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes requested'**
+  String get wf_pb_status_rejected;
+
+  /// No description provided for @wf_pb_status_rejected_body.
+  ///
+  /// In en, this message translates to:
+  /// **'We need a small update before your profile can go live.'**
+  String get wf_pb_status_rejected_body;
+
+  /// No description provided for @wf_pb_status_complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile complete'**
+  String get wf_pb_status_complete;
+
+  /// No description provided for @wf_pb_status_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get wf_pb_status_sent;
+
+  /// No description provided for @wf_pb_status_decision.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get wf_pb_status_decision;
+
+  /// No description provided for @wf_pb_timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get wf_pb_timeline;
+
+  /// No description provided for @wf_pb_explore_app.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the app'**
+  String get wf_pb_explore_app;
+
+  /// No description provided for @wf_pb_resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue my profile'**
+  String get wf_pb_resume;
+
+  /// No description provided for @wf_pb_status_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Status previews'**
+  String get wf_pb_status_preview;
+
+  /// No description provided for @wf_pb_status_demo_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Statuses are shown to preview the design.'**
+  String get wf_pb_status_demo_note;
+
+  /// No description provided for @wf_edit_photos_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 6 photos'**
+  String wf_edit_photos_count(String count);
+
+  /// No description provided for @wf_edit_photos_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get wf_edit_photos_review;
 }
 
 class _AppLocalizationsDelegate

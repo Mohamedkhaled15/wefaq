@@ -8,6 +8,9 @@ class PackagePaymentWithWalletState {
   PackagePaymentWithWalletState.initialState();
 }
 
-PackagePaymentWithWalletState? ppwws_reducer(PackagePaymentWithWalletState? state, dynamic action) {
+PackagePaymentWithWalletState? ppwws_reducer(
+  PackagePaymentWithWalletState? state,
+  dynamic action,
+) {
   return state;
 }

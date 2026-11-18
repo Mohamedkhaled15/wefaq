@@ -18,41 +18,60 @@ class PpResidencyInfo extends StatelessWidget {
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(context)!.public_profile_birth_country,
+                            AppLocalizations.of(
+                              context,
+                            )!.public_profile_birth_country,
                         data: state.publicProfileState!.resi.birthCountry ?? '',
                       ),
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(context)!.public_profile_growup_country,
-                        data: "${state.publicProfileState!.resi.growupCountry ?? ''}",
+                            AppLocalizations.of(
+                              context,
+                            )!.public_profile_growup_country,
+                        data:
+                            "${state.publicProfileState!.resi.growupCountry ?? ''}",
                       ),
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(context)!.public_profile_residency_country,
-                        data: "${state.publicProfileState!.resi.recidencyCountry ?? ''}",
+                            AppLocalizations.of(
+                              context,
+                            )!.public_profile_residency_country,
+                        data:
+                            "${state.publicProfileState!.resi.recidencyCountry ?? ''}",
                       ),
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(context)!.public_profile_immigration_status,
-                        data: "${state.publicProfileState!.resi.immigrationStatus ?? ''}",
+                            AppLocalizations.of(
+                              context,
+                            )!.public_profile_immigration_status,
+                        data:
+                            "${state.publicProfileState!.resi.immigrationStatus ?? ''}",
                       ),
                     ],
                   )
-                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
+                  : Center(
+                    child: Text(AppLocalizations.of(context)!.common_no_data),
+                  ),
     );
   }
 
-  Row buildRow({BuildContext? context, required localization_text, required data}) {
+  Row buildRow({
+    BuildContext? context,
+    required localization_text,
+    required data,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(child: Text(localization_text, style: Styles.regular_gull_grey_12)),
+        Expanded(
+          child: Text(localization_text, style: Styles.regular_gull_grey_12),
+        ),
         Expanded(child: Text(data)),
       ],
     );

@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/theme/global_theme_ext.dart';
+
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -52,7 +54,8 @@ class _LoginPageState extends State<LoginPage> {
 
     return BlocConsumer<AuthCubit, AuthState>(
       listenWhen:
-          (previous, current) => current is AuthErrorState || current is AuthAuthenticatedState,
+          (previous, current) =>
+              current is AuthErrorState || current is AuthAuthenticatedState,
       listener: (context, state) {
         if (state is AuthErrorState) {
           AppToast.showError(context, message: state.message);
@@ -81,28 +84,34 @@ class _LoginPageState extends State<LoginPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(children: [const _BackButton(), const Spacer(), const WefaqLanguagePill()]),
+                    Row(
+                      children: [
+                        const _BackButton(),
+                        const Spacer(),
+                        const WefaqLanguagePill(),
+                      ],
+                    ),
                     const SizedBox(height: 18),
                     const _AuthBrandLockup(),
                     const SizedBox(height: 26),
                     Text(
                       l10n.wf_login_title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 26,
                         height: 1.35,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.brandInk,
+                        color: context.inkColor,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       l10n.wf_login_subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 14,
                         height: 1.7,
-                        color: AppColors.stormGrey,
+                        color: context.mutedColor,
                       ),
                     ),
                     const SizedBox(height: 22),
@@ -132,7 +141,7 @@ class _LoginPageState extends State<LoginPage> {
                         onTap: () => context.push(AppRoutes.forgotPassword),
                         child: Text(
                           l10n.wf_forgot_password,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: AppTypography.fontFamily,
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
@@ -150,7 +159,11 @@ class _LoginPageState extends State<LoginPage> {
                       },
                     ),
                     const SizedBox(height: 22),
-                    AppButton(title: l10n.wf_sign_in, isLoading: isSubmitting, onPressed: _submit),
+                    AppButton(
+                      title: l10n.wf_sign_in,
+                      isLoading: isSubmitting,
+                      onPressed: _submit,
+                    ),
                     const SizedBox(height: 20),
                     _OrDivider(label: l10n.wf_or_continue_with),
                     const SizedBox(height: 16),
@@ -168,19 +181,22 @@ class _LoginPageState extends State<LoginPage> {
                       children: [
                         Text(
                           l10n.wf_no_account,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: AppTypography.fontFamily,
                             fontSize: 11,
-                            color: AppColors.stormGrey,
+                            color: context.mutedColor,
                           ),
                         ),
                         GestureDetector(
                           onTap: () => context.push(AppRoutes.register),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 8,
+                            ),
                             child: Text(
                               l10n.wf_sign_up,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: AppTypography.fontFamily,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
@@ -256,19 +272,19 @@ class _OrDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(child: Divider(color: AppColors.hairline, height: 1)),
+        Expanded(child: Divider(color: context.hairlineColor, height: 1)),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10),
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 10,
-              color: AppColors.gullGrey,
+              color: context.mutedColor,
             ),
           ),
         ),
-        const Expanded(child: Divider(color: AppColors.hairline, height: 1)),
+        Expanded(child: Divider(color: context.hairlineColor, height: 1)),
       ],
     );
   }
@@ -286,16 +302,16 @@ class _SocialButton extends StatelessWidget {
       width: 54,
       height: 54,
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(14),
-        border: WefaqStyle.hairline,
+        border: WefaqStyle.hairlineOf(context),
         boxShadow: WefaqStyle.cardShadow,
       ),
       alignment: Alignment.center,
       child:
           assetPath != null
               ? Image.asset(assetPath!, width: 22, height: 22)
-              : Icon(icon, size: 24, color: AppColors.brandInk),
+              : Icon(icon, size: 24, color: context.inkColor),
     );
   }
 }

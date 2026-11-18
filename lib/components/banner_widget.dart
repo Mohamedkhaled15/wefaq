@@ -31,7 +31,9 @@ class BannerWidget extends StatelessWidget {
         Container(
           height: 200,
           width: DeviceInfo(context).width,
-          decoration: const BoxDecoration(borderRadius: BorderRadius.all(Radius.circular(16))),
+          decoration: const BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(16)),
+          ),
           child:
               isFetching
                   ? CommonWidget.circularIndicator
@@ -56,8 +58,16 @@ class BannerWidget extends StatelessWidget {
                     options: CarouselOptions(
                       onPageChanged: (index, reason) {
                         isSlider! == false
-                            ? store.dispatch(SetExploreSecondBannerCarouselIndex(payload: index))
-                            : store.dispatch(SetExploreFirstBannerCarouselIndex(payload: index));
+                            ? store.dispatch(
+                              SetExploreSecondBannerCarouselIndex(
+                                payload: index,
+                              ),
+                            )
+                            : store.dispatch(
+                              SetExploreFirstBannerCarouselIndex(
+                                payload: index,
+                              ),
+                            );
                       },
                       enlargeCenterPage: true,
                       autoPlayInterval: const Duration(seconds: 10),

@@ -42,11 +42,15 @@ class MemberCard extends StatelessWidget {
               ? CommonWidget.circularIndicator
               : memberList.isNotEmpty
               ? ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Const.kPaddingHorizontal,
+                ),
                 controller: controller,
                 scrollDirection: Axis.horizontal,
                 itemCount: memberList.length,
-                separatorBuilder: (BuildContext context, int index) => const SizedBox(width: 20),
+                separatorBuilder:
+                    (BuildContext context, int index) =>
+                        const SizedBox(width: 20),
                 itemBuilder: (BuildContext context, int index) {
                   return GestureDetector(
                     onTap:
@@ -54,11 +58,15 @@ class MemberCard extends StatelessWidget {
                             SharedPref().isLoggedIn
                                 ? isProfileView && (memberType == 'Free')
                                     ? store.dispatch(
-                                      ShowMessageAction(msg: "Please update your package."),
+                                      ShowMessageAction(
+                                        msg: "Please update your package.",
+                                      ),
                                     )
                                     : AIZRoute.push(
                                       context,
-                                      UserPublicProfile(userId: memberList[index].userId!),
+                                      UserPublicProfile(
+                                        userId: memberList[index].userId!,
+                                      ),
                                       middleware: ProfileViewMiddleware(
                                         context: context,
                                         user: store.state.authState?.userData,
@@ -93,14 +101,21 @@ class MemberCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               // named row
-                              Text(memberList[index].name ?? "", style: Styles.bold_white_16),
+                              Text(
+                                memberList[index].name ?? "",
+                                style: Styles.bold_white_16,
+                              ),
                               const SizedBox(height: 2),
                               //member id row
                               Row(
                                 children: [
                                   Text(
-                                    AppLocalizations.of(context)!.common_screen_member_id,
-                                    style: const TextStyle(color: MyTheme.white),
+                                    AppLocalizations.of(
+                                      context,
+                                    )!.common_screen_member_id,
+                                    style: const TextStyle(
+                                      color: MyTheme.white,
+                                    ),
                                   ),
                                   Text(
                                     memberList[index].code ?? "",

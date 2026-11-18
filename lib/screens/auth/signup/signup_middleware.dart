@@ -48,14 +48,20 @@ ThunkAction<AppState> signupMiddleware(
       if (!context.mounted) return;
       if (data.result == true) {
         setUserData(data);
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.success));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (context) => AppNavigation()),
           (route) => false,
         );
       } else if (data.message.runtimeType == String && data.user == null) {
-        MakeAlert.show(LangText(context: context).getLocal().info, data.message, AlertType.warning);
+        MakeAlert.show(
+          LangText(context: context).getLocal().info,
+          data.message,
+          AlertType.warning,
+        );
       } else if (data.message.runtimeType == List) {
         MakeAlert.show(
           LangText(context: context).getLocal().something_went_wrong,

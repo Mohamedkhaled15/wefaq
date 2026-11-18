@@ -11,7 +11,6 @@ import 'package:wesall_app/redux/libs/auth/auth_middleware.dart';
 
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/basic_info_state.dart';
 
-
 import '../../../../models_response/drop_down/profile_dropdown_response.dart';
 import '../../../../screens/core.dart';
 import '../manage_profile_middleware/manage_profile_update_middlewares.dart';
@@ -61,14 +60,22 @@ BasicInfoState? basic_info_reducer(BasicInfoState? state, dynamic action) {
   return state;
 }
 
-BasicInfoState bir_basic_info_get_response(BasicInfoState state, BasicInfoStoreAction action) {
+BasicInfoState bir_basic_info_get_response(
+  BasicInfoState state,
+  BasicInfoStoreAction action,
+) {
   // store data to store
   state.basicInfo = action.payload!.data;
 
   store.dispatch(authMiddleware());
 
   for (var element
-      in store.state.manageProfileCombineState!.profiledropdownResponseData!.data!.onbehalfList!) {
+      in store
+          .state
+          .manageProfileCombineState!
+          .profiledropdownResponseData!
+          .data!
+          .onbehalfList!) {
     if (state.basicInfo!.onbehalf.id == element.id) {
       state.on_behalves_value = element;
     }
@@ -98,7 +105,8 @@ void setBasicInfo(BasicInfoState state) {
 
   state.no_childController!.text = state.basicInfo!.noOfChildren!.toString();
 
-  state.mahrAmountController!.text = state.basicInfo!.mahrAmount?.toString() ?? '';
+  state.mahrAmountController!.text =
+      state.basicInfo!.mahrAmount?.toString() ?? '';
 
   state.phoneController!.text = state.basicInfo!.phone!;
 
@@ -110,12 +118,20 @@ void setBasicInfo(BasicInfoState state) {
 ThunkAction<AppState> getBasicGalleryImageAction() {
   return (Store<AppState> store) async {
     try {
-      final image = await store.state.manageProfileCombineState!.basicInfoState!.picker.pickImage(
-        source: ImageSource.gallery,
-      );
+      final image = await store
+          .state
+          .manageProfileCombineState!
+          .basicInfoState!
+          .picker
+          .pickImage(source: ImageSource.gallery);
       if (image == null) return;
       final tmpImage = File(image.path);
-      store.dispatch(SetBasicGalImage(imageName: tmpImage.path.split('/').last, image: tmpImage));
+      store.dispatch(
+        SetBasicGalImage(
+          imageName: tmpImage.path.split('/').last,
+          image: tmpImage,
+        ),
+      );
     } on PlatformException catch (e) {
       debugPrint("Failed to pick Image: $e");
     }

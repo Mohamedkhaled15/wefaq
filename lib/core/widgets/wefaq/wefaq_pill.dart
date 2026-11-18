@@ -2,11 +2,15 @@ import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/global_theme_ext.dart';
 import 'wefaq_style.dart';
 
 enum WefaqPillTone { soft, outline, plum, gold, peach, success, muted }
 
 /// Small capsule label: statuses, traits, memberships and counters.
+///
+/// Every tone resolves its colors from the theme, so a plum pill keeps enough
+/// contrast against the dark canvas instead of rendering plum-on-plum.
 class WefaqPill extends StatelessWidget {
   const WefaqPill({
     super.key,
@@ -23,26 +27,40 @@ class WefaqPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final semantic = context.semanticColors;
+
     final (background, foreground, border) = switch (tone) {
-      WefaqPillTone.soft => (AppColors.lightSurfaceVariant, AppColors.primary, Colors.transparent),
-      WefaqPillTone.outline => (Colors.transparent, AppColors.primary, AppColors.lightBorder),
-      WefaqPillTone.plum => (AppColors.primary, AppColors.white, Colors.transparent),
-      WefaqPillTone.gold => (Colors.transparent, AppColors.goldInk, AppColors.premium),
-      WefaqPillTone.peach => (AppColors.peachTint, AppColors.accent, Colors.transparent),
-      WefaqPillTone.success => (
-        AppColors.success.withValues(alpha: 0.12),
-        AppColors.success,
-        Colors.transparent,
+      WefaqPillTone.soft => (context.brandTint, scheme.primary, null),
+      WefaqPillTone.outline => (null, scheme.primary, context.hairlineColor),
+      WefaqPillTone.plum => (scheme.primary, scheme.onPrimary, null),
+      WefaqPillTone.gold => (
+        null,
+        context.isDarkMode ? semantic.premium : AppColors.goldInk,
+        semantic.premium,
       ),
-      WefaqPillTone.muted => (AppColors.white, AppColors.stormGrey, AppColors.hairline),
+      WefaqPillTone.peach => (semantic.accentTint, AppColors.accent, null),
+      WefaqPillTone.success => (
+        semantic.success.withValues(alpha: 0.14),
+        semantic.success,
+        null,
+      ),
+      WefaqPillTone.muted => (
+        context.cardColor,
+        context.mutedColor,
+        context.hairlineColor,
+      ),
     };
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: dense ? 8 : 10, vertical: dense ? 3 : 5),
+      padding: EdgeInsets.symmetric(
+        horizontal: dense ? 8 : 10,
+        vertical: dense ? 3 : 5,
+      ),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
-        border: border == Colors.transparent ? null : Border.all(color: border),
+        border: border == null ? null : Border.all(color: border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

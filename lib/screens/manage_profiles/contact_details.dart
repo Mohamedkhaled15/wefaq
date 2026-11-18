@@ -19,9 +19,12 @@ class ContactDetails extends StatefulWidget {
 class _ContactDetailsState extends State<ContactDetails> {
   final _formKey = GlobalKey<FormState>();
 
-  static var email = store.state.manageProfileCombineState!.contactState!.contactData!.email;
+  static var email =
+      store.state.manageProfileCombineState!.contactState!.contactData!.email;
 
-  final TextEditingController _emailController = TextEditingController(text: email);
+  final TextEditingController _emailController = TextEditingController(
+    text: email,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +33,8 @@ class _ContactDetailsState extends State<ContactDetails> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBarManageProfile(
-              text: AppLocalizations.of(context)!.public_profile_contact_details,
+              text:
+                  AppLocalizations.of(context)!.public_profile_contact_details,
             ).build(context),
             body: SafeArea(
               child: Padding(
@@ -79,7 +83,9 @@ class _ContactDetailsState extends State<ContactDetails> {
             return null;
           },
           controller: _emailController,
-          decoration: InputStyle.inputDecoration_text_field(hint: "Email address"),
+          decoration: InputStyle.inputDecoration_text_field(
+            hint: "Email address",
+          ),
         ),
         SizedBox(height: 40),
       ],
@@ -119,7 +125,11 @@ class _ContactDetailsState extends State<ContactDetails> {
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,
                       )
-                      : Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
+                      : Center(
+                        child: CircularProgressIndicator(
+                          color: MyTheme.storm_grey,
+                        ),
+                      ),
             ),
           ),
         ),

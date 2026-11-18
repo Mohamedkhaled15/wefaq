@@ -63,16 +63,35 @@ class _OnBoardingPagesState extends State<OnBoardingPages> {
                                     controller: _pageController,
                                     itemCount: state.appInfoState!.list!.length,
                                     onPageChanged: (index) {
-                                      store.dispatch(ShowGetStartedAction(payload: index));
+                                      store.dispatch(
+                                        ShowGetStartedAction(payload: index),
+                                      );
                                     },
                                     itemBuilder: (context, index) {
                                       return AppInfoCard(
                                         itemIndex: index,
-                                        itemLength: state.appInfoState!.list!.length,
-                                        icon: state.appInfoState!.list![index].icon,
-                                        steps: state.appInfoState!.list![index].steps,
-                                        hwt_title: state.appInfoState!.list![index].hwt_title,
-                                        hwt_subtitle: state.appInfoState!.list![index].hwt_subtitle,
+                                        itemLength:
+                                            state.appInfoState!.list!.length,
+                                        icon:
+                                            state
+                                                .appInfoState!
+                                                .list![index]
+                                                .icon,
+                                        steps:
+                                            state
+                                                .appInfoState!
+                                                .list![index]
+                                                .steps,
+                                        hwt_title:
+                                            state
+                                                .appInfoState!
+                                                .list![index]
+                                                .hwt_title,
+                                        hwt_subtitle:
+                                            state
+                                                .appInfoState!
+                                                .list![index]
+                                                .hwt_subtitle,
                                       );
                                     },
                                   ),
@@ -81,7 +100,9 @@ class _OnBoardingPagesState extends State<OnBoardingPages> {
                                   controller: _pageController,
                                   count: state.appInfoState!.list!.length,
                                   effect: ExpandingDotsEffect(
-                                    dotColor: Colors.white.withValues(alpha: 0.8),
+                                    dotColor: Colors.white.withValues(
+                                      alpha: 0.8,
+                                    ),
                                     activeDotColor: Colors.white,
                                     dotHeight: 8,
                                     dotWidth: 8,
@@ -102,13 +123,20 @@ class _OnBoardingPagesState extends State<OnBoardingPages> {
                           TextButton(
                             onPressed: () {
                               SharedPref().isView = true;
-                              NavigatorPush.push(context, const AppNavigation());
+                              NavigatorPush.push(
+                                context,
+                                const AppNavigation(),
+                              );
                             },
                             style: ButtonStyle(
-                              fixedSize: WidgetStateProperty.all(const Size(144.0, 52.0)),
+                              fixedSize: WidgetStateProperty.all(
+                                const Size(144.0, 52.0),
+                              ),
                               shape: WidgetStateProperty.all(
                                 const RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.all(Radius.circular(30.0)),
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(30.0),
+                                  ),
                                   side: BorderSide(color: MyTheme.white),
                                 ),
                               ),

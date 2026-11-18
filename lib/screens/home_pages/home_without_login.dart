@@ -21,11 +21,15 @@ class HomeWithoutLogin extends StatefulWidget {
 }
 
 class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
-  final PageController controller = PageController(initialPage: 0, viewportFraction: 1);
+  final PageController controller = PageController(
+    initialPage: 0,
+    viewportFraction: 1,
+  );
   int current_page = 0;
 
   void goNextPage() {
-    if (current_page < (store.state.exploreState!.premiumMemberList!.length - 1)) {
+    if (current_page <
+        (store.state.exploreState!.premiumMemberList!.length - 1)) {
       controller.animateToPage(
         current_page + 1,
         duration: const Duration(milliseconds: 500),
@@ -64,7 +68,9 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
               if (didPop) return;
               final shouldPop =
                   await OneContext().showDialog<bool>(
-                    builder: (BuildContext context) => exit_dialog(context, screenSize),
+                    builder:
+                        (BuildContext context) =>
+                            exit_dialog(context, screenSize),
                   ) ??
                   false;
               if (!shouldPop || !context.mounted) return;
@@ -86,12 +92,20 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
                         child:
                             state.exploreState!.isFetchingPremiumMembers!
                                 ? CommonWidget.circularIndicator
-                                : state.exploreState!.premiumMemberList!.isNotEmpty
+                                : state
+                                    .exploreState!
+                                    .premiumMemberList!
+                                    .isNotEmpty
                                 ? PageView.builder(
                                   controller: controller,
-                                  itemCount: state.exploreState!.premiumMemberList!.length,
+                                  itemCount:
+                                      state
+                                          .exploreState!
+                                          .premiumMemberList!
+                                          .length,
                                   itemBuilder: (listViewContext, index) {
-                                    var members = state.exploreState!.premiumMemberList!;
+                                    var members =
+                                        state.exploreState!.premiumMemberList!;
                                     return Padding(
                                       padding: EdgeInsets.symmetric(
                                         horizontal: screenSize.width * 0.01,
@@ -149,7 +163,12 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
             SizedBox(height: screenSize.height * 0.005),
             btn_and_age_country_row(members, index, context, screenSize),
             SizedBox(height: screenSize.height * 0.02),
-            buildPageNavigatorWithSubscribeLoveFollow(context, members[index], state, screenSize),
+            buildPageNavigatorWithSubscribeLoveFollow(
+              context,
+              members[index],
+              state,
+              screenSize,
+            ),
           ],
         ),
       ),
@@ -160,7 +179,9 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
     return AlertDialog(
       title: Text(
         AppLocalizations.of(context)!.exit,
-        style: Styles.bold_arsenic_14.copyWith(fontSize: screenSize.width * 0.04),
+        style: Styles.bold_arsenic_14.copyWith(
+          fontSize: screenSize.width * 0.04,
+        ),
       ),
       content: Text("Are you sure you want to exit?"),
       actions: [
@@ -168,21 +189,30 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
           onPressed: () => Navigator.pop(context, false),
           child: Text(
             'No',
-            style: Styles.regular_arsenic_14.copyWith(fontSize: screenSize.width * 0.035),
+            style: Styles.regular_arsenic_14.copyWith(
+              fontSize: screenSize.width * 0.035,
+            ),
           ),
         ),
         TextButton(
           onPressed: () => Platform.isAndroid ? SystemNavigator.pop() : exit(0),
           child: Text(
             'Yes',
-            style: Styles.regular_arsenic_14.copyWith(fontSize: screenSize.width * 0.035),
+            style: Styles.regular_arsenic_14.copyWith(
+              fontSize: screenSize.width * 0.035,
+            ),
           ),
         ),
       ],
     );
   }
 
-  Widget btn_and_age_country_row(var members, int index, BuildContext context, Size screenSize) {
+  Widget btn_and_age_country_row(
+    var members,
+    int index,
+    BuildContext context,
+    Size screenSize,
+  ) {
     double responsiveFontSize = screenSize.width * 0.035;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -202,7 +232,10 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
                   SizedBox(width: screenSize.width * 0.015),
                   Text(
                     '${members[index].age} yrs, ${members[index].height} ft',
-                    style: TextStyle(color: Colors.white, fontSize: responsiveFontSize),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: responsiveFontSize,
+                    ),
                   ),
                 ],
               ),
@@ -218,7 +251,10 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
                   Flexible(
                     child: Text(
                       members[index].country,
-                      style: TextStyle(color: Colors.white, fontSize: responsiveFontSize),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: responsiveFontSize,
+                      ),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -231,7 +267,9 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
           onPressed: () => CustomPopUp(context).loginDialog(context),
           style: TextButton.styleFrom(
             backgroundColor: Colors.white.withValues(alpha: 0.1),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.0)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(30.0),
+            ),
             side: const BorderSide(color: Colors.white),
             padding: EdgeInsets.symmetric(
               horizontal: screenSize.width * 0.04,
@@ -240,19 +278,30 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
           ),
           child: Text(
             AppLocalizations.of(context)!.home_screen_full_profile,
-            style: TextStyle(color: MyTheme.white, fontSize: responsiveFontSize * 0.9),
+            style: TextStyle(
+              color: MyTheme.white,
+              fontSize: responsiveFontSize * 0.9,
+            ),
           ),
         ),
       ],
     );
   }
 
-  Widget member_id_row(BuildContext context, var members, int index, Size screenSize) {
+  Widget member_id_row(
+    BuildContext context,
+    var members,
+    int index,
+    Size screenSize,
+  ) {
     return Row(
       children: [
         Text(
           "${AppLocalizations.of(context)!.common_screen_member_id} ",
-          style: TextStyle(color: MyTheme.white, fontSize: screenSize.width * 0.035),
+          style: TextStyle(
+            color: MyTheme.white,
+            fontSize: screenSize.width * 0.035,
+          ),
         ),
         Text(
           members[index].code,
@@ -272,7 +321,9 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
         Flexible(
           child: Text(
             members[index].name,
-            style: Styles.bold_white_16.copyWith(fontSize: screenSize.width * 0.05),
+            style: Styles.bold_white_16.copyWith(
+              fontSize: screenSize.width * 0.05,
+            ),
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -293,7 +344,9 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
         image: DecorationImage(
           image: NetworkImage(members[index].photo ?? ''),
           fit: BoxFit.cover,
-          onError: (exception, stackTrace) => AssetImage('assets/images/220x320.png'),
+          onError:
+              (exception, stackTrace) =>
+                  AssetImage('assets/images/220x320.png'),
         ),
         borderRadius: const BorderRadius.all(Radius.circular(16.0)),
       ),
@@ -337,7 +390,9 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
                 SizedBox(width: screenSize.width * 0.02),
                 Text(
                   AppConfig.app_name,
-                  style: Styles.bold_app_accent_16.copyWith(fontSize: screenSize.width * 0.045),
+                  style: Styles.bold_app_accent_16.copyWith(
+                    fontSize: screenSize.width * 0.045,
+                  ),
                 ), // Responsive font
               ],
             ),
@@ -420,7 +475,10 @@ class _HomeWithoutLoginState extends State<HomeWithoutLogin> {
       width: size,
       height: size,
       radius: size / 2,
-      gradient: Styles.buildLinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight),
+      gradient: Styles.buildLinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ),
     );
   }
 }

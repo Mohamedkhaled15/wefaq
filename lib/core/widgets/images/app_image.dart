@@ -69,7 +69,8 @@ class AppImage extends StatelessWidget {
         width: width,
         height: height,
         fit: fit,
-        colorFilter: color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
+        colorFilter:
+            color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
         placeholderBuilder:
             (_) =>
                 placeholder ??
@@ -102,7 +103,10 @@ class AppImage extends StatelessWidget {
 
     if (isCircle) return ClipOval(child: image);
     if (borderRadius > 0) {
-      return ClipRRect(borderRadius: BorderRadius.circular(borderRadius), child: image);
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(borderRadius),
+        child: image,
+      );
     }
     return image;
   }

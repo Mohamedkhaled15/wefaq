@@ -10,7 +10,14 @@ abstract final class AppRoutes {
   static const String forgotPassword = '/auth/forgot-password';
   static const String resetPassword = '/auth/reset-password';
   static const String verifyCode = '/auth/verify';
+  static const String consent = '/auth/consent';
+  static const String covenant = '/auth/covenant';
   static const String changePassword = '/auth/change-password';
+
+  // Profile onboarding (pre-auth until the backend returns a session on
+  // verification). Each step is public so deep links never dead-end.
+  static const String profileBuilder = '/profile-builder';
+  static const String profileStatus = '/profile-builder/status';
 
   // Main shell tabs
   static const String discover = '/discover';
@@ -30,6 +37,13 @@ abstract final class AppRoutes {
   static const String support = '/support';
   static const String wallet = '/wallet';
   static const String settings = '/settings';
+
+  // Profile editing (full screen, outside the tab shell)
+  static const String editProfile = '/account/edit-profile';
+  static const String editProfileSection = '$editProfile/:section';
+
+  static String editProfileSectionPath(String section) =>
+      '$editProfile/$section';
 
   // Interests and picture-view requests (notification destinations)
   static const String profileDetail = '/profile';
@@ -53,5 +67,9 @@ abstract final class AppRoutes {
     forgotPassword,
     resetPassword,
     verifyCode,
+    consent,
+    covenant,
+    profileBuilder,
+    profileStatus,
   };
 }

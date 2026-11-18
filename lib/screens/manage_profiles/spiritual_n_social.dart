@@ -37,8 +37,12 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
             .spiritualSocialState!
             .spiritualSocialGetResponse!
             .result!) {
-          store.state.manageProfileCombineState?.spiritualSocialState?.ethnicityController.text =
-              store
+          store
+              .state
+              .manageProfileCombineState
+              ?.spiritualSocialState
+              ?.ethnicityController
+              .text = store
                   .state
                   .manageProfileCombineState
                   ?.spiritualSocialState
@@ -46,8 +50,12 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
                   ?.data
                   ?.ethnicity ??
               "";
-          store.state.manageProfileCombineState!.spiritualSocialState!.personalController.text =
-              store
+          store
+              .state
+              .manageProfileCombineState!
+              .spiritualSocialState!
+              .personalController
+              .text = store
                   .state
                   .manageProfileCombineState!
                   .spiritualSocialState!
@@ -55,8 +63,12 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
                   .data!
                   .personalValue ??
               "";
-          store.state.manageProfileCombineState!.spiritualSocialState!.communityController.text =
-              store
+          store
+              .state
+              .manageProfileCombineState!
+              .spiritualSocialState!
+              .communityController
+              .text = store
                   .state
                   .manageProfileCombineState!
                   .spiritualSocialState!
@@ -81,7 +93,11 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
                     .data!
                     .religionId
                     .toString()) {
-              store.state.manageProfileCombineState!.spiritualSocialState!.religion_val = element;
+              store
+                  .state
+                  .manageProfileCombineState!
+                  .spiritualSocialState!
+                  .religion_val = element;
 
               if (store
                   .state
@@ -106,7 +122,12 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
 
           store.dispatch(
             casteMiddleware(
-              store.state.manageProfileCombineState!.spiritualSocialState!.religion_val!.id,
+              store
+                  .state
+                  .manageProfileCombineState!
+                  .spiritualSocialState!
+                  .religion_val!
+                  .id,
             ),
           );
           for (var element
@@ -124,12 +145,19 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
                     .spiritualSocialGetResponse!
                     .data!
                     .familyValueId) {
-              store.state.manageProfileCombineState!.spiritualSocialState!.family_val = element;
+              store
+                  .state
+                  .manageProfileCombineState!
+                  .spiritualSocialState!
+                  .family_val = element;
             }
           }
 
-          store.state.manageProfileCombineState!.spiritualSocialState!.religiousLevel =
-              store
+          store
+              .state
+              .manageProfileCombineState!
+              .spiritualSocialState!
+              .religiousLevel = store
                   .state
                   .manageProfileCombineState!
                   .spiritualSocialState!
@@ -142,7 +170,10 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBarManageProfile(
-              text: AppLocalizations.of(context)!.public_profile_spiritual_n_social,
+              text:
+                  AppLocalizations.of(
+                    context,
+                  )!.public_profile_spiritual_n_social,
             ).build(context),
             body: SafeArea(
               child: Padding(
@@ -181,10 +212,26 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
               store.dispatch(
                 spiritualSocialUpdateMiddleware(
                   religion:
-                      state.manageProfileCombineState!.spiritualSocialState!.religion_val?.id ?? 0,
-                  caste: state.manageProfileCombineState!.spiritualSocialState!.caste_val?.id ?? 0,
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .religion_val
+                          ?.id ??
+                      0,
+                  caste:
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .caste_val
+                          ?.id ??
+                      0,
                   sub_caste:
-                      state.manageProfileCombineState!.spiritualSocialState!.sub_caste_val?.id ?? 0,
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .sub_caste_val
+                          ?.id ??
+                      0,
                   ethnicity:
                       state
                           .manageProfileCombineState!
@@ -198,7 +245,11 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
                           .personalController
                           .text,
                   family_value:
-                      state.manageProfileCombineState!.spiritualSocialState!.family_val?.id,
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .family_val
+                          ?.id,
                   community_value:
                       state
                           .manageProfileCombineState!
@@ -206,7 +257,10 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
                           .communityController
                           .text,
                   religiousLevel:
-                      state.manageProfileCombineState!.spiritualSocialState!.religiousLevel,
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .religiousLevel,
                 ),
               );
             }
@@ -224,12 +278,20 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
             ),
             child: Center(
               child:
-                  state.manageProfileCombineState!.spiritualSocialState!.spSaveChanges == false
+                  state
+                              .manageProfileCombineState!
+                              .spiritualSocialState!
+                              .spSaveChanges ==
+                          false
                       ? Text(
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,
                       )
-                      : Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
+                      : Center(
+                        child: CircularProgressIndicator(
+                          color: MyTheme.storm_grey,
+                        ),
+                      ),
             ),
           ),
         ),
@@ -241,7 +303,10 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context)!.manage_profile_religion, style: Styles.bold_arsenic_12),
+        Text(
+          AppLocalizations.of(context)!.manage_profile_religion,
+          style: Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -251,7 +316,11 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
           height: 50,
           padding: EdgeInsets.symmetric(horizontal: 10),
           child: CommonWidget().buildCommonDropDown(
-            state.manageProfileCombineState!.profiledropdownResponseData!.data!.religionList!,
+            state
+                .manageProfileCombineState!
+                .profiledropdownResponseData!
+                .data!
+                .religionList!,
             state.manageProfileCombineState!.spiritualSocialState!.religion_val,
             (DDown selectedValue) {
               //  state.manageProfileCombineState.spiritualSocialState.religion_val=selectedValue;
@@ -286,7 +355,10 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context)!.manage_profile_caste, style: Styles.bold_arsenic_12),
+        Text(
+          AppLocalizations.of(context)!.manage_profile_caste,
+          style: Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -298,23 +370,36 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
           child: DropdownButtonFormField<DDown>(
             isExpanded: true,
             iconSize: 0.0,
-            initialValue: state.manageProfileCombineState!.spiritualSocialState!.caste_val,
+            initialValue:
+                state
+                    .manageProfileCombineState!
+                    .spiritualSocialState!
+                    .caste_val,
             decoration: InputDecoration(
               hintText: "Select One",
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
               // helperText: 'Helper text',
             ),
             items:
-                state.manageProfileCombineState!.spiritualSocialState!.casteResponse!.data!
+                state
+                    .manageProfileCombineState!
+                    .spiritualSocialState!
+                    .casteResponse!
+                    .data!
                     .map<DropdownMenuItem<DDown>>((e) {
                       return DropdownMenuItem<DDown>(
                         value: e,
                         child: Text(
                           e.name!,
-                          style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
+                          style: Styles.regular_gull_grey_12.copyWith(
+                            color: MyTheme.black,
+                          ),
                         ),
                       );
                     })
@@ -344,7 +429,10 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // gender and date of birth
-        Text(AppLocalizations.of(context)!.manage_profile_sub_caste, style: Styles.bold_arsenic_12),
+        Text(
+          AppLocalizations.of(context)!.manage_profile_sub_caste,
+          style: Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         Container(
           decoration: BoxDecoration(
@@ -356,23 +444,36 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
           child: DropdownButtonFormField<DDown>(
             isExpanded: true,
             iconSize: 0.0,
-            initialValue: state.manageProfileCombineState!.spiritualSocialState!.sub_caste_val,
+            initialValue:
+                state
+                    .manageProfileCombineState!
+                    .spiritualSocialState!
+                    .sub_caste_val,
             decoration: InputDecoration(
               hintText: "Select One",
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
               // helperText: 'Helper text',
             ),
             items:
-                state.manageProfileCombineState!.spiritualSocialState!.subcasteResponse!.data!
+                state
+                    .manageProfileCombineState!
+                    .spiritualSocialState!
+                    .subcasteResponse!
+                    .data!
                     .map<DropdownMenuItem<DDown>>((e) {
                       return DropdownMenuItem<DDown>(
                         value: e,
                         child: Text(
                           e.name!,
-                          style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
+                          style: Styles.regular_gull_grey_12.copyWith(
+                            color: MyTheme.black,
+                          ),
                         ),
                       );
                     })
@@ -392,10 +493,17 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // gender and date of birth
-        Text(AppLocalizations.of(context)!.manage_profile_ethnicity, style: Styles.bold_arsenic_12),
+        Text(
+          AppLocalizations.of(context)!.manage_profile_ethnicity,
+          style: Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         TextFormField(
-          controller: state.manageProfileCombineState!.spiritualSocialState!.ethnicityController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .spiritualSocialState!
+                  .ethnicityController,
           decoration: InputStyle.inputDecoration_text_field(hint: "Ethnicity "),
         ),
         const SizedBox(height: 20),
@@ -413,8 +521,14 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
         ),
         const SizedBox(height: 5),
         TextFormField(
-          controller: state.manageProfileCombineState!.spiritualSocialState!.personalController,
-          decoration: InputStyle.inputDecoration_text_field(hint: "Personal Value"),
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .spiritualSocialState!
+                  .personalController,
+          decoration: InputStyle.inputDecoration_text_field(
+            hint: "Personal Value",
+          ),
         ),
         const SizedBox(height: 20),
       ],
@@ -440,23 +554,36 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
           child: DropdownButtonFormField<DDown>(
             isExpanded: true,
             iconSize: 0.0,
-            initialValue: state.manageProfileCombineState!.spiritualSocialState!.family_val,
+            initialValue:
+                state
+                    .manageProfileCombineState!
+                    .spiritualSocialState!
+                    .family_val,
             decoration: InputDecoration(
               hintText: "Select One",
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
               // helperText: 'Helper text',
             ),
             items:
-                state.manageProfileCombineState!.profiledropdownResponseData!.data!.familyValueList!
+                state
+                    .manageProfileCombineState!
+                    .profiledropdownResponseData!
+                    .data!
+                    .familyValueList!
                     .map<DropdownMenuItem<DDown>>((e) {
                       return DropdownMenuItem<DDown>(
                         value: e,
                         child: Text(
                           e.name!,
-                          style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
+                          style: Styles.regular_gull_grey_12.copyWith(
+                            color: MyTheme.black,
+                          ),
                         ),
                       );
                     })
@@ -481,8 +608,14 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
         ),
         const SizedBox(height: 5),
         TextFormField(
-          controller: state.manageProfileCombineState!.spiritualSocialState!.communityController,
-          decoration: InputStyle.inputDecoration_text_field(hint: "Community Value"),
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .spiritualSocialState!
+                  .communityController,
+          decoration: InputStyle.inputDecoration_text_field(
+            hint: "Community Value",
+          ),
         ),
         const SizedBox(height: 20),
         const SizedBox(height: 40),
@@ -506,22 +639,34 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
           child: DropdownButtonFormField<String>(
             isExpanded: true,
             iconSize: 0.0,
-            initialValue: state.manageProfileCombineState!.spiritualSocialState!.religiousLevel,
+            initialValue:
+                state
+                    .manageProfileCombineState!
+                    .spiritualSocialState!
+                    .religiousLevel,
             decoration: InputDecoration(
               hintText: "Select One",
               isDense: true,
               hintStyle: Styles.regular_gull_grey_12,
               border: const OutlineInputBorder(borderSide: BorderSide.none),
-              suffixIcon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
             ),
             items:
-                state.manageProfileCombineState!.spiritualSocialState!.religiousLevelItems
+                state
+                    .manageProfileCombineState!
+                    .spiritualSocialState!
+                    .religiousLevelItems
                     .map<DropdownMenuItem<String>>((e) {
                       return DropdownMenuItem<String>(
                         value: e,
                         child: Text(
                           e,
-                          style: Styles.regular_gull_grey_12.copyWith(color: MyTheme.black),
+                          style: Styles.regular_gull_grey_12.copyWith(
+                            color: MyTheme.black,
+                          ),
                         ),
                       );
                     })

@@ -11,7 +11,6 @@ import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import 'package:wesall_app/l10n/app_localizations.dart';
 
-
 import '../../components/common_app_bar_manageprofile.dart';
 
 class ChangeEmail extends StatefulWidget {

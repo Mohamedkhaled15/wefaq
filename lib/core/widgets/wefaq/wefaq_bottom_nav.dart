@@ -2,6 +2,7 @@ import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/global_theme_ext.dart';
 import 'wefaq_style.dart';
 
 class WefaqNavItem {
@@ -18,7 +19,7 @@ class WefaqNavItem {
   final int? badgeCount;
 }
 
-/// The five-destination bar from the design: lavender pill on the active tab.
+/// The five-destination bar from the design: a soft pill on the active tab.
 ///
 /// Items are declared in logical order, so a right-to-left locale puts the
 /// first item on the right-hand edge exactly like the Figma comp.
@@ -37,9 +38,9 @@ class WefaqBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.brandCream,
-        border: Border(top: BorderSide(color: AppColors.hairline)),
+      decoration: BoxDecoration(
+        color: context.canvasColor,
+        border: Border(top: BorderSide(color: context.hairlineColor)),
       ),
       child: SafeArea(
         top: false,
@@ -76,7 +77,7 @@ class _WefaqNavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.primary : AppColors.gullGrey;
+    final color = selected ? context.colorScheme.primary : context.mutedColor;
     final badge = item.badgeCount ?? 0;
 
     return Semantics(
@@ -85,7 +86,7 @@ class _WefaqNavButton extends StatelessWidget {
       label: item.label,
       child: InkWell(
         onTap: onTap,
-        splashColor: AppColors.lightSurfaceVariant.withValues(alpha: 0.5),
+        splashColor: context.tileColor.withValues(alpha: 0.5),
         highlightColor: Colors.transparent,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -96,10 +97,7 @@ class _WefaqNavButton extends StatelessWidget {
               width: 44,
               height: 30,
               decoration: BoxDecoration(
-                color:
-                    selected
-                        ? AppColors.lightSurfaceVariant
-                        : Colors.transparent,
+                color: selected ? context.tileColor : Colors.transparent,
                 borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
               ),
               child: Stack(
@@ -126,7 +124,7 @@ class _WefaqNavButton extends StatelessWidget {
                             WefaqStyle.pillRadius,
                           ),
                           border: Border.all(
-                            color: AppColors.brandCream,
+                            color: context.canvasColor,
                             width: 1.5,
                           ),
                         ),

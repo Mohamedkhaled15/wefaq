@@ -35,7 +35,13 @@ class ChatListWidget extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => Chat(chatId: chatId, userId: userId, name: name, picture: photo),
+            builder:
+                (context) => Chat(
+                  chatId: chatId,
+                  userId: userId,
+                  name: name,
+                  picture: photo,
+                ),
           ),
         );
       },
@@ -63,7 +69,11 @@ class ChatListWidget extends StatelessWidget {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(25.0),
-                        child: SizedBox(height: 50, width: 50, child: MyImages.normalImage(photo)),
+                        child: SizedBox(
+                          height: 50,
+                          width: 50,
+                          child: MyImages.normalImage(photo),
+                        ),
                       ),
                       Positioned(
                         right: 6,
@@ -73,7 +83,10 @@ class ChatListWidget extends StatelessWidget {
                           width: 10,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: active == 0 ? Colors.red[400] : Colors.green[400],
+                            color:
+                                active == 0
+                                    ? Colors.red[400]
+                                    : Colors.green[400],
                           ),
                         ),
                       ),
@@ -88,7 +101,10 @@ class ChatListWidget extends StatelessWidget {
                         children: [
                           Text(name, style: Styles.bold_arsenic_16),
                           const SizedBox(width: 10),
-                          SizedBox(height: 24, child: Image.network(packageImage)),
+                          SizedBox(
+                            height: 24,
+                            child: Image.network(packageImage),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 5),
@@ -111,11 +127,16 @@ class ChatListWidget extends StatelessWidget {
                     height: 20,
                     width: 22,
                     decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(32.0)),
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(32.0),
+                      ),
                       color: MyTheme.zircon,
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 3,
+                      ),
                       child: Text(
                         unseenMessageCount.toString(),
                         style: const TextStyle(color: MyTheme.app_accent_color),

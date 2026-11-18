@@ -27,12 +27,12 @@ class ConsultationState {
   });
 
   ConsultationState.initialState()
-      : isFetching = false,
-        isBooking = false,
-        isSendingMessage = false,
-        consultants = [],
-        categories = [],
-        myBookings = [],
-        messages = [],
-        error = '';
+    : isFetching = false,
+      isBooking = false,
+      isSendingMessage = false,
+      consultants = [],
+      categories = [],
+      myBookings = [],
+      messages = [],
+      error = '';
 }

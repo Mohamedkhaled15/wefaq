@@ -11,7 +11,13 @@ class WalletHistoryCard extends StatelessWidget {
   final String? paymentMethod;
   final String? approval;
 
-  const WalletHistoryCard({super.key, this.date, this.amount, this.paymentMethod, this.approval});
+  const WalletHistoryCard({
+    super.key,
+    this.date,
+    this.amount,
+    this.paymentMethod,
+    this.approval,
+  });
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -27,9 +33,15 @@ class WalletHistoryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            NameDataRow(name: AppLocalizations.of(context)!.wallet_screen_date, data: date!),
+            NameDataRow(
+              name: AppLocalizations.of(context)!.wallet_screen_date,
+              data: date!,
+            ),
             const SizedBox(height: 5),
-            NameDataRow(name: AppLocalizations.of(context)!.wallet_screen_amount, data: amount!),
+            NameDataRow(
+              name: AppLocalizations.of(context)!.wallet_screen_amount,
+              data: amount!,
+            ),
             const SizedBox(height: 5),
             NameDataRow(
               name: AppLocalizations.of(context)!.wallet_screen_details,
@@ -48,7 +60,10 @@ class WalletHistoryCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     approval!,
-                    style: approval != 'Approved' ? Styles.bold_gull_grey_12 : Styles.bold_green_12,
+                    style:
+                        approval != 'Approved'
+                            ? Styles.bold_gull_grey_12
+                            : Styles.bold_green_12,
                   ),
                 ),
               ],

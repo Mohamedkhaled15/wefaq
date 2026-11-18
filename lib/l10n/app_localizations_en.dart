@@ -2408,4 +2408,1040 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wf_verification_code_hint => 'Enter verification code';
+
+  @override
+  String get wf_edit_title => 'Edit profile';
+
+  @override
+  String get wf_edit_subtitle =>
+      'Update your details and choose what others see.';
+
+  @override
+  String get wf_edit_completion => 'Profile completion';
+
+  @override
+  String get wf_edit_updates => 'Updates as you progress';
+
+  @override
+  String get wf_edit_save => 'Save changes';
+
+  @override
+  String get wf_edit_saved => 'Your changes are saved';
+
+  @override
+  String get wf_edit_not_set => 'Not added yet';
+
+  @override
+  String get wf_edit_complete => 'Complete';
+
+  @override
+  String get wf_edit_incomplete => 'Incomplete';
+
+  @override
+  String get wf_edit_preview => 'Preview as others see it';
+
+  @override
+  String get wf_edit_private_note =>
+      'Contact details and documents never appear on your public profile.';
+
+  @override
+  String get wf_edit_discard_title => 'Discard changes?';
+
+  @override
+  String get wf_edit_discard_body =>
+      'You haven\'t saved the changes in this section.';
+
+  @override
+  String get wf_edit_discard_keep => 'Keep editing';
+
+  @override
+  String get wf_edit_discard_leave => 'Discard';
+
+  @override
+  String get wf_edit_section_basic => 'Basic information';
+
+  @override
+  String get wf_edit_section_basic_sub =>
+      'Name, age, location and marital status';
+
+  @override
+  String get wf_edit_section_education => 'Education and work';
+
+  @override
+  String get wf_edit_section_education_sub => 'Qualification and career';
+
+  @override
+  String get wf_edit_section_appearance => 'Appearance';
+
+  @override
+  String get wf_edit_section_appearance_sub => 'Height, build and features';
+
+  @override
+  String get wf_edit_section_lifestyle_sub => 'Habits and interests';
+
+  @override
+  String get wf_edit_section_values_sub => 'Personal choices, privately';
+
+  @override
+  String get wf_edit_section_partner => 'Life partner';
+
+  @override
+  String get wf_edit_section_partner_sub =>
+      'What you prefer and what is essential';
+
+  @override
+  String get wf_edit_section_guardian => 'Guardian or companion';
+
+  @override
+  String get wf_edit_section_guardian_sub => 'Family support at your choice';
+
+  @override
+  String get wf_edit_section_privacy => 'Privacy and visibility';
+
+  @override
+  String get wf_edit_section_privacy_sub =>
+      'Control what appears on your profile';
+
+  @override
+  String get wf_edit_photos_title => 'Photos and identity';
+
+  @override
+  String get wf_edit_identity => 'Identity verification';
+
+  @override
+  String get wf_edit_housing => 'Living arrangement';
+
+  @override
+  String get wf_edit_degree => 'Degree';
+
+  @override
+  String get wf_edit_major => 'Major';
+
+  @override
+  String get wf_edit_university => 'University or institution';
+
+  @override
+  String get wf_edit_job => 'Job title';
+
+  @override
+  String get wf_edit_sector => 'Work sector';
+
+  @override
+  String get wf_edit_employment => 'Employment status';
+
+  @override
+  String get wf_edit_height => 'Height';
+
+  @override
+  String get wf_edit_weight => 'Weight range';
+
+  @override
+  String get wf_edit_build => 'Body build';
+
+  @override
+  String get wf_edit_skin => 'Skin tone';
+
+  @override
+  String get wf_edit_eyes => 'Eye color';
+
+  @override
+  String get wf_edit_smoking => 'Smoking';
+
+  @override
+  String get wf_edit_hobbies => 'Hobbies and interests';
+
+  @override
+  String get wf_edit_sport => 'Physical activity';
+
+  @override
+  String get wf_edit_travel => 'Travel';
+
+  @override
+  String get wf_edit_sect => 'Sect';
+
+  @override
+  String get wf_edit_show_sect => 'Show my sect on my profile';
+
+  @override
+  String get wf_edit_partner_marital => 'Accepted marital status';
+
+  @override
+  String get wf_edit_partner_age => 'Preferred age';
+
+  @override
+  String get wf_edit_partner_height => 'Preferred height';
+
+  @override
+  String get wf_edit_partner_children => 'Children';
+
+  @override
+  String get wf_edit_partner_readiness => 'Readiness for marriage';
+
+  @override
+  String get wf_edit_guardian_enabled => 'I have a guardian or companion';
+
+  @override
+  String get wf_edit_guardian_name => 'Name';
+
+  @override
+  String get wf_edit_guardian_relation => 'Relationship';
+
+  @override
+  String get wf_edit_guardian_phone => 'Mobile number';
+
+  @override
+  String get wf_edit_contact_owner => 'Contact number owner';
+
+  @override
+  String get wf_edit_contact_phone => 'Contact number';
+
+  @override
+  String get wf_edit_contact_phone_hint =>
+      'Shown only after both sides agree to a serious match.';
+
+  @override
+  String get wf_edit_health_note => 'Health and access needs';
+
+  @override
+  String get wf_edit_routine => 'Your daily routine';
+
+  @override
+  String get wf_edit_routine_hint =>
+      'Work hours, sleep, and how your week usually looks.';
+
+  @override
+  String get wf_edit_traits => 'Traits that describe you';
+
+  @override
+  String get wf_edit_communication => 'Preferred way to communicate';
+
+  @override
+  String get wf_edit_readiness => 'Readiness for marriage';
+
+  @override
+  String get wf_edit_children => 'Children';
+
+  @override
+  String get wf_edit_family => 'Family involvement';
+
+  @override
+  String get wf_edit_partner_nationality => 'Preferred nationality';
+
+  @override
+  String get wf_edit_partner_city => 'Preferred city';
+
+  @override
+  String get wf_edit_photo_visibility => 'Photo visibility';
+
+  @override
+  String get wf_edit_allow_photo_requests => 'Allow photo reveal requests';
+
+  @override
+  String get wf_edit_show_in_public => 'Show my profile in search results';
+
+  @override
+  String get wf_opt_saudi => 'Saudi';
+
+  @override
+  String get wf_opt_egyptian => 'Egyptian';
+
+  @override
+  String get wf_opt_jordanian => 'Jordanian';
+
+  @override
+  String get wf_opt_syrian => 'Syrian';
+
+  @override
+  String get wf_opt_other => 'Other';
+
+  @override
+  String get wf_opt_housing_family => 'With family';
+
+  @override
+  String get wf_opt_housing_alone => 'Independent';
+
+  @override
+  String get wf_opt_housing_other => 'Other';
+
+  @override
+  String get wf_opt_never => 'Never married';
+
+  @override
+  String get wf_opt_diploma => 'Diploma';
+
+  @override
+  String get wf_opt_bachelor => 'Bachelor';
+
+  @override
+  String get wf_opt_master => 'Master';
+
+  @override
+  String get wf_opt_phd => 'Doctorate';
+
+  @override
+  String get wf_opt_sector_private => 'Private sector';
+
+  @override
+  String get wf_opt_sector_public => 'Public sector';
+
+  @override
+  String get wf_opt_sector_nonprofit => 'Non-profit';
+
+  @override
+  String get wf_opt_emp_employed => 'Employed';
+
+  @override
+  String get wf_opt_emp_freelance => 'Freelance';
+
+  @override
+  String get wf_opt_emp_student => 'Student';
+
+  @override
+  String get wf_opt_emp_other => 'Other';
+
+  @override
+  String get wf_opt_build_slim => 'Slim';
+
+  @override
+  String get wf_opt_build_average => 'Average';
+
+  @override
+  String get wf_opt_build_athletic => 'Athletic';
+
+  @override
+  String get wf_opt_build_full => 'Full';
+
+  @override
+  String get wf_opt_skin_fair => 'Fair';
+
+  @override
+  String get wf_opt_skin_wheat => 'Wheat';
+
+  @override
+  String get wf_opt_skin_tan => 'Tan';
+
+  @override
+  String get wf_opt_skin_brown => 'Brown';
+
+  @override
+  String get wf_opt_eye_brown => 'Brown';
+
+  @override
+  String get wf_opt_eye_hazel => 'Hazel';
+
+  @override
+  String get wf_opt_eye_green => 'Green';
+
+  @override
+  String get wf_opt_eye_blue => 'Blue';
+
+  @override
+  String get wf_opt_smoke_no => 'Non-smoker';
+
+  @override
+  String get wf_opt_smoke_yes => 'Smoker';
+
+  @override
+  String get wf_opt_smoke_quit => 'Quit smoking';
+
+  @override
+  String get wf_opt_hobby_sport => 'Sports';
+
+  @override
+  String get wf_opt_hobby_travel => 'Travel';
+
+  @override
+  String get wf_opt_hobby_reading => 'Reading';
+
+  @override
+  String get wf_opt_hobby_cooking => 'Cooking';
+
+  @override
+  String get wf_opt_hobby_nature => 'Nature';
+
+  @override
+  String get wf_opt_hobby_art => 'Arts';
+
+  @override
+  String get wf_opt_sport_3x => '3 times a week';
+
+  @override
+  String get wf_opt_sport_daily => 'Daily';
+
+  @override
+  String get wf_opt_sport_rarely => 'Occasionally';
+
+  @override
+  String get wf_opt_travel_often => 'Often';
+
+  @override
+  String get wf_opt_travel_sometimes => 'Sometimes';
+
+  @override
+  String get wf_opt_travel_rarely => 'Rarely';
+
+  @override
+  String get wf_opt_religion_christian => 'Christian';
+
+  @override
+  String get wf_opt_religion_other => 'Other';
+
+  @override
+  String get wf_opt_sect_sunni => 'Sunni';
+
+  @override
+  String get wf_opt_sect_shia => 'Shia';
+
+  @override
+  String get wf_opt_sect_ibadi => 'Ibadi';
+
+  @override
+  String get wf_opt_sect_private => 'Prefer not to say';
+
+  @override
+  String get wf_opt_children_yes => 'Yes, God willing';
+
+  @override
+  String get wf_opt_children_later => 'Later';
+
+  @override
+  String get wf_opt_ready_soon => 'Within 6–12 months';
+
+  @override
+  String get wf_opt_ready_open => 'Open to the right time';
+
+  @override
+  String get wf_opt_ready_unsure => 'Not decided yet';
+
+  @override
+  String get wf_opt_rel_father => 'Father';
+
+  @override
+  String get wf_opt_rel_mother => 'Mother';
+
+  @override
+  String get wf_opt_rel_brother => 'Brother';
+
+  @override
+  String get wf_opt_rel_other => 'Other';
+
+  @override
+  String get wf_opt_photo_public => 'Visible to everyone';
+
+  @override
+  String get wf_opt_photo_blurred => 'Blurred until I approve';
+
+  @override
+  String get wf_opt_photo_hidden => 'Hidden';
+
+  @override
+  String get wf_demo_major => 'Interior design';
+
+  @override
+  String get wf_demo_university => 'King Saud University';
+
+  @override
+  String get wf_demo_guardian_name => 'Mohammed Alotaibi';
+
+  @override
+  String get wf_unit_cm => 'cm';
+
+  @override
+  String get wf_unit_kg => 'kg';
+
+  @override
+  String get wf_unit_year => 'yrs';
+
+  @override
+  String get wf_opt_flexible => 'Flexible';
+
+  @override
+  String get wf_reg_title => 'Create your account';
+
+  @override
+  String get wf_reg_subtitle =>
+      'Your contact details are never shown to anyone.';
+
+  @override
+  String get wf_reg_phone_tab => 'Mobile number';
+
+  @override
+  String get wf_reg_email_tab => 'Email';
+
+  @override
+  String get wf_reg_phone_label => 'Mobile number';
+
+  @override
+  String get wf_reg_phone_hint => '5X XXX XXXX';
+
+  @override
+  String get wf_reg_email_label => 'Email address';
+
+  @override
+  String get wf_reg_continue => 'Continue';
+
+  @override
+  String get wf_reg_have_account => 'Already have an account?';
+
+  @override
+  String get wf_reg_sign_in_link => 'Sign in';
+
+  @override
+  String get wf_reg_google => 'Continue with Google';
+
+  @override
+  String get wf_reg_apple => 'Continue with Apple';
+
+  @override
+  String get wf_reg_invalid_phone => 'Enter a valid mobile number';
+
+  @override
+  String get wf_reg_invalid_email => 'Enter a valid email address';
+
+  @override
+  String get wf_reg_code_sent => 'Verification code sent';
+
+  @override
+  String get wf_reg_send_failed => 'Could not send the verification code';
+
+  @override
+  String get wf_otp_title => 'Verify the code';
+
+  @override
+  String get wf_otp_subtitle => 'We sent a 6-digit code to';
+
+  @override
+  String get wf_otp_change => 'Change';
+
+  @override
+  String get wf_otp_verify => 'Verify and continue';
+
+  @override
+  String get wf_otp_no_code => 'Didn\'t receive the code?';
+
+  @override
+  String wf_otp_resend_in(String time) {
+    return 'Resend in $time';
+  }
+
+  @override
+  String get wf_otp_resend => 'Resend the code';
+
+  @override
+  String get wf_otp_privacy_note =>
+      'The Wefaq team will never ask you to share this code.';
+
+  @override
+  String get wf_otp_invalid => 'Enter the 6-digit code';
+
+  @override
+  String get wf_otp_resend_done => 'A new code has been sent';
+
+  @override
+  String get wf_otp_missing_args => 'Start again from the sign-up screen';
+
+  @override
+  String get wf_consent_title => 'Before we start';
+
+  @override
+  String get wf_consent_subtitle =>
+      'The Wefaq community is built on clarity and mutual respect.';
+
+  @override
+  String get wf_consent_age => 'I confirm that I am 18 years or older';
+
+  @override
+  String get wf_consent_age_note => 'Wefaq is for adults only.';
+
+  @override
+  String get wf_consent_terms => 'I have read and agree to the Terms of Use.';
+
+  @override
+  String get wf_consent_privacy =>
+      'I have read and agree to the Privacy Policy.';
+
+  @override
+  String get wf_consent_accept => 'I agree and continue';
+
+  @override
+  String get wf_consent_secure => 'Your data is encrypted and protected';
+
+  @override
+  String get wf_consent_must_accept =>
+      'Please accept all the statements to continue';
+
+  @override
+  String get wf_covenant_title =>
+      'The covenant and charter of legitimate marriage';
+
+  @override
+  String get wf_covenant_bismillah =>
+      'In the name of Allah, the Most Gracious, the Most Merciful';
+
+  @override
+  String get wf_covenant_intro =>
+      'I swear by Allah the Almighty, and pledge to Allah, to be truthful and trustworthy in all the information and data I provide through this app. I affirm that my purpose in using the app is to seriously seek legitimate marriage in accordance with Islamic law, aiming to build a family founded on affection, mercy and respect.';
+
+  @override
+  String get wf_covenant_commitments_title => 'I pledge to the following:';
+
+  @override
+  String get wf_covenant_point_1 =>
+      'Commit to honesty and never provide misleading or false information, photos or data.';
+
+  @override
+  String get wf_covenant_point_2 =>
+      'Be serious in communication and never use the app for entertainment, games or exploiting others.';
+
+  @override
+  String get wf_covenant_point_3 =>
+      'Respect all members and protect their dignity and privacy.';
+
+  @override
+  String get wf_covenant_point_4 =>
+      'Never use the app for unlawful purposes or anything contrary to Islamic morals and etiquette.';
+
+  @override
+  String get wf_covenant_point_5 =>
+      'Stay within the limits of legitimate interaction and observe Islamic guidelines in communication and getting acquainted.';
+
+  @override
+  String get wf_covenant_point_6 =>
+      'Never insult, blackmail, delete, or exploit the trust of others in any way.';
+
+  @override
+  String get wf_covenant_point_7 =>
+      'Acknowledge that marriage is a responsibility and a solemn covenant, not a passing relationship.';
+
+  @override
+  String get wf_covenant_closing =>
+      'Allah is my witness to what I say. I pledge to abide by the above and take responsibility for the accuracy of my data.';
+
+  @override
+  String get wf_covenant_accept => 'I agree and commit';
+
+  @override
+  String get wf_covenant_must_accept =>
+      'You need to agree to the covenant to continue';
+
+  @override
+  String wf_pb_step_of(String current, String total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get wf_pb_save_draft => 'Save as draft';
+
+  @override
+  String get wf_pb_draft_saved => 'Draft saved';
+
+  @override
+  String get wf_pb_completion => 'Profile completion';
+
+  @override
+  String get wf_pb_completion_hint => 'Updates as you progress';
+
+  @override
+  String get wf_pb_finish => 'Review profile';
+
+  @override
+  String get wf_pb_publish => 'Publish my profile';
+
+  @override
+  String get wf_pb_send_for_review => 'Send for review';
+
+  @override
+  String get wf_pb_publish_note =>
+      'You can keep editing while your profile is under review.';
+
+  @override
+  String get wf_pb_published => 'Your profile was sent for review';
+
+  @override
+  String get wf_pb_save_failed => 'Could not save the draft';
+
+  @override
+  String get wf_pb_required => 'This field is required';
+
+  @override
+  String get wf_pb_optional => 'Optional';
+
+  @override
+  String get wf_pb_select => 'Select';
+
+  @override
+  String get wf_pb_clear => 'Clear';
+
+  @override
+  String get wf_pb_any => 'No preference';
+
+  @override
+  String get wf_pb_from => 'From';
+
+  @override
+  String get wf_pb_to => 'To';
+
+  @override
+  String get wf_pb_add_later => 'Add later';
+
+  @override
+  String get wf_pb_edit => 'Edit';
+
+  @override
+  String get wf_pb_not_set => 'Not added yet';
+
+  @override
+  String get wf_pb_step1_title => 'Let\'s get to know you';
+
+  @override
+  String get wf_pb_step1_sub =>
+      'A few details that help us find the right match.';
+
+  @override
+  String get wf_pb_step2_title => 'Education and work';
+
+  @override
+  String get wf_pb_step2_sub => 'Your studies and career path.';
+
+  @override
+  String get wf_pb_step3_title => 'Optional details';
+
+  @override
+  String get wf_pb_step3_sub => 'Share only what you are comfortable with.';
+
+  @override
+  String get wf_pb_step4_title => 'Your lifestyle';
+
+  @override
+  String get wf_pb_step4_sub => 'Habits and interests that shape your day.';
+
+  @override
+  String get wf_pb_step5_title => 'What sets you apart';
+
+  @override
+  String get wf_pb_step5_sub =>
+      'The qualities and intentions that matter to you.';
+
+  @override
+  String get wf_pb_step6_title => 'Values and faith';
+
+  @override
+  String get wf_pb_step6_sub => 'Your personal choices stay private.';
+
+  @override
+  String get wf_pb_step7_title => 'Life partner preferences';
+
+  @override
+  String get wf_pb_step7_sub => 'The qualities you look for in a partner.';
+
+  @override
+  String get wf_pb_step8_title => 'Guardian or companion';
+
+  @override
+  String get wf_pb_step8_sub => 'Family support, only if you choose it.';
+
+  @override
+  String get wf_pb_step9_title => 'Your photos and privacy';
+
+  @override
+  String get wf_pb_step9_sub => 'You decide who sees your photos.';
+
+  @override
+  String get wf_pb_step10_title => 'Identity verification';
+
+  @override
+  String get wf_pb_step10_sub =>
+      'A private step to keep the community trusted.';
+
+  @override
+  String get wf_pb_step11_title => 'Review your profile';
+
+  @override
+  String get wf_pb_step11_sub => 'One last look before publishing.';
+
+  @override
+  String get wf_pb_nationality => 'Nationality';
+
+  @override
+  String get wf_pb_housing => 'Living arrangement';
+
+  @override
+  String get wf_pb_contact_card_title =>
+      'Contact details after a serious agreement';
+
+  @override
+  String get wf_pb_contact_card_body =>
+      'This number stays private and is only shared after both sides agree and exchange contact details.';
+
+  @override
+  String get wf_pb_contact_owner => 'Contact number owner';
+
+  @override
+  String get wf_pb_contact_mine => 'My personal number';
+
+  @override
+  String get wf_pb_contact_guardian => 'Guardian\'s number';
+
+  @override
+  String get wf_pb_contact_number => 'Contact number';
+
+  @override
+  String get wf_pb_contact_note =>
+      'Your contact number never appears on your public profile or in normal chats.';
+
+  @override
+  String get wf_pb_health_title => 'Health and accessibility needs';
+
+  @override
+  String get wf_pb_health_sub => 'Optional and private';
+
+  @override
+  String get wf_pb_health_field => 'Anything we should know?';
+
+  @override
+  String get wf_pb_routine => 'Daily routine';
+
+  @override
+  String get wf_pb_routine_hint => 'How does your usual day look?';
+
+  @override
+  String get wf_pb_traits => 'Traits that describe you';
+
+  @override
+  String get wf_pb_traits_hint => 'Choose up to 5';
+
+  @override
+  String get wf_pb_max_traits => 'You can choose up to 5 traits';
+
+  @override
+  String get wf_pb_trait_faith => 'Committed to faith';
+
+  @override
+  String get wf_pb_trait_family => 'Family first';
+
+  @override
+  String get wf_pb_trait_ambitious => 'Ambitious';
+
+  @override
+  String get wf_pb_trait_kind => 'Kind-hearted';
+
+  @override
+  String get wf_pb_trait_honest => 'Honest';
+
+  @override
+  String get wf_pb_trait_humorous => 'Humorous';
+
+  @override
+  String get wf_pb_trait_calm => 'Calm';
+
+  @override
+  String get wf_pb_trait_cultured => 'Well-read';
+
+  @override
+  String get wf_pb_trait_responsible => 'Responsible';
+
+  @override
+  String get wf_pb_trait_patient => 'Patient';
+
+  @override
+  String get wf_pb_communication => 'Preferred communication';
+
+  @override
+  String get wf_pb_comm_messages => 'Messages first';
+
+  @override
+  String get wf_pb_comm_calls => 'Phone calls';
+
+  @override
+  String get wf_pb_comm_meetings => 'Family meetings';
+
+  @override
+  String get wf_pb_family_involvement => 'Family involvement';
+
+  @override
+  String get wf_pb_family_from_start => 'From the start';
+
+  @override
+  String get wf_pb_family_after => 'After we agree';
+
+  @override
+  String get wf_pb_family_private => 'Keep it private for now';
+
+  @override
+  String get wf_pb_partner_family => 'Family and marriage';
+
+  @override
+  String get wf_pb_partner_appearance => 'Age and appearance';
+
+  @override
+  String get wf_pb_partner_location => 'Location and nationality';
+
+  @override
+  String get wf_pb_partner_age_range => 'Age range';
+
+  @override
+  String get wf_pb_partner_height_range => 'Height range';
+
+  @override
+  String get wf_pb_partner_nationality => 'Preferred nationality';
+
+  @override
+  String get wf_pb_partner_city => 'Preferred city';
+
+  @override
+  String get wf_pb_guardian_note =>
+      'Your guardian is only contacted with your approval.';
+
+  @override
+  String get wf_pb_guardian_off_note =>
+      'You can add a guardian at any time from your profile settings.';
+
+  @override
+  String get wf_pb_photos_title => 'Add your photos';
+
+  @override
+  String get wf_pb_photos_hint =>
+      'Up to 6 photos. The first is your main photo.';
+
+  @override
+  String get wf_pb_add_photo => 'Add photo';
+
+  @override
+  String get wf_pb_photo_main => 'Main';
+
+  @override
+  String get wf_pb_photo_remove => 'Remove';
+
+  @override
+  String get wf_pb_photo_permission =>
+      'Photo library access is needed to add photos.';
+
+  @override
+  String get wf_pb_photo_failed => 'Could not add the photo';
+
+  @override
+  String get wf_pb_max_photos => 'You can add up to 6 photos';
+
+  @override
+  String get wf_pb_identity_type => 'Identity document';
+
+  @override
+  String get wf_pb_identity_national => 'National ID';
+
+  @override
+  String get wf_pb_identity_iqama => 'Iqama';
+
+  @override
+  String get wf_pb_identity_passport => 'Passport';
+
+  @override
+  String get wf_pb_identity_number => 'Document number';
+
+  @override
+  String get wf_pb_identity_front => 'Document photo';
+
+  @override
+  String get wf_pb_identity_selfie => 'Selfie with the document';
+
+  @override
+  String get wf_pb_upload => 'Upload';
+
+  @override
+  String get wf_pb_replace => 'Replace';
+
+  @override
+  String get wf_pb_identity_note =>
+      'Your documents are private and reviewed only by the Wefaq team.';
+
+  @override
+  String get wf_pb_review_hint =>
+      'Make sure everything looks right before publishing.';
+
+  @override
+  String get wf_pb_review_about => 'About you';
+
+  @override
+  String get wf_pb_review_education => 'Education and work';
+
+  @override
+  String get wf_pb_review_lifestyle => 'Lifestyle';
+
+  @override
+  String get wf_pb_review_values => 'Values and faith';
+
+  @override
+  String get wf_pb_review_partner => 'Life partner';
+
+  @override
+  String get wf_pb_review_guardian => 'Guardian';
+
+  @override
+  String get wf_pb_review_photos => 'Photos';
+
+  @override
+  String get wf_pb_review_identity => 'Identity';
+
+  @override
+  String get wf_pb_status_file => 'Profile status';
+
+  @override
+  String get wf_pb_status_draft => 'Draft';
+
+  @override
+  String get wf_pb_status_draft_body =>
+      'Your profile is still a draft. Finish the steps to send it for review.';
+
+  @override
+  String get wf_pb_status_review => 'Under review';
+
+  @override
+  String get wf_pb_status_review_body =>
+      'Your profile was sent successfully and is waiting for review. You can keep browsing the app meanwhile.';
+
+  @override
+  String get wf_pb_status_published => 'Published';
+
+  @override
+  String get wf_pb_status_published_body =>
+      'Your profile is live. Members can now find you.';
+
+  @override
+  String get wf_pb_status_rejected => 'Changes requested';
+
+  @override
+  String get wf_pb_status_rejected_body =>
+      'We need a small update before your profile can go live.';
+
+  @override
+  String get wf_pb_status_complete => 'Profile complete';
+
+  @override
+  String get wf_pb_status_sent => 'Sent';
+
+  @override
+  String get wf_pb_status_decision => 'Decision';
+
+  @override
+  String get wf_pb_timeline => 'Timeline';
+
+  @override
+  String get wf_pb_explore_app => 'Explore the app';
+
+  @override
+  String get wf_pb_resume => 'Continue my profile';
+
+  @override
+  String get wf_pb_status_preview => 'Status previews';
+
+  @override
+  String get wf_pb_status_demo_note =>
+      'Statuses are shown to preview the design.';
+
+  @override
+  String wf_edit_photos_count(String count) {
+    return '$count of 6 photos';
+  }
+
+  @override
+  String get wf_edit_photos_review => 'Under review';
 }

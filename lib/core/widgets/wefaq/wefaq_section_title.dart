@@ -1,7 +1,7 @@
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/global_theme_ext.dart';
 
 /// Group heading with an optional one-line description and trailing action.
 class WefaqSectionTitle extends StatelessWidget {
@@ -31,24 +31,24 @@ class WefaqSectionTitle extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 16,
                     height: 1.4,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.brandInk,
+                    color: context.inkColor,
                   ),
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(height: 2),
                   Text(
                     subtitle!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 11,
                       height: 1.5,
                       fontWeight: FontWeight.w400,
-                      color: AppColors.stormGrey,
+                      color: context.mutedColor,
                     ),
                   ),
                 ],

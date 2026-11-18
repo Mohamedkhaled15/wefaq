@@ -28,7 +28,9 @@ class AppIconButton extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final background =
         backgroundColor ??
-        (isSelected ? scheme.primary.withValues(alpha: 0.12) : Colors.transparent);
+        (isSelected
+            ? scheme.primary.withValues(alpha: 0.12)
+            : Colors.transparent);
 
     return Tooltip(
       message: tooltip ?? '',
@@ -44,7 +46,9 @@ class AppIconButton extends StatelessWidget {
             child: Icon(
               icon,
               size: iconSize,
-              color: foregroundColor ?? (isSelected ? scheme.primary : scheme.onSurface),
+              color:
+                  foregroundColor ??
+                  (isSelected ? scheme.primary : scheme.onSurface),
             ),
           ),
         ),

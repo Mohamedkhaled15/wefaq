@@ -10,7 +10,8 @@ ThunkAction<AppState> accountMiddleware() {
     try {
       var data = await AccountRepository().fetchAccountInfo();
       if (data.data != null && data.data?.deactivated == null) {
-        var authDeactivatedStatus = store.state.authState?.userData?.deactivated;
+        var authDeactivatedStatus =
+            store.state.authState?.userData?.deactivated;
         if (authDeactivatedStatus != null) {
           data.data?.deactivated = authDeactivatedStatus;
         }

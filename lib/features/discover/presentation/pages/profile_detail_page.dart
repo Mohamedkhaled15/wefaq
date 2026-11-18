@@ -1,5 +1,7 @@
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/theme/global_theme_ext.dart';
+
 import '../../../../core/localization/app_language.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -38,8 +40,8 @@ class ProfileDetailPage extends StatelessWidget {
                     const SizedBox(height: 356),
                     Expanded(
                       child: Container(
-                        decoration: const BoxDecoration(
-                          color: AppColors.brandCream,
+                        decoration: BoxDecoration(
+                          color: context.canvasColor,
                           borderRadius: BorderRadius.vertical(
                             top: Radius.circular(28),
                           ),
@@ -119,10 +121,7 @@ class ProfileDetailPage extends StatelessWidget {
                   onTap: () => Navigator.of(sheetContext).pop(),
                 ),
                 ListTile(
-                  leading: const Icon(
-                    Icons.block_rounded,
-                    color: AppColors.stormGrey,
-                  ),
+                  leading: Icon(Icons.block_rounded, color: context.mutedColor),
                   title: Text(l10n.wf_block),
                   onTap: () => Navigator.of(sheetContext).pop(),
                 ),
@@ -162,12 +161,12 @@ class _ProfileBody extends StatelessWidget {
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: AppTypography.fontFamily,
                             fontSize: 22,
                             height: 1.3,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.brandInk,
+                            color: context.inkColor,
                           ),
                         ),
                       ),
@@ -184,10 +183,10 @@ class _ProfileBody extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     profile.profession.resolve(isArabic),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 10,
-                      color: AppColors.stormGrey,
+                      color: context.mutedColor,
                     ),
                   ),
                 ],
@@ -228,21 +227,21 @@ class _ProfileBody extends StatelessWidget {
         const SizedBox(height: 20),
         Text(
           l10n.wf_about,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppTypography.fontFamily,
             fontSize: 14,
             fontWeight: FontWeight.w700,
-            color: AppColors.brandInk,
+            color: context.inkColor,
           ),
         ),
         const SizedBox(height: 6),
         Text(
           l10n.wf_demo_bio,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppTypography.fontFamily,
             fontSize: 12,
             height: 1.9,
-            color: AppColors.stormGrey,
+            color: context.mutedColor,
           ),
         ),
       ],
@@ -267,9 +266,9 @@ class _PhotoHeader extends StatelessWidget {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                AppColors.brandInk.withValues(alpha: 0.18),
-                AppColors.brandInk.withValues(alpha: 0.04),
-                AppColors.brandInk.withValues(alpha: 0.32),
+                context.inkColor.withValues(alpha: 0.18),
+                context.inkColor.withValues(alpha: 0.04),
+                context.inkColor.withValues(alpha: 0.32),
               ],
             ),
           ),
@@ -296,7 +295,7 @@ class _PhotoHeader extends StatelessWidget {
                   const SizedBox(width: 5),
                   Text(
                     l10n.wf_protected_photo,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
@@ -326,9 +325,9 @@ class _RequestPhotoButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.cardColor,
           borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
-          border: WefaqStyle.hairline,
+          border: WefaqStyle.hairlineOf(context),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -341,7 +340,7 @@ class _RequestPhotoButton extends StatelessWidget {
             const SizedBox(width: 5),
             Text(
               l10n.wf_request_photo,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTypography.fontFamily,
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
@@ -373,7 +372,7 @@ class _CompatibilityCard extends StatelessWidget {
               Container(
                 width: 54,
                 height: 54,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.primary,
                   shape: BoxShape.circle,
                 ),
@@ -402,7 +401,7 @@ class _CompatibilityCard extends StatelessWidget {
                     ),
                     Text(
                       '${profile.matchPercent}%',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 13,
                         height: 1.2,
@@ -420,21 +419,21 @@ class _CompatibilityCard extends StatelessWidget {
                   children: [
                     Text(
                       l10n.wf_strong_match,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.brandInk,
+                        color: context.inkColor,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       l10n.wf_match_basis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 9,
                         height: 1.5,
-                        color: AppColors.stormGrey,
+                        color: context.mutedColor,
                       ),
                     ),
                   ],
@@ -470,10 +469,10 @@ class _MatchBar extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 9,
-              color: AppColors.stormGrey,
+              color: context.mutedColor,
             ),
           ),
         ),
@@ -494,11 +493,11 @@ class _MatchBar extends StatelessWidget {
           child: Text(
             '${(value * 100).round()}%',
             textAlign: TextAlign.end,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 9,
               fontWeight: FontWeight.w600,
-              color: AppColors.brandInk,
+              color: context.inkColor,
             ),
           ),
         ),
@@ -515,9 +514,9 @@ class _BottomBar extends StatelessWidget {
     final l10n = AppStrings.of(context);
 
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.brandCream,
-        border: Border(top: BorderSide(color: AppColors.hairline)),
+      decoration: BoxDecoration(
+        color: context.canvasColor,
+        border: Border(top: BorderSide(color: context.hairlineColor)),
       ),
       child: SafeArea(
         top: false,
@@ -551,7 +550,7 @@ class _BottomBar extends StatelessWidget {
                     icon: const Icon(Icons.auto_awesome, size: 16),
                     label: Text(
                       l10n.wf_express_interest,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -571,9 +570,9 @@ class _BottomBar extends StatelessWidget {
                           message: l10n.wf_saved,
                         ),
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.white,
+                      backgroundColor: context.cardColor,
                       foregroundColor: AppColors.primary,
-                      side: const BorderSide(color: AppColors.lightBorder),
+                      side: BorderSide(color: context.hairlineColor),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -581,7 +580,7 @@ class _BottomBar extends StatelessWidget {
                     icon: const Icon(Icons.bookmark_border_rounded, size: 16),
                     label: Text(
                       l10n.wf_save,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,

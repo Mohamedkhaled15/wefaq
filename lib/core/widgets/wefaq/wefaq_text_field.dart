@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/global_theme_ext.dart';
 import 'wefaq_style.dart';
 
 /// Label-above-field input from the Wefaq auth screens.
@@ -23,6 +23,8 @@ class WefaqTextField extends StatefulWidget {
     this.autofillHints,
     this.suffix,
     this.labelTrailing,
+    this.minLines,
+    this.maxLines = 1,
   });
 
   final String label;
@@ -40,6 +42,10 @@ class WefaqTextField extends StatefulWidget {
   final Widget? suffix;
   final Widget? labelTrailing;
 
+  /// Multi-line input (bios, notes). Single-line is the default.
+  final int? minLines;
+  final int maxLines;
+
   @override
   State<WefaqTextField> createState() => _WefaqTextFieldState();
 }
@@ -49,6 +55,8 @@ class _WefaqTextFieldState extends State<WefaqTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -59,12 +67,12 @@ class _WefaqTextFieldState extends State<WefaqTextField> {
               Expanded(
                 child: Text(
                   widget.label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 12,
                     height: 1.4,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.brandInk,
+                    color: context.inkColor,
                   ),
                 ),
               ),
@@ -81,42 +89,51 @@ class _WefaqTextFieldState extends State<WefaqTextField> {
           textInputAction: widget.textInputAction,
           inputFormatters: widget.inputFormatters,
           autofillHints: widget.autofillHints,
-          cursorColor: AppColors.primary,
-          style: const TextStyle(
+          minLines: widget.minLines,
+          maxLines: widget.maxLines,
+          cursorColor: scheme.primary,
+          style: TextStyle(
             fontFamily: AppTypography.fontFamily,
             fontSize: 14,
             height: 1.5,
             fontWeight: FontWeight.w500,
-            color: AppColors.brandInk,
+            color: context.inkColor,
           ),
           decoration: InputDecoration(
             hintText: widget.hint,
-            hintStyle: const TextStyle(
+            hintStyle: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 13,
               fontWeight: FontWeight.w400,
-              color: AppColors.gullGrey,
+              color: context.mutedColor,
             ),
             prefixIcon:
                 widget.prefixIcon == null && widget.leadingText == null
                     ? null
                     : Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 14, end: 10),
+                      padding: const EdgeInsetsDirectional.only(
+                        start: 14,
+                        end: 10,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           if (widget.leadingText != null)
                             Text(
                               widget.leadingText!,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: AppTypography.fontFamily,
                                 fontSize: 17,
                                 fontWeight: FontWeight.w400,
-                                color: AppColors.primary,
+                                color: scheme.primary,
                               ),
                             ),
                           if (widget.prefixIcon != null)
-                            Icon(widget.prefixIcon, size: 18, color: AppColors.primary),
+                            Icon(
+                              widget.prefixIcon,
+                              size: 18,
+                              color: scheme.primary,
+                            ),
                         ],
                       ),
                     ),
@@ -126,40 +143,45 @@ class _WefaqTextFieldState extends State<WefaqTextField> {
                     ? IconButton(
                       onPressed: () => setState(() => _obscured = !_obscured),
                       icon: Icon(
-                        _obscured ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        _obscured
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                         size: 19,
-                        color: AppColors.gullGrey,
+                        color: context.mutedColor,
                       ),
                     )
                     : widget.suffix,
             filled: true,
-            fillColor: AppColors.white,
+            fillColor: context.semanticColors.fieldFill,
             isDense: true,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 17,
+            ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
-              borderSide: const BorderSide(color: AppColors.hairline),
+              borderSide: BorderSide(color: context.hairlineColor),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
-              borderSide: const BorderSide(color: AppColors.hairline),
+              borderSide: BorderSide(color: context.hairlineColor),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
-              borderSide: const BorderSide(color: AppColors.primary, width: 1.3),
+              borderSide: BorderSide(color: scheme.primary, width: 1.3),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
-              borderSide: const BorderSide(color: AppColors.error),
+              borderSide: BorderSide(color: scheme.error),
             ),
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
-              borderSide: const BorderSide(color: AppColors.error, width: 1.3),
+              borderSide: BorderSide(color: scheme.error, width: 1.3),
             ),
-            errorStyle: const TextStyle(
+            errorStyle: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 11,
-              color: AppColors.error,
+              color: scheme.error,
             ),
           ),
         ),

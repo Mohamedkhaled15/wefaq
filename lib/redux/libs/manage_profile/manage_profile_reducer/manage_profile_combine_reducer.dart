@@ -35,7 +35,6 @@ import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/spir
 
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/manage_profile_combine_state.dart';
 
-
 ManageProfileCombineState manage_profile_combine_reducer(
   ManageProfileCombineState? state,
   dynamic action,

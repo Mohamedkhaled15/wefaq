@@ -51,7 +51,11 @@ class _BlockScreenState extends State<BlockScreen> {
                 },
                 text: Text(
                   LangText(context: SystemHelper.context).getLocal().logout,
-                  style: TextStyle(fontSize: 16, color: MyTheme.white, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: MyTheme.white,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],

@@ -11,7 +11,10 @@ import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/perm
 import '../../../helpers/shared_pref.dart';
 import '../../../screens/search_screens/search_action.dart';
 
-ThunkAction<AppState> stateMiddleware(country, {AppStates state = AppStates.presentAddress}) {
+ThunkAction<AppState> stateMiddleware(
+  country, {
+  AppStates state = AppStates.presentAddress,
+}) {
   return (Store<AppState> store) async {
     var baseUrl = "${AppConfig.BASE_URL}/member/states/$country";
     var accessToken = SharedPref().accessToken;

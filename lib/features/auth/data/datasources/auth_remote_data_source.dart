@@ -5,6 +5,7 @@ import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/network/api_response.dart';
 import '../../../../core/utils/safe_json_ext.dart';
 import '../../domain/entities/password_reset_channel.dart';
+import '../../domain/entities/registration_contact.dart';
 import '../models/auth_session_model.dart';
 import '../models/auth_user_model.dart';
 
@@ -29,6 +30,13 @@ abstract interface class AuthRemoteDataSource {
     required String code,
     required String password,
     required String passwordConfirmation,
+  });
+
+  Future<String> sendRegistrationCode(RegistrationContact contact);
+
+  Future<String> confirmRegistrationCode({
+    required RegistrationContact contact,
+    required String code,
   });
 }
 
@@ -123,6 +131,42 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         'password': password,
         'password_confirmation': passwordConfirmation,
       },
+    );
+
+    final json = _payload(response.data, response.statusCode);
+    _ensureSuccess(json, response.statusCode);
+    return json.getNullableString(['message', 'msg']) ?? '';
+  }
+
+  @override
+  Future<String> sendRegistrationCode(RegistrationContact contact) async {
+    final response = await _client.post<Map<String, dynamic>>(
+      ApiEndpoints.registrationSendCode,
+      data:
+          contact.isPhone
+              ? {
+                'country_code': contact.countryCode,
+                'phone': contact.phoneNational,
+              }
+              : {'email': contact.email},
+    );
+
+    final json = _payload(response.data, response.statusCode);
+    _ensureSuccess(json, response.statusCode);
+    return json.getNullableString(['message', 'msg']) ?? '';
+  }
+
+  @override
+  Future<String> confirmRegistrationCode({
+    required RegistrationContact contact,
+    required String code,
+  }) async {
+    final response = await _client.post<Map<String, dynamic>>(
+      ApiEndpoints.registrationConfirmCode,
+      data:
+          contact.isPhone
+              ? {'code': code, 'phone': contact.phoneFull}
+              : {'code': code, 'email': contact.email},
     );
 
     final json = _payload(response.data, response.statusCode);

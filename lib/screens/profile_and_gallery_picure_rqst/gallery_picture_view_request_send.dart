@@ -14,14 +14,19 @@ ThunkAction<AppState> sendGalleryPictureViewRequestAction({required int id}) {
     try {
       CommonResponse data = await ProfileAndGalleryViewRequestRepository()
           .postGalleryPictureViewRequest(id: id);
-      final loadingContext = store.state.publicProfileState!.galleryLoadingContext;
+      final loadingContext =
+          store.state.publicProfileState!.galleryLoadingContext;
       if (loadingContext.mounted) Navigator.pop(loadingContext);
       if (data.result == true) {
         store.dispatch(accountMiddleware());
 
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.success));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
       } else {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.failure),
+        );
       }
     } catch (e) {
       //print(e.toString());

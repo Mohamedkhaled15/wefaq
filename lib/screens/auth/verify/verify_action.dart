@@ -7,7 +7,6 @@ import 'package:image_picker/image_picker.dart';
 
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-
 import '../../../app_config.dart';
 import '../../../helpers/main_helpers.dart';
 import '../../../models_response/verification_form/is_approved_response.dart';
@@ -175,9 +174,12 @@ Future<IsApprovedResponse> getResponse() async {
 ThunkAction<AppState> getVerifyImageAction(index) {
   return (Store<AppState> store) async {
     try {
-      final image = await store.state.manageProfileCombineState!.basicInfoState!.picker.pickImage(
-        source: ImageSource.gallery,
-      );
+      final image = await store
+          .state
+          .manageProfileCombineState!
+          .basicInfoState!
+          .picker
+          .pickImage(source: ImageSource.gallery);
       if (image == null) return;
       final tmpImage = File(image.path);
 

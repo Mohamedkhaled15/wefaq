@@ -2,8 +2,9 @@ import 'dart:math' as math;
 
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
+
+import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_typography.dart';
 
 /// Brand lockup for the splash screen.
@@ -38,7 +39,7 @@ class SplashView extends StatelessWidget {
                           Text(
                             l10n.splash_brand_mark,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: AppTypography.arabicFontFamily,
                               fontSize: 42,
                               height: 1,
@@ -55,7 +56,7 @@ class SplashView extends StatelessWidget {
                             child: Text(
                               l10n.splash_brand_latin,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: AppTypography.arabicFontFamily,
                                 fontSize: 8,
                                 height: 1,
@@ -69,7 +70,7 @@ class SplashView extends StatelessWidget {
                           Text(
                             l10n.splash_tagline,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: AppTypography.arabicFontFamily,
                               fontSize: 15,
                               height: 1.5,

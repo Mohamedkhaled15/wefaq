@@ -17,10 +17,14 @@ ThunkAction<AppState> sendProfilePictureViewRequestAction({required int id}) {
       Navigator.pop(store.state.publicProfileState!.loadingContext!);
 
       if (data.result == true) {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.success));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
         store.dispatch(accountMiddleware());
       } else {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.failure),
+        );
       }
     } catch (e) {
       //print(e.toString());

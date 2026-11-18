@@ -32,8 +32,9 @@ class AuthTheme {
     color: context.colorScheme.onSurface,
   );
 
-  TextStyle? get subtitleStyle =>
-      context.textTheme.bodyMedium?.copyWith(color: context.semanticColors.mutedText);
+  TextStyle? get subtitleStyle => context.textTheme.bodyMedium?.copyWith(
+    color: context.semanticColors.mutedText,
+  );
 
   BoxDecoration get logoBadgeDecoration => BoxDecoration(
     color: Colors.white.withValues(alpha: 0.14),

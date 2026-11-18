@@ -2,7 +2,11 @@ import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class MyAnimatedSmoothIndicator extends StatelessWidget {
-  const MyAnimatedSmoothIndicator({super.key, required this.carouselIndex, required this.images});
+  const MyAnimatedSmoothIndicator({
+    super.key,
+    required this.carouselIndex,
+    required this.images,
+  });
 
   final int? carouselIndex;
   final List images;

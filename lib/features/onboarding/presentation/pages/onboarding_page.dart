@@ -1,5 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
+
+import '../../../../core/theme/global_theme_ext.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/localization/app_strings.dart';
@@ -44,7 +46,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
       _finish();
       return;
     }
-    _controller.nextPage(duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+    _controller.nextPage(
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   @override
@@ -85,14 +90,17 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   onTap: _finish,
                   behavior: HitTestBehavior.opaque,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 12,
+                    ),
                     child: Text(
                       l10n.wf_skip,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.stormGrey,
+                        color: context.mutedColor,
                       ),
                     ),
                   ),
@@ -112,7 +120,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     data: slides[index],
                     index: index,
                     total: slides.length,
-                    actionLabel: index == slides.length - 1 ? l10n.wf_start_journey : l10n.wf_next,
+                    actionLabel:
+                        index == slides.length - 1
+                            ? l10n.wf_start_journey
+                            : l10n.wf_next,
                     onAction: _next,
                     onBack:
                         index == 0
@@ -131,7 +142,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
 }
 
 class _OnboardingSlideData {
-  const _OnboardingSlideData({required this.image, required this.title, required this.body});
+  const _OnboardingSlideData({
+    required this.image,
+    required this.title,
+    required this.body,
+  });
 
   final String image;
   final String title;
@@ -158,7 +173,12 @@ class _OnboardingSlide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(WefaqStyle.pagePadding, 4, WefaqStyle.pagePadding, 12),
+      padding: const EdgeInsets.fromLTRB(
+        WefaqStyle.pagePadding,
+        4,
+        WefaqStyle.pagePadding,
+        12,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -172,7 +192,7 @@ class _OnboardingSlide extends StatelessWidget {
                   child: Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: context.cardColor,
                       borderRadius: BorderRadius.circular(24),
                     ),
                     padding: const EdgeInsets.all(8),
@@ -190,7 +210,7 @@ class _OnboardingSlide extends StatelessWidget {
           Text(
             (index + 1).toString().padLeft(2, '0'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 12,
               height: 1.4,
@@ -204,12 +224,12 @@ class _OnboardingSlide extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 26,
               height: 1.3,
               fontWeight: FontWeight.w700,
-              color: AppColors.brandInk,
+              color: context.inkColor,
             ),
           ),
           const SizedBox(height: 8),
@@ -218,12 +238,12 @@ class _OnboardingSlide extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 13,
               height: 1.75,
               fontWeight: FontWeight.w400,
-              color: AppColors.stormGrey,
+              color: context.mutedColor,
             ),
           ),
           const SizedBox(height: 16),
@@ -239,7 +259,7 @@ class _OnboardingSlide extends StatelessWidget {
                     width: 50,
                     height: 50,
                     decoration: BoxDecoration(
-                      color: AppColors.lightSurfaceVariant,
+                      color: context.tileColor,
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: Transform.flip(
@@ -254,7 +274,13 @@ class _OnboardingSlide extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
               ],
-              Expanded(child: AppButton(title: actionLabel, height: 50, onPressed: onAction)),
+              Expanded(
+                child: AppButton(
+                  title: actionLabel,
+                  height: 50,
+                  onPressed: onAction,
+                ),
+              ),
             ],
           ),
         ],

@@ -17,40 +17,60 @@ class PpPersonalAttitude extends StatelessWidget {
                     children: [
                       buildRow(
                         context: context,
-                        localization_text: AppLocalizations.of(context)!.public_profile_affection,
-                        data: "${state.publicProfileState!.attitude.affection ?? ''}",
+                        localization_text:
+                            AppLocalizations.of(
+                              context,
+                            )!.public_profile_affection,
+                        data:
+                            "${state.publicProfileState!.attitude.affection ?? ''}",
                       ),
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(context)!.public_profile_political_view,
-                        data: "${state.publicProfileState!.attitude.politicalViews ?? ''}",
-                      ),
-                      SizedBox(height: 10),
-                      buildRow(
-                        context: context,
-                        localization_text: AppLocalizations.of(context)!.public_profile_humor,
-                        data: "${state.publicProfileState!.attitude.humor ?? ''}",
+                            AppLocalizations.of(
+                              context,
+                            )!.public_profile_political_view,
+                        data:
+                            "${state.publicProfileState!.attitude.politicalViews ?? ''}",
                       ),
                       SizedBox(height: 10),
                       buildRow(
                         context: context,
                         localization_text:
-                            AppLocalizations.of(context)!.public_profile_religious_service,
-                        data: "${state.publicProfileState!.attitude.religiousService ?? ''}",
+                            AppLocalizations.of(context)!.public_profile_humor,
+                        data:
+                            "${state.publicProfileState!.attitude.humor ?? ''}",
+                      ),
+                      SizedBox(height: 10),
+                      buildRow(
+                        context: context,
+                        localization_text:
+                            AppLocalizations.of(
+                              context,
+                            )!.public_profile_religious_service,
+                        data:
+                            "${state.publicProfileState!.attitude.religiousService ?? ''}",
                       ),
                     ],
                   )
-                  : Center(child: Text(AppLocalizations.of(context)!.common_no_data)),
+                  : Center(
+                    child: Text(AppLocalizations.of(context)!.common_no_data),
+                  ),
     );
   }
 
-  Row buildRow({BuildContext? context, required localization_text, required data}) {
+  Row buildRow({
+    BuildContext? context,
+    required localization_text,
+    required data,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(child: Text(localization_text, style: Styles.regular_gull_grey_12)),
+        Expanded(
+          child: Text(localization_text, style: Styles.regular_gull_grey_12),
+        ),
         Expanded(child: Text(data)),
       ],
     );

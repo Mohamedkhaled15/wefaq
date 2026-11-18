@@ -12,17 +12,20 @@ import 'profile_picture_view_get_middleware.dart';
 ThunkAction<AppState> profilePictureViewRequestRejectMiddleware({id}) {
   return (Store<AppState> store) async {
     try {
-      var data = await ProfileAndGalleryViewRequestRepository().profilePictureViewRequestReject(
-        id: id,
-      );
+      var data = await ProfileAndGalleryViewRequestRepository()
+          .profilePictureViewRequestReject(id: id);
       Navigator.pop(store.state.pictureProfileViewState!.loadingContext!);
 
       if (data.result == true) {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.success));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
         store.dispatch(PictureProfileReset());
         store.dispatch(getProfilePictureViewRequestMiddleware());
       } else {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.failure),
+        );
       }
     } catch (e) {
       //print(e.toString());

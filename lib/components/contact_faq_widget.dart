@@ -1,7 +1,6 @@
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-
 import '../const/style.dart';
 import '../helpers/navigator_push.dart';
 import '../screens/contact_us/contact_us.dart';
@@ -22,7 +21,10 @@ class ContactAndFaq extends StatelessWidget {
           onTap: () {
             // print('contact -us');
 
-            Navigator.push(context, MaterialPageRoute(builder: (context) => const ContactUs()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ContactUs()),
+            );
           },
           child: Text('Contact Us', style: Styles.regular_gull_grey_12),
         ),
@@ -32,7 +34,10 @@ class ContactAndFaq extends StatelessWidget {
         ),
         GestureDetector(
           onTap: () {
-            NavigatorPush.push(context, CommonPrivacyAndTerms(title: title, content: content));
+            NavigatorPush.push(
+              context,
+              CommonPrivacyAndTerms(title: title, content: content),
+            );
           },
           child: Text('FAQ', style: Styles.regular_gull_grey_12),
         ),

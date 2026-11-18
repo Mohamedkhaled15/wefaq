@@ -6,7 +6,10 @@ import '../../../main.dart';
 import 'forgetpassword_action.dart';
 import 'forgetpassword_middleware.dart';
 
-ForgetPasswordState? forgetpassword_reducer(ForgetPasswordState? state, dynamic action) {
+ForgetPasswordState? forgetpassword_reducer(
+  ForgetPasswordState? state,
+  dynamic action,
+) {
   if (action is FpLoader) {
     return loader(state!, action);
   }
@@ -22,10 +25,17 @@ ForgetPasswordState? forgetpassword_reducer(ForgetPasswordState? state, dynamic 
     FocusManager.instance.primaryFocus?.unfocus();
     if (state!.formKey.currentState!.validate()) {
       var sendBy = state.valueChanger! ? "phone" : "email";
-      var email = state.valueChanger! ? state.phoneNumber : state.forgetpasswordController!.text;
+      var email =
+          state.valueChanger!
+              ? state.phoneNumber
+              : state.forgetpasswordController!.text;
 
       store.dispatch(
-        forgetPasswordMiddleware(send_by: sendBy, email: email, context: action.payloadContext),
+        forgetPasswordMiddleware(
+          send_by: sendBy,
+          email: email,
+          context: action.payloadContext,
+        ),
       );
 
       SharedPref().resetSendBy = sendBy;

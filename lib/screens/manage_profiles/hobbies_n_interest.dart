@@ -23,7 +23,10 @@ class _HobbiesInterestState extends State<HobbiesInterest> {
       builder:
           (_, state) => Scaffold(
             appBar: CommonAppBarManageProfile(
-              text: AppLocalizations.of(context)!.public_profile_hobbies_n_interest,
+              text:
+                  AppLocalizations.of(
+                    context,
+                  )!.public_profile_hobbies_n_interest,
             ).build(context),
             body: SafeArea(
               child: Padding(
@@ -33,7 +36,11 @@ class _HobbiesInterestState extends State<HobbiesInterest> {
                 ),
                 child: SingleChildScrollView(
                   child: Form(
-                    key: state.manageProfileCombineState!.hobbiesInterestState!.formKey,
+                    key:
+                        state
+                            .manageProfileCombineState!
+                            .hobbiesInterestState!
+                            .formKey,
                     child: buildBody(context, state),
                   ),
                 ),
@@ -55,14 +62,22 @@ class _HobbiesInterestState extends State<HobbiesInterest> {
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_hobbies,
           style: Styles.bold_arsenic_12,
-          controller: state.manageProfileCombineState!.hobbiesInterestState!.hobbiesController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .hobbiesInterestState!
+                  .hobbiesController,
           hint: "Hobbies",
         ),
         const SizedBox(height: 20),
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_interests,
           style: Styles.bold_arsenic_12,
-          controller: state.manageProfileCombineState!.hobbiesInterestState!.interestsController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .hobbiesInterestState!
+                  .interestsController,
           hint: "Interests",
         ),
         const SizedBox(height: 20),
@@ -70,34 +85,54 @@ class _HobbiesInterestState extends State<HobbiesInterest> {
           text: AppLocalizations.of(context)!.manage_profile_music,
           style: Styles.bold_arsenic_12,
           hint: "Music",
-          controller: state.manageProfileCombineState!.hobbiesInterestState!.musicController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .hobbiesInterestState!
+                  .musicController,
         ),
         const SizedBox(height: 20),
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_books,
           style: Styles.bold_arsenic_12,
           hint: "Books ",
-          controller: state.manageProfileCombineState!.hobbiesInterestState!.booksController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .hobbiesInterestState!
+                  .booksController,
         ),
         const SizedBox(height: 20),
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_movies,
           style: Styles.bold_arsenic_12,
-          controller: state.manageProfileCombineState!.hobbiesInterestState!.moviesController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .hobbiesInterestState!
+                  .moviesController,
           hint: "Movies",
         ),
         const SizedBox(height: 20),
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_tv_shows,
           style: Styles.bold_arsenic_12,
-          controller: state.manageProfileCombineState!.hobbiesInterestState!.tvShowController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .hobbiesInterestState!
+                  .tvShowController,
           hint: "Tv Shows",
         ),
         const SizedBox(height: 20),
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_sports,
           style: Styles.bold_arsenic_12,
-          controller: state.manageProfileCombineState!.hobbiesInterestState!.sportsController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .hobbiesInterestState!
+                  .sportsController,
           hint: "Sports",
         ),
         const SizedBox(height: 20),
@@ -105,14 +140,21 @@ class _HobbiesInterestState extends State<HobbiesInterest> {
           text: AppLocalizations.of(context)!.manage_profile_fitness_activities,
           hint: "Fitness Activities",
           controller:
-              state.manageProfileCombineState!.hobbiesInterestState!.fitnessActivitiesController,
+              state
+                  .manageProfileCombineState!
+                  .hobbiesInterestState!
+                  .fitnessActivitiesController,
           style: Styles.bold_arsenic_12,
         ),
         const SizedBox(height: 20),
         BasicFormWidget(
           text: AppLocalizations.of(context)!.manage_profile_cuisines,
           style: Styles.bold_arsenic_12,
-          controller: state.manageProfileCombineState!.hobbiesInterestState!.cuisinesController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .hobbiesInterestState!
+                  .cuisinesController,
           hint: "Cuisines",
         ),
         const SizedBox(height: 20),
@@ -120,7 +162,11 @@ class _HobbiesInterestState extends State<HobbiesInterest> {
           text: AppLocalizations.of(context)!.manage_profile_dress_styles,
           style: Styles.bold_arsenic_12,
           hint: "Dress Styles",
-          controller: state.manageProfileCombineState!.hobbiesInterestState!.dressStylesController,
+          controller:
+              state
+                  .manageProfileCombineState!
+                  .hobbiesInterestState!
+                  .dressStylesController,
         ),
         const SizedBox(height: 40),
         InkWell(
@@ -138,7 +184,11 @@ class _HobbiesInterestState extends State<HobbiesInterest> {
             ),
             child: Center(
               child:
-                  state.manageProfileCombineState!.hobbiesInterestState!.isLoading == false
+                  state
+                              .manageProfileCombineState!
+                              .hobbiesInterestState!
+                              .isLoading ==
+                          false
                       ? Text(
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,

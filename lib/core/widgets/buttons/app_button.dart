@@ -100,7 +100,9 @@ class AppButton extends StatelessWidget {
   }
 
   ButtonStyle _style(ThemeData theme, bool isEnabled) {
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(radius),
+    );
     final labelStyle = theme.textTheme.labelLarge?.copyWith(
       fontSize: 14,
       fontWeight: FontWeight.w700,
@@ -111,10 +113,12 @@ class AppButton extends StatelessWidget {
         return ElevatedButton.styleFrom(
           backgroundColor: backgroundColor ?? theme.colorScheme.primary,
           foregroundColor: _foregroundColor(theme),
-          disabledBackgroundColor: (backgroundColor ?? theme.colorScheme.primary).withValues(
-            alpha: 0.35,
-          ),
-          disabledForegroundColor: _foregroundColor(theme).withValues(alpha: 0.75),
+          disabledBackgroundColor: (backgroundColor ??
+                  theme.colorScheme.primary)
+              .withValues(alpha: 0.35),
+          disabledForegroundColor: _foregroundColor(
+            theme,
+          ).withValues(alpha: 0.75),
           elevation: 0,
           shape: shape,
           textStyle: labelStyle,
@@ -132,7 +136,10 @@ class AppButton extends StatelessWidget {
           backgroundColor: backgroundColor ?? Colors.transparent,
           foregroundColor: _foregroundColor(theme),
           elevation: 0,
-          side: BorderSide(color: borderColor ?? theme.colorScheme.primary, width: 1.2),
+          side: BorderSide(
+            color: borderColor ?? theme.colorScheme.primary,
+            width: 1.2,
+          ),
           shape: shape,
           textStyle: labelStyle,
         );

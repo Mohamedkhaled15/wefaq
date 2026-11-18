@@ -7,7 +7,6 @@
 
 // import 'package:google_sign_in/google_sign_in.dart';
 
-
 // import '../main.dart';
 
 // class SocialLogins {
@@ -81,7 +80,6 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 import 'package:wesall_app/redux/libs/auth/social_login_middleware.dart';
 
-
 import '../main.dart';
 
 class SocialLogins {
@@ -100,7 +98,8 @@ class SocialLogins {
       }
 
       // 4. Get the authentication tokens
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
       final String? accessToken =
           googleAuth.accessToken; // This is the correct way to get the token
 

@@ -6,10 +6,18 @@ import 'package:wesall_app/repository/chat_repository.dart';
 import 'package:wesall_app/screens/chat/chat_details_middleware.dart';
 import 'package:wesall_app/screens/chat/chat_middleware.dart';
 
-ThunkAction<AppState> chatReplyMiddleware({int? id, String? text, dynamic attachment}) {
+ThunkAction<AppState> chatReplyMiddleware({
+  int? id,
+  String? text,
+  dynamic attachment,
+}) {
   return (Store<AppState> store) async {
     try {
-      var data = await ChatRepository().postChatReply(id: id, attachment: attachment, text: text);
+      var data = await ChatRepository().postChatReply(
+        id: id,
+        attachment: attachment,
+        text: text,
+      );
 
       if (data.result == true) {
         store.dispatch(chatDetailsMiddleware(chatId: id));

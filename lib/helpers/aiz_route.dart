@@ -12,6 +12,9 @@ class AIZRoute {
         return Future(() => null);
       }
     }
-    return Navigator.push(context, MaterialPageRoute(builder: (context) => route));
+    return Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => route),
+    );
   }
 }

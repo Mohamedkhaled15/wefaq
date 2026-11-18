@@ -23,7 +23,6 @@ import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/langu
 
 import 'package:wesall_app/screens/core.dart';
 
-
 import '../../helpers/device_info.dart';
 import '../../models_response/common_models/ddown.dart';
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_update_middlewares.dart';

@@ -9,7 +9,6 @@ import 'package:wesall_app/models_response/shortlist/shortlist_response.dart';
 
 import 'package:wesall_app/redux/app/app_state.dart';
 
-
 import '../../../helpers/main_helpers.dart';
 
 ThunkAction<AppState> add_to_interest_middleware() {

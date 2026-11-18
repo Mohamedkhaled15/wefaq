@@ -15,7 +15,8 @@ class ConsultationDetailScreen extends StatefulWidget {
   const ConsultationDetailScreen({super.key, required this.bookingId});
 
   @override
-  State<ConsultationDetailScreen> createState() => _ConsultationDetailScreenState();
+  State<ConsultationDetailScreen> createState() =>
+      _ConsultationDetailScreenState();
 }
 
 class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
@@ -41,7 +42,9 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
 
     return StoreConnector<AppState, ConsultationState>(
       converter: (store) => store.state.consultationState!,
-      onInit: (store) => store.dispatch(getBookingDetailMiddleware(widget.bookingId)),
+      onInit:
+          (store) =>
+              store.dispatch(getBookingDetailMiddleware(widget.bookingId)),
       builder: (_, state) {
         final booking = state.selectedBooking;
         final messages = state.messages ?? [];
@@ -56,7 +59,8 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
 
         final canChat = ['approved', 'in_progress'].contains(booking.status);
         final canCancel = ['pending', 'approved'].contains(booking.status);
-        final canReview = booking.status == 'completed' && booking.review == null;
+        final canReview =
+            booking.status == 'completed' && booking.review == null;
 
         return Scaffold(
           appBar: CommonAppBar(
@@ -75,12 +79,18 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
                       Expanded(
                         child:
                             messages.isEmpty
-                                ? Center(child: Text(loc.consultation_send_message))
+                                ? Center(
+                                  child: Text(loc.consultation_send_message),
+                                )
                                 : ListView.builder(
                                   controller: _scrollController,
                                   padding: const EdgeInsets.all(12),
                                   itemCount: messages.length,
-                                  itemBuilder: (_, i) => buildMessageBubble(messages[i], userId),
+                                  itemBuilder:
+                                      (_, i) => buildMessageBubble(
+                                        messages[i],
+                                        userId,
+                                      ),
                                 ),
                       ),
                       buildMessageInput(loc, state),
@@ -133,7 +143,10 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
                   style: Styles.bold_arsenic_12,
                 ),
                 if (booking.sessionDate != null)
-                  Text(booking.sessionDate!, style: Styles.regular_gull_grey_12),
+                  Text(
+                    booking.sessionDate!,
+                    style: Styles.regular_gull_grey_12,
+                  ),
               ],
             ),
           ),
@@ -160,7 +173,10 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
         width: double.infinity,
         child: OutlinedButton.icon(
           icon: const Icon(Icons.cancel, color: Colors.red),
-          label: Text(loc.consultation_cancel, style: const TextStyle(color: Colors.red)),
+          label: Text(
+            loc.consultation_cancel,
+            style: const TextStyle(color: Colors.red),
+          ),
           onPressed: () {
             showDialog(
               context: context,
@@ -169,13 +185,21 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
                     title: Text(loc.consultation_cancel),
                     content: const Text('هل أنت متأكد من إلغاء هذه الاستشارة؟'),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx),
+                        child: const Text('إلغاء'),
+                      ),
                       TextButton(
                         onPressed: () {
                           Navigator.pop(ctx);
-                          store.dispatch(cancelConsultationMiddleware(widget.bookingId));
+                          store.dispatch(
+                            cancelConsultationMiddleware(widget.bookingId),
+                          );
                         },
-                        child: const Text('تأكيد', style: TextStyle(color: Colors.red)),
+                        child: const Text(
+                          'تأكيد',
+                          style: TextStyle(color: Colors.red),
+                        ),
                       ),
                     ],
                   ),
@@ -213,11 +237,16 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
                                 children: List.generate(5, (i) {
                                   return IconButton(
                                     icon: Icon(
-                                      i < rating ? Icons.star : Icons.star_border,
+                                      i < rating
+                                          ? Icons.star
+                                          : Icons.star_border,
                                       color: Colors.amber,
                                       size: 32,
                                     ),
-                                    onPressed: () => setDialogState(() => rating = i + 1),
+                                    onPressed:
+                                        () => setDialogState(
+                                          () => rating = i + 1,
+                                        ),
                                   );
                                 }),
                               ),
@@ -249,7 +278,9 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
                                             : null,
                                   ),
                                 );
-                                store.dispatch(getBookingDetailMiddleware(widget.bookingId));
+                                store.dispatch(
+                                  getBookingDetailMiddleware(widget.bookingId),
+                                );
                               },
                               child: Text(loc.consultation_review),
                             ),
@@ -271,7 +302,9 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width * 0.75,
+        ),
         decoration: BoxDecoration(
           color: isMe ? MyTheme.app_accent_color : Colors.grey[200],
           borderRadius: BorderRadius.only(
@@ -292,8 +325,13 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  DateFormat('HH:mm').format(DateTime.parse(message.createdAt!)),
-                  style: TextStyle(fontSize: 10, color: isMe ? Colors.white70 : Colors.grey),
+                  DateFormat(
+                    'HH:mm',
+                  ).format(DateTime.parse(message.createdAt!)),
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: isMe ? Colors.white70 : Colors.grey,
+                  ),
                 ),
               ),
           ],
@@ -307,7 +345,13 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: Colors.white,
-        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4, offset: const Offset(0, -1))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 4,
+            offset: const Offset(0, -1),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -316,8 +360,13 @@ class _ConsultationDetailScreenState extends State<ConsultationDetailScreen> {
               controller: _messageController,
               decoration: InputDecoration(
                 hintText: loc.consultation_send_message,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
               ),
               maxLines: 3,
               minLines: 1,

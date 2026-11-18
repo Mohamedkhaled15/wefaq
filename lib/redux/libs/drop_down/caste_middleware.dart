@@ -6,7 +6,10 @@ import 'package:wesall_app/models_response/drop_down/caste.dart';
 import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/repository/drop_down_repository.dart';
 
-ThunkAction<AppState> casteMiddleware(religion, {AppStates state = AppStates.manageProfile}) {
+ThunkAction<AppState> casteMiddleware(
+  religion, {
+  AppStates state = AppStates.manageProfile,
+}) {
   return (Store<AppState> store) async {
     try {
       var data = await DropDownRepository().fetchCaste(religion);

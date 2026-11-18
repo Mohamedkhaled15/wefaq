@@ -38,5 +38,8 @@ class Const {
   static var width20 = const SizedBox(width: 20);
   static var width25 = const SizedBox(width: 25);
 
-  static var whiteDivider = Divider(thickness: 1, color: Colors.white.withValues(alpha: .50));
+  static var whiteDivider = Divider(
+    thickness: 1,
+    color: Colors.white.withValues(alpha: .50),
+  );
 }

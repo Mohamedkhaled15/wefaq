@@ -16,7 +16,6 @@ import 'package:redux/redux.dart';
 
 import 'package:redux_thunk/redux_thunk.dart';
 
-
 import '../manage_profile_reducer/astronomic_reducer.dart';
 import '../manage_profile_reducer/attitude_behavior_reducer.dart';
 import '../manage_profile_reducer/career_reducer.dart';

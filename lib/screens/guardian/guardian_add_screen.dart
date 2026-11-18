@@ -38,7 +38,10 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
             children: [
               Text('أدخل بيانات ولي الأمر', style: Styles.bold_arsenic_14),
               const SizedBox(height: 8),
-              Text('أرسل طلب ليكون المستخدم ولي أمرك', style: Styles.regular_gull_grey_12),
+              Text(
+                'أرسل طلب ليكون المستخدم ولي أمرك',
+                style: Styles.regular_gull_grey_12,
+              ),
               const SizedBox(height: 24),
               TextFormField(
                 controller: _userIdController,
@@ -46,10 +49,14 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
                 decoration: InputDecoration(
                   labelText: 'البريد الإلكتروني أو رقم المستخدم',
                   labelStyle: Styles.regular_gull_grey_12,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: MyTheme.app_accent_color),
+                    borderSide: const BorderSide(
+                      color: MyTheme.app_accent_color,
+                    ),
                   ),
                 ),
                 validator: (value) {
@@ -65,10 +72,14 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
                 decoration: InputDecoration(
                   labelText: 'صلة القرابة (اختياري)',
                   labelStyle: Styles.regular_gull_grey_12,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: MyTheme.app_accent_color),
+                    borderSide: const BorderSide(
+                      color: MyTheme.app_accent_color,
+                    ),
                   ),
                 ),
               ),
@@ -81,7 +92,9 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: MyTheme.app_accent_color,
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                   child: const Text('إرسال الطلب'),
                 ),
@@ -97,7 +110,9 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
     if (_formKey.currentState!.validate()) {
       final input = _userIdController.text.trim();
       final relation =
-          _relationController.text.trim().isEmpty ? null : _relationController.text.trim();
+          _relationController.text.trim().isEmpty
+              ? null
+              : _relationController.text.trim();
 
       final userId = int.tryParse(input);
       if (userId == null) {
@@ -110,7 +125,9 @@ class _GuardianAddScreenState extends State<GuardianAddScreen> {
         return;
       }
 
-      store.dispatch(sendGuardianRequestMiddleware(guardianId: userId, relation: relation));
+      store.dispatch(
+        sendGuardianRequestMiddleware(guardianId: userId, relation: relation),
+      );
 
       Navigator.pop(context);
     }

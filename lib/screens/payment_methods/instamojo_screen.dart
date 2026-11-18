@@ -73,16 +73,19 @@ class _InstamojoScreenState extends State<InstamojoScreen> {
 
   Future<void> getSetInitialUrl() async {
     try {
-      Map instamojoUrlResponse = await (PaymentRepository().getInstamojoUrlResponse(
-        amount: widget.amount.toString(),
-        payment_method: widget.payment_method_key,
-        payment_type: widget.payment_type,
-        package_id: widget.package_id,
-        userId: userId,
-      ));
+      Map instamojoUrlResponse = await (PaymentRepository()
+          .getInstamojoUrlResponse(
+            amount: widget.amount.toString(),
+            payment_method: widget.payment_method_key,
+            payment_type: widget.payment_type,
+            package_id: widget.package_id,
+            userId: userId,
+          ));
 
       if (instamojoUrlResponse.keys.first == false) {
-        store.dispatch(ShowMessageAction(msg: instamojoUrlResponse.values.elementAt(2)));
+        store.dispatch(
+          ShowMessageAction(msg: instamojoUrlResponse.values.elementAt(2)),
+        );
         if (mounted) {
           Navigator.of(context).pop();
         }
@@ -105,7 +108,9 @@ class _InstamojoScreenState extends State<InstamojoScreen> {
           setState(() {});
         }
       } else {
-        store.dispatch(ShowMessageAction(msg: "Could not retrieve payment URL."));
+        store.dispatch(
+          ShowMessageAction(msg: "Could not retrieve payment URL."),
+        );
         if (mounted) {
           Navigator.of(context).pop();
         }
@@ -129,25 +134,31 @@ class _InstamojoScreenState extends State<InstamojoScreen> {
   }
 
   void getData() {
-    _webViewController.runJavaScriptReturningResult("document.body.innerText").then((data) {
-      if (!mounted) return;
-      var decodedJSON = jsonDecode(data as String);
-      Map<String, dynamic> responseJSON = jsonDecode(decodedJSON);
-      if (responseJSON["result"] == false) {
-        store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
-        Navigator.pop(context);
-      } else if (responseJSON["result"] == true) {
-        store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
-        if (widget.payment_type == "wallet_payment") {
-          OneContext().navigator.pushReplacement(
-            MaterialPageRoute(builder: (context) => MyWallet(from_wallet: true)),
-          );
-        } else if (widget.payment_type == "package_payment") {
-          store.dispatch(accountMiddleware());
-          NavigatorPush.push_replace(page: PackageHistory(from_package: true));
-        }
-      }
-    });
+    _webViewController
+        .runJavaScriptReturningResult("document.body.innerText")
+        .then((data) {
+          if (!mounted) return;
+          var decodedJSON = jsonDecode(data as String);
+          Map<String, dynamic> responseJSON = jsonDecode(decodedJSON);
+          if (responseJSON["result"] == false) {
+            store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
+            Navigator.pop(context);
+          } else if (responseJSON["result"] == true) {
+            store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
+            if (widget.payment_type == "wallet_payment") {
+              OneContext().navigator.pushReplacement(
+                MaterialPageRoute(
+                  builder: (context) => MyWallet(from_wallet: true),
+                ),
+              );
+            } else if (widget.payment_type == "package_payment") {
+              store.dispatch(accountMiddleware());
+              NavigatorPush.push_replace(
+                page: PackageHistory(from_package: true),
+              );
+            }
+          }
+        });
   }
 
   Future<void> _launchExternalURL(String url) async {
@@ -158,7 +169,9 @@ class _InstamojoScreenState extends State<InstamojoScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Could not open the payment app. Please ensure it is installed.'),
+            content: Text(
+              'Could not open the payment app. Please ensure it is installed.',
+            ),
           ),
         );
       }

@@ -38,7 +38,9 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
         final bookings = state.myBookings ?? [];
 
         return Scaffold(
-          appBar: CommonAppBar(text: loc.consultation_my_bookings).build(context),
+          appBar: CommonAppBar(
+            text: loc.consultation_my_bookings,
+          ).build(context),
           body: Column(
             children: [
               buildStatusFilter(),
@@ -54,7 +56,10 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
                               Text(loc.common_no_data),
                               const SizedBox(height: 16),
                               ElevatedButton(
-                                onPressed: () => store.dispatch(getMyConsultationsMiddleware()),
+                                onPressed:
+                                    () => store.dispatch(
+                                      getMyConsultationsMiddleware(),
+                                    ),
                                 child: const Text('Refresh'),
                               ),
                             ],
@@ -63,8 +68,10 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
                         : ListView.separated(
                           padding: const EdgeInsets.all(16),
                           itemCount: bookings.length,
-                          separatorBuilder: (_, _) => const SizedBox(height: 12),
-                          itemBuilder: (_, i) => buildBookingCard(bookings[i], loc),
+                          separatorBuilder:
+                              (_, _) => const SizedBox(height: 12),
+                          itemBuilder:
+                              (_, i) => buildBookingCard(bookings[i], loc),
                         ),
               ),
             ],
@@ -83,7 +90,14 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
       'completed',
       'cancelled',
     ];
-    const labels = ['All', 'Pending', 'Approved', 'In Progress', 'Completed', 'Cancelled'];
+    const labels = [
+      'All',
+      'Pending',
+      'Approved',
+      'In Progress',
+      'Completed',
+      'Cancelled',
+    ];
 
     return SizedBox(
       height: 50,
@@ -99,7 +113,9 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
                 selected: _selectedStatus == statuses[i],
                 onSelected: (_) {
                   setState(() => _selectedStatus = statuses[i]);
-                  store.dispatch(getMyConsultationsMiddleware(status: statuses[i]));
+                  store.dispatch(
+                    getMyConsultationsMiddleware(status: statuses[i]),
+                  );
                 },
               ),
             ),
@@ -121,7 +137,11 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => AIZRoute.push(context, ConsultationDetailScreen(bookingId: booking.id!)),
+        onTap:
+            () => AIZRoute.push(
+              context,
+              ConsultationDetailScreen(bookingId: booking.id!),
+            ),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -130,9 +150,15 @@ class _MyConsultationsScreenState extends State<MyConsultationsScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(booking.bookingCode ?? '', style: Styles.bold_arsenic_14),
+                  Text(
+                    booking.bookingCode ?? '',
+                    style: Styles.bold_arsenic_14,
+                  ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: statusColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),

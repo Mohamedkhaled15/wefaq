@@ -2,7 +2,10 @@ import '../../enums/enums.dart';
 import 'consultation_action.dart';
 import 'consultation_state.dart';
 
-ConsultationState? consultationReducer(ConsultationState? state, dynamic action) {
+ConsultationState? consultationReducer(
+  ConsultationState? state,
+  dynamic action,
+) {
   if (action is ConsultantsStoreAction) {
     state!.isFetching = false;
     state.consultants = action.payload!.data;
@@ -59,14 +62,13 @@ ConsultationState? consultationReducer(ConsultationState? state, dynamic action)
   }
 
   if (action is BookingCancelSuccessAction) {
-    state!.myBookings = state.myBookings
-        ?.map((b) {
+    state!.myBookings =
+        state.myBookings?.map((b) {
           if (b.id == action.bookingId) {
             b.status = 'cancelled';
           }
           return b;
-        })
-        .toList();
+        }).toList();
     return state;
   }
 

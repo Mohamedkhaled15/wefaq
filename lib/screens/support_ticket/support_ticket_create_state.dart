@@ -24,5 +24,7 @@ class SupportTicketCreateState {
     this.img_name,
   );
 
-  SupportTicketCreateState.initialState() : subject_category = '', img_name = '';
+  SupportTicketCreateState.initialState()
+    : subject_category = '',
+      img_name = '';
 }

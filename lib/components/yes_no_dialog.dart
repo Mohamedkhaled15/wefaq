@@ -15,14 +15,20 @@ class YesNoDialog {
           (context) => AlertDialog(
             title: Text(
               title,
-              style: const TextStyle(fontSize: 16, color: MyTheme.app_accent_color),
+              style: const TextStyle(
+                fontSize: 16,
+                color: MyTheme.app_accent_color,
+              ),
             ),
             content: Text(content ?? ""),
             actions: [
               ButtonPaddingZero(
                 background: MyTheme.gull_grey,
                 onPressed: () => Navigator.pop(context),
-                text: Text("NO", style: TextStyle(fontSize: 14, color: MyTheme.white)),
+                text: Text(
+                  "NO",
+                  style: TextStyle(fontSize: 14, color: MyTheme.white),
+                ),
               ),
               ButtonPaddingZero(
                 background: MyTheme.app_accent_color,

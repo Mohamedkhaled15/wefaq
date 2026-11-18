@@ -23,13 +23,19 @@ class _RefferalEarningsState extends State<RefferalEarnings> {
     super.initState();
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
     } else {
       store.dispatch(Reset.referralEarningList);
       store.dispatch(referralEarningMiddleware());
     }
     scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent == scrollController.offset) {
+      if (scrollController.position.maxScrollExtent ==
+          scrollController.offset) {
         if (store.state.referralEarningState!.hasMore!) {
           store.dispatch(referralEarningMiddleware());
         }
@@ -56,7 +62,11 @@ class _RefferalEarningsState extends State<RefferalEarnings> {
               children: [
                 state.referralEarningState!.isFetching!
                     ? Expanded(
-                      child: Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: MyTheme.storm_grey,
+                        ),
+                      ),
                     )
                     : buildListViewSeparated(context, state),
               ],
@@ -68,21 +78,34 @@ class _RefferalEarningsState extends State<RefferalEarnings> {
   Widget buildListViewSeparated(BuildContext context, AppState state) {
     return Expanded(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal, vertical: 10),
+        padding: EdgeInsets.symmetric(
+          horizontal: Const.kPaddingHorizontal,
+          vertical: 10,
+        ),
         child:
             state.referralEarningState!.referralEarningList!.isNotEmpty
                 ? ListView.separated(
                   // shrinkWrap: true,
-                  itemCount: state.referralEarningState!.referralEarningList!.length + 1,
-                  separatorBuilder: (BuildContext context, int index) => const SizedBox(height: 14),
+                  itemCount:
+                      state.referralEarningState!.referralEarningList!.length +
+                      1,
+                  separatorBuilder:
+                      (BuildContext context, int index) =>
+                          const SizedBox(height: 14),
                   itemBuilder: (BuildContext context, int index) {
-                    if (index == state.referralEarningState!.referralEarningList!.length) {
+                    if (index ==
+                        state
+                            .referralEarningState!
+                            .referralEarningList!
+                            .length) {
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 10),
                         child: Center(
                           child:
                               state.referralEarningState!.hasMore!
-                                  ? CircularProgressIndicator(color: MyTheme.storm_grey)
+                                  ? CircularProgressIndicator(
+                                    color: MyTheme.storm_grey,
+                                  )
                                   : const Text('No more data'),
                         ),
                       );
@@ -91,29 +114,56 @@ class _RefferalEarningsState extends State<RefferalEarnings> {
                       /// box decoration
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: const BorderRadius.all(Radius.circular(12.0)),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(12.0),
+                        ),
                         boxShadow: [CommonWidget.box_shadow()],
                       ),
 
                       // child
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 20, top: 14, bottom: 14),
+                        padding: const EdgeInsets.only(
+                          left: 20,
+                          top: 14,
+                          bottom: 14,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             NameDataRow(
-                              name: AppLocalizations.of(context)!.referral_screen_name,
-                              data: state.referralEarningState!.referralEarningList![index].name,
+                              name:
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.referral_screen_name,
+                              data:
+                                  state
+                                      .referralEarningState!
+                                      .referralEarningList![index]
+                                      .name,
                             ),
                             Const.height5,
                             NameDataRow(
-                              name: AppLocalizations.of(context)!.referral_earning_screen_amount,
-                              data: state.referralEarningState!.referralEarningList![index].amount,
+                              name:
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.referral_earning_screen_amount,
+                              data:
+                                  state
+                                      .referralEarningState!
+                                      .referralEarningList![index]
+                                      .amount,
                             ),
                             Const.height5,
                             NameDataRow(
-                              name: AppLocalizations.of(context)!.referral_screen_date,
-                              data: state.referralEarningState!.referralEarningList![index].date,
+                              name:
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.referral_screen_date,
+                              data:
+                                  state
+                                      .referralEarningState!
+                                      .referralEarningList![index]
+                                      .date,
                             ),
                           ],
                         ),

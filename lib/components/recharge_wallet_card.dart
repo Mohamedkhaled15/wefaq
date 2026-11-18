@@ -41,7 +41,9 @@ class BalanceRechargeCard extends StatelessWidget {
                   Image.asset("assets/icon/$icon", height: 16),
                   if (balance != null) const SizedBox(height: 10),
                   if (balance != null) Text(balance!, style: balanceStyle),
-                  balance == null ? const SizedBox(height: 10) : const SizedBox(height: 0),
+                  balance == null
+                      ? const SizedBox(height: 10)
+                      : const SizedBox(height: 0),
                   Text(name!, style: textStyle!),
                 ],
               ),

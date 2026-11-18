@@ -111,7 +111,9 @@ class ConsultationRepository {
     var accessToken = getToken;
 
     var response = await http.get(
-      Uri.parse("${AppConfig.BASE_URL}/member/consultations/$bookingId/messages"),
+      Uri.parse(
+        "${AppConfig.BASE_URL}/member/consultations/$bookingId/messages",
+      ),
       headers: {
         "Accept": "application/json",
         "Authorization": "Bearer $accessToken",
@@ -129,7 +131,9 @@ class ConsultationRepository {
     var accessToken = getToken;
 
     var response = await http.post(
-      Uri.parse("${AppConfig.BASE_URL}/member/consultations/$bookingId/message"),
+      Uri.parse(
+        "${AppConfig.BASE_URL}/member/consultations/$bookingId/message",
+      ),
       headers: {
         "Accept": "application/json",
         "Content-Type": "application/json",

@@ -115,7 +115,12 @@ class _SignupVerifyState extends State<SignupVerify> {
         } else if (_verifyController.text.length < 6) {
           store.dispatch(ShowMessageAction(msg: 'Must be 4 character.'));
         } else {
-          store.dispatch(verifyMiddleware(code: _verifyController.text, fromPage: "signup_verify"));
+          store.dispatch(
+            verifyMiddleware(
+              code: _verifyController.text,
+              fromPage: "signup_verify",
+            ),
+          );
           // }
           SharedPref().resetVerificationCode = _verifyController.text;
         }
@@ -155,7 +160,10 @@ class _SignupVerifyState extends State<SignupVerify> {
             ),
             InkWell(
               onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => Login()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Login()),
+                );
               },
               child: Text(
                 ' ${AppLocalizations.of(context)!.forget_screen_login}',
@@ -182,10 +190,18 @@ class _SignupVerifyState extends State<SignupVerify> {
       child: Column(
         children: [
           const SizedBox(height: 78),
-          const ImageIcon(AssetImage('assets/logo/app_logo.png'), size: 93, color: MyTheme.white),
+          const ImageIcon(
+            AssetImage('assets/logo/app_logo.png'),
+            size: 93,
+            color: MyTheme.white,
+          ),
           Text(
             AppLocalizations.of(context)!.verify_screen_title,
-            style: const TextStyle(color: MyTheme.white, fontWeight: FontWeight.bold, fontSize: 21),
+            style: const TextStyle(
+              color: MyTheme.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 21,
+            ),
           ),
           Text(
             AppLocalizations.of(context)!.verify_screen_sub_title,

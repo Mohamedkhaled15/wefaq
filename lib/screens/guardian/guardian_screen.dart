@@ -18,7 +18,8 @@ class GuardianScreen extends StatefulWidget {
   State<GuardianScreen> createState() => _GuardianScreenState();
 }
 
-class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProviderStateMixin {
+class _GuardianScreenState extends State<GuardianScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -106,8 +107,13 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
               style: ElevatedButton.styleFrom(
                 backgroundColor: MyTheme.app_accent_color,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
             ),
           ],
@@ -121,7 +127,9 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
         children: [
           Card(
             elevation: 2,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -163,8 +171,13 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
               style: ElevatedButton.styleFrom(
                 backgroundColor: MyTheme.failure,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
             ),
           ),
@@ -228,7 +241,10 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
                         style: Styles.bold_arsenic_14,
                       ),
                       if (request.relation != null)
-                        Text(request.relation!, style: Styles.regular_gull_grey_12),
+                        Text(
+                          request.relation!,
+                          style: Styles.regular_gull_grey_12,
+                        ),
                     ],
                   ),
                 ),
@@ -241,13 +257,18 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
                   child: ElevatedButton(
                     onPressed: () {
                       store.dispatch(
-                        respondToRequestMiddleware(requestId: request.id!, status: 'approved'),
+                        respondToRequestMiddleware(
+                          requestId: request.id!,
+                          status: 'approved',
+                        ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: MyTheme.green,
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                     ),
                     child: const Text('قبول'),
                   ),
@@ -257,13 +278,18 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
                   child: ElevatedButton(
                     onPressed: () {
                       store.dispatch(
-                        respondToRequestMiddleware(requestId: request.id!, status: 'rejected'),
+                        respondToRequestMiddleware(
+                          requestId: request.id!,
+                          status: 'rejected',
+                        ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: MyTheme.failure,
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                     ),
                     child: const Text('رفض'),
                   ),
@@ -331,7 +357,10 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
                         style: Styles.bold_arsenic_14,
                       ),
                       if (request.relation != null)
-                        Text(request.relation!, style: Styles.regular_gull_grey_12),
+                        Text(
+                          request.relation!,
+                          style: Styles.regular_gull_grey_12,
+                        ),
                     ],
                   ),
                 ),
@@ -349,7 +378,9 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
                   style: OutlinedButton.styleFrom(
                     foregroundColor: MyTheme.failure,
                     side: BorderSide(color: MyTheme.failure),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                   child: const Text('إلغاء الطلب'),
                 ),
@@ -388,7 +419,11 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
       ),
       child: Text(
         chipText,
-        style: TextStyle(color: chipColor, fontSize: 10, fontWeight: FontWeight.bold),
+        style: TextStyle(
+          color: chipColor,
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -401,7 +436,10 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
             title: const Text('إزالة الوصي'),
             content: const Text('هل أنت متأكد من إزالة الوصي؟'),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(context), child: const Text('إلغاء')),
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('إلغاء'),
+              ),
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
@@ -422,7 +460,10 @@ class _GuardianScreenState extends State<GuardianScreen> with SingleTickerProvid
             title: const Text('إلغاء الطلب'),
             content: const Text('هل أنت متأكد من إلغاء هذا الطلب؟'),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(context), child: const Text('لا')),
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('لا'),
+              ),
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);

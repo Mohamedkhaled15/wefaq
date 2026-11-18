@@ -6,13 +6,19 @@ import '../../features/account/presentation/pages/account_page.dart';
 import '../../features/account/presentation/pages/invoices_page.dart';
 import '../../features/account/presentation/pages/packages_page.dart';
 import '../../features/account/presentation/pages/settings_page.dart';
+import '../../features/auth/domain/entities/registration_contact.dart';
 import '../../features/auth/presentation/controllers/auth_cubit.dart';
 import '../../features/auth/presentation/controllers/auth_state.dart';
 import '../../features/auth/presentation/controllers/forgot_password_cubit.dart';
+import '../../features/auth/presentation/controllers/registration_cubit.dart';
 import '../../features/auth/presentation/controllers/reset_password_cubit.dart';
+import '../../features/auth/presentation/pages/consent_page.dart';
+import '../../features/auth/presentation/pages/covenant_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/otp_page.dart';
 import '../../features/auth/presentation/pages/reset_password_page.dart';
+import '../../features/auth/presentation/pages/sign_up_page.dart';
 import '../../features/chat/domain/entities/chat_thread.dart';
 import '../../features/chat/presentation/controllers/chat_list_cubit.dart';
 import '../../features/chat/presentation/pages/chat_list_page.dart';
@@ -23,14 +29,22 @@ import '../../features/likes/presentation/pages/likes_page.dart';
 import '../../features/notifications/presentation/controllers/notifications_cubit.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
+import '../../features/profile/presentation/controllers/edit_profile_cubit.dart';
+import '../../features/profile/presentation/pages/edit_profile_page.dart';
+import '../../features/profile/presentation/pages/edit_profile_section_page.dart';
+import '../../features/profile/presentation/profile_edit_specs.dart';
+import '../../features/profile_builder/domain/usecases/load_profile_draft_usecase.dart';
+import '../../features/profile_builder/domain/usecases/save_profile_draft_usecase.dart';
+import '../../features/profile_builder/presentation/controllers/profile_builder_cubit.dart';
+import '../../features/profile_builder/presentation/controllers/profile_status_cubit.dart';
+import '../../features/profile_builder/presentation/pages/profile_builder_page.dart';
+import '../../features/profile_builder/presentation/pages/profile_status_page.dart';
 import '../../features/startup/presentation/controllers/landing_cubit.dart';
 import '../../features/startup/presentation/pages/landing_page.dart';
 import '../../features/startup/presentation/pages/splash_page.dart';
 import '../../features/stories/presentation/pages/success_stories_page.dart';
 import '../../features/support/presentation/pages/support_page.dart';
 import '../../screens/auth/change_password/change_password.dart';
-import '../../screens/auth/signup/signup.dart';
-import '../../screens/auth/verify/verify.dart';
 import '../../screens/chat/chat.dart';
 import '../../screens/my_dashboard_pages/interest/my_interest.dart';
 import '../../screens/my_dashboard_pages/interest_request/interest_requests.dart';
@@ -45,7 +59,8 @@ import 'go_router_refresh_stream.dart';
 import 'main_shell_page.dart';
 
 abstract final class AppRouter {
-  static final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
+  static final GlobalKey<NavigatorState> rootNavigatorKey =
+      GlobalKey<NavigatorState>();
 
   static GoRouter create(AuthCubit authCubit) {
     return GoRouter(
@@ -53,14 +68,20 @@ abstract final class AppRouter {
       initialLocation: AppRoutes.splash,
       debugLogDiagnostics: true,
       refreshListenable: GoRouterRefreshStream(authCubit.stream),
-      redirect: (context, state) => _redirect(authCubit.state, state.matchedLocation),
+      redirect:
+          (context, state) => _redirect(authCubit.state, state.matchedLocation),
       routes: [
-        GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashPage()),
+        GoRoute(
+          path: AppRoutes.splash,
+          builder: (context, state) => const SplashPage(),
+        ),
         GoRoute(
           path: AppRoutes.landing,
           builder:
-              (context, state) =>
-                  BlocProvider(create: (_) => sl<LandingCubit>(), child: const LandingPage()),
+              (context, state) => BlocProvider(
+                create: (_) => sl<LandingCubit>(),
+                child: const LandingPage(),
+              ),
         ),
         GoRoute(
           path: AppRoutes.onboarding,
@@ -68,8 +89,18 @@ abstract final class AppRouter {
           // the rest of the signup wizard is migrated.
           builder: (context, state) => const OnboardingPage(),
         ),
-        GoRoute(path: AppRoutes.login, builder: (context, state) => const LoginPage()),
-        GoRoute(path: AppRoutes.register, builder: (context, state) => const SignUp()),
+        GoRoute(
+          path: AppRoutes.login,
+          builder: (context, state) => const LoginPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.register,
+          builder:
+              (context, state) => BlocProvider(
+                create: (_) => sl<RegistrationCubit>(),
+                child: const SignUpPage(),
+              ),
+        ),
         GoRoute(
           path: AppRoutes.forgotPassword,
           builder:
@@ -84,7 +115,9 @@ abstract final class AppRouter {
           // previous screen; deep links without them restart the flow.
           redirect:
               (context, state) =>
-                  state.extra is ResetPasswordArgs ? null : AppRoutes.forgotPassword,
+                  state.extra is ResetPasswordArgs
+                      ? null
+                      : AppRoutes.forgotPassword,
           builder: (context, state) {
             final args = state.extra as ResetPasswordArgs;
             return BlocProvider(
@@ -93,24 +126,78 @@ abstract final class AppRouter {
             );
           },
         ),
-        GoRoute(path: AppRoutes.verifyCode, builder: (context, state) => const Verify()),
-        GoRoute(path: AppRoutes.changePassword, builder: (context, state) => ChangePassword()),
+        GoRoute(
+          path: AppRoutes.verifyCode,
+          // The OTP screen needs the contact collected on the signup screen;
+          // deep links without it restart the flow.
+          redirect:
+              (context, state) =>
+                  state.extra is RegistrationContact
+                      ? null
+                      : AppRoutes.register,
+          builder: (context, state) {
+            final contact = state.extra as RegistrationContact;
+            return BlocProvider(
+              create: (_) => sl<RegistrationCubit>(),
+              child: OtpPage(contact: contact),
+            );
+          },
+        ),
+        GoRoute(
+          path: AppRoutes.consent,
+          builder: (context, state) => const ConsentPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.covenant,
+          builder: (context, state) => const CovenantPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.changePassword,
+          builder: (context, state) => ChangePassword(),
+        ),
+        GoRoute(
+          path: AppRoutes.profileBuilder,
+          builder:
+              (context, state) => BlocProvider(
+                create: (_) => sl<ProfileBuilderCubit>()..load(),
+                child: const ProfileBuilderPage(),
+              ),
+        ),
+        GoRoute(
+          path: AppRoutes.profileStatus,
+          builder:
+              (context, state) => BlocProvider(
+                create: (_) => sl<ProfileStatusCubit>()..load(),
+                child: const ProfileStatusPage(),
+              ),
+        ),
 
         // Legacy tab locations are kept as aliases so older links land in the
         // rebuilt Wefaq tabs instead of a dead end.
-        GoRoute(path: AppRoutes.home, redirect: (context, state) => AppRoutes.discover),
-        GoRoute(path: AppRoutes.explore, redirect: (context, state) => AppRoutes.discover),
+        GoRoute(
+          path: AppRoutes.home,
+          redirect: (context, state) => AppRoutes.discover,
+        ),
+        GoRoute(
+          path: AppRoutes.explore,
+          redirect: (context, state) => AppRoutes.discover,
+        ),
 
         GoRoute(
           path: AppRoutes.profileDetail,
           // The member profile needs its entity; deep links without it fall
           // back to the feed.
-          redirect: (context, state) => state.extra is DiscoverProfile ? null : AppRoutes.discover,
+          redirect:
+              (context, state) =>
+                  state.extra is DiscoverProfile ? null : AppRoutes.discover,
           builder: (context, state) {
             return ProfileDetailPage(profile: state.extra as DiscoverProfile);
           },
         ),
-        GoRoute(path: AppRoutes.interests, builder: (context, state) => const MyInterest()),
+        GoRoute(
+          path: AppRoutes.interests,
+          builder: (context, state) => const MyInterest(),
+        ),
         GoRoute(
           path: AppRoutes.interestRequests,
           builder: (context, state) => const InterestRequest(),
@@ -134,7 +221,9 @@ abstract final class AppRouter {
           path: AppRoutes.chatDetails,
           // Temporary bridge: chat details still live in the legacy Redux tree.
           // Deep links without thread data fall back to the inbox.
-          redirect: (context, state) => state.extra is ChatThread ? null : AppRoutes.chat,
+          redirect:
+              (context, state) =>
+                  state.extra is ChatThread ? null : AppRoutes.chat,
           builder: (context, state) {
             final thread = state.extra as ChatThread;
             return Chat(
@@ -145,9 +234,38 @@ abstract final class AppRouter {
             );
           },
         ),
+        // Edit-profile flow: one cubit above the hub and the section editors so
+        // a saved section is reflected on the hub without a reload.
+        ShellRoute(
+          builder:
+              (context, state, child) => BlocProvider(
+                create:
+                    (_) => EditProfileCubit(
+                      loadDraft: sl<LoadProfileDraftUseCase>(),
+                      saveDraft: sl<SaveProfileDraftUseCase>(),
+                    )..load(
+                      seed: buildProfileDraftSeed(AppStrings.of(context)),
+                    ),
+                child: child,
+              ),
+          routes: [
+            GoRoute(
+              path: AppRoutes.editProfile,
+              builder: (context, state) => const EditProfilePage(),
+            ),
+            GoRoute(
+              path: AppRoutes.editProfileSection,
+              builder:
+                  (context, state) => EditProfileSectionPage(
+                    sectionId: state.pathParameters['section'] ?? '',
+                  ),
+            ),
+          ],
+        ),
         StatefulShellRoute.indexedStack(
           builder:
-              (context, state, navigationShell) => MainShellPage(navigationShell: navigationShell),
+              (context, state, navigationShell) =>
+                  MainShellPage(navigationShell: navigationShell),
           branches: [
             StatefulShellBranch(
               routes: [
@@ -159,7 +277,10 @@ abstract final class AppRouter {
             ),
             StatefulShellBranch(
               routes: [
-                GoRoute(path: AppRoutes.likes, builder: (context, state) => const LikesPage()),
+                GoRoute(
+                  path: AppRoutes.likes,
+                  builder: (context, state) => const LikesPage(),
+                ),
               ],
             ),
             StatefulShellBranch(
@@ -184,7 +305,10 @@ abstract final class AppRouter {
             ),
             StatefulShellBranch(
               routes: [
-                GoRoute(path: AppRoutes.account, builder: (context, state) => const AccountPage()),
+                GoRoute(
+                  path: AppRoutes.account,
+                  builder: (context, state) => const AccountPage(),
+                ),
                 GoRoute(
                   path: AppRoutes.notifications,
                   builder:
@@ -205,7 +329,10 @@ abstract final class AppRouter {
                   path: AppRoutes.settings,
                   builder: (context, state) => const SettingsPage(),
                 ),
-                GoRoute(path: AppRoutes.support, builder: (context, state) => const SupportPage()),
+                GoRoute(
+                  path: AppRoutes.support,
+                  builder: (context, state) => const SupportPage(),
+                ),
               ],
             ),
           ],

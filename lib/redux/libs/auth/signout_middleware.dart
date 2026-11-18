@@ -17,7 +17,9 @@ ThunkAction<AppState> signOutMiddleware(ctx) {
       var data = await AuthRepository().logout();
 
       if (data.result) {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.success));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
 
         /// cleaning auth data after logout
         clearUserData();
@@ -25,7 +27,9 @@ ThunkAction<AppState> signOutMiddleware(ctx) {
         NavigatorPush.push_remove_untill(page: const AppNavigation());
         SystemHelper.isBlockScreenShown = false;
       } else {
-        store.dispatch(ShowMessageAction(msg: data.message, color: MyTheme.failure));
+        store.dispatch(
+          ShowMessageAction(msg: data.message, color: MyTheme.failure),
+        );
       }
     } catch (e) {
       debugPrint(e.toString());

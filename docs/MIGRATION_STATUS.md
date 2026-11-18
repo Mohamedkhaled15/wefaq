@@ -1,6 +1,6 @@
 # Migration status — Redux → feature-first / BLoC
 
-Last updated: 2026-11-12
+Last updated: 2026-11-18
 
 The app (`wesall_app`) is being migrated incrementally from the legacy Redux tree
 (`lib/screens`, `lib/redux`, `lib/repository`) to the skill architecture under
@@ -40,6 +40,9 @@ same palette through `MyTheme`, so no screen renders the old brand colours.
 | Startup | `features/startup` | `SplashPage` (prefs-aware routing) and the public `LandingPage` rebuilt from Figma. |
 | Onboarding | `features/onboarding` | Three slides with exported brand artwork, step number, dots and the back/next rail; writes `wefaq_onboarding_seen`. |
 | Auth | `features/auth` | `LoginPage`, `ForgotPasswordPage`, `ResetPasswordPage` (shared `AuthPageScaffold`), session restore, sign out. |
+| Registration | `features/auth` | `SignUpPage` (email/phone channel + social placeholders), `OtpPage` (6-digit `pinput`, resend), `ConsentPage` (age/terms/privacy gates), `CovenantPage`; reuses `registration/verification-code-*` endpoints through `RegistrationCubit`. |
+| Profile onboarding | `features/profile_builder` | `ProfileBuilderPage` — 11-step wizard with step-by-step draft autosave (`SharedPreferences` key `wefaq_profile_draft_v1`) and resume, Figma progress header, review step, and local "send for review" (`underReview`). `ProfileStatusPage` shows the review timeline, demo status previews and next actions. |
+| Edit profile | `features/profile` | Full-screen editor (`/account/edit-profile`) reading and writing the same `ProfileDraft` through `EditProfileCubit`, with per-section pages. |
 | Shell | `core/router` | Five Figma tabs (Discover, Likes, Chats, Stories, Account) in a `StatefulShellRoute`; account routes (`/notifications`, `/packages`, `/invoices`, `/settings`, `/support`) stay inside the account branch. |
 | Discover | `features/discover` | Match card, protected photo, trait/segment filters, member detail sheet (`ProfileDetailPage`). |
 | Likes | `features/likes` | Received / viewed segments, Wefaq Plus upsell, interest actions. |
@@ -60,9 +63,6 @@ same palette through `MyTheme`, so no screen renders the old brand colours.
 
 ## Legacy bridges still in the router
 
-- `/auth/register` → legacy `SignUp` (Redux form; header now uses the Wefaq
-  lockup, localized gender/date/hints)
-- `/auth/verify` → legacy `Verify` (Wefaq header)
 - `/auth/change-password` → legacy `ChangePassword`
 - `/chat/:chatId` → legacy `Chat` (Wefaq UI, Redux messaging; requires a
   `ChatThread` as `extra`)
@@ -71,11 +71,14 @@ same palette through `MyTheme`, so no screen renders the old brand colours.
 
 ## Next targets
 
-1. Rebuild the sign-up form and the 11-step profile wizard in `features/auth`
-   (the legacy `SignUp` is Redux-heavy and still owns captcha/OTP/social login).
+1. Connect profile publishing to the backend once the submission contract is
+   known — today `submitProfile()` only flips the draft to `underReview` and
+   `ProfileStatusCubit` reads the same local draft.
 2. Change password.
-3. Interests and interest requests.
-4. Delete `lib/legacy/*` and the Redux dependencies once no legacy screen is
+3. Social sign-in for `SignUpPage` (`wf_reg_google` / `wf_reg_apple` are
+   presentational).
+4. Interests and interest requests.
+5. Delete `lib/legacy/*` and the Redux dependencies once no legacy screen is
    reachable.
 
 ## Verification

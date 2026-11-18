@@ -2377,4 +2377,1022 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wf_verification_code_hint => 'أدخل رمز التحقق';
+
+  @override
+  String get wf_edit_title => 'تعديل الملف';
+
+  @override
+  String get wf_edit_subtitle => 'حدّثي معلوماتك واختاري ما يظهر للآخرين.';
+
+  @override
+  String get wf_edit_completion => 'اكتمال الملف';
+
+  @override
+  String get wf_edit_updates => 'يتم التحديث مع تقدمك';
+
+  @override
+  String get wf_edit_save => 'حفظ التغييرات';
+
+  @override
+  String get wf_edit_saved => 'تم حفظ التغييرات';
+
+  @override
+  String get wf_edit_not_set => 'لم تُضف بعد';
+
+  @override
+  String get wf_edit_complete => 'مكتمل';
+
+  @override
+  String get wf_edit_incomplete => 'ناقص';
+
+  @override
+  String get wf_edit_preview => 'معاينة كما يراه الآخرون';
+
+  @override
+  String get wf_edit_private_note =>
+      'بيانات التواصل والوثائق لا تظهر في ملفك العام.';
+
+  @override
+  String get wf_edit_discard_title => 'تجاهل التغييرات؟';
+
+  @override
+  String get wf_edit_discard_body => 'لم تحفظي التعديلات على هذا القسم.';
+
+  @override
+  String get wf_edit_discard_keep => 'متابعة التعديل';
+
+  @override
+  String get wf_edit_discard_leave => 'تجاهل';
+
+  @override
+  String get wf_edit_section_basic => 'المعلومات الأساسية';
+
+  @override
+  String get wf_edit_section_basic_sub =>
+      'الاسم والعمر والموقع والحالة الاجتماعية';
+
+  @override
+  String get wf_edit_section_education => 'التعليم والعمل';
+
+  @override
+  String get wf_edit_section_education_sub => 'المؤهل والمهنة';
+
+  @override
+  String get wf_edit_section_appearance => 'المظهر';
+
+  @override
+  String get wf_edit_section_appearance_sub => 'الطول والبنية والملامح';
+
+  @override
+  String get wf_edit_section_lifestyle_sub => 'العادات والاهتمامات';
+
+  @override
+  String get wf_edit_section_values_sub => 'اختيارات شخصية بخصوصية';
+
+  @override
+  String get wf_edit_section_partner => 'شريك الحياة';
+
+  @override
+  String get wf_edit_section_partner_sub => 'ما تفضلينه وما يعد شرطاً أساسياً';
+
+  @override
+  String get wf_edit_section_guardian => 'ولي الأمر أو المرافق';
+
+  @override
+  String get wf_edit_section_guardian_sub => 'دعم عائلي باختيارك';
+
+  @override
+  String get wf_edit_section_privacy => 'الخصوصية والظهور';
+
+  @override
+  String get wf_edit_section_privacy_sub => 'تحكمي فيما يظهر في ملفك';
+
+  @override
+  String get wf_edit_photos_title => 'الصور والهوية';
+
+  @override
+  String get wf_edit_identity => 'تأكيد الهوية';
+
+  @override
+  String get wf_edit_housing => 'نمط السكن';
+
+  @override
+  String get wf_edit_degree => 'المؤهل العلمي';
+
+  @override
+  String get wf_edit_major => 'التخصص';
+
+  @override
+  String get wf_edit_university => 'الجامعة أو المؤسسة التعليمية';
+
+  @override
+  String get wf_edit_job => 'المسمى الوظيفي';
+
+  @override
+  String get wf_edit_sector => 'قطاع العمل';
+
+  @override
+  String get wf_edit_employment => 'الحالة المهنية';
+
+  @override
+  String get wf_edit_height => 'الطول';
+
+  @override
+  String get wf_edit_weight => 'نطاق الوزن';
+
+  @override
+  String get wf_edit_build => 'البنية الجسدية';
+
+  @override
+  String get wf_edit_skin => 'لون البشرة';
+
+  @override
+  String get wf_edit_eyes => 'لون العينين';
+
+  @override
+  String get wf_edit_smoking => 'التدخين';
+
+  @override
+  String get wf_edit_hobbies => 'الهوايات والاهتمامات';
+
+  @override
+  String get wf_edit_sport => 'النشاط الرياضي';
+
+  @override
+  String get wf_edit_travel => 'السفر';
+
+  @override
+  String get wf_edit_sect => 'المذهب';
+
+  @override
+  String get wf_edit_show_sect => 'إظهار المذهب في ملفي';
+
+  @override
+  String get wf_edit_partner_marital => 'الحالة الاجتماعية المقبولة';
+
+  @override
+  String get wf_edit_partner_age => 'العمر المفضل';
+
+  @override
+  String get wf_edit_partner_height => 'الطول المفضل';
+
+  @override
+  String get wf_edit_partner_children => 'الأطفال';
+
+  @override
+  String get wf_edit_partner_readiness => 'الاستعداد للزواج';
+
+  @override
+  String get wf_edit_guardian_enabled => 'لدي ولي أمر أو مرافق';
+
+  @override
+  String get wf_edit_guardian_name => 'الاسم';
+
+  @override
+  String get wf_edit_guardian_relation => 'صلة القرابة';
+
+  @override
+  String get wf_edit_guardian_phone => 'رقم الجوال';
+
+  @override
+  String get wf_edit_contact_owner => 'صاحب رقم التواصل';
+
+  @override
+  String get wf_edit_contact_phone => 'رقم التواصل';
+
+  @override
+  String get wf_edit_contact_phone_hint =>
+      'لا يظهر إلا بعد موافقة الطرفين على اتفاق جدي.';
+
+  @override
+  String get wf_edit_health_note => 'الحالة الصحية واحتياجات الوصول';
+
+  @override
+  String get wf_edit_routine => 'روتينك اليومي';
+
+  @override
+  String get wf_edit_routine_hint =>
+      'ساعات العمل والنوم وكيف يبدو أسبوعك عادةً.';
+
+  @override
+  String get wf_edit_traits => 'صفات تصفك';
+
+  @override
+  String get wf_edit_communication => 'طريقة التواصل المفضلة';
+
+  @override
+  String get wf_edit_readiness => 'الاستعداد للزواج';
+
+  @override
+  String get wf_edit_children => 'الأطفال';
+
+  @override
+  String get wf_edit_family => 'مشاركة العائلة';
+
+  @override
+  String get wf_edit_partner_nationality => 'الجنسية المفضلة';
+
+  @override
+  String get wf_edit_partner_city => 'المدينة المفضلة';
+
+  @override
+  String get wf_edit_photo_visibility => 'ظهور الصور';
+
+  @override
+  String get wf_edit_allow_photo_requests => 'السماح بطلبات إظهار الصورة';
+
+  @override
+  String get wf_edit_show_in_public => 'إظهار ملفي في نتائج البحث';
+
+  @override
+  String get wf_opt_saudi => 'سعودية';
+
+  @override
+  String get wf_opt_egyptian => 'مصرية';
+
+  @override
+  String get wf_opt_jordanian => 'أردنية';
+
+  @override
+  String get wf_opt_syrian => 'سورية';
+
+  @override
+  String get wf_opt_other => 'أخرى';
+
+  @override
+  String get wf_opt_housing_family => 'مع الأهل';
+
+  @override
+  String get wf_opt_housing_alone => 'مستقلة';
+
+  @override
+  String get wf_opt_housing_other => 'أخرى';
+
+  @override
+  String get wf_opt_never => 'لم يسبق الزواج';
+
+  @override
+  String get wf_opt_diploma => 'دبلوم';
+
+  @override
+  String get wf_opt_bachelor => 'بكالوريوس';
+
+  @override
+  String get wf_opt_master => 'ماجستير';
+
+  @override
+  String get wf_opt_phd => 'دكتوراه';
+
+  @override
+  String get wf_opt_sector_private => 'قطاع خاص';
+
+  @override
+  String get wf_opt_sector_public => 'قطاع حكومي';
+
+  @override
+  String get wf_opt_sector_nonprofit => 'غير ربحي';
+
+  @override
+  String get wf_opt_emp_employed => 'موظفة';
+
+  @override
+  String get wf_opt_emp_freelance => 'عمل حر';
+
+  @override
+  String get wf_opt_emp_student => 'طالبة';
+
+  @override
+  String get wf_opt_emp_other => 'أخرى';
+
+  @override
+  String get wf_opt_build_slim => 'نحيف';
+
+  @override
+  String get wf_opt_build_average => 'متوسط';
+
+  @override
+  String get wf_opt_build_athletic => 'رياضي';
+
+  @override
+  String get wf_opt_build_full => 'ممتلئ';
+
+  @override
+  String get wf_opt_skin_fair => 'فاتح';
+
+  @override
+  String get wf_opt_skin_wheat => 'قمحي';
+
+  @override
+  String get wf_opt_skin_tan => 'أسمر';
+
+  @override
+  String get wf_opt_skin_brown => 'بني';
+
+  @override
+  String get wf_opt_eye_brown => 'بني';
+
+  @override
+  String get wf_opt_eye_hazel => 'عسلي';
+
+  @override
+  String get wf_opt_eye_green => 'أخضر';
+
+  @override
+  String get wf_opt_eye_blue => 'أزرق';
+
+  @override
+  String get wf_opt_smoke_no => 'لا أدخن';
+
+  @override
+  String get wf_opt_smoke_yes => 'أدخن';
+
+  @override
+  String get wf_opt_smoke_quit => 'أقلعت';
+
+  @override
+  String get wf_opt_hobby_sport => 'الرياضة';
+
+  @override
+  String get wf_opt_hobby_travel => 'السفر';
+
+  @override
+  String get wf_opt_hobby_reading => 'القراءة';
+
+  @override
+  String get wf_opt_hobby_cooking => 'الطبخ';
+
+  @override
+  String get wf_opt_hobby_nature => 'الطبيعة';
+
+  @override
+  String get wf_opt_hobby_art => 'الفنون';
+
+  @override
+  String get wf_opt_sport_3x => '٣ مرات أسبوعياً';
+
+  @override
+  String get wf_opt_sport_daily => 'يومياً';
+
+  @override
+  String get wf_opt_sport_rarely => 'أحياناً';
+
+  @override
+  String get wf_opt_travel_often => 'كثيراً';
+
+  @override
+  String get wf_opt_travel_sometimes => 'أحياناً';
+
+  @override
+  String get wf_opt_travel_rarely => 'نادراً';
+
+  @override
+  String get wf_opt_religion_christian => 'مسيحية';
+
+  @override
+  String get wf_opt_religion_other => 'أخرى';
+
+  @override
+  String get wf_opt_sect_sunni => 'سنّي';
+
+  @override
+  String get wf_opt_sect_shia => 'شيعي';
+
+  @override
+  String get wf_opt_sect_ibadi => 'إباضي';
+
+  @override
+  String get wf_opt_sect_private => 'أفضل عدم الإفصاح';
+
+  @override
+  String get wf_opt_children_yes => 'نعم، بإذن الله';
+
+  @override
+  String get wf_opt_children_later => 'لاحقاً';
+
+  @override
+  String get wf_opt_ready_soon => 'خلال ٦–١٢ شهراً';
+
+  @override
+  String get wf_opt_ready_open => 'منفتحة على الوقت المناسب';
+
+  @override
+  String get wf_opt_ready_unsure => 'لم أحدد بعد';
+
+  @override
+  String get wf_opt_rel_father => 'الأب';
+
+  @override
+  String get wf_opt_rel_mother => 'الأم';
+
+  @override
+  String get wf_opt_rel_brother => 'الأخ';
+
+  @override
+  String get wf_opt_rel_other => 'أخرى';
+
+  @override
+  String get wf_opt_photo_public => 'ظاهرة للجميع';
+
+  @override
+  String get wf_opt_photo_blurred => 'مموّهة حتى أوافق';
+
+  @override
+  String get wf_opt_photo_hidden => 'مخفية';
+
+  @override
+  String get wf_demo_major => 'التصميم الداخلي';
+
+  @override
+  String get wf_demo_university => 'جامعة الملك سعود';
+
+  @override
+  String get wf_demo_guardian_name => 'محمد العتيبي';
+
+  @override
+  String get wf_unit_cm => 'سم';
+
+  @override
+  String get wf_unit_kg => 'كجم';
+
+  @override
+  String get wf_unit_year => 'سنة';
+
+  @override
+  String get wf_opt_flexible => 'مرن';
+
+  @override
+  String get wf_reg_title => 'إنشاء حساب';
+
+  @override
+  String get wf_reg_subtitle => 'لن نعرض بيانات التواصل الخاصة بك لأي شخص.';
+
+  @override
+  String get wf_reg_phone_tab => 'رقم الجوال';
+
+  @override
+  String get wf_reg_email_tab => 'البريد الإلكتروني';
+
+  @override
+  String get wf_reg_phone_label => 'رقم الجوال';
+
+  @override
+  String get wf_reg_phone_hint => '5X XXX XXXX';
+
+  @override
+  String get wf_reg_email_label => 'البريد الإلكتروني';
+
+  @override
+  String get wf_reg_continue => 'متابعة';
+
+  @override
+  String get wf_reg_have_account => 'لديك حساب بالفعل؟';
+
+  @override
+  String get wf_reg_sign_in_link => 'تسجيل الدخول';
+
+  @override
+  String get wf_reg_google => 'المتابعة بحساب Google';
+
+  @override
+  String get wf_reg_apple => 'المتابعة بحساب Apple';
+
+  @override
+  String get wf_reg_invalid_phone => 'أدخل رقم جوال صحيح';
+
+  @override
+  String get wf_reg_invalid_email => 'أدخل بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String get wf_reg_code_sent => 'تم إرسال رمز التحقق';
+
+  @override
+  String get wf_reg_send_failed => 'تعذّر إرسال رمز التحقق';
+
+  @override
+  String get wf_otp_title => 'تحققي من الرمز';
+
+  @override
+  String get wf_otp_subtitle => 'أرسلنا رمزًا من ٦ أرقام إلى';
+
+  @override
+  String get wf_otp_change => 'تغيير';
+
+  @override
+  String get wf_otp_verify => 'تحقق والمتابعة';
+
+  @override
+  String get wf_otp_no_code => 'لم يصلك الرمز؟';
+
+  @override
+  String wf_otp_resend_in(String time) {
+    return 'إعادة الإرسال خلال $time';
+  }
+
+  @override
+  String get wf_otp_resend => 'إعادة إرسال الرمز';
+
+  @override
+  String get wf_otp_privacy_note =>
+      'لن يطلب منك فريق وفاق مشاركة هذا الرمز أبدًا.';
+
+  @override
+  String get wf_otp_invalid => 'أدخل رمز التحقق المكوّن من ٦ أرقام';
+
+  @override
+  String get wf_otp_resend_done => 'تم إرسال رمز جديد';
+
+  @override
+  String get wf_otp_missing_args => 'ابدأ من جديد من شاشة إنشاء الحساب';
+
+  @override
+  String get wf_consent_title => 'قبل أن نبدأ';
+
+  @override
+  String get wf_consent_subtitle =>
+      'يرتكز مجتمع وفاق على الوضوح والاحترام المتبادل.';
+
+  @override
+  String get wf_consent_age => 'أؤكد أن عمري ١٨ عامًا أو أكثر';
+
+  @override
+  String get wf_consent_age_note => 'وفاق متاح للبالغين فقط.';
+
+  @override
+  String get wf_consent_terms => 'قرأت وأوافق على شروط الاستخدام.';
+
+  @override
+  String get wf_consent_privacy => 'قرأت وأوافق على سياسة الخصوصية.';
+
+  @override
+  String get wf_consent_accept => 'أوافق وأتابع';
+
+  @override
+  String get wf_consent_secure => 'بياناتك مشفّرة ومحمية';
+
+  @override
+  String get wf_consent_must_accept =>
+      'يرجى الموافقة على جميع الإقرارات للمتابعة';
+
+  @override
+  String get wf_covenant_title => 'عهد وميثاق الزواج الشرعي';
+
+  @override
+  String get wf_covenant_bismillah => 'بسم الله الرحمن الرحيم';
+
+  @override
+  String get wf_covenant_intro =>
+      'أقسم بالله العظيم، وأعاهد الله على أن أكون صادقًا وأمينًا في جميع المعلومات والبيانات التي أقدمها من خلال هذا التطبيق، وأؤكد بأن هدفي من استخدام التطبيق هو البحث الجاد عن الزواج الشرعي، وفقًا لأحكام الشريعة الإسلامية، وبهدف بناء أسرة قائمة على المودة والرحمة والاحترام.';
+
+  @override
+  String get wf_covenant_commitments_title => 'وأتعهد بما يلي:';
+
+  @override
+  String get wf_covenant_point_1 =>
+      'الالتزام بالصدق وعدم تقديم أي معلومات أو صور أو بيانات مضللة أو غير صحيحة.';
+
+  @override
+  String get wf_covenant_point_2 =>
+      'الجدية في التواصل، وعدم استخدام التطبيق للتسلية أو العبث أو استغلال الآخرين.';
+
+  @override
+  String get wf_covenant_point_3 =>
+      'احترام جميع المستخدمين، والمحافظة على كرامتهم وخصوصيتهم.';
+
+  @override
+  String get wf_covenant_point_4 =>
+      'عدم استخدام التطبيق في أي أغراض غير مشروعة أو تنافي مع الآداب والأخلاق الإسلامية.';
+
+  @override
+  String get wf_covenant_point_5 =>
+      'الالتزام بحدود التعامل الشرعي، ومراعاة الضوابط الإسلامية في التواصل والتعارف.';
+
+  @override
+  String get wf_covenant_point_6 =>
+      'عدم الإساءة أو الابتزاز أو الحذف أو استغلال ثقة الآخرين بأي صورة.';
+
+  @override
+  String get wf_covenant_point_7 =>
+      'الإقرار بأن الزواج مسؤولية وميثاق غليظ، وليس مجرد علاقة عابرة.';
+
+  @override
+  String get wf_covenant_closing =>
+      'والله على ما أقول شهيد. أتعهد بالالتزام بما سبق، وأتحمل مسؤولية صحة بياناتي.';
+
+  @override
+  String get wf_covenant_accept => 'أوافق وأتعهد';
+
+  @override
+  String get wf_covenant_must_accept => 'يلزمك الموافقة على الميثاق للمتابعة';
+
+  @override
+  String wf_pb_step_of(String current, String total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get wf_pb_save_draft => 'حفظ كمسودة';
+
+  @override
+  String get wf_pb_draft_saved => 'تم حفظ المسودة';
+
+  @override
+  String get wf_pb_completion => 'اكتمال الملف';
+
+  @override
+  String get wf_pb_completion_hint => 'يتم التحديث مع تقدمك';
+
+  @override
+  String get wf_pb_finish => 'مراجعة الملف';
+
+  @override
+  String get wf_pb_publish => 'نشر ملفي';
+
+  @override
+  String get wf_pb_send_for_review => 'إرسال للمراجعة';
+
+  @override
+  String get wf_pb_publish_note => 'يمكنك متابعة التعديل أثناء مراجعة ملفك.';
+
+  @override
+  String get wf_pb_published => 'تم إرسال ملفك للمراجعة';
+
+  @override
+  String get wf_pb_save_failed => 'تعذّر حفظ المسودة';
+
+  @override
+  String get wf_pb_required => 'هذا الحقل مطلوب';
+
+  @override
+  String get wf_pb_optional => 'اختياري';
+
+  @override
+  String get wf_pb_select => 'اختر';
+
+  @override
+  String get wf_pb_clear => 'مسح';
+
+  @override
+  String get wf_pb_any => 'لا تفضيل';
+
+  @override
+  String get wf_pb_from => 'من';
+
+  @override
+  String get wf_pb_to => 'إلى';
+
+  @override
+  String get wf_pb_add_later => 'أضف لاحقًا';
+
+  @override
+  String get wf_pb_edit => 'تعديل';
+
+  @override
+  String get wf_pb_not_set => 'لم يُضف بعد';
+
+  @override
+  String get wf_pb_step1_title => 'حلّينا نتعرف عليك';
+
+  @override
+  String get wf_pb_step1_sub =>
+      'تفاصيل بسيطة تساعدنا في إيجاد التوافق المناسب.';
+
+  @override
+  String get wf_pb_step2_title => 'التعليم والعمل';
+
+  @override
+  String get wf_pb_step2_sub => 'دراستك ومسارك المهني.';
+
+  @override
+  String get wf_pb_step3_title => 'تفاصيل اختيارية';
+
+  @override
+  String get wf_pb_step3_sub => 'شارك فقط ما ترتاح لمشاركته.';
+
+  @override
+  String get wf_pb_step4_title => 'نمط حياتك';
+
+  @override
+  String get wf_pb_step4_sub => 'العادات والاهتمامات التي تشكّل يومك.';
+
+  @override
+  String get wf_pb_step5_title => 'ما يميزك';
+
+  @override
+  String get wf_pb_step5_sub => 'الصفات والنوايا التي تهمك.';
+
+  @override
+  String get wf_pb_step6_title => 'القيم والدين';
+
+  @override
+  String get wf_pb_step6_sub => 'خياراتك الشخصية تبقى خاصة.';
+
+  @override
+  String get wf_pb_step7_title => 'مواصفات شريك الحياة';
+
+  @override
+  String get wf_pb_step7_sub => 'الصفات التي تبحث عنها في شريك حياتك.';
+
+  @override
+  String get wf_pb_step8_title => 'ولي الأمر أو المرافق';
+
+  @override
+  String get wf_pb_step8_sub => 'دعم العائلة، فقط إذا اخترته.';
+
+  @override
+  String get wf_pb_step9_title => 'صورك وخصوصيتك';
+
+  @override
+  String get wf_pb_step9_sub => 'أنت تحدد من يرى صورك.';
+
+  @override
+  String get wf_pb_step10_title => 'تأكيد هويتك';
+
+  @override
+  String get wf_pb_step10_sub => 'خطوة خاصة للحفاظ على ثقة المجتمع.';
+
+  @override
+  String get wf_pb_step11_title => 'راجع ملفك قبل النشر';
+
+  @override
+  String get wf_pb_step11_sub => 'نظرة أخيرة قبل النشر.';
+
+  @override
+  String get wf_pb_nationality => 'الجنسية';
+
+  @override
+  String get wf_pb_housing => 'نمط السكن';
+
+  @override
+  String get wf_pb_contact_card_title => 'بيانات التواصل عند الاتفاق الجدي';
+
+  @override
+  String get wf_pb_contact_card_body =>
+      'هذا الرقم خاص، ولن يظهر للطرف الآخر إلا بعد موافقة الطرفين على الاتفاق الجدي ومشاركة بيانات التواصل.';
+
+  @override
+  String get wf_pb_contact_owner => 'صاحب رقم التواصل';
+
+  @override
+  String get wf_pb_contact_mine => 'رقمي الشخصي';
+
+  @override
+  String get wf_pb_contact_guardian => 'رقم ولي الأمر';
+
+  @override
+  String get wf_pb_contact_number => 'رقم التواصل';
+
+  @override
+  String get wf_pb_contact_note =>
+      'لن يظهر رقم التواصل في ملفك العام أو أثناء المحادثات العادية.';
+
+  @override
+  String get wf_pb_health_title => 'الحالة الصحية واحتياجات الوصول';
+
+  @override
+  String get wf_pb_health_sub => 'معلومات اختيارية وسرية';
+
+  @override
+  String get wf_pb_health_field => 'هل هناك ما يجب أن نعرفه؟';
+
+  @override
+  String get wf_pb_routine => 'الروتين اليومي';
+
+  @override
+  String get wf_pb_routine_hint => 'كيف يبدو يومك المعتاد؟';
+
+  @override
+  String get wf_pb_traits => 'صفات تصفك';
+
+  @override
+  String get wf_pb_traits_hint => 'اختر حتى ٥ صفات';
+
+  @override
+  String get wf_pb_max_traits => 'يمكنك اختيار ٥ صفات كحد أقصى';
+
+  @override
+  String get wf_pb_trait_faith => 'ملتزم بديني';
+
+  @override
+  String get wf_pb_trait_family => 'العائلة أولًا';
+
+  @override
+  String get wf_pb_trait_ambitious => 'طموح';
+
+  @override
+  String get wf_pb_trait_kind => 'طيبة القلب';
+
+  @override
+  String get wf_pb_trait_honest => 'صادق';
+
+  @override
+  String get wf_pb_trait_humorous => 'خفيف الظل';
+
+  @override
+  String get wf_pb_trait_calm => 'هادئ';
+
+  @override
+  String get wf_pb_trait_cultured => 'مثقف';
+
+  @override
+  String get wf_pb_trait_responsible => 'مسؤول';
+
+  @override
+  String get wf_pb_trait_patient => 'صبور';
+
+  @override
+  String get wf_pb_communication => 'طريقة التواصل المفضلة';
+
+  @override
+  String get wf_pb_comm_messages => 'الرسائل أولًا';
+
+  @override
+  String get wf_pb_comm_calls => 'المكالمات الهاتفية';
+
+  @override
+  String get wf_pb_comm_meetings => 'لقاءات عائلية';
+
+  @override
+  String get wf_pb_family_involvement => 'مشاركة العائلة';
+
+  @override
+  String get wf_pb_family_from_start => 'من البداية';
+
+  @override
+  String get wf_pb_family_after => 'بعد الاتفاق';
+
+  @override
+  String get wf_pb_family_private => 'أبقها خاصة حاليًا';
+
+  @override
+  String get wf_pb_partner_family => 'العائلة والزواج';
+
+  @override
+  String get wf_pb_partner_appearance => 'العمر والمظهر';
+
+  @override
+  String get wf_pb_partner_location => 'الموقع والجنسية';
+
+  @override
+  String get wf_pb_partner_age_range => 'نطاق العمر';
+
+  @override
+  String get wf_pb_partner_height_range => 'نطاق الطول';
+
+  @override
+  String get wf_pb_partner_nationality => 'الجنسية المفضلة';
+
+  @override
+  String get wf_pb_partner_city => 'المدينة المفضلة';
+
+  @override
+  String get wf_pb_guardian_note => 'لا يتم التواصل مع ولي الأمر إلا بموافقتك.';
+
+  @override
+  String get wf_pb_guardian_off_note =>
+      'يمكنك إضافة ولي أمر في أي وقت من إعدادات ملفك.';
+
+  @override
+  String get wf_pb_photos_title => 'أضف صورك';
+
+  @override
+  String get wf_pb_photos_hint => 'حتى ٦ صور. الصورة الأولى هي صورتك الرئيسية.';
+
+  @override
+  String get wf_pb_add_photo => 'إضافة صورة';
+
+  @override
+  String get wf_pb_photo_main => 'رئيسية';
+
+  @override
+  String get wf_pb_photo_remove => 'إزالة';
+
+  @override
+  String get wf_pb_photo_permission =>
+      'نحتاج صلاحية الوصول لمكتبة الصور لإضافة الصور.';
+
+  @override
+  String get wf_pb_photo_failed => 'تعذّرت إضافة الصورة';
+
+  @override
+  String get wf_pb_max_photos => 'يمكنك إضافة ٦ صور كحد أقصى';
+
+  @override
+  String get wf_pb_identity_type => 'وثيقة الهوية';
+
+  @override
+  String get wf_pb_identity_national => 'الهوية الوطنية';
+
+  @override
+  String get wf_pb_identity_iqama => 'الإقامة';
+
+  @override
+  String get wf_pb_identity_passport => 'جواز السفر';
+
+  @override
+  String get wf_pb_identity_number => 'رقم الوثيقة';
+
+  @override
+  String get wf_pb_identity_front => 'صورة الوثيقة';
+
+  @override
+  String get wf_pb_identity_selfie => 'صورة شخصية مع الوثيقة';
+
+  @override
+  String get wf_pb_upload => 'رفع';
+
+  @override
+  String get wf_pb_replace => 'استبدال';
+
+  @override
+  String get wf_pb_identity_note => 'وثائقك خاصة، ولا يراجعها إلا فريق وفاق.';
+
+  @override
+  String get wf_pb_review_hint => 'تأكد أن كل شيء صحيح قبل النشر.';
+
+  @override
+  String get wf_pb_review_about => 'عنك';
+
+  @override
+  String get wf_pb_review_education => 'التعليم والعمل';
+
+  @override
+  String get wf_pb_review_lifestyle => 'نمط الحياة';
+
+  @override
+  String get wf_pb_review_values => 'القيم والدين';
+
+  @override
+  String get wf_pb_review_partner => 'شريك الحياة';
+
+  @override
+  String get wf_pb_review_guardian => 'ولي الأمر';
+
+  @override
+  String get wf_pb_review_photos => 'الصور';
+
+  @override
+  String get wf_pb_review_identity => 'الهوية';
+
+  @override
+  String get wf_pb_status_file => 'حالة الملف';
+
+  @override
+  String get wf_pb_status_draft => 'مسودة';
+
+  @override
+  String get wf_pb_status_draft_body =>
+      'ملفك ما زال مسودة. أكمل الخطوات لإرساله للمراجعة.';
+
+  @override
+  String get wf_pb_status_review => 'قيد المراجعة';
+
+  @override
+  String get wf_pb_status_review_body =>
+      'تم إرسال ملفك بنجاح وهو بانتظار المراجعة. يمكنك تصفح التطبيق أثناء ذلك.';
+
+  @override
+  String get wf_pb_status_published => 'منشور';
+
+  @override
+  String get wf_pb_status_published_body =>
+      'ملفك منشور الآن، ويمكن للأعضاء العثور عليك.';
+
+  @override
+  String get wf_pb_status_rejected => 'مطلوب تعديل';
+
+  @override
+  String get wf_pb_status_rejected_body => 'نحتاج إلى تحديث بسيط قبل نشر ملفك.';
+
+  @override
+  String get wf_pb_status_complete => 'اكتمل الملف';
+
+  @override
+  String get wf_pb_status_sent => 'تم الإرسال';
+
+  @override
+  String get wf_pb_status_decision => 'القرار';
+
+  @override
+  String get wf_pb_timeline => 'المراحل';
+
+  @override
+  String get wf_pb_explore_app => 'استكشف التطبيق';
+
+  @override
+  String get wf_pb_resume => 'متابعة ملفي';
+
+  @override
+  String get wf_pb_status_preview => 'معاينة الحالات';
+
+  @override
+  String get wf_pb_status_demo_note =>
+      'هذه حالات توضيحية للنموذج ولا تمثل مراجعة حقيقية.';
+
+  @override
+  String wf_edit_photos_count(String count) {
+    return '$count من ٦ صور';
+  }
+
+  @override
+  String get wf_edit_photos_review => 'قيد المراجعة';
 }

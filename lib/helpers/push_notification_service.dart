@@ -5,7 +5,6 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import 'package:one_context/one_context.dart';
 
-
 import '../repository/app_info_repository.dart';
 import '../screens/app_navigation.dart';
 import '../screens/auth/signin/signin.dart';

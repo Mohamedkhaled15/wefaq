@@ -30,7 +30,10 @@ class MainShellPage extends StatelessWidget {
         bottomNavigationBar: WefaqBottomNav(
           index: navigationShell.currentIndex,
           onSelected: (index) {
-            navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex);
+            navigationShell.goBranch(
+              index,
+              initialLocation: index == navigationShell.currentIndex,
+            );
           },
           items: [
             WefaqNavItem(

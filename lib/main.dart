@@ -36,5 +36,7 @@ Future<void> main() async {
     tokenStorage: sl<TokenStorage>(),
   );
 
-  runApp(App(authCubit: authCubit, themeCubit: themeCubit, localeCubit: localeCubit));
+  runApp(
+    App(authCubit: authCubit, themeCubit: themeCubit, localeCubit: localeCubit),
+  );
 }

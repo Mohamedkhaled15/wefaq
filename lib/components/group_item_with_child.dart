@@ -20,7 +20,10 @@ class GroupItemWithChild extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("$title ${isMandatory! ? "*" : ""}", style: style ?? Styles.bold_arsenic_12),
+        Text(
+          "$title ${isMandatory! ? "*" : ""}",
+          style: style ?? Styles.bold_arsenic_12,
+        ),
         const SizedBox(height: 5),
         child!,
       ],

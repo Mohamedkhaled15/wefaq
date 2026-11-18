@@ -1,7 +1,7 @@
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
+import '../../theme/global_theme_ext.dart';
 import 'wefaq_style.dart';
 
 enum WefaqSegmentLayout { inline, stacked }
@@ -14,7 +14,10 @@ class WefaqSegmentItem {
   final int? badgeCount;
 }
 
-/// Lavender segmented control: white selected pill on a soft track.
+/// Lavender segmented control: a raised selected pill on a soft track.
+///
+/// Track, selection and label colors all come from the theme so the control
+/// keeps its contrast in dark mode.
 class WefaqSegment extends StatelessWidget {
   const WefaqSegment({
     super.key,
@@ -40,7 +43,7 @@ class WefaqSegment extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: AppColors.lightSurfaceVariant,
+        color: context.tileColor,
         borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
       ),
       child: Row(
@@ -81,7 +84,7 @@ class _WefaqSegmentButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.primary : AppColors.stormGrey;
+    final color = selected ? context.colorScheme.primary : context.mutedColor;
     final badgeCount = item.badgeCount ?? 0;
     final labelText = Text(
       item.label,
@@ -110,17 +113,17 @@ class _WefaqSegmentButton extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.primary,
+                    color: context.colorScheme.primary,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     '$badgeCount',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 8,
                       height: 1,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.white,
+                      color: context.colorScheme.onPrimary,
                     ),
                   ),
                 ),
@@ -134,7 +137,8 @@ class _WefaqSegmentButton extends StatelessWidget {
             : Icon(
               item.icon,
               size: iconSize ?? (stacked ? 18 : 14),
-              color: selected ? AppColors.primary : AppColors.gullGrey,
+              color:
+                  selected ? context.colorScheme.primary : context.mutedColor,
             );
 
     return Semantics(
@@ -146,11 +150,14 @@ class _WefaqSegmentButton extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeOut,
-          padding: EdgeInsets.symmetric(horizontal: 6, vertical: stacked ? 8 : 10),
+          padding: EdgeInsets.symmetric(
+            horizontal: 6,
+            vertical: stacked ? 8 : 10,
+          ),
           decoration: BoxDecoration(
-            color: selected ? AppColors.white : Colors.transparent,
+            color: selected ? context.cardColor : Colors.transparent,
             borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
-            boxShadow: selected ? WefaqStyle.cardShadow : null,
+            boxShadow: selected ? WefaqStyle.cardShadowOf(context) : null,
           ),
           child:
               stacked

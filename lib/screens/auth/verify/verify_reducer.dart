@@ -6,7 +6,6 @@ import 'package:wesall_app/screens/auth/verify/verify_action.dart';
 
 import 'package:wesall_app/screens/auth/verify/verify_state.dart';
 
-
 UserVerifyState? userVerifyReducer(UserVerifyState state, dynamic action) {
   if (action is VerifyFormStoreAction) {
     return storeForm(state, action);

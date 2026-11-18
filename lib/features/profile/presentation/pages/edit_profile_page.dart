@@ -1,0 +1,466 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' hide TextDirection;
+import 'package:wesall_app/core/ui/flutter_material.dart';
+
+import '../../../../core/localization/app_strings.dart';
+import '../../../../core/router/app_routes.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/global_theme_ext.dart';
+import '../../../../core/widgets/buttons/app_button.dart';
+import '../../../../core/widgets/errors/full_screen_error_widget.dart';
+import '../../../../core/widgets/wefaq/wefaq.dart';
+import '../../../discover/domain/entities/discover_profile.dart';
+import '../../../profile_builder/domain/entities/profile_draft.dart';
+import '../controllers/edit_profile_cubit.dart';
+import '../controllers/edit_profile_state.dart';
+import '../profile_edit_specs.dart';
+
+/// Edit-profile hub, built on the wizard's review step (`2008:1993`):
+/// one row per profile section with its current values and a completeness
+/// marker, opening the matching editor.
+class EditProfilePage extends StatelessWidget {
+  const EditProfilePage({super.key});
+
+  /// Pops back to the account tab; a deep link straight into the hub has no
+  /// history to pop, so it falls back to the tab itself.
+  static void _back(BuildContext context) {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(AppRoutes.account);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppStrings.of(context);
+    final sections = buildProfileEditSections(l10n);
+
+    return BlocBuilder<EditProfileCubit, EditProfileState>(
+      builder: (context, state) {
+        if (state is EditProfileFailureState) {
+          return WefaqScaffold(
+            child: FullScreenErrorWidget(
+              message: state.message,
+              buttonText: l10n.core_retry,
+              onRetry:
+                  () => context.read<EditProfileCubit>().load(
+                    seed: buildProfileDraftSeed(l10n),
+                  ),
+            ),
+          );
+        }
+
+        final draft =
+            state is EditProfileReadyState ? state.draft : const ProfileDraft();
+
+        return WefaqScaffold(
+          bottomNavigationBar: const _PreviewBar(),
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: 24),
+            children: [
+              WefaqWizardHeader(onBack: () => _back(context)),
+              _CompletionBlock(percent: draft.completionPercent),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: WefaqStyle.pagePadding,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l10n.wf_edit_title,
+                      style: TextStyle(
+                        fontFamily: AppTypography.fontFamily,
+                        fontSize: 26,
+                        height: 1.25,
+                        fontWeight: FontWeight.w700,
+                        color: context.inkColor,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.wf_edit_subtitle,
+                      style: TextStyle(
+                        fontFamily: AppTypography.fontFamily,
+                        fontSize: 11,
+                        height: 1.6,
+                        color: context.mutedColor,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    WefaqCard(
+                      padding: EdgeInsets.zero,
+                      child: Column(
+                        children: [
+                          for (var i = 0; i < sections.length; i++)
+                            _SectionRow(
+                              section: sections[i],
+                              draft: draft,
+                              showDivider: i > 0,
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    _MediaCard(draft: draft),
+                    const SizedBox(height: 12),
+                    _PrivateNote(text: l10n.wf_edit_private_note),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CompletionBlock extends StatelessWidget {
+  const _CompletionBlock({required this.percent});
+
+  final int percent;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppStrings.of(context);
+    final number = NumberFormat.decimalPattern(l10n.localeName).format(percent);
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        WefaqStyle.pagePadding,
+        4,
+        WefaqStyle.pagePadding,
+        16,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.wf_edit_completion,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: context.inkColor,
+                  ),
+                ),
+              ),
+              Text(
+                '$number%',
+                style: TextStyle(
+                  fontFamily: AppTypography.fontFamily,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: context.colorScheme.primary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: percent / 100,
+              minHeight: 5,
+              backgroundColor: context.tileColor,
+              valueColor: AlwaysStoppedAnimation<Color>(
+                context.colorScheme.primary,
+              ),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.wf_edit_updates,
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 8,
+              height: 1.5,
+              color: context.mutedColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionRow extends StatelessWidget {
+  const _SectionRow({
+    required this.section,
+    required this.draft,
+    required this.showDivider,
+  });
+
+  final ProfileSectionSpec section;
+  final ProfileDraft draft;
+  final bool showDivider;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppStrings.of(context);
+    final complete = isProfileSectionComplete(section, draft);
+    final summary = profileSectionSummary(section, draft, l10n);
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => context.push(AppRoutes.editProfileSectionPath(section.id)),
+        child: Container(
+          decoration: BoxDecoration(
+            border:
+                showDivider
+                    ? Border(top: BorderSide(color: context.hairlineColor))
+                    : null,
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: WefaqStyle.tileOf(context),
+                child: Icon(
+                  section.icon,
+                  size: 17,
+                  color: context.colorScheme.primary,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      section.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: AppTypography.fontFamily,
+                        fontSize: 11.5,
+                        height: 1.5,
+                        fontWeight: FontWeight.w700,
+                        color: context.inkColor,
+                      ),
+                    ),
+                    const SizedBox(height: 1),
+                    Text(
+                      summary,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: AppTypography.fontFamily,
+                        fontSize: 9,
+                        height: 1.5,
+                        color: context.mutedColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              WefaqPill(
+                text:
+                    complete ? l10n.wf_edit_complete : l10n.wf_edit_incomplete,
+                tone: complete ? WefaqPillTone.success : WefaqPillTone.muted,
+                icon: complete ? Icons.check_rounded : null,
+                dense: true,
+              ),
+              const SizedBox(width: 4),
+              Icon(
+                Directionality.of(context) == TextDirection.rtl
+                    ? Icons.chevron_left_rounded
+                    : Icons.chevron_right_rounded,
+                size: 17,
+                color: context.mutedColor,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Read-only statuses: photos live in their own gallery flow and identity
+/// verification is review-driven, so neither is editable here.
+class _MediaCard extends StatelessWidget {
+  const _MediaCard({required this.draft});
+
+  final ProfileDraft draft;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppStrings.of(context);
+    final photos = NumberFormat.decimalPattern(
+      l10n.localeName,
+    ).format(draft.photoPaths.length);
+    final identityComplete =
+        draft.identityType.isNotEmpty &&
+        draft.identityNumber.isNotEmpty &&
+        draft.identityFrontPath.isNotEmpty;
+
+    return WefaqCard(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.wf_edit_photos_title,
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: context.inkColor,
+            ),
+          ),
+          const SizedBox(height: 10),
+          _StatusRow(
+            icon: Icons.photo_library_outlined,
+            label: l10n.wf_edit_photos_count(photos),
+            status: l10n.wf_edit_photos_review,
+            tone: WefaqPillTone.peach,
+          ),
+          const SizedBox(height: 8),
+          _StatusRow(
+            icon: Icons.verified_user_outlined,
+            label: l10n.wf_edit_identity,
+            status: identityComplete ? l10n.wf_verified : l10n.wf_edit_not_set,
+            tone:
+                identityComplete ? WefaqPillTone.success : WefaqPillTone.muted,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatusRow extends StatelessWidget {
+  const _StatusRow({
+    required this.icon,
+    required this.label,
+    required this.status,
+    required this.tone,
+  });
+
+  final IconData icon;
+  final String label;
+  final String status;
+  final WefaqPillTone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          width: 32,
+          height: 32,
+          decoration: WefaqStyle.tileOf(context),
+          child: Icon(icon, size: 15, color: context.colorScheme.primary),
+        ),
+        const SizedBox(width: 9),
+        Expanded(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 10.5,
+              fontWeight: FontWeight.w600,
+              color: context.inkColor,
+            ),
+          ),
+        ),
+        WefaqPill(text: status, tone: tone, dense: true),
+      ],
+    );
+  }
+}
+
+class _PrivateNote extends StatelessWidget {
+  const _PrivateNote({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: context.brandTint,
+        borderRadius: BorderRadius.circular(WefaqStyle.tileRadius),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.lock_outline_rounded,
+            size: 14,
+            color: context.colorScheme.primary,
+          ),
+          const SizedBox(width: 7),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                fontFamily: AppTypography.fontFamily,
+                fontSize: 9,
+                height: 1.6,
+                fontWeight: FontWeight.w500,
+                color: context.colorScheme.primary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PreviewBar extends StatelessWidget {
+  const _PreviewBar();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppStrings.of(context);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: context.cardColor,
+        border: Border(top: BorderSide(color: context.hairlineColor)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            WefaqStyle.pagePadding,
+            10,
+            WefaqStyle.pagePadding,
+            10,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: AppButton(
+                  title: l10n.wf_edit_preview,
+                  icon: Icons.visibility_outlined,
+                  height: 48,
+                  onPressed:
+                      () => context.push(
+                        AppRoutes.profileDetail,
+                        extra: demoDiscoverProfiles.first,
+                      ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

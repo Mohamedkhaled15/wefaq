@@ -53,12 +53,16 @@ class HappyStoriesCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(16.0),
                             image: DecorationImage(
                               fit: BoxFit.cover,
-                              image: MyImage.imageProvider(happyStories![index].thumbImg),
+                              image: MyImage.imageProvider(
+                                happyStories![index].thumbImg,
+                              ),
                             ),
                           ),
                           child: Container(
                             decoration: const BoxDecoration(
-                              borderRadius: BorderRadius.all(Radius.circular(16.0)),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(16.0),
+                              ),
                               gradient: LinearGradient(
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
@@ -94,7 +98,9 @@ class HappyStoriesCard extends StatelessWidget {
                     options: CarouselOptions(
                       onPageChanged: (index, reason) {
                         if (index >= 0 && index < happyStories!.length) {
-                          store.dispatch(SetExploreHappyStoriesCarouselIndex(payload: index));
+                          store.dispatch(
+                            SetExploreHappyStoriesCarouselIndex(payload: index),
+                          );
                         }
                       },
                       enlargeCenterPage: true,

@@ -6,8 +6,12 @@ class NameDataRow extends StatelessWidget {
   final String data;
   final TextStyle style;
 
-  NameDataRow({super.key, required this.name, required this.data, TextStyle? style})
-    : style = style ?? Styles.bold_arsenic_12;
+  NameDataRow({
+    super.key,
+    required this.name,
+    required this.data,
+    TextStyle? style,
+  }) : style = style ?? Styles.bold_arsenic_12;
 
   @override
   Widget build(BuildContext context) {

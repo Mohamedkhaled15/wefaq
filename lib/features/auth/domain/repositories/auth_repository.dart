@@ -4,6 +4,7 @@ import '../../../../core/errors/failures.dart';
 import '../entities/auth_session.dart';
 import '../entities/auth_user.dart';
 import '../entities/password_reset_channel.dart';
+import '../entities/registration_contact.dart';
 
 abstract interface class AuthRepository {
   Future<Either<Failure, AuthSession>> signIn({
@@ -28,5 +29,16 @@ abstract interface class AuthRepository {
     required String code,
     required String password,
     required String passwordConfirmation,
+  });
+
+  /// Sends a new-member verification code to the phone or email.
+  Future<Either<Failure, String>> sendRegistrationCode(
+    RegistrationContact contact,
+  );
+
+  /// Confirms the new-member verification code.
+  Future<Either<Failure, String>> confirmRegistrationCode({
+    required RegistrationContact contact,
+    required String code,
   });
 }

@@ -389,7 +389,11 @@ class VerifyPage extends StatelessWidget {
             children: [
               radio(index, subIndex),
               Text(
-                store.state.userVerifyState!.formList![index].options![subIndex],
+                store
+                    .state
+                    .userVerifyState!
+                    .formList![index]
+                    .options![subIndex],
                 style: const TextStyle(fontSize: 14, color: MyTheme.black),
               ),
             ],

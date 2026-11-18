@@ -18,7 +18,6 @@ import 'package:wesall_app/redux/libs/drop_down/sub_caste_middleware.dart';
 
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/partner_expectation_state.dart';
 
-
 class Pexloader {}
 
 class Pexsave {
@@ -388,8 +387,7 @@ PartnerExpectationState pexprofile_drop_down_response(
             .data!
             .maritialStatus!) {
       debugPrint(
-        '${element.name ==
-            state.partnerExpectationGetResponse!.data!.maritalStatusId}',
+        '${element.name == state.partnerExpectationGetResponse!.data!.maritalStatusId}',
       );
       // print(element.name == store.state.manageProfileCombineState.partnerExpectationState.partnerExpectationGetResponse.data.preferredCountryId);
       if (element.name ==

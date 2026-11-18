@@ -29,7 +29,10 @@ class PublicProfileState {
 
   var viewContactCheck;
 
-  PublicProfileState.initialState() : isFetching = true, error = '', photogallery = [];
+  PublicProfileState.initialState()
+    : isFetching = true,
+      error = '',
+      photogallery = [];
 
   PublicProfileState({
     this.loadingContext,
