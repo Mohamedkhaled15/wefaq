@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
-import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../core/constants/app_images.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../profile_builder/domain/entities/profile_draft.dart';
 import '../../profile_builder/presentation/widgets/profile_options.dart';
@@ -69,7 +69,7 @@ class ProfileSectionSpec {
     required this.id,
     required this.title,
     required this.subtitle,
-    required this.icon,
+    required this.iconAsset,
     required this.fields,
     required this.summaryFields,
   });
@@ -77,7 +77,10 @@ class ProfileSectionSpec {
   final String id;
   final String title;
   final String subtitle;
-  final IconData icon;
+
+  /// SVG in [AppImages]; the hub renders it tinted with the brand colour.
+  final String iconAsset;
+
   final List<ProfileFieldSpec> fields;
 
   /// Field ids shown as the one-line preview on the edit-profile hub.
@@ -99,7 +102,7 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
     required String id,
     required String title,
     required String subtitle,
-    required IconData icon,
+    required String iconAsset,
     required List<String> summaryFields,
     required List<ProfileFieldSpec> fields,
   }) {
@@ -107,7 +110,7 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
       id: id,
       title: title,
       subtitle: subtitle,
-      icon: icon,
+      iconAsset: iconAsset,
       summaryFields: summaryFields,
       fields: fields,
     );
@@ -118,7 +121,7 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
       id: 'basic',
       title: l10n.wf_edit_section_basic,
       subtitle: l10n.wf_edit_section_basic_sub,
-      icon: Icons.badge_outlined,
+      iconAsset: AppImages.userRound,
       summaryFields: const ['nationality', 'maritalStatus', 'housing'],
       fields: [
         ProfileFieldSpec(
@@ -181,7 +184,7 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
       id: 'education',
       title: l10n.wf_edit_section_education,
       subtitle: l10n.wf_edit_section_education_sub,
-      icon: Icons.school_outlined,
+      iconAsset: AppImages.graduationCap,
       summaryFields: const ['degree', 'jobTitle'],
       fields: [
         ProfileFieldSpec(
@@ -237,7 +240,7 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
       id: 'appearance',
       title: l10n.wf_edit_section_appearance,
       subtitle: l10n.wf_edit_section_appearance_sub,
-      icon: Icons.accessibility_new_rounded,
+      iconAsset: AppImages.personStanding,
       summaryFields: const ['height', 'build'],
       fields: [
         ProfileFieldSpec(
@@ -302,7 +305,7 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
       id: 'lifestyle',
       title: l10n.wf_lifestyle,
       subtitle: l10n.wf_edit_section_lifestyle_sub,
-      icon: Icons.wb_sunny_outlined,
+      iconAsset: AppImages.sun,
       summaryFields: const ['smoking', 'hobbies'],
       fields: [
         ProfileFieldSpec(
@@ -353,7 +356,7 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
       id: 'values',
       title: l10n.wf_values,
       subtitle: l10n.wf_edit_section_values_sub,
-      icon: Icons.spa_outlined,
+      iconAsset: AppImages.sparkles,
       summaryFields: const ['religion', 'sect', 'readiness'],
       fields: [
         ProfileFieldSpec(
@@ -433,7 +436,7 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
       id: 'partner',
       title: l10n.wf_edit_section_partner,
       subtitle: l10n.wf_edit_section_partner_sub,
-      icon: Icons.favorite_border_rounded,
+      iconAsset: AppImages.heart,
       summaryFields: const ['partnerMaritalStatus', 'partnerAge'],
       fields: [
         ProfileFieldSpec(
@@ -531,7 +534,7 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
       id: 'guardian',
       title: l10n.wf_edit_section_guardian,
       subtitle: l10n.wf_edit_section_guardian_sub,
-      icon: Icons.support_outlined,
+      iconAsset: AppImages.usersRound,
       summaryFields: const ['guardianName', 'guardianRelation'],
       fields: [
         ProfileFieldSpec(
@@ -576,7 +579,7 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
       id: 'privacy',
       title: l10n.wf_edit_section_privacy,
       subtitle: l10n.wf_edit_section_privacy_sub,
-      icon: Icons.lock_outline_rounded,
+      iconAsset: AppImages.lock,
       summaryFields: const ['photoVisibility'],
       fields: [
         ProfileFieldSpec(

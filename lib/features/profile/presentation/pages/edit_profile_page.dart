@@ -3,12 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/constants/app_images.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/global_theme_ext.dart';
 import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/errors/full_screen_error_widget.dart';
+import '../../../../core/widgets/images/app_image.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
 import '../../../discover/domain/entities/discover_profile.dart';
 import '../../../profile_builder/domain/entities/profile_draft.dart';
@@ -135,56 +137,61 @@ class _CompletionBlock extends StatelessWidget {
         WefaqStyle.pagePadding,
         16,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.wf_edit_completion,
-                  style: TextStyle(
-                    fontFamily: AppTypography.fontFamily,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    color: context.inkColor,
+      child: WefaqCard(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.wf_edit_completion,
+                    style: TextStyle(
+                      fontFamily: AppTypography.fontFamily,
+                      fontSize: 13,
+                      height: 1.4,
+                      fontWeight: FontWeight.w600,
+                      color: context.inkColor,
+                    ),
                   ),
                 ),
-              ),
-              Text(
-                '$number%',
-                style: TextStyle(
-                  fontFamily: AppTypography.fontFamily,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  color: context.colorScheme.primary,
+                Text(
+                  '$number%',
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 18,
+                    height: 1.35,
+                    fontWeight: FontWeight.w700,
+                    color: context.colorScheme.primary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(100),
+              child: LinearProgressIndicator(
+                value: percent / 100,
+                minHeight: 6,
+                backgroundColor: context.tileColor,
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  context.colorScheme.primary,
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: percent / 100,
-              minHeight: 5,
-              backgroundColor: context.tileColor,
-              valueColor: AlwaysStoppedAnimation<Color>(
-                context.colorScheme.primary,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.wf_edit_updates,
+              style: TextStyle(
+                fontFamily: AppTypography.fontFamily,
+                fontSize: 11,
+                height: 1.45,
+                color: context.mutedColor,
               ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.wf_edit_updates,
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontSize: 8,
-              height: 1.5,
-              color: context.mutedColor,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -218,16 +225,17 @@ class _SectionRow extends StatelessWidget {
                     ? Border(top: BorderSide(color: context.hairlineColor))
                     : null,
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Row(
             children: [
               Container(
                 width: 36,
                 height: 36,
                 decoration: WefaqStyle.tileOf(context),
-                child: Icon(
-                  section.icon,
-                  size: 17,
+                child: AppImage(
+                  path: section.iconAsset,
+                  width: 17,
+                  height: 17,
                   color: context.colorScheme.primary,
                 ),
               ),
@@ -242,9 +250,9 @@ class _SectionRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
-                        fontSize: 11.5,
-                        height: 1.5,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                        height: 1.4,
+                        fontWeight: FontWeight.w600,
                         color: context.inkColor,
                       ),
                     ),
@@ -255,8 +263,8 @@ class _SectionRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
-                        fontSize: 9,
-                        height: 1.5,
+                        fontSize: 11,
+                        height: 1.4,
                         color: context.mutedColor,
                       ),
                     ),
@@ -314,21 +322,22 @@ class _MediaCard extends StatelessWidget {
             l10n.wf_edit_photos_title,
             style: TextStyle(
               fontFamily: AppTypography.fontFamily,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
+              fontSize: 13,
+              height: 1.4,
+              fontWeight: FontWeight.w600,
               color: context.inkColor,
             ),
           ),
           const SizedBox(height: 10),
           _StatusRow(
-            icon: Icons.photo_library_outlined,
+            icon: AppImages.images,
             label: l10n.wf_edit_photos_count(photos),
             status: l10n.wf_edit_photos_review,
             tone: WefaqPillTone.peach,
           ),
           const SizedBox(height: 8),
           _StatusRow(
-            icon: Icons.verified_user_outlined,
+            icon: AppImages.badgeCheck,
             label: l10n.wf_edit_identity,
             status: identityComplete ? l10n.wf_verified : l10n.wf_edit_not_set,
             tone:
@@ -348,7 +357,7 @@ class _StatusRow extends StatelessWidget {
     required this.tone,
   });
 
-  final IconData icon;
+  final String icon;
   final String label;
   final String status;
   final WefaqPillTone tone;
@@ -361,7 +370,12 @@ class _StatusRow extends StatelessWidget {
           width: 32,
           height: 32,
           decoration: WefaqStyle.tileOf(context),
-          child: Icon(icon, size: 15, color: context.colorScheme.primary),
+          child: AppImage(
+            path: icon,
+            width: 15,
+            height: 15,
+            color: context.colorScheme.primary,
+          ),
         ),
         const SizedBox(width: 9),
         Expanded(
@@ -371,7 +385,8 @@ class _StatusRow extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontFamily: AppTypography.fontFamily,
-              fontSize: 10.5,
+              fontSize: 12,
+              height: 1.4,
               fontWeight: FontWeight.w600,
               color: context.inkColor,
             ),
@@ -398,19 +413,20 @@ class _PrivateNote extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.lock_outline_rounded,
-            size: 14,
+          AppImage(
+            path: AppImages.shieldCheck,
+            width: 15,
+            height: 15,
             color: context.colorScheme.primary,
           ),
-          const SizedBox(width: 7),
+          const SizedBox(width: 8),
           Expanded(
             child: Text(
               text,
               style: TextStyle(
                 fontFamily: AppTypography.fontFamily,
-                fontSize: 9,
-                height: 1.6,
+                fontSize: 11,
+                height: 1.5,
                 fontWeight: FontWeight.w500,
                 color: context.colorScheme.primary,
               ),
