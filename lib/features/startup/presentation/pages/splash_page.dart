@@ -43,6 +43,14 @@ class _SplashPageState extends State<SplashPage> {
       return;
     }
 
+    // A stored token was rejected with 401 during restore: the interceptor
+    // cleared it and flagged the session as expired, so go straight to login
+    // instead of the onboarding/landing intro.
+    if (authCubit.sessionExpired) {
+      context.go(AppRoutes.login);
+      return;
+    }
+
     final prefs = results[2] as SharedPreferences;
     final seenOnboarding = prefs.getBool(OnboardingPage.seenPrefKey) ?? false;
     context.go(seenOnboarding ? AppRoutes.landing : AppRoutes.onboarding);

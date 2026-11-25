@@ -25,12 +25,19 @@ class AuthCubit extends Cubit<AuthState> {
   final TokenStorage _tokenStorage;
 
   AuthUser? _lastUser;
+  bool _sessionExpired = false;
 
   bool get isAuthenticated => state is AuthAuthenticatedState;
+
+  /// Whether the last session was ended because the backend rejected the
+  /// token (HTTP 401). The splash screen uses this to land on login instead of
+  /// the onboarding/landing intro.
+  bool get sessionExpired => _sessionExpired;
 
   /// Restores the session from the stored token. Safe to call once at startup.
   Future<void> restoreSession() async {
     if (isClosed) return;
+    _sessionExpired = false;
     emit(const AuthCheckingState());
 
     final token = await _tokenStorage.readAccessToken();
@@ -73,6 +80,7 @@ class AuthCubit extends Cubit<AuthState> {
       },
       (session) {
         _lastUser = session.user;
+        _sessionExpired = false;
         emit(AuthAuthenticatedState(session.user));
         return true;
       },
@@ -84,6 +92,18 @@ class AuthCubit extends Cubit<AuthState> {
     emit(const AuthSubmittingState());
     await _signOutUseCase();
     if (isClosed) return;
+    _lastUser = null;
+    emit(const AuthUnauthenticatedState());
+  }
+
+  /// Ends the local session after the backend rejected the token (HTTP 401).
+  ///
+  /// The interceptor has already deleted the stored token; flipping the state
+  /// is what makes GoRouter's redirect return to the login screen. Parallel
+  /// 401 responses are ignored once the user is signed out.
+  void expireSession() {
+    if (isClosed || state is AuthUnauthenticatedState) return;
+    _sessionExpired = true;
     _lastUser = null;
     emit(const AuthUnauthenticatedState());
   }

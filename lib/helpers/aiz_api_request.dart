@@ -13,7 +13,7 @@ class AizApi {
     Map<String, String>? headers,
   }) async {
     var response = await client.get(url, headers: headers);
-    return AizRequestResponse.check(response);
+    return AizRequestResponse.check(response, requestHeaders: headers);
   }
 
   static Future<http.Response> post(
@@ -29,7 +29,7 @@ class AizApi {
       encoding: encoding,
     );
 
-    return AizRequestResponse.check(response);
+    return AizRequestResponse.check(response, requestHeaders: headers);
   }
 
   static Future<http.Response> put(
@@ -45,7 +45,7 @@ class AizApi {
       encoding: encoding,
     );
 
-    return AizRequestResponse.check(response);
+    return AizRequestResponse.check(response, requestHeaders: headers);
   }
 
   static Future<http.Response> patch(
@@ -61,7 +61,7 @@ class AizApi {
       encoding: encoding,
     );
 
-    return AizRequestResponse.check(response);
+    return AizRequestResponse.check(response, requestHeaders: headers);
   }
 
   static Future<http.Response> delete(
@@ -77,6 +77,6 @@ class AizApi {
       encoding: encoding,
     );
 
-    return AizRequestResponse.check(response);
+    return AizRequestResponse.check(response, requestHeaders: headers);
   }
 }

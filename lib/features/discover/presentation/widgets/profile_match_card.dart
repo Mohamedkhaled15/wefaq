@@ -66,7 +66,7 @@ class ProfileMatchCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 4),
                 Icon(
-                  Icons.chevron_left_rounded,
+                  Icons.chevron_right_rounded,
                   size: 16,
                   color: context.mutedColor,
                 ),

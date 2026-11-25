@@ -58,6 +58,11 @@ abstract final class AppStrings {
   static String sessionExpired(BuildContext context) =>
       of(context).core_session_expired;
 
+  /// Context-free variant for callbacks that run outside the widget tree
+  /// (e.g. the 401 interceptor).
+  static String sessionExpiredMessage() =>
+      lookupAppLocalizations(AppLanguage.locale).core_session_expired;
+
   // ── Auth ────────────────────────────────────────────────────────────────
   static String login(BuildContext context) => of(context).login_button_text;
   static String emailOrPhone(BuildContext context) =>

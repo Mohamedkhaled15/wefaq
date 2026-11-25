@@ -8,7 +8,9 @@ class AppConfig {
   static String purshase_code =
       'your_purchase_code'; // enter your purchase_code here
   static const bool HTTPS = true; //if you are using localhost set it to false
-  static const DOMAIN_PATH = "beta.elfnon.com"; // enter your domain name  here
+  static const DOMAIN_PATH =
+      "mithaq-marriage.com"; // enter your domain name here
+  // static const DOMAIN_PATH = "beta.elfnon.com"; // previous backend
 
   // do not configure these below
   static const String API_ENDPATH = "api";

@@ -281,9 +281,7 @@ class _SectionRow extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               Icon(
-                Directionality.of(context) == TextDirection.rtl
-                    ? Icons.chevron_left_rounded
-                    : Icons.chevron_right_rounded,
+                Icons.chevron_right_rounded,
                 size: 17,
                 color: context.mutedColor,
               ),

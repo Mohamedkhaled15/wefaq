@@ -315,7 +315,7 @@ class _SettingsRow extends StatelessWidget {
               ),
               if (value != null) ...[
                 const SizedBox(width: 8),
-                Flexible(
+                Expanded(
                   child: Text(
                     value!,
                     maxLines: 1,
@@ -335,9 +335,7 @@ class _SettingsRow extends StatelessWidget {
               ] else if (onTap != null) ...[
                 const SizedBox(width: 4),
                 Icon(
-                  Directionality.of(context) == TextDirection.rtl
-                      ? Icons.chevron_left_rounded
-                      : Icons.chevron_right_rounded,
+                  Icons.chevron_right_rounded,
                   size: 17,
                   color: context.mutedColor,
                 ),
