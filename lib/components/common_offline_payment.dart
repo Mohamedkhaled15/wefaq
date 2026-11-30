@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_redux/flutter_redux.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wesall_app/components/group_item.dart';
 import 'package:wesall_app/components/group_item_with_child.dart';
@@ -12,7 +12,6 @@ import '../main.dart';
 import '../redux/app/app_state.dart';
 import '../screens/others/offline/offline_payment_reducer.dart';
 import 'common_app_bar.dart';
-import 'common_input.dart';
 
 class CommonOfflinePayment extends StatefulWidget {
   var amount;
@@ -47,9 +46,7 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
   void initState() {
     super.initState();
 
-    controller
-        .loadHtmlString(html(widget.details))
-        .then((value) => makeHeight());
+    controller.loadHtmlString(html(widget.details)).then((value) => makeHeight());
   }
 
   Future<void> makeHeight() async {
@@ -105,10 +102,7 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
-              height: webViewHeight,
-              child: WebViewWidget(controller: controller),
-            ),
+            SizedBox(height: webViewHeight, child: WebViewWidget(controller: controller)),
             Const.height20,
             const Divider(),
             GroupItem(
@@ -126,19 +120,18 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
                 children: [
                   TextFormField(
                     readOnly: true,
-                    decoration: InputStyle.inputDecoration_text_field(
-                      hint: state.offlinePaymentState!.imgName ?? "Choose file",
-                    ),
+                    // decoration: InputStyle.inputDecoration_text_field(
+                    //   hint: state.offlinePaymentState!.imgName ?? "Choose file",
+                    // ),
                   ),
+
                   Positioned(
                     right: 5,
                     child: SizedBox(
                       width: 100,
                       child: TextButton(
                         style: ButtonStyle(
-                          backgroundColor: WidgetStateProperty.all<Color>(
-                            MyTheme.white,
-                          ),
+                          backgroundColor: WidgetStateProperty.all<Color>(MyTheme.white),
                           shape: WidgetStateProperty.all(
                             const RoundedRectangleBorder(
                               borderRadius: BorderRadius.only(
@@ -149,10 +142,7 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
                           ),
                         ),
                         onPressed: () => store.dispatch(getImageAction()),
-                        child: Text(
-                          'Browse',
-                          style: Styles.regular_storm_grey_12,
-                        ),
+                        child: Text('Browse', style: Styles.regular_storm_grey_12),
                       ),
                     ),
                   ),
@@ -172,9 +162,7 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
               children: [
                 TextButton(
                   style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all(
-                      MyTheme.app_accent_color,
-                    ),
+                    backgroundColor: WidgetStateProperty.all(MyTheme.app_accent_color),
                     fixedSize: WidgetStateProperty.all(const Size(100.0, 20.0)),
                   ),
                   onPressed: () {
@@ -183,8 +171,7 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
                           // wallet recharge offline action
                           OfflineRechargeWalletAction(
                             amount: widget.amount.toString(),
-                            manualPaymentId:
-                                widget.manual_payment_id.toString(),
+                            manualPaymentId: widget.manual_payment_id.toString(),
                           ),
                         )
                         : store.dispatch(
@@ -192,8 +179,7 @@ class _CommonOfflinePaymentState extends State<CommonOfflinePayment> {
                           OfflineBuyPackageAction(
                             amount: widget.amount.toString(),
                             packageId: widget.package_id.toString(),
-                            manualPaymentId:
-                                widget.manual_payment_id.toString(),
+                            manualPaymentId: widget.manual_payment_id.toString(),
                           ),
                         );
                   },
