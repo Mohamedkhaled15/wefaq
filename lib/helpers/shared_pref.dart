@@ -1,4 +1,3 @@
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPref {
@@ -16,6 +15,7 @@ class SharedPref {
     _prefs = await SharedPreferences.getInstance();
     _checkAndClearInvalidData();
   }
+
   void _checkAndClearInvalidData() {
     if (_prefs != null) {
       if (_prefs!.containsKey('isLoggedIn') &&
@@ -95,6 +95,7 @@ class SharedPref {
   set userEmail(String value) {
     _prefs?.setString('userEmail', value);
   }
+
   ///deactivation status
   String get deactivated => _prefs?.getString('deactivated') ?? '';
 

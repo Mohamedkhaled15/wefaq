@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../models_response/manage_profile/get_manage_profile/attitude_behavior_get_response.dart';
 
@@ -24,10 +24,10 @@ class AttitudeBehaviorState {
   });
 
   AttitudeBehaviorState.initialState()
-      : isLoading = false,
-        attitudeBehaviorData = null,
-        affectionController = TextEditingController(text: ''),
-        humorController = TextEditingController(text: ''),
-        religiousServiceController = TextEditingController(text: ''),
-        politicalViewsController = TextEditingController(text: '');
+    : isLoading = false,
+      attitudeBehaviorData = null,
+      affectionController = TextEditingController(text: ''),
+      humorController = TextEditingController(text: ''),
+      religiousServiceController = TextEditingController(text: ''),
+      politicalViewsController = TextEditingController(text: '');
 }

@@ -2,11 +2,15 @@ var this_year = DateTime.now().year.toString();
 
 class AppConfig {
   // configure this
-  static String copyright_text = "© ActiveItZone $this_year"; //it will show in your splash screen
-  static String app_name = "ميثاق"; //it will show in your splash screen
-  static String purshase_code = 'your_purchase_code'; // enter your purchase_code here
+  static String copyright_text =
+      "© ActiveItZone $this_year"; //it will show in your splash screen
+  static String app_name = "وفاق"; //it will show in your splash screen
+  static String purshase_code =
+      'your_purchase_code'; // enter your purchase_code here
   static const bool HTTPS = true; //if you are using localhost set it to false
-  static const DOMAIN_PATH = "beta.elfnon.com"; // enter your domain name  here
+  static const DOMAIN_PATH =
+      "mithaq-marriage.com"; // enter your domain name here
+  // static const DOMAIN_PATH = "beta.elfnon.com"; // previous backend
 
   // do not configure these below
   static const String API_ENDPATH = "api";

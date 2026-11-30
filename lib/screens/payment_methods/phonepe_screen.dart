@@ -1,7 +1,11 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
+// NOTE: PhonePe SDK integration is pending - the fields, locals and the
+// transaction helper below are kept for that work, hence the ignores.
+// ignore_for_file: unused_field, unused_local_variable, unused_element
+
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:flutter_redux/flutter_redux.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
@@ -53,7 +57,10 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
     try {
       final response = await AizApi.get(
         Uri.parse("${AppConfig.BASE_URL}/phonepe-credentials"),
-        headers: {"Accept": "application/json", "Authorization": "Bearer $accessToken"},
+        headers: {
+          "Accept": "application/json",
+          "Authorization": "Bearer $accessToken",
+        },
       );
 
       if (response.statusCode == 200) {
@@ -209,7 +216,10 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
         MaterialPageRoute(builder: (context) => const Account()),
         (route) => false,
       );
-      Navigator.push(context, MaterialPageRoute(builder: (context) => MyWallet(from_wallet: true)));
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => MyWallet(from_wallet: true)),
+      );
     } else if (widget.payment_type == "package_payment") {
       Navigator.pushAndRemoveUntil(
         context,
@@ -218,7 +228,9 @@ class _PhonePeScreenState extends State<PhonePeScreen> {
       );
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => PackageHistory(from_package: true)),
+        MaterialPageRoute(
+          builder: (context) => PackageHistory(from_package: true),
+        ),
       );
     } else {
       Navigator.pop(context, true);

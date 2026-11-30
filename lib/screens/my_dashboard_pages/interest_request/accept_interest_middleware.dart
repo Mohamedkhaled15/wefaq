@@ -14,13 +14,15 @@ ThunkAction<AppState> acceptInterestMiddleware({userId}) {
     store.dispatch(AcceptRejectActions.accept);
 
     try {
-      var data =
-          await InterestRepository().accept_interest_requests(userId: userId);
+      var data = await InterestRepository().accept_interest_requests(
+        userId: userId,
+      );
       store.dispatch(AcceptRejectActions.accept);
 
       if (data.result) {
         store.dispatch(
-            ShowMessageAction(msg: data.message, color: MyTheme.success));
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
+        );
         store.dispatch(Reset.interestRequestList);
         store.dispatch(interestRequestMiddleware());
       } else {
@@ -29,7 +31,7 @@ ThunkAction<AppState> acceptInterestMiddleware({userId}) {
         );
       }
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };

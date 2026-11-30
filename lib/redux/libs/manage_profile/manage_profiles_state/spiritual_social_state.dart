@@ -1,8 +1,8 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/models_response/common_models/ddown.dart';
 import 'package:wesall_app/models_response/drop_down/caste.dart';
 import 'package:wesall_app/models_response/drop_down/subcaste.dart';
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/spiritual_social_get_response.dart';
-import 'package:flutter/material.dart';
 
 class SpiritualSocialState {
   bool? isloading;
@@ -19,6 +19,14 @@ class SpiritualSocialState {
   DDown? caste_val;
   DDown? sub_caste_val;
   DDown? family_val;
+  String? religiousLevel;
+  List<String> religiousLevelItems = [
+    'Practicing',
+    'Not Practicing',
+    'Moderate',
+    'Very Religious',
+    'Just Starting',
+  ];
 
   void set_sloader() {
     isloading = !isloading!;

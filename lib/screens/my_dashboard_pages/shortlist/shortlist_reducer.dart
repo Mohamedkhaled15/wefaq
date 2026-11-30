@@ -1,5 +1,5 @@
 import 'package:wesall_app/main.dart';
-import 'package:wesall_app/screens/my_dashboard_pages/shortlist/removeFromShortlistMiddleware.dart';
+import 'package:wesall_app/screens/my_dashboard_pages/shortlist/remove_from_shortlist_middleware.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/shortlist/shortlist_action.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/shortlist/shortlist_state.dart';
 
@@ -45,23 +45,36 @@ ShortlistState? shortlist_reducer(ShortlistState? state, dynamic action) {
   return state;
 }
 
-ShortlistState rest_add_short_list_response(ShortlistState? state, dynamic action) {
+ShortlistState rest_add_short_list_response(
+  ShortlistState? state,
+  dynamic action,
+) {
   state = ShortlistState.initialState();
   return state;
 }
 
-ShortlistState delete_from_shortlist(ShortlistState state, DeleteShortlist action) {
+ShortlistState delete_from_shortlist(
+  ShortlistState state,
+  DeleteShortlist action,
+) {
   state.delete = !state.delete!;
   return state;
 }
 
-ShortlistState deleteShortlistItem(ShortlistState state, RemoveShortlistAction action) {
+ShortlistState deleteShortlistItem(
+  ShortlistState state,
+  RemoveShortlistAction action,
+) {
   state.shortlistData!.remove(action.data);
-  store.dispatch(removeFromShortlistMiddleware(
-      context: action.context, user: action.data));
+  store.dispatch(
+    removeFromShortlistMiddleware(context: action.context, user: action.data),
+  );
   return state;
 }
 
-ShortlistState? addShortlistItem(ShortlistState? state, AddShortlistAction action) {
+ShortlistState? addShortlistItem(
+  ShortlistState? state,
+  AddShortlistAction action,
+) {
   return state;
 }

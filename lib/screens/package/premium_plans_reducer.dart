@@ -3,7 +3,9 @@ import 'package:wesall_app/models_response/package/package_list_response.dart';
 import 'package:wesall_app/screens/package/premium_plans_state.dart';
 
 PremiumPlansState? premium_plans_reducer(
-    PremiumPlansState? state, dynamic action) {
+  PremiumPlansState? state,
+  dynamic action,
+) {
   if (action is PackageListStoreAction) {
     state!.isFetching = false;
     state.premiumList = action.payload!.data;

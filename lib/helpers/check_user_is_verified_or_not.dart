@@ -1,12 +1,12 @@
-
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../const/my_theme.dart';
 import '../screens/core.dart';
 
 Future<void> checkUserVerificationAndNavigate(
-    BuildContext context, dynamic page) async {
-
+  BuildContext context,
+  dynamic page,
+) async {
   if (store.state.userVerifyState?.isApprove != true) {
     OneContext().pop();
     store.dispatch(

@@ -1,30 +1,31 @@
 import 'package:wesall_app/const/my_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class ContainerWithIcon extends StatelessWidget {
   // variables
   final Gradient? gradient;
   final String? icon;
-  double? width = 36;
-  double? height = 36;
-  double? radius = 12;
+  final double? width;
+  final double? height;
+  final double? radius;
 
   final Color? color;
   final Function? onpressed;
-  double? opacity = 1;
-  bool isChecked;
+  final double? opacity;
+  final bool isChecked;
 
-  ContainerWithIcon(
-      {super.key,
-      this.gradient,
-      this.icon,
-      this.width,
-      this.height,
-      this.radius,
-      this.color,
-      this.onpressed,
-      this.opacity,
-      this.isChecked = false});
+  const ContainerWithIcon({
+    super.key,
+    this.gradient,
+    this.icon,
+    this.width = 36,
+    this.height = 36,
+    this.radius = 12,
+    this.color,
+    this.onpressed,
+    this.opacity = 1,
+    this.isChecked = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -35,10 +36,8 @@ class ContainerWithIcon extends StatelessWidget {
         height: height,
         padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(
-            Radius.circular(radius!),
-          ),
-          color: color?.withOpacity(opacity!),
+          borderRadius: BorderRadius.all(Radius.circular(radius!)),
+          color: color?.withValues(alpha: opacity!),
           gradient: color == null ? gradient : null,
         ),
         child: Center(

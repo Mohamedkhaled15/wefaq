@@ -1,8 +1,8 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/redux/libs/auth/reset_password_reducer.dart';
 import 'package:wesall_app/repository/auth_repository.dart';
 import 'package:wesall_app/screens/auth/signin/signin.dart';
-import 'package:flutter/material.dart';
 
 import '../../../screens/core.dart';
 
@@ -28,24 +28,17 @@ ThunkAction<AppState> resetPasswordMiddleware({
 
       if (data.result) {
         store.dispatch(
-          ShowMessageAction(
-            msg: data.message,
-            color: MyTheme.success,
-          ),
+          ShowMessageAction(msg: data.message, color: MyTheme.success),
         );
 
+        if (!context.mounted) return;
         Navigator.pushReplacement<void, void>(
           context,
-          MaterialPageRoute<void>(
-            builder: (BuildContext context) => Login(),
-          ),
+          MaterialPageRoute<void>(builder: (BuildContext context) => Login()),
         );
       } else {
         store.dispatch(
-          ShowMessageAction(
-            msg: data.message,
-            color: MyTheme.failure,
-          ),
+          ShowMessageAction(msg: data.message, color: MyTheme.failure),
         );
       }
     } catch (e) {

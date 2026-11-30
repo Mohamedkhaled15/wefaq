@@ -26,4 +26,3 @@ class IsObscureAction {
     return 'IsObscureAction{}';
   }
 }
-

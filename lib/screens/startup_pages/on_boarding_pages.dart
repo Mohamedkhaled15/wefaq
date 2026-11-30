@@ -1,13 +1,13 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/app_navigation.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../helpers/shared_pref.dart';
 import '../../redux/libs/app_info/app_info_action.dart';
@@ -100,7 +100,9 @@ class _OnBoardingPagesState extends State<OnBoardingPages> {
                                   controller: _pageController,
                                   count: state.appInfoState!.list!.length,
                                   effect: ExpandingDotsEffect(
-                                    dotColor: Colors.white.withOpacity(0.8),
+                                    dotColor: Colors.white.withValues(
+                                      alpha: 0.8,
+                                    ),
                                     activeDotColor: Colors.white,
                                     dotHeight: 8,
                                     dotWidth: 8,
@@ -156,14 +158,14 @@ class _OnBoardingPagesState extends State<OnBoardingPages> {
 }
 
 class AppInfoCard extends StatelessWidget {
-  int? itemLength;
-  int? itemIndex;
-  String? icon;
-  int? steps;
-  String? hwt_title;
-  String? hwt_subtitle;
+  final int? itemLength;
+  final int? itemIndex;
+  final String? icon;
+  final int? steps;
+  final String? hwt_title;
+  final String? hwt_subtitle;
 
-  AppInfoCard({
+  const AppInfoCard({
     super.key,
     this.itemLength,
     this.itemIndex,

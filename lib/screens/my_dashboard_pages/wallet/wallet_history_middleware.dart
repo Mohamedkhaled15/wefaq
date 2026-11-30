@@ -12,7 +12,7 @@ ThunkAction<AppState> walletHistoryMiddleware() {
       store.dispatch(MyWalletHistoryStoreAction(payload: response));
     } catch (e) {
       store.dispatch(MyWalletHistoryFailureAction(error: e.toString()));
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };

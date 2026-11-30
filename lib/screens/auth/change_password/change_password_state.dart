@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class ChangePasswordState {
   bool cp_loader;
@@ -11,8 +11,8 @@ class ChangePasswordState {
   TextEditingController confirmPasswordController = TextEditingController();
 
   ChangePasswordState.initialState()
-      : oldpass = false,
-        newpass = false,
-        confirmpass = false,
-        cp_loader = false;
+    : oldpass = false,
+      newpass = false,
+      confirmpass = false,
+      cp_loader = false;
 }

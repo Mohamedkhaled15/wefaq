@@ -1,14 +1,24 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/basic_form_widget.dart';
+
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
+
 import 'package:wesall_app/const/my_theme.dart';
+
 import 'package:wesall_app/const/style.dart';
+
 import 'package:wesall_app/helpers/device_info.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
+
 import 'package:wesall_app/models_response/common_models/ddown.dart';
+
 import 'package:wesall_app/redux/libs/drop_down/city_middleware.dart';
+
 import 'package:wesall_app/redux/libs/drop_down/state_middleware.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/present_address_reducer.dart';
+
 import 'package:wesall_app/screens/core.dart';
 
 import '../../redux/libs/manage_profile/manage_profile_middleware/manage_profile_update_middlewares.dart';
@@ -129,78 +139,76 @@ class _PresentAddressState extends State<PresentAddress> {
   }
 
   Widget build_body(BuildContext context, AppState state) {
-    return Container(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          build_title(context, state),
-          build_country(context, state),
-          build_state(context, state),
-          build_city(context, state),
-          build_postal_code(context, state),
-          InkWell(
-            onTap: () {
-              FocusManager.instance.primaryFocus?.unfocus();
-              if (!_formKey.currentState!.validate()) {
-                // store.dispatch(ShowMessageAction(msg: "Form's not validated!"));
-              } else {
-                store.dispatch(
-                  presentAddressUpdateMiddleware(
-                    country:
-                        state
-                            .manageProfileCombineState
-                            ?.presentAddressState
-                            ?.selected_country
-                            ?.id,
-                    state:
-                        state
-                            .manageProfileCombineState
-                            ?.presentAddressState
-                            ?.selected_state
-                            ?.id,
-                    city:
-                        state
-                            .manageProfileCombineState
-                            ?.presentAddressState
-                            ?.selected_city
-                            ?.id,
-                    postal_code: _postal_codeController.text,
-                  ),
-                );
-              }
-            },
-            child: Container(
-              height: 45,
-              width: DeviceInfo(context).width,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment(0.8, 1),
-                  colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        build_title(context, state),
+        build_country(context, state),
+        build_state(context, state),
+        build_city(context, state),
+        build_postal_code(context, state),
+        InkWell(
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            if (!_formKey.currentState!.validate()) {
+              // store.dispatch(ShowMessageAction(msg: "Form's not validated!"));
+            } else {
+              store.dispatch(
+                presentAddressUpdateMiddleware(
+                  country:
+                      state
+                          .manageProfileCombineState
+                          ?.presentAddressState
+                          ?.selected_country
+                          ?.id,
+                  state:
+                      state
+                          .manageProfileCombineState
+                          ?.presentAddressState
+                          ?.selected_state
+                          ?.id,
+                  city:
+                      state
+                          .manageProfileCombineState
+                          ?.presentAddressState
+                          ?.selected_city
+                          ?.id,
+                  postal_code: _postal_codeController.text,
                 ),
-                borderRadius: BorderRadius.all(Radius.circular(6.0)),
+              );
+            }
+          },
+          child: Container(
+            height: 45,
+            width: DeviceInfo(context).width,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment(0.8, 1),
+                colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
               ),
-              child: Center(
-                child:
-                    state
-                                .manageProfileCombineState!
-                                .presentAddressState!
-                                .saveChangesLoader ==
-                            false
-                        ? Text(
-                          AppLocalizations.of(context)!.save_change_btn_text,
-                          style: Styles.bold_white_14,
-                        )
-                        : Center(
-                          child: CircularProgressIndicator(
-                            color: MyTheme.storm_grey,
-                          ),
+              borderRadius: BorderRadius.all(Radius.circular(6.0)),
+            ),
+            child: Center(
+              child:
+                  state
+                              .manageProfileCombineState!
+                              .presentAddressState!
+                              .saveChangesLoader ==
+                          false
+                      ? Text(
+                        AppLocalizations.of(context)!.save_change_btn_text,
+                        style: Styles.bold_white_14,
+                      )
+                      : Center(
+                        child: CircularProgressIndicator(
+                          color: MyTheme.storm_grey,
                         ),
-              ),
+                      ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 

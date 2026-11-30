@@ -1,5 +1,6 @@
 import 'package:wesall_app/components/common_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
+
 import 'package:http/http.dart' as http;
 
 import '../../../app_config.dart';
@@ -60,7 +61,10 @@ class VerifyPage extends StatelessWidget {
           return;
         }
 
-        final image = await http.MultipartFile.fromPath(element.key!, element.data.path);
+        final image = await http.MultipartFile.fromPath(
+          element.key!,
+          element.data.path,
+        );
 
         httpReq.files.add(image);
       }
@@ -75,7 +79,7 @@ class VerifyPage extends StatelessWidget {
       if (res.result) {
         store.dispatch(getUserIsApproveAction());
 
-        Navigator.pop(context);
+        if (context.mounted) Navigator.pop(context);
       }
     });
   }
@@ -105,7 +109,10 @@ class VerifyPage extends StatelessWidget {
             body:
                 !state.userVerifyState!.isFetching!
                     ? ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 10,
+                      ),
                       itemBuilder:
                           (context, index) => Container(
                             padding: const EdgeInsets.only(bottom: 10),
@@ -113,31 +120,58 @@ class VerifyPage extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 buildTitle(
-                                  state.userVerifyState!.formList![index].title.toString(),
+                                  state.userVerifyState!.formList![index].title
+                                      .toString(),
                                 ),
                                 const SizedBox(height: 10),
-                                if (state.userVerifyState!.formList![index].type == "text")
+                                if (state
+                                        .userVerifyState!
+                                        .formList![index]
+                                        .type ==
+                                    "text")
                                   buildEditTextField(
-                                    state.userVerifyState!.formList![index].title,
-                                    state.userVerifyState!.formList![index].data,
+                                    state
+                                        .userVerifyState!
+                                        .formList![index]
+                                        .title,
+                                    state
+                                        .userVerifyState!
+                                        .formList![index]
+                                        .data,
                                   )
-                                else if (state.userVerifyState!.formList![index].type == "select")
+                                else if (state
+                                        .userVerifyState!
+                                        .formList![index]
+                                        .type ==
+                                    "select")
                                   buildDropDown(
                                     index,
                                     state.userVerifyState!.formList![index]
                                         as VerificationModel<String?>,
                                   )
-                                else if (state.userVerifyState!.formList![index].type ==
+                                else if (state
+                                        .userVerifyState!
+                                        .formList![index]
+                                        .type ==
                                     "multi_select")
                                   buildMultiSelect(index)
-                                else if (state.userVerifyState!.formList![index].type == "file")
+                                else if (state
+                                        .userVerifyState!
+                                        .formList![index]
+                                        .type ==
+                                    "file")
                                   buildFile(index)
-                                else if (state.userVerifyState!.formList![index].type == "radio")
+                                else if (state
+                                        .userVerifyState!
+                                        .formList![index]
+                                        .type ==
+                                    "radio")
                                   buildRadio(index),
                               ],
                             ),
                           ),
-                      separatorBuilder: (context, index) => const SizedBox(height: 10),
+                      separatorBuilder:
+                          (context, index) => const SizedBox(height: 10),
                       itemCount: state.userVerifyState!.formList!.length,
                     )
                     : CommonWidget.circularIndicator,
@@ -152,17 +186,26 @@ class VerifyPage extends StatelessWidget {
                 elevation: 0.0,
                 // primary: MyTheme.black,
               ),
-              child: const Text('Submit', style: TextStyle(fontSize: 14, color: MyTheme.white)),
+              child: const Text(
+                'Submit',
+                style: TextStyle(fontSize: 14, color: MyTheme.white),
+              ),
             ),
           ),
     );
   }
 
   Text buildTitle(title) {
-    return Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold));
+    return Text(
+      title,
+      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+    );
   }
 
-  Widget buildEditTextField(String? hint, TextEditingController? textEditingController) {
+  Widget buildEditTextField(
+    String? hint,
+    TextEditingController? textEditingController,
+  ) {
     return Container(
       height: 46,
       width: double.infinity,
@@ -171,7 +214,7 @@ class VerifyPage extends StatelessWidget {
         color: MyTheme.white,
         boxShadow: [
           BoxShadow(
-            color: MyTheme.black.withOpacity(0.15),
+            color: MyTheme.black.withValues(alpha: 0.15),
             blurRadius: 20,
             spreadRadius: 0.0,
             offset: const Offset(0.0, 10.0),
@@ -191,7 +234,10 @@ class VerifyPage extends StatelessWidget {
             borderRadius: const BorderRadius.all(Radius.circular(10.0)),
           ),
           focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: MyTheme.white.withOpacity(0.5), width: 1),
+            borderSide: BorderSide(
+              color: MyTheme.white.withValues(alpha: 0.5),
+              width: 1,
+            ),
             borderRadius: const BorderRadius.all(Radius.circular(10.0)),
           ),
           contentPadding: const EdgeInsets.only(left: 16.0),
@@ -209,14 +255,12 @@ class VerifyPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         color: MyTheme.white,
         boxShadow: [
-          true
-              ? BoxShadow(
-                color: MyTheme.black.withOpacity(0.15),
-                blurRadius: 20,
-                spreadRadius: 0.0,
-                offset: const Offset(0.0, 10.0),
-              )
-              : const BoxShadow(),
+          BoxShadow(
+            color: MyTheme.black.withValues(alpha: 0.15),
+            blurRadius: 20,
+            spreadRadius: 0.0,
+            offset: const Offset(0.0, 10.0),
+          ),
         ],
       ),
       child: DropdownButton<String>(
@@ -231,7 +275,12 @@ class VerifyPage extends StatelessWidget {
         value: model.data,
         items:
             store.state.userVerifyState!.formList![index].options!
-                .map((value) => DropdownMenuItem<String>(value: value, child: Text(value)))
+                .map(
+                  (value) => DropdownMenuItem<String>(
+                    value: value,
+                    child: Text(value),
+                  ),
+                )
                 .toList(),
       ),
     );
@@ -249,14 +298,12 @@ class VerifyPage extends StatelessWidget {
             borderRadius: BorderRadius.circular(6),
             color: MyTheme.white,
             boxShadow: [
-              true
-                  ? BoxShadow(
-                    color: MyTheme.black.withOpacity(0.15),
-                    blurRadius: 20,
-                    spreadRadius: 0.0,
-                    offset: const Offset(0.0, 10.0),
-                  )
-                  : const BoxShadow(),
+              BoxShadow(
+                color: MyTheme.black.withValues(alpha: 0.15),
+                blurRadius: 20,
+                spreadRadius: 0.0,
+                offset: const Offset(0.0, 10.0),
+              ),
             ],
           ),
           child: DropdownButton<String>(
@@ -265,14 +312,23 @@ class VerifyPage extends StatelessWidget {
             underline: Container(),
             isExpanded: true,
             onChanged: (String? value) {
-              if (!store.state.userVerifyState!.formList![index].data.contains(value)) {
-                store.dispatch(SetMultipleSelectValueAction(index: index, payload: value));
+              if (!store.state.userVerifyState!.formList![index].data.contains(
+                value,
+              )) {
+                store.dispatch(
+                  SetMultipleSelectValueAction(index: index, payload: value),
+                );
               }
             },
             icon: const Icon(Icons.arrow_drop_down),
             items:
                 store.state.userVerifyState!.formList![index].options!
-                    .map((value) => DropdownMenuItem<String>(value: value, child: Text(value)))
+                    .map(
+                      (value) => DropdownMenuItem<String>(
+                        value: value,
+                        child: Text(value),
+                      ),
+                    )
                     .toList(),
           ),
         ),
@@ -286,14 +342,21 @@ class VerifyPage extends StatelessWidget {
                   SizedBox(
                     width: 46,
                     child: Text(
-                      store.state.userVerifyState!.formList![index].data[subIndex],
+                      store
+                          .state
+                          .userVerifyState!
+                          .formList![index]
+                          .data[subIndex],
                       style: const TextStyle(fontSize: 12),
                     ),
                   ),
                   TextButton(
                     onPressed: () {
                       store.dispatch(
-                        SetMultipleSelectRemoveAction(index: index, payload: subIndex),
+                        SetMultipleSelectRemoveAction(
+                          index: index,
+                          payload: subIndex,
+                        ),
                       );
                     },
                     child: const Icon(Icons.close, size: 12),
@@ -310,25 +373,31 @@ class VerifyPage extends StatelessWidget {
   Widget radio(index, subIndex) {
     return Radio<String>(
       value: store.state.userVerifyState!.formList![index].options![subIndex],
+    );
+  }
+
+  Widget buildRadio(index) {
+    return RadioGroup<String>(
       groupValue: store.state.userVerifyState!.formList![index].data,
       onChanged: (String? value) {
         store.dispatch(SetSelectValueAction(index: index, payload: value));
       },
-    );
-  }
-
-  Column buildRadio(index) {
-    return Column(
-      children: List.generate(
-        store.state.userVerifyState!.formList![index].options!.length,
-        (subIndex) => Row(
-          children: [
-            radio(index, subIndex),
-            Text(
-              store.state.userVerifyState!.formList![index].options![subIndex],
-              style: const TextStyle(fontSize: 14, color: MyTheme.black),
-            ),
-          ],
+      child: Column(
+        children: List.generate(
+          store.state.userVerifyState!.formList![index].options!.length,
+          (subIndex) => Row(
+            children: [
+              radio(index, subIndex),
+              Text(
+                store
+                    .state
+                    .userVerifyState!
+                    .formList![index]
+                    .options![subIndex],
+                style: const TextStyle(fontSize: 14, color: MyTheme.black),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -348,7 +417,7 @@ class VerifyPage extends StatelessWidget {
               color: MyTheme.white,
               boxShadow: [
                 BoxShadow(
-                  color: MyTheme.black.withOpacity(0.15),
+                  color: MyTheme.black.withValues(alpha: 0.15),
                   blurRadius: 20,
                   spreadRadius: 0.0,
                   offset: const Offset(0.0, 10.0),
@@ -379,7 +448,10 @@ class VerifyPage extends StatelessWidget {
                   alignment: Alignment.center,
                   height: 46,
                   width: 80,
-                  child: Text('Browser', style: TextStyle(fontSize: 12, color: MyTheme.gull_grey)),
+                  child: Text(
+                    'Browser',
+                    style: TextStyle(fontSize: 12, color: MyTheme.gull_grey),
+                  ),
                 ),
               ],
             ),
@@ -387,7 +459,11 @@ class VerifyPage extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         store.state.userVerifyState!.formList![index].data != null
-            ? Image.file(store.state.userVerifyState!.formList![index].data, height: 80, width: 100)
+            ? Image.file(
+              store.state.userVerifyState!.formList![index].data,
+              height: 80,
+              width: 100,
+            )
             : const SizedBox.shrink(),
       ],
     );

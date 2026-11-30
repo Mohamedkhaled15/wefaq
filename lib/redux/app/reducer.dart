@@ -1,6 +1,3 @@
-import 'package:wesall_app/app_config.dart';
-import 'package:wesall_app/helpers/aiz_api_request.dart';
-import 'package:wesall_app/helpers/shared_pref.dart';
 import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/redux/libs/app_info/app_info_reducer.dart';
 import 'package:wesall_app/redux/libs/auth/auth_reducer.dart';
@@ -46,6 +43,8 @@ import 'package:wesall_app/screens/startup_pages/landing_page/landing.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket_create_reducer.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket_reducer.dart';
+import 'package:wesall_app/screens/consultation/consultation_reducer.dart';
+import 'package:wesall_app/screens/guardian/guardian_reducer.dart';
 import 'package:wesall_app/screens/user_pages/public_profile_reducer.dart';
 
 import '../../screens/account/account_state.dart';
@@ -73,20 +72,41 @@ AppState reducer(AppState state, dynamic action) {
   return AppState(
     signUpState: sign_up_reducer(state.signUpState!, action),
     userVerifyState: userVerifyReducer(state.userVerifyState!, action),
-    offlinePaymentState: offlinePaymentReducer(state.offlinePaymentState, action),
+    offlinePaymentState: offlinePaymentReducer(
+      state.offlinePaymentState,
+      action,
+    ),
     contactUsState: contact_us_reducer(state.contactUsState, action),
-    packagePaymentWithWalletState: ppwws_reducer(state.packagePaymentWithWalletState, action),
+    packagePaymentWithWalletState: ppwws_reducer(
+      state.packagePaymentWithWalletState,
+      action,
+    ),
     staticPageState: staticPageReducer(state.staticPageState, action),
     showMessageState: state.showMessageState,
     memberInfoState: member_info_reducer(state.memberInfoState, action),
-    matchedProfileState: matched_profile_state(state.matchedProfileState, action),
-    publicProfileState: public_profile_reducer(state.publicProfileState, action),
+    matchedProfileState: matched_profile_state(
+      state.matchedProfileState,
+      action,
+    ),
+    publicProfileState: public_profile_reducer(
+      state.publicProfileState,
+      action,
+    ),
     contactViewState: contact_view_reducer(state.contactViewState, action),
     paymentTypesState: payment_types_reducer(state.paymentTypesState, action),
     signInState: sign_in_reducer(state.signInState, action),
-    referralEarningState: referralEarningReducer(state.referralEarningState, action),
-    packageDetailsState: package_details_reducer(state.packageDetailsState, action),
-    forgetPasswordState: forgetpassword_reducer(state.forgetPasswordState, action),
+    referralEarningState: referralEarningReducer(
+      state.referralEarningState,
+      action,
+    ),
+    packageDetailsState: package_details_reducer(
+      state.packageDetailsState,
+      action,
+    ),
+    forgetPasswordState: forgetpassword_reducer(
+      state.forgetPasswordState,
+      action,
+    ),
     premiumPlansState: premium_plans_reducer(state.premiumPlansState, action),
     basicSearchState: basic_search_reducer(state.basicSearchState, action),
     referralState: referral_reducer(state.referralState, action),
@@ -94,39 +114,69 @@ AppState reducer(AppState state, dynamic action) {
     verifyState: verify_reducer(state.verifyState, action),
     chatDetailsState: chat_details_reducer(state.chatDetailsState, action),
     appInfoState: app_info_reducer(state.appInfoState, action),
-    changePasswordState: change_password_reducer(state.changePasswordState, action),
+    changePasswordState: change_password_reducer(
+      state.changePasswordState,
+      action,
+    ),
     manageProfileCombineState: manage_profile_combine_reducer(
       state.manageProfileCombineState,
       action,
     ),
-    referralWithdrawRequestHistoryState: referral_withdraw_request_history_reducer(
-      state.referralWithdrawRequestHistoryState,
-      action,
-    ),
+    referralWithdrawRequestHistoryState:
+        referral_withdraw_request_history_reducer(
+          state.referralWithdrawRequestHistoryState,
+          action,
+        ),
     notificationState: notification_reducer(state.notificationState, action),
     myWalletState: my_wallet_reducer(state.myWalletState, action),
     myHappyStoryState: my_happy_story_reducer(state.myHappyStoryState, action),
-    supportTicketState: support_ticket_reducer(state.supportTicketState, action),
-    resetPasswordState: reset_password_reducer(state.resetPasswordState, action),
+    consultationState: consultationReducer(state.consultationState, action),
+    guardianState: guardianReducer(state.guardianState, action),
+    supportTicketState: support_ticket_reducer(
+      state.supportTicketState,
+      action,
+    ),
+    resetPasswordState: reset_password_reducer(
+      state.resetPasswordState,
+      action,
+    ),
     galleryImageState: gallery_image_reducer(state.galleryImageState, action),
     // accountState: account_reducer(state.accountState, action),
-    accountState: account_reducer(state.accountState ?? AccountState.initialState(), action),
+    accountState: account_reducer(
+      state.accountState ?? AccountState.initialState(),
+      action,
+    ),
     blogState: blog_reducer(state.blogState, action),
     exploreState: explore_reducer(state.exploreState, action),
     homeState: homeReducer(state.homeState ?? HomeState.initial(), action),
     packageState: package_reducer(state.packageState, action),
     myInterestState: my_interest_reducer(state.myInterestState, action),
-    interestRequestState: interest_request_reducer(state.interestRequestState, action),
+    interestRequestState: interest_request_reducer(
+      state.interestRequestState,
+      action,
+    ),
     shortlistState: shortlist_reducer(state.shortlistState, action),
     ignoreState: ignore_reducer(state.ignoreState, action),
     systemSettingState: feature_reducer(state.systemSettingState, action),
     addonState: addon_reducer(state.addonState, action),
     happyStoriesState: happy_stories_reducer(state.happyStoriesState, action),
     chatState: chat_reducer(state.chatState, action),
-    supportTicketCreateState: support_ticket_create_reducer(state.supportTicketCreateState, action),
-    supportTicketReplyState: support_ticket_reply_reducer(state.supportTicketReplyState, action),
-    galleryPictureViewState: gallery_picture_view_reducer(state.galleryPictureViewState, action),
-    pictureProfileViewState: profile_picture_view_reducer(state.pictureProfileViewState, action),
+    supportTicketCreateState: support_ticket_create_reducer(
+      state.supportTicketCreateState,
+      action,
+    ),
+    supportTicketReplyState: support_ticket_reply_reducer(
+      state.supportTicketReplyState,
+      action,
+    ),
+    galleryPictureViewState: gallery_picture_view_reducer(
+      state.galleryPictureViewState,
+      action,
+    ),
+    pictureProfileViewState: profile_picture_view_reducer(
+      state.pictureProfileViewState,
+      action,
+    ),
     authState: authReducer(state.authState, action),
     commonState: commonStateCountryReducer(state.commonState, action),
   );

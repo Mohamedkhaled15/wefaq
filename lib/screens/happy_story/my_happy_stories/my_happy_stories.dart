@@ -1,17 +1,28 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_summernote/flutter_summernote.dart';
+
 import 'package:image_picker/image_picker.dart';
+
+import 'package:wesall_app/core/ui/flutter_material.dart';
+
 import 'package:webview_flutter/webview_flutter.dart';
+
 import 'package:wesall_app/components/common_input.dart';
+
 import 'package:wesall_app/components/common_widget.dart';
+
 import 'package:wesall_app/const/my_theme.dart';
+
 import 'package:wesall_app/const/style.dart';
+
 import 'package:wesall_app/helpers/device_info.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
+
 import 'package:wesall_app/screens/core.dart';
+
 import 'package:wesall_app/screens/happy_story/my_happy_stories/get_happy_story_middleware.dart';
 
 import '../../../components/group_item_with_child.dart';
@@ -112,24 +123,26 @@ class _MyHappyStoriesState extends State<MyHappyStories> {
 
       final imageTemporay = File(image.path);
 
+      if (!mounted) return;
       setState(() {
         _image = imageTemporay;
         _img_name = imageTemporay.path.split('/').last;
       });
     } on PlatformException catch (e) {
-      print("Failed to pick Image: $e");
+      debugPrint("Failed to pick Image: $e");
     }
   }
 
   Future<void> send() async {
     if (!_formKey.currentState!.validate()) {
-
     } else {
+      final details = await descriptionKey.currentState?.getText() ?? '';
+      if (!mounted) return;
       store.dispatch(
         happystorystoreMiddleware(
           context: context,
           title: _story_titleController.text,
-          details: await descriptionKey.currentState?.getText() ?? '',
+          details: details,
           partner_name: _story_partnerNameController.text,
           photos: _image,
           video_provider: video_provider_value,

@@ -1,7 +1,7 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/enums/enums.dart';
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/introduction_get_response.dart';
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/introduction_state.dart';
-import 'package:flutter/material.dart';
 
 import '../../../../main.dart';
 import '../manage_profile_middleware/manage_profile_update_middlewares.dart';
@@ -21,9 +21,7 @@ IntroductionState? introduction_reducer(IntroductionState? state, action) {
     FocusManager.instance.primaryFocus?.unfocus();
 
     if (state!.formKey.currentState!.validate()) {
-      store.dispatch(
-        introUpdateMiddleware(text: state.textController!.text),
-      );
+      store.dispatch(introUpdateMiddleware(text: state.textController!.text));
     }
   }
   return state;

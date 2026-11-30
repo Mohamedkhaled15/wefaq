@@ -1,5 +1,5 @@
+import 'package:wesall_app/core/ui/flutter_cupertino.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:flutter/cupertino.dart';
 
 class LangText {
   BuildContext? context;

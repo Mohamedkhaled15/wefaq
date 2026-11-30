@@ -1,6 +1,5 @@
-
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/models_response/common_models/member_data.dart';
-import 'package:flutter/material.dart';
 
 class HomeState {
   bool? isFetching;

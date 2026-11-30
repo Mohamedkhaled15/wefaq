@@ -6,7 +6,9 @@ import '../../enums/enums.dart';
 import 'search_action.dart';
 
 BasicSearchState? basic_search_reducer(
-    BasicSearchState? state, dynamic action) {
+  BasicSearchState? state,
+  dynamic action,
+) {
   // store search data
   if (action is SearchStoreAction) {
     state!.isFetching = false;
@@ -90,22 +92,34 @@ BasicSearchState? basic_search_reducer(
   return state;
 }
 
-BasicSearchState addReligionValue(BasicSearchState state, BasicSearchReligionAdd action) {
+BasicSearchState addReligionValue(
+  BasicSearchState state,
+  BasicSearchReligionAdd action,
+) {
   state.religion_value = action.value;
   return state;
 }
 
-BasicSearchState addMotherTongue(BasicSearchState state, BasicSearchMotherTongueAdd action) {
+BasicSearchState addMotherTongue(
+  BasicSearchState state,
+  BasicSearchMotherTongueAdd action,
+) {
   state.mother_tongue = action.value;
   return state;
 }
 
-BasicSearchState basic_search_mother_tongue_clear(BasicSearchState state, dynamic action) {
+BasicSearchState basic_search_mother_tongue_clear(
+  BasicSearchState state,
+  dynamic action,
+) {
   state.mother_tongue = null;
   return state;
 }
 
-BasicSearchState basic_search_religion_clear(BasicSearchState state, dynamic action) {
+BasicSearchState basic_search_religion_clear(
+  BasicSearchState state,
+  dynamic action,
+) {
   state.religion_value = null;
   return state;
 }
@@ -117,7 +131,10 @@ BasicSearchState empty_caste(BasicSearchState state, SearchEmptyCaste action) {
   return state;
 }
 
-BasicSearchState empty_sub_caste(BasicSearchState state, SearchEmptySubCaste action) {
+BasicSearchState empty_sub_caste(
+  BasicSearchState state,
+  SearchEmptySubCaste action,
+) {
   state.subcasteResponse!.data!.clear();
   state.sub_caste_value = null;
   return state;
@@ -142,17 +159,26 @@ BasicSearchState caste_response(BasicSearchState state, CasteResponse action) {
   return state;
 }
 
-BasicSearchState sub_caste_response(BasicSearchState state, SubcasteResponse action) {
+BasicSearchState sub_caste_response(
+  BasicSearchState state,
+  SubcasteResponse action,
+) {
   state.subcasteResponse!.data = action.data;
   return state;
 }
 
-BasicSearchState state_response(BasicSearchState state, SearchGetStateValueAction action) {
+BasicSearchState state_response(
+  BasicSearchState state,
+  SearchGetStateValueAction action,
+) {
   state.stateResponse!.data = action.data;
   return state;
 }
 
-BasicSearchState city_response(BasicSearchState state, SearchGetCityValueAction action) {
+BasicSearchState city_response(
+  BasicSearchState state,
+  SearchGetCityValueAction action,
+) {
   state.cityResponse!.data = action.data;
   return state;
 }

@@ -1,15 +1,22 @@
 import 'package:wesall_app/models_response/drop_down/caste.dart';
 import 'package:wesall_app/models_response/drop_down/subcaste.dart';
+
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/spiritual_social_get_response.dart';
+
 import 'package:wesall_app/redux/libs/drop_down/sub_caste_middleware.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/spiritual_social_state.dart';
+
 import 'package:wesall_app/screens/core.dart';
 
 class SLoader {}
 
 class SpiritualSaveChanges {}
 
-SpiritualSocialState? spiritual_reducer(SpiritualSocialState? state, dynamic action) {
+SpiritualSocialState? spiritual_reducer(
+  SpiritualSocialState? state,
+  dynamic action,
+) {
   if (action is SLoader) {
     state!.set_sloader();
     return state;
@@ -47,6 +54,10 @@ SpiritualSocialState? spiritual_reducer(SpiritualSocialState? state, dynamic act
     return add_family_value(state!, action);
   }
 
+  if (action is AddReligiousLevelAction) {
+    return add_religious_level(state!, action);
+  }
+
   if (action is EmptyCasteAction) {
     return caste_list_clear(state!, action);
   }
@@ -71,18 +82,35 @@ SpiritualSocialState spiritual_social_get_response(
 }
 
 ///set values;
-SpiritualSocialState add_religion_value(SpiritualSocialState state, AddReligionValueAction action) {
+SpiritualSocialState add_religion_value(
+  SpiritualSocialState state,
+  AddReligionValueAction action,
+) {
   state.religion_val = action.value;
   return state;
 }
 
-SpiritualSocialState add_family_value(SpiritualSocialState state, AddFamilyValueAction action) {
+SpiritualSocialState add_family_value(
+  SpiritualSocialState state,
+  AddFamilyValueAction action,
+) {
   state.family_val = action.value;
   return state;
 }
 
+SpiritualSocialState add_religious_level(
+  SpiritualSocialState state,
+  AddReligiousLevelAction action,
+) {
+  state.religiousLevel = action.value;
+  return state;
+}
+
 ///caste
-SpiritualSocialState caste_response(SpiritualSocialState state, CasteResponse action) {
+SpiritualSocialState caste_response(
+  SpiritualSocialState state,
+  CasteResponse action,
+) {
   state.casteResponse!.data!.addAll(action.data!);
 
   if (state.casteResponse!.data!.isNotEmpty) {
@@ -99,14 +127,20 @@ SpiritualSocialState caste_response(SpiritualSocialState state, CasteResponse ac
   return state;
 }
 
-SpiritualSocialState add_caste_value(SpiritualSocialState state, AddCasteValueAction action) {
+SpiritualSocialState add_caste_value(
+  SpiritualSocialState state,
+  AddCasteValueAction action,
+) {
   // state.set_caste_val(action.value);
   state.caste_val = action.value;
   return state;
 }
 
 /// subcaste
-SpiritualSocialState sub_caste_response(SpiritualSocialState state, SubcasteResponse action) {
+SpiritualSocialState sub_caste_response(
+  SpiritualSocialState state,
+  SubcasteResponse action,
+) {
   state.subcasteResponse!.data!.addAll(action.data!);
 
   if (state.subcasteResponse!.data!.isNotEmpty) {
@@ -114,7 +148,8 @@ SpiritualSocialState sub_caste_response(SpiritualSocialState state, SubcasteResp
 
     if (state.spiritualSocialGetResponse!.result!) {
       for (var element in state.subcasteResponse!.data!) {
-        if (element.name == state.spiritualSocialGetResponse!.data!.subCasteId) {
+        if (element.name ==
+            state.spiritualSocialGetResponse!.data!.subCasteId) {
           state.sub_caste_val = element;
         }
       }
@@ -131,13 +166,19 @@ SpiritualSocialState add_sub_caste_value(
   return state;
 }
 
-SpiritualSocialState caste_list_clear(SpiritualSocialState state, EmptyCasteAction action) {
+SpiritualSocialState caste_list_clear(
+  SpiritualSocialState state,
+  EmptyCasteAction action,
+) {
   state.casteResponse!.data!.clear();
   state.caste_val = null;
   return state;
 }
 
-SpiritualSocialState subcaste_list_clear(SpiritualSocialState state, EmptySubCasteAction action) {
+SpiritualSocialState subcaste_list_clear(
+  SpiritualSocialState state,
+  EmptySubCasteAction action,
+) {
   state.subcasteResponse!.data!.clear();
   state.sub_caste_val = null;
   return state;
@@ -170,4 +211,10 @@ class AddFamilyValueAction {
   var value;
 
   AddFamilyValueAction({this.value});
+}
+
+class AddReligiousLevelAction {
+  var value;
+
+  AddReligiousLevelAction({this.value});
 }

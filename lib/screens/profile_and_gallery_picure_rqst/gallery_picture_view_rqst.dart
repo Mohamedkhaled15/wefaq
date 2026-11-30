@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/gallery_picture_view_card.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -26,13 +26,19 @@ class _GalleryProfileViewRqstState extends State<GalleryProfileViewRqst> {
     super.initState();
     if (!store.state.userVerifyState!.isApprove!) {
       OneContext().pop();
-      store.dispatch(ShowMessageAction(msg: "Please verify your account", color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
     } else {
       store.dispatch(GalleryPictureViewReset());
       store.dispatch(getGalleryPictureViewRequestMiddleware());
     }
     _xcrollController.addListener(() {
-      if (_xcrollController.position.maxScrollExtent == _xcrollController.offset) {
+      if (_xcrollController.position.maxScrollExtent ==
+          _xcrollController.offset) {
         var page = store.state.galleryPictureViewState!.page += 1;
         store.dispatch(getGalleryPictureViewRequestMiddleware(page: page));
       }
@@ -54,7 +60,10 @@ class _GalleryProfileViewRqstState extends State<GalleryProfileViewRqst> {
         if (prev!.status == GalleryStatus.failure) {
           OneContext().showDialog(
             builder: (context) {
-              return AlertDialog(title: const Text('Error'), content: Text(current.error));
+              return AlertDialog(
+                title: const Text('Error'),
+                content: Text(current.error),
+              );
             },
           );
         }
@@ -63,7 +72,10 @@ class _GalleryProfileViewRqstState extends State<GalleryProfileViewRqst> {
       builder: (_, _ViewModel vm) {
         return Scaffold(
           appBar: CommonAppBar(
-            text: AppLocalizations.of(context)!.gallery_picture_screen_appbar_title,
+            text:
+                AppLocalizations.of(
+                  context,
+                )!.gallery_picture_screen_appbar_title,
           ).build(context),
           body: RefreshIndicator(
             onRefresh: () async {
@@ -88,7 +100,9 @@ class _GalleryProfileViewRqstState extends State<GalleryProfileViewRqst> {
     if (vm.showLoading) {
       return SizedBox(
         height: DeviceInfo(context).height,
-        child: Center(child: CircularProgressIndicator(color: MyTheme.storm_grey)),
+        child: Center(
+          child: CircularProgressIndicator(color: MyTheme.storm_grey),
+        ),
       );
     }
     return SizedBox(
@@ -103,7 +117,9 @@ class _GalleryProfileViewRqstState extends State<GalleryProfileViewRqst> {
                 itemCount: vm.listofdata.length + 1,
                 separatorBuilder:
                     (BuildContext context, int index) =>
-                        vm.listofdata[index] == null ? Const.heightShrink : Const.height15,
+                        vm.listofdata[index] == null
+                            ? Const.heightShrink
+                            : Const.height15,
                 itemBuilder: (BuildContext context, int index) {
                   if (index == vm.listofdata.length && !vm.noMoreData) {
                     return SizedBox(
@@ -153,7 +169,13 @@ class _ViewModel {
   var showLoading;
   var noMoreData;
 
-  _ViewModel({this.noMoreData, this.listofdata, this.status, this.error, this.showLoading});
+  _ViewModel({
+    this.noMoreData,
+    this.listofdata,
+    this.status,
+    this.error,
+    this.showLoading,
+  });
 
   static _ViewModel fromStore(Store<AppState> store) {
     return _ViewModel(

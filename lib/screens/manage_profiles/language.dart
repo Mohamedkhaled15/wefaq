@@ -1,15 +1,26 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:multiselect/multiselect.dart';
+
 import 'package:toast/toast.dart';
+
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
+
 import 'package:wesall_app/components/common_widget.dart';
+
 import 'package:wesall_app/components/toast_component.dart';
+
 import 'package:wesall_app/const/my_theme.dart';
+
 import 'package:wesall_app/const/style.dart';
+
 import 'package:wesall_app/helpers/main_helpers.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profile_reducer/language_reducer.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/language_state.dart';
+
 import 'package:wesall_app/screens/core.dart';
 
 import '../../helpers/device_info.dart';
@@ -29,7 +40,8 @@ class _LanguageState extends State<Language> {
   void setInitData(LanguageState data) {
     data.saveChangesLoader = false;
     List<DDown> knownLanguage = [];
-    if (data.languageGetResponse!.result != null && data.languageGetResponse!.result!) {
+    if (data.languageGetResponse!.result != null &&
+        data.languageGetResponse!.result!) {
       data.selectedKnowLanguage.clear();
       for (var element
           in store
@@ -48,9 +60,12 @@ class _LanguageState extends State<Language> {
         }
       }
       if (knownLanguage.isNotEmpty) {
-        store.state.manageProfileCombineState!.languageState!.selectedKnowLanguage.addAll(
-          knownLanguage,
-        );
+        store
+            .state
+            .manageProfileCombineState!
+            .languageState!
+            .selectedKnowLanguage
+            .addAll(knownLanguage);
       }
     }
   }
@@ -58,7 +73,8 @@ class _LanguageState extends State<Language> {
   @override
   Widget build(BuildContext context) {
     return StoreConnector<AppState, LanguageState?>(
-      converter: (state) => store.state.manageProfileCombineState?.languageState,
+      converter:
+          (state) => store.state.manageProfileCombineState?.languageState,
       onInit:
           (store) => [
             setProfileDropdownValues(),
@@ -102,7 +118,12 @@ class _LanguageState extends State<Language> {
           padding: EdgeInsets.symmetric(horizontal: 10),
           child: CommonWidget().buildDropdownButtonFormField(
             context,
-            store.state.manageProfileCombineState!.profiledropdownResponseData!.data!.languageList!,
+            store
+                .state
+                .manageProfileCombineState!
+                .profiledropdownResponseData!
+                .data!
+                .languageList!,
             (value) {
               state.selectedMotherTongue = value;
             },
@@ -131,7 +152,11 @@ class _LanguageState extends State<Language> {
           height: 50,
           padding: const EdgeInsets.symmetric(horizontal: 10),
           child: DropDownMultiSelect<DDown>(
-            icon: Icon(Icons.keyboard_arrow_down, color: MyTheme.gull_grey, size: 20.0),
+            icon: Icon(
+              Icons.keyboard_arrow_down,
+              color: MyTheme.gull_grey,
+              size: 20.0,
+            ),
             decoration: const InputDecoration(
               border: OutlineInputBorder(borderSide: BorderSide.none),
             ),
@@ -153,12 +178,16 @@ class _LanguageState extends State<Language> {
                           if (onChanged != null) {
                             if (onChanged) {
                               state?.selectedKnowLanguage.add(data);
-                              store.dispatch(UpdateKnowLanguage(state!.selectedKnowLanguage));
+                              store.dispatch(
+                                UpdateKnowLanguage(state!.selectedKnowLanguage),
+                              );
                             } else {
                               state?.selectedKnowLanguage.remove(data);
                             }
                           }
-                          store.dispatch(UpdateKnowLanguage(state!.selectedKnowLanguage));
+                          store.dispatch(
+                            UpdateKnowLanguage(state!.selectedKnowLanguage),
+                          );
                           snapshot(() {});
                         },
                       ),
@@ -170,7 +199,10 @@ class _LanguageState extends State<Language> {
             },
             childBuilder: (list) {
               return Row(
-                children: List.generate(list.length, (index) => Text("${list[index].name} " ?? "")),
+                children: List.generate(
+                  list.length,
+                  (index) => Text("${list[index].name} "),
+                ),
               );
             },
             selectedValues: state?.selectedKnowLanguage ?? [],
@@ -248,7 +280,9 @@ class _LanguageState extends State<Language> {
         ),
         child:
             state!.saveChangesLoader!
-                ? Center(child: CircularProgressIndicator(color: MyTheme.storm_grey))
+                ? Center(
+                  child: CircularProgressIndicator(color: MyTheme.storm_grey),
+                )
                 : Center(
                   child: Text(
                     AppLocalizations.of(context)!.save_change_btn_text,

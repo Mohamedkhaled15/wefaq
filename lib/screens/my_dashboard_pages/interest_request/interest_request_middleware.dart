@@ -9,12 +9,13 @@ ThunkAction<AppState> interestRequestMiddleware() {
     var page = store.state.interestRequestState!.page;
 
     try {
-      var response =
-          await InterestRepository().fetchInterestRequests(page: page);
+      var response = await InterestRepository().fetchInterestRequests(
+        page: page,
+      );
       store.dispatch(InterestRequestStoreAction(payload: response));
     } catch (e) {
       store.dispatch(InterestRequestFailureAction(error: e.toString()));
-      //debugPrint(e.toString());
+      //print(e.toString());
 
       return;
     }

@@ -6,7 +6,7 @@ import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/my_dashboard_pages/interest/my_interest_middleware.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../../components/my_interest_card.dart';

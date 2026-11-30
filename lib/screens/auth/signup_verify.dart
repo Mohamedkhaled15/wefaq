@@ -1,13 +1,13 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:pinput/pinput.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/shared_pref.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/redux/libs/auth/vertify_middleware.dart';
 import 'package:wesall_app/screens/auth/signin/signin.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:pinput/pinput.dart';
 
 class SignupVerify extends StatefulWidget {
   const SignupVerify({super.key});
@@ -148,34 +148,32 @@ class _SignupVerifyState extends State<SignupVerify> {
     );
   }
 
-  Container buildOrBackToLoginContainer(BuildContext context) {
-    return Container(
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                AppLocalizations.of(context)!.forget_screen_or_back_to,
-                style: Styles.regular_gull_grey_12,
+  Widget buildOrBackToLoginContainer(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              AppLocalizations.of(context)!.forget_screen_or_back_to,
+              style: Styles.regular_gull_grey_12,
+            ),
+            InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => Login()),
+                );
+              },
+              child: Text(
+                ' ${AppLocalizations.of(context)!.forget_screen_login}',
+                style: Styles.bold_app_accent_12,
               ),
-              InkWell(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => Login()),
-                  );
-                },
-                child: Text(
-                  ' ${AppLocalizations.of(context)!.forget_screen_login}',
-                  style: Styles.bold_app_accent_12,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-        ],
-      ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+      ],
     );
   }
 

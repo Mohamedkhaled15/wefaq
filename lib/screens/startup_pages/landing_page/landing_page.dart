@@ -1,16 +1,16 @@
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/my_images.dart';
 import 'package:wesall_app/components/my_text_button.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/app_navigation.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/startup_pages/landing_page/landing.dart';
 import 'package:wesall_app/screens/startup_pages/on_boarding_pages.dart';
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../../helpers/shared_pref.dart';
 
@@ -114,7 +114,7 @@ class _LandingPageState extends State<LandingPage> {
                                 MyTextButton(
                                   horizontal: 18.0,
                                   vertical: 10.0,
-                                  color: Colors.black.withOpacity(0.1),
+                                  color: Colors.black.withValues(alpha: 0.1),
                                   onPressed: () {
                                     SharedPref().isView = true;
                                     NavigatorPush.push(

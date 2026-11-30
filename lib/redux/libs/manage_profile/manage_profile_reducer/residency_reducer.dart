@@ -6,7 +6,7 @@ class Isloading {}
 
 class ResidencySaveChanges {}
 
-enum empty { birthCountry, residencyCountry, growupCountry }
+enum ResidencyFieldEnum { birthCountry, residencyCountry, growupCountry }
 
 ResidencyState? residency_reducer(ResidencyState? state, dynamic action) {
   if (action is IsLoading) {
@@ -27,12 +27,18 @@ ResidencyState is_loading(ResidencyState state, IsLoading action) {
   return state;
 }
 
-ResidencyState residency_save_changes(ResidencyState state, ResidencySaveChanges action) {
+ResidencyState residency_save_changes(
+  ResidencyState state,
+  ResidencySaveChanges action,
+) {
   state.pageloader = !state.pageloader!;
   return state;
 }
 
-ResidencyState residency_get_response(ResidencyState state, ResidencyGetResponse action) {
+ResidencyState residency_get_response(
+  ResidencyState state,
+  ResidencyGetResponse action,
+) {
   state.residencyGetResponse!.result = action.result;
   state.residencyGetResponse!.data = action.data;
   return state;

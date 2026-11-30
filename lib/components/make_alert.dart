@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:one_context/one_context.dart';
 import 'package:wesall_app/components/btn_padding_zero.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -21,9 +21,15 @@ class MakeAlert {
                       ? Colors.red
                       : Colors.grey,
               width: DeviceInfo(context).width! * 0.5,
-              child: Text(title, style: const TextStyle(fontSize: 14, color: MyTheme.white)),
+              child: Text(
+                title,
+                style: const TextStyle(fontSize: 14, color: MyTheme.white),
+              ),
             ),
-            content: SizedBox(width: DeviceInfo(context).width! * 0.5, child: Text(message)),
+            content: SizedBox(
+              width: DeviceInfo(context).width! * 0.5,
+              child: Text(message),
+            ),
             actions: [
               ButtonPaddingZero(
                 text: Text(LangText(context: context).getLocal().ok),

@@ -1,6 +1,6 @@
 // import 'package:wesall_app/helpers/aiz_route.dart';
 // import 'package:wesall_app/middleware/profile_view_middleware.dart';
-// import 'package:flutter/material.dart';
+// import 'package:wesall_app/core/ui/flutter_material.dart';
 // import 'package:wesall_app/l10n/app_localizations.dart';
 //
 // import '../const/const.dart';
@@ -176,7 +176,7 @@
 //     );
 //   }
 // }
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/helpers/aiz_route.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/middleware/profile_view_middleware.dart';
@@ -190,10 +190,14 @@ import 'common_widget.dart';
 import 'my_smooth_indicator.dart';
 
 class MatchedProfileWidget extends StatelessWidget {
-  MatchedProfileWidget({super.key, required this.matched_profile_controller, required this.state});
+  const MatchedProfileWidget({
+    super.key,
+    required this.matched_profile_controller,
+    required this.state,
+  });
 
   final PageController matched_profile_controller;
-  AppState state;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
@@ -230,7 +234,11 @@ class MatchedProfileWidget extends StatelessWidget {
             state.matchedProfileState!.isFetching!
                 ? CommonWidget.circularIndicator
                 : Padding(
-                  padding: const EdgeInsets.only(left: 14.0, bottom: 10, top: 20),
+                  padding: const EdgeInsets.only(
+                    left: 14.0,
+                    bottom: 10,
+                    top: 20,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -242,12 +250,25 @@ class MatchedProfileWidget extends StatelessWidget {
                       SizedBox(
                         height: 72,
                         child:
-                            state.matchedProfileState!.matchedProfiles!.isNotEmpty
+                            state
+                                    .matchedProfileState!
+                                    .matchedProfiles!
+                                    .isNotEmpty
                                 ? PageView.builder(
                                   controller: matched_profile_controller,
-                                  itemCount: state.matchedProfileState!.matchedProfiles!.length,
-                                  itemBuilder: (BuildContext context, int index) {
-                                    var user = state.matchedProfileState!.matchedProfiles![index];
+                                  itemCount:
+                                      state
+                                          .matchedProfileState!
+                                          .matchedProfiles!
+                                          .length,
+                                  itemBuilder: (
+                                    BuildContext context,
+                                    int index,
+                                  ) {
+                                    var user =
+                                        state
+                                            .matchedProfileState!
+                                            .matchedProfiles![index];
                                     return GestureDetector(
                                       onTap: () {
                                         // ADDED THIS LOGIC
@@ -256,7 +277,9 @@ class MatchedProfileWidget extends StatelessWidget {
                                         } else {
                                           AIZRoute.push(
                                             context,
-                                            UserPublicProfile(userId: user.userId!),
+                                            UserPublicProfile(
+                                              userId: user.userId!,
+                                            ),
                                             middleware: ProfileViewMiddleware(
                                               context: context,
                                               user: state.authState?.userData,
@@ -270,11 +293,14 @@ class MatchedProfileWidget extends StatelessWidget {
                                             height: 72,
                                             width: 72,
                                             decoration: BoxDecoration(
-                                              borderRadius: const BorderRadius.all(
-                                                Radius.circular(12),
-                                              ),
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                    Radius.circular(12),
+                                                  ),
                                               image: DecorationImage(
-                                                image: NetworkImage(user.photo ?? ""),
+                                                image: NetworkImage(
+                                                  user.photo ?? "",
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -282,26 +308,56 @@ class MatchedProfileWidget extends StatelessWidget {
                                           SizedBox(
                                             height: 60,
                                             child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
                                               children: [
-                                                Text(user.name ?? "", style: Styles.bold_white_14),
+                                                Text(
+                                                  user.name ?? "",
+                                                  style: Styles.bold_white_14,
+                                                ),
                                                 Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
                                                   children: [
                                                     Text(
                                                       '${user.age} yrs, ${user.height} feet, ${user.maritalStatus ?? ""},',
-                                                      style: Styles.regular_white_12,
+                                                      style:
+                                                          Styles
+                                                              .regular_white_12,
                                                     ),
                                                     Text(
                                                       '${user.religion}, ${user.caste}',
-                                                      style: Styles.regular_white_12,
+                                                      style:
+                                                          Styles
+                                                              .regular_white_12,
                                                     ),
                                                   ],
                                                 ),
                                               ],
                                             ),
                                           ),
+                                          if (user.matchPercentage != null)
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                left: 8,
+                                              ),
+                                              child: Column(
+                                                children: [
+                                                  Text(
+                                                    '${user.matchPercentage}%',
+                                                    style: Styles.bold_white_30,
+                                                  ),
+                                                  Text(
+                                                    'Match',
+                                                    style:
+                                                        Styles.regular_white_12,
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
                                         ],
                                       ),
                                     );
@@ -309,7 +365,9 @@ class MatchedProfileWidget extends StatelessWidget {
                                 )
                                 : Center(
                                   child: Text(
-                                    AppLocalizations.of(context)!.common_no_data,
+                                    AppLocalizations.of(
+                                      context,
+                                    )!.common_no_data,
                                     style: const TextStyle(color: Colors.white),
                                   ),
                                 ),
@@ -318,7 +376,11 @@ class MatchedProfileWidget extends StatelessWidget {
                         alignment: Alignment.center,
                         child: MySmoothIndicator.worm_effect(
                           controller: matched_profile_controller,
-                          length: state.matchedProfileState!.matchedProfiles!.length,
+                          length:
+                              state
+                                  .matchedProfileState!
+                                  .matchedProfiles!
+                                  .length,
                         ),
                       ),
                     ],

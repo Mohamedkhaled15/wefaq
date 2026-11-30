@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../const/style.dart';
 
@@ -24,9 +24,7 @@ class GroupItemWithChild extends StatelessWidget {
           "$title ${isMandatory! ? "*" : ""}",
           style: style ?? Styles.bold_arsenic_12,
         ),
-        const SizedBox(
-          height: 5,
-        ),
+        const SizedBox(height: 5),
         child!,
       ],
     );

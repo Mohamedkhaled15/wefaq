@@ -22,13 +22,12 @@ import 'package:wesall_app/screens/package/package_history.dart';
 import 'package:wesall_app/screens/package/premium_plans.dart';
 import 'package:wesall_app/screens/user_pages/user_public_profile.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../components/common_privacy_and_terms_page.dart';
 import '../../components/matched_profile_widget.dart';
 import '../../components/remaining_box.dart';
-import '../../helpers/shared_pref.dart';
 import '../../redux/libs/auth/acccount_delete_middleware.dart';
 import '../../redux/libs/auth/signout_middleware.dart';
 import '../../redux/libs/drop_down/profile_dropdown_middleware.dart';
@@ -466,7 +465,7 @@ class _AccountState extends State<Account> {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: MyTheme.app_accent_color),
-        color: MyTheme.app_accent_color.withOpacity(.09),
+        color: MyTheme.app_accent_color.withValues(alpha: .09),
         borderRadius: const BorderRadius.all(Radius.circular(16.0)),
       ),
       child: Padding(
@@ -750,6 +749,7 @@ class _AccountState extends State<Account> {
                               deactivate_status: isDeactivating ? 1 : 0,
                             ),
                           );
+                          if (!context.mounted) return;
                           Navigator.of(context).pop();
                           store.dispatch(accountMiddleware());
                           store.dispatch(getUserIsApproveAction());

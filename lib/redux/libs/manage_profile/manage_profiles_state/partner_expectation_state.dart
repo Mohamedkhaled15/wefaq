@@ -1,10 +1,10 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_dropdown_value.dart';
 import 'package:wesall_app/models_response/common_models/ddown.dart';
 import 'package:wesall_app/models_response/drop_down/caste.dart';
 import 'package:wesall_app/models_response/drop_down/state.dart';
 import 'package:wesall_app/models_response/drop_down/subcaste.dart';
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/partner_expectation_get_response.dart';
-import 'package:flutter/material.dart';
 
 class PartnerExpectationState {
   bool? isloading;
@@ -16,7 +16,7 @@ class PartnerExpectationState {
   List<CommonDropDownValue> commonYesNoList = [
     CommonDropDownValue("yes", "Yes"),
     CommonDropDownValue("no", "No"),
-    CommonDropDownValue("dose_not_matter", "Does Not Matter")
+    CommonDropDownValue("dose_not_matter", "Does Not Matter"),
   ];
 
   DDown? religion_val;
@@ -54,11 +54,11 @@ class PartnerExpectationState {
   });
 
   PartnerExpectationState.initialState()
-      : isloading = false,
-        partner_expectation_save_changes = false,
-        casteResponse = CasteResponse.initialState(),
-        partnerExpectationGetResponse =
-            PartnerExpectationGetResponse.initialState(),
-        stateResponse = StateResponse.initialState(),
-        subcasteResponse = SubcasteResponse.initialState();
+    : isloading = false,
+      partner_expectation_save_changes = false,
+      casteResponse = CasteResponse.initialState(),
+      partnerExpectationGetResponse =
+          PartnerExpectationGetResponse.initialState(),
+      stateResponse = StateResponse.initialState(),
+      subcasteResponse = SubcasteResponse.initialState();
 }

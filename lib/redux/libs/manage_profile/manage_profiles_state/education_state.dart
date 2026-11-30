@@ -1,5 +1,5 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/basic_form_widget.dart';
-import 'package:flutter/material.dart';
 
 class EducationState {
   bool? isLoading;
@@ -31,12 +31,12 @@ class EducationState {
   });
 
   EducationState.initialState()
-      : update_changes = false,
-        degreeController = TextEditingController(text: ''),
-        institutionController = TextEditingController(text: ''),
-        startController = TextEditingController(text: ''),
-        endController = TextEditingController(text: ''),
-        isLoading = false,
-        isDelete = false,
-        saveChanges = false;
+    : update_changes = false,
+      degreeController = TextEditingController(text: ''),
+      institutionController = TextEditingController(text: ''),
+      startController = TextEditingController(text: ''),
+      endController = TextEditingController(text: ''),
+      isLoading = false,
+      isDelete = false,
+      saveChanges = false;
 }

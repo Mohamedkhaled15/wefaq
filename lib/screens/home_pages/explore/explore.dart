@@ -14,13 +14,13 @@
 // import 'package:wesall_app/screens/notifications/notifications.dart';
 // import 'package:wesall_app/screens/search_screens/search.dart';
 // import 'package:carousel_slider/carousel_slider.dart';
-// import 'package:flutter/material.dart';
+// import 'package:wesall_app/core/ui/flutter_material.dart';
 // import 'package:wesall_app/l10n/app_localizations.dart';
 //
 // import '../../../components/banner_widget.dart';
 // import '../../../components/blog_card.dart';
 // import '../../../components/custom_popup.dart';
-// import '../../../components/deactivate_Massage.dart';
+// import '../../../components/deactivate_message.dart';
 // import '../../../components/happy_stories_card.dart';
 // import '../../../components/member_card.dart';
 // import '../../../components/my_images.dart';
@@ -676,13 +676,13 @@ import 'package:wesall_app/screens/happy_story/happy_stories.dart';
 import 'package:wesall_app/screens/notifications/notifications.dart';
 import 'package:wesall_app/screens/search_screens/search.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../../components/banner_widget.dart';
 import '../../../components/blog_card.dart';
 import '../../../components/custom_popup.dart';
-import '../../../components/deactivate_Massage.dart';
+import '../../../components/deactivate_message.dart';
 import '../../../components/happy_stories_card.dart';
 import '../../../components/member_card.dart';
 import '../../../components/my_images.dart';
@@ -720,95 +720,169 @@ class _ExploreState extends State<Explore> {
 
     return StoreConnector<AppState, ExploreViewModel>(
       converter: (store) => ExploreViewModel.fromStore(store),
-      onInit: (store) => [
-        store.dispatch(fetchSliderAction()),
-        store.dispatch(fetchPremiumMembersAction()),
-        store.dispatch(fetchBannerAction()),
-        store.dispatch(fetchTrustedByAction()),
-        store.dispatch(fetchNewMembersAction()),
-        store.dispatch(fetchHappyStoriesAction()),
-        store.dispatch(fetchPackagesAction()),
-        store.dispatch(fetchReviewAction()),
-        store.dispatch(fetchBlogsAction()),
-      ],
+      onInit:
+          (store) => [
+            store.dispatch(fetchSliderAction()),
+            store.dispatch(fetchPremiumMembersAction()),
+            store.dispatch(fetchBannerAction()),
+            store.dispatch(fetchTrustedByAction()),
+            store.dispatch(fetchNewMembersAction()),
+            store.dispatch(fetchHappyStoriesAction()),
+            store.dispatch(fetchPackagesAction()),
+            store.dispatch(fetchReviewAction()),
+            store.dispatch(fetchBlogsAction()),
+          ],
       builder: (_, ExploreViewModel vm) {
         return Scaffold(
-          appBar: buildAppBar(context, vm.isLogin, hPadding, appBarTitleSize, appBarIconSize),
-          body: vm.isDeactivated ?? false
-              ? Center(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: hPadding),
-              child: const DeactivatedAccountMessage(),
-            ),
-          )
-              : SafeArea(
-            child: RefreshIndicator(
-              onRefresh: () async {
-                store.dispatch(fetchSliderAction());
-                store.dispatch(fetchPremiumMembersAction());
-                store.dispatch(fetchBannerAction());
-                store.dispatch(fetchTrustedByAction());
-                store.dispatch(fetchNewMembersAction());
-                store.dispatch(fetchHappyStoriesAction());
-                store.dispatch(fetchPackagesAction());
-                store.dispatch(fetchReviewAction());
-                store.dispatch(fetchBlogsAction());
-              },
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    buildFirstBanner(context, vm, vSectionSpacer),
-                    Padding(
+          appBar: buildAppBar(
+            context,
+            vm.isLogin,
+            hPadding,
+            appBarTitleSize,
+            appBarIconSize,
+          ),
+          body:
+              vm.isDeactivated ?? false
+                  ? Center(
+                    child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: hPadding),
-                      child: buildFindBestFriend(
-                        context,
-                        headerFontSize,
-                        subtitleFontSize,
-                        vItemSpacer,
-                        vSectionSpacer,
+                      child: const DeactivatedAccountMessage(),
+                    ),
+                  )
+                  : SafeArea(
+                    child: RefreshIndicator(
+                      onRefresh: () async {
+                        store.dispatch(fetchSliderAction());
+                        store.dispatch(fetchPremiumMembersAction());
+                        store.dispatch(fetchBannerAction());
+                        store.dispatch(fetchTrustedByAction());
+                        store.dispatch(fetchNewMembersAction());
+                        store.dispatch(fetchHappyStoriesAction());
+                        store.dispatch(fetchPackagesAction());
+                        store.dispatch(fetchReviewAction());
+                        store.dispatch(fetchBlogsAction());
+                      },
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            buildFirstBanner(context, vm, vSectionSpacer),
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: hPadding,
+                              ),
+                              child: buildFindBestFriend(
+                                context,
+                                headerFontSize,
+                                subtitleFontSize,
+                                vItemSpacer,
+                                vSectionSpacer,
+                              ),
+                            ),
+                            buildSecondBanner(context, vm, vSectionSpacer),
+                            if (settingIsActive(
+                              "show_trusted_by_millions_section",
+                              "on",
+                            ))
+                              buildTrustedByUsers(
+                                context,
+                                vm,
+                                hPadding,
+                                vItemSpacer,
+                                vSectionSpacer,
+                                titleFontSize,
+                              ),
+                            if (settingIsActive(
+                              "show_premium_member_section",
+                              "on",
+                            ))
+                              buildPremiumMembers(
+                                context,
+                                vm,
+                                hPadding,
+                                vItemSpacer,
+                                vSectionSpacer,
+                                titleFontSize,
+                              ),
+                            if (settingIsActive(
+                              "show_new_member_section",
+                              "on",
+                            ))
+                              buildNewMembers(
+                                context,
+                                vm,
+                                hPadding,
+                                vItemSpacer,
+                                vSectionSpacer,
+                                titleFontSize,
+                              ),
+                            if (settingIsActive(
+                              "show_happy_story_section",
+                              "on",
+                            ))
+                              buildHappyStories(
+                                context,
+                                vm,
+                                hPadding,
+                                vItemSpacer,
+                                vSectionSpacer,
+                                titleFontSize,
+                                arrowIconSize,
+                              ),
+                            if (settingIsActive(
+                              "show_homapege_package_section",
+                              "on",
+                            ))
+                              buildPackages(
+                                context,
+                                vm,
+                                hPadding,
+                                vItemSpacer,
+                                vSectionSpacer,
+                                titleFontSize,
+                              ),
+                            if (settingIsActive(
+                              "show_homepage_review_section",
+                              "on",
+                            ))
+                              buildReview(
+                                context,
+                                vm,
+                                screenSize,
+                                hPadding,
+                                vItemSpacer,
+                                titleFontSize,
+                                subtitleFontSize,
+                              ),
+                            if (settingIsActive("show_blog_section", "on"))
+                              buildBlogSection(
+                                context,
+                                vm,
+                                hPadding,
+                                vItemSpacer,
+                                vSectionSpacer,
+                                titleFontSize,
+                                arrowIconSize,
+                              ),
+                          ],
+                        ),
                       ),
                     ),
-                    buildSecondBanner(context, vm, vSectionSpacer),
-                    if (settingIsActive("show_trusted_by_millions_section", "on"))
-                      buildTrustedByUsers(
-                          context, vm, hPadding, vItemSpacer, vSectionSpacer, titleFontSize),
-                    if (settingIsActive("show_premium_member_section", "on"))
-                      buildPremiumMembers(
-                          context, vm, hPadding, vItemSpacer, vSectionSpacer, titleFontSize),
-                    if (settingIsActive("show_new_member_section", "on"))
-                      buildNewMembers(
-                          context, vm, hPadding, vItemSpacer, vSectionSpacer, titleFontSize),
-                    if (settingIsActive("show_happy_story_section", "on"))
-                      buildHappyStories(context, vm, hPadding, vItemSpacer, vSectionSpacer,
-                          titleFontSize, arrowIconSize),
-                    if (settingIsActive("show_homapege_package_section", "on"))
-                      buildPackages(
-                          context, vm, hPadding, vItemSpacer, vSectionSpacer, titleFontSize),
-                    if (settingIsActive("show_homepage_review_section", "on"))
-                      buildReview(context, vm, screenSize, hPadding, vItemSpacer, titleFontSize,
-                          subtitleFontSize),
-                    if (settingIsActive("show_blog_section", "on"))
-                      buildBlogSection(context, vm, hPadding, vItemSpacer, vSectionSpacer,
-                          titleFontSize, arrowIconSize),
-                  ],
-                ),
-              ),
-            ),
-          ),
+                  ),
         );
       },
     );
   }
 
   Widget buildBlogSection(
-      BuildContext context,
-      ExploreViewModel vm,
-      double hPadding,
-      double vItemSpacer,
-      double vSectionSpacer,
-      double titleFontSize,
-      double arrowIconSize) {
+    BuildContext context,
+    ExploreViewModel vm,
+    double hPadding,
+    double vItemSpacer,
+    double vSectionSpacer,
+    double titleFontSize,
+    double arrowIconSize,
+  ) {
     return Column(
       children: [
         SizedBox(height: vSectionSpacer),
@@ -825,8 +899,9 @@ class _ExploreState extends State<Explore> {
                     children: [
                       Text(
                         AppLocalizations.of(context)!.home_9_blog_section,
-                        style: Styles.bold_app_accent_22
-                            .copyWith(fontSize: titleFontSize),
+                        style: Styles.bold_app_accent_22.copyWith(
+                          fontSize: titleFontSize,
+                        ),
                       ),
                       Image.asset(
                         'assets/icon/icon_right.png',
@@ -847,13 +922,14 @@ class _ExploreState extends State<Explore> {
   }
 
   Widget buildReview(
-      BuildContext context,
-      ExploreViewModel vm,
-      Size screenSize,
-      double hPadding,
-      double vItemSpacer,
-      double titleFontSize,
-      double subtitleFontSize) {
+    BuildContext context,
+    ExploreViewModel vm,
+    Size screenSize,
+    double hPadding,
+    double vItemSpacer,
+    double titleFontSize,
+    double subtitleFontSize,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -872,9 +948,7 @@ class _ExploreState extends State<Explore> {
             decoration: BoxDecoration(
               image: DecorationImage(
                 fit: BoxFit.cover,
-                image: MyImage.imageProvider(vm.reviews?.bgImage) ??
-                    const AssetImage(
-                        'assets/images/real_review_back_img.png'),
+                image: MyImage.imageProvider(vm.reviews?.bgImage),
               ),
             ),
             child: Column(
@@ -884,62 +958,67 @@ class _ExploreState extends State<Explore> {
                     ? CommonWidget.circularIndicator
                     : vm.reviews != null && vm.reviews!.items!.isNotEmpty
                     ? CarouselSlider.builder(
-                  carouselController: vm.reviewController,
-                  itemCount: vm.reviews!.items!.length,
-                  itemBuilder: (context, index, realIndex) {
-                    final item = vm.reviews!.items![index];
-                    // Proportional sizing for avatar and icon
-                    final avatarRadius = screenSize.width * 0.11;
-                    final quoteIconSize = screenSize.width * 0.08;
+                      carouselController: vm.reviewController,
+                      itemCount: vm.reviews!.items!.length,
+                      itemBuilder: (context, index, realIndex) {
+                        final item = vm.reviews!.items![index];
+                        // Proportional sizing for avatar and icon
+                        final avatarRadius = screenSize.width * 0.11;
+                        final quoteIconSize = screenSize.width * 0.08;
 
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CircleAvatar(
-                          radius: avatarRadius,
-                          backgroundColor: Colors.white,
-                          child: ClipRRect(
-                            borderRadius:
-                            BorderRadius.circular(avatarRadius),
-                            child: SizedBox(
-                              width: avatarRadius * 1.8,
-                              height: avatarRadius * 1.8,
-                              child:
-                              MyImages.normalImage(item.image),
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CircleAvatar(
+                              radius: avatarRadius,
+                              backgroundColor: Colors.white,
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(
+                                  avatarRadius,
+                                ),
+                                child: SizedBox(
+                                  width: avatarRadius * 1.8,
+                                  height: avatarRadius * 1.8,
+                                  child: MyImages.normalImage(item.image),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                        SizedBox(height: vItemSpacer * 1.5),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: screenSize.width * 0.05),
-                          child: Text(
-                            item.review!,
-                            textAlign: TextAlign.center,
-                            style: Styles.italic_white_14.copyWith(
-                                fontSize: subtitleFontSize),
-                            maxLines: 5,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        SizedBox(height: vItemSpacer),
-                        Image.asset(
-                          'assets/icon/icon_qoute.png',
-                          height: quoteIconSize,
-                        ),
-                      ],
-                    );
-                  },
-                  options: CarouselOptions(
-                    aspectRatio: 1 / 1,
-                    enlargeCenterPage: true,
-                    autoPlay: true,
-                    viewportFraction: 1,
-                  ),
-                )
+                            SizedBox(height: vItemSpacer * 1.5),
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: screenSize.width * 0.05,
+                              ),
+                              child: Text(
+                                item.review!,
+                                textAlign: TextAlign.center,
+                                style: Styles.italic_white_14.copyWith(
+                                  fontSize: subtitleFontSize,
+                                ),
+                                maxLines: 5,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            SizedBox(height: vItemSpacer),
+                            Image.asset(
+                              'assets/icon/icon_qoute.png',
+                              height: quoteIconSize,
+                            ),
+                          ],
+                        );
+                      },
+                      options: CarouselOptions(
+                        aspectRatio: 1 / 1,
+                        enlargeCenterPage: true,
+                        autoPlay: true,
+                        viewportFraction: 1,
+                      ),
+                    )
                     : const Center(
-                    child: Text("No Reviews Found",
-                        style: TextStyle(color: Colors.white, fontSize: 16))),
+                      child: Text(
+                        "No Reviews Found",
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                    ),
               ],
             ),
           ),
@@ -949,12 +1028,13 @@ class _ExploreState extends State<Explore> {
   }
 
   Widget buildNewMembers(
-      BuildContext context,
-      ExploreViewModel vm,
-      double hPadding,
-      double vItemSpacer,
-      double vSectionSpacer,
-      double titleFontSize) {
+    BuildContext context,
+    ExploreViewModel vm,
+    double hPadding,
+    double vItemSpacer,
+    double vSectionSpacer,
+    double titleFontSize,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -980,13 +1060,14 @@ class _ExploreState extends State<Explore> {
   }
 
   Widget buildHappyStories(
-      BuildContext context,
-      ExploreViewModel vm,
-      double hPadding,
-      double vItemSpacer,
-      double vSectionSpacer,
-      double titleFontSize,
-      double arrowIconSize) {
+    BuildContext context,
+    ExploreViewModel vm,
+    double hPadding,
+    double vItemSpacer,
+    double vSectionSpacer,
+    double titleFontSize,
+    double arrowIconSize,
+  ) {
     return Column(
       children: [
         InkWell(
@@ -998,8 +1079,9 @@ class _ExploreState extends State<Explore> {
               children: [
                 Text(
                   AppLocalizations.of(context)!.home_9_happy_stories,
-                  style:
-                  Styles.bold_app_accent_22.copyWith(fontSize: titleFontSize),
+                  style: Styles.bold_app_accent_22.copyWith(
+                    fontSize: titleFontSize,
+                  ),
                 ),
                 Image.asset(
                   'assets/icon/icon_right.png',
@@ -1023,12 +1105,13 @@ class _ExploreState extends State<Explore> {
   }
 
   Widget buildPackages(
-      BuildContext context,
-      ExploreViewModel vm,
-      double hPadding,
-      double vItemSpacer,
-      double vSectionSpacer,
-      double titleFontSize) {
+    BuildContext context,
+    ExploreViewModel vm,
+    double hPadding,
+    double vItemSpacer,
+    double vSectionSpacer,
+    double titleFontSize,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1053,12 +1136,13 @@ class _ExploreState extends State<Explore> {
   }
 
   Widget buildTrustedByUsers(
-      BuildContext context,
-      ExploreViewModel vm,
-      double hPadding,
-      double vItemSpacer,
-      double vSectionSpacer,
-      double titleFontSize) {
+    BuildContext context,
+    ExploreViewModel vm,
+    double hPadding,
+    double vItemSpacer,
+    double vSectionSpacer,
+    double titleFontSize,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1071,14 +1155,19 @@ class _ExploreState extends State<Explore> {
         ),
         SizedBox(height: vItemSpacer),
         TrustedUserCard(
-            isFetching: vm.isFetchingTrustBy!, cardList: vm.trustedByList!),
+          isFetching: vm.isFetchingTrustBy!,
+          cardList: vm.trustedByList!,
+        ),
         SizedBox(height: vSectionSpacer),
       ],
     );
   }
 
   Widget buildSecondBanner(
-      BuildContext context, ExploreViewModel vm, double vSectionSpacer) {
+    BuildContext context,
+    ExploreViewModel vm,
+    double vSectionSpacer,
+  ) {
     return Column(
       children: [
         BannerWidget(
@@ -1094,12 +1183,13 @@ class _ExploreState extends State<Explore> {
   }
 
   Widget buildPremiumMembers(
-      BuildContext context,
-      ExploreViewModel vm,
-      double hPadding,
-      double vItemSpacer,
-      double vSectionSpacer,
-      double titleFontSize) {
+    BuildContext context,
+    ExploreViewModel vm,
+    double hPadding,
+    double vItemSpacer,
+    double vSectionSpacer,
+    double titleFontSize,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1125,11 +1215,12 @@ class _ExploreState extends State<Explore> {
   }
 
   Widget buildFindBestFriend(
-      BuildContext context,
-      double headerFontSize,
-      double subtitleFontSize,
-      double vItemSpacer,
-      double vSectionSpacer) {
+    BuildContext context,
+    double headerFontSize,
+    double subtitleFontSize,
+    double vItemSpacer,
+    double vSectionSpacer,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1140,8 +1231,7 @@ class _ExploreState extends State<Explore> {
         SizedBox(height: vItemSpacer),
         Text(
           AppLocalizations.of(context)!.landing_page_sub_title,
-          style: Styles.regular_arsenic_14
-              .copyWith(fontSize: subtitleFontSize),
+          style: Styles.regular_arsenic_14.copyWith(fontSize: subtitleFontSize),
         ),
         SizedBox(height: vSectionSpacer),
       ],
@@ -1149,7 +1239,10 @@ class _ExploreState extends State<Explore> {
   }
 
   Widget buildFirstBanner(
-      BuildContext context, ExploreViewModel vm, double vSectionSpacer) {
+    BuildContext context,
+    ExploreViewModel vm,
+    double vSectionSpacer,
+  ) {
     return Column(
       children: [
         BannerWidget(
@@ -1165,7 +1258,12 @@ class _ExploreState extends State<Explore> {
   }
 
   AppBar buildAppBar(
-      BuildContext context, bool isLogin, double hPadding, double titleFontSize, double iconSize) {
+    BuildContext context,
+    bool isLogin,
+    double hPadding,
+    double titleFontSize,
+    double iconSize,
+  ) {
     void handleRestrictedNavigation(VoidCallback onActive) {
       bool isDeactivated = store.state.authState?.userData?.deactivated == 1;
 
@@ -1206,8 +1304,9 @@ class _ExploreState extends State<Explore> {
                 const SizedBox(width: 8),
                 Text(
                   AppConfig.app_name,
-                  style: Styles.bold_app_accent_16
-                      .copyWith(fontSize: titleFontSize),
+                  style: Styles.bold_app_accent_16.copyWith(
+                    fontSize: titleFontSize,
+                  ),
                 ),
               ],
             ),
@@ -1215,7 +1314,9 @@ class _ExploreState extends State<Explore> {
               children: [
                 CommonWidget.social_button(
                   gradient: Styles.buildLinearGradient(
-                      begin: Alignment.topLeft, end: Alignment.bottomRight),
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                   icon: "icon_bell.png",
                   onpressed: () {
                     handleRestrictedNavigation(() {
@@ -1228,19 +1329,22 @@ class _ExploreState extends State<Explore> {
                 const SizedBox(width: 8),
                 CommonWidget.social_button(
                   gradient: Styles.buildLinearGradient(
-                      begin: Alignment.topLeft, end: Alignment.bottomRight),
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                   icon: "icon_search.png",
                   onpressed: () {
                     handleRestrictedNavigation(() {
                       isLogin
                           ? showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        builder: (context) => FractionallySizedBox(
-                          heightFactor: 0.9,
-                          child: Search(),
-                        ),
-                      )
+                            context: context,
+                            isScrollControlled: true,
+                            builder:
+                                (context) => FractionallySizedBox(
+                                  heightFactor: 0.9,
+                                  child: Search(),
+                                ),
+                          )
                           : CustomPopUp(context).loginDialog(context);
                     });
                   },
@@ -1333,8 +1437,7 @@ class ExploreViewModel {
   static ExploreViewModel fromStore(Store<AppState> store) {
     return ExploreViewModel(
       isLogin: store.state.authState?.userData?.id != null,
-      isDeactivated:
-      store.state.authState?.userData?.deactivated == 1,
+      isDeactivated: store.state.authState?.userData?.deactivated == 1,
       isFullProfileView: settingIsActive(
         "full_profile_show_according to_membership",
         "1",
@@ -1354,14 +1457,13 @@ class ExploreViewModel {
       carouselController: store.state.exploreState?.carouselController,
       carouselController2: store.state.exploreState?.carouselController2,
       happyStoriesIndex: store.state.exploreState?.happyStoriesIndex,
-      happyStoriesController:
-      store.state.exploreState?.happyStoriesController,
+      happyStoriesController: store.state.exploreState?.happyStoriesController,
       reviewController: store.state.exploreState?.reviewController,
       pageController: store.state.exploreState?.pageController,
       isFetchingSlider: store.state.exploreState?.isFetchingSlider,
       sliderImages: store.state.exploreState?.sliderImageList,
       isFetchingPremiumMembers:
-      store.state.exploreState?.isFetchingPremiumMembers,
+          store.state.exploreState?.isFetchingPremiumMembers,
       premiumMembersList: store.state.exploreState?.premiumMemberList,
       isFetchingBanner: store.state.exploreState?.isFetchingBanner,
       bannerList: store.state.exploreState?.bannerList,
@@ -1369,8 +1471,7 @@ class ExploreViewModel {
       trustedByList: store.state.exploreState?.trustedByList,
       isFetchingNewMembers: store.state.exploreState?.isFetchingNewMembers,
       newMemberList: store.state.exploreState?.newMemberList,
-      isFetchingHappyStories:
-      store.state.exploreState?.isFetchingHappyStories,
+      isFetchingHappyStories: store.state.exploreState?.isFetchingHappyStories,
       happyStories: store.state.exploreState?.happyStoriesList,
       isFetchingPackages: store.state.exploreState?.isFetchingPackage,
       packages: store.state.exploreState?.packageList,

@@ -16,7 +16,7 @@ ThunkAction<AppState> ignoreMiddleware() {
       store.dispatch(IgnoreStoreAction(payload: data));
     } catch (e) {
       store.dispatch(IgnoreFailureAction(error: e.toString()));
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };
@@ -27,11 +27,14 @@ ThunkAction<AppState> removeIgnoreMiddleware({dynamic user}) {
     try {
       var data = await IgnoreRepository().removeFromIgnore(user: user);
 
-      store.dispatch(ShowMessageAction(
+      store.dispatch(
+        ShowMessageAction(
           msg: data.message,
-          color: data.result == true ? MyTheme.success : MyTheme.failure));
+          color: data.result == true ? MyTheme.success : MyTheme.failure,
+        ),
+      );
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

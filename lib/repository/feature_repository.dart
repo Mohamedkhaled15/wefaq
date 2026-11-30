@@ -1,5 +1,6 @@
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/models_response/others/feature_check_response.dart';
+
 import 'package:http/http.dart' as http;
 
 class FeatureRepository {
@@ -9,7 +10,10 @@ class FeatureRepository {
 
     var response = await http.get(
       Uri.parse(baseUrl),
-      headers: {"Accept": "application/json", "Content-Type": "application/json"},
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      },
     );
     var data = systemSettingResponseFromJson(response.body);
     // print('SystemSettingResponse---${response.body}');

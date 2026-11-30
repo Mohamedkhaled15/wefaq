@@ -1,9 +1,15 @@
 import 'package:wesall_app/enums/enums.dart';
+import 'package:flutter/foundation.dart';
 import 'package:wesall_app/main.dart';
+
 import 'package:wesall_app/models_response/common_models/ddown.dart';
+
 import 'package:wesall_app/models_response/drop_down/state.dart';
+
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/present_address_get_response.dart';
+
 import 'package:wesall_app/redux/libs/drop_down/city_middleware.dart';
+
 import 'package:wesall_app/redux/libs/manage_profile/manage_profiles_state/present_addres_state.dart';
 
 class PresentAddressStoreAction {
@@ -50,7 +56,10 @@ class AddCountryValueAction {
   AddCountryValueAction({this.value});
 }
 
-PresentAddressState? present_address_reducer(PresentAddressState? state, dynamic action) {
+PresentAddressState? present_address_reducer(
+  PresentAddressState? state,
+  dynamic action,
+) {
   if (action is PresentAddressLoader) {
     !state!.isLoading!;
     return state;
@@ -67,7 +76,7 @@ PresentAddressState? present_address_reducer(PresentAddressState? state, dynamic
   }
 
   if (action is StateResponse) {
-    print(state);
+    debugPrint(state.toString());
     return state_response(state!, action);
   }
 
@@ -92,7 +101,10 @@ PresentAddressState? present_address_reducer(PresentAddressState? state, dynamic
 }
 
 /// city
-PresentAddressState city_response(PresentAddressState state, CityResponseForPresentAddress action) {
+PresentAddressState city_response(
+  PresentAddressState state,
+  CityResponseForPresentAddress action,
+) {
   state.cityResponse!.data!.addAll(action.data!);
   state.selected_city = state.cityResponse!.data!.first;
 
@@ -109,7 +121,10 @@ PresentAddressState city_response(PresentAddressState state, CityResponseForPres
 }
 
 ///state
-PresentAddressState state_response(PresentAddressState state, StateResponse action) {
+PresentAddressState state_response(
+  PresentAddressState state,
+  StateResponse action,
+) {
   state.stateResponse!.data!.addAll(action.data!);
   state.selected_state = action.data!.first;
   if (state.presentAddressData?.state != null) {
@@ -121,12 +136,17 @@ PresentAddressState state_response(PresentAddressState state, StateResponse acti
     }
   }
 
-  store.dispatch(cityMiddleware(state.selected_state!.id, AppStates.presentAddress));
+  store.dispatch(
+    cityMiddleware(state.selected_state!.id, AppStates.presentAddress),
+  );
 
   return state;
 }
 
-PresentAddressState state_list_clear(PresentAddressState state, EmptyStateAction action) {
+PresentAddressState state_list_clear(
+  PresentAddressState state,
+  EmptyStateAction action,
+) {
   state.stateResponse!.data!.clear();
   // state.state_value = null;
   state.selected_state = null;
@@ -135,7 +155,10 @@ PresentAddressState state_list_clear(PresentAddressState state, EmptyStateAction
 
 ///cities
 
-PresentAddressState city_list_clear(PresentAddressState state, EmptyCityAction action) {
+PresentAddressState city_list_clear(
+  PresentAddressState state,
+  EmptyCityAction action,
+) {
   state.cityResponse!.data!.clear();
   // state.city_value = null;
   state.selected_city = null;

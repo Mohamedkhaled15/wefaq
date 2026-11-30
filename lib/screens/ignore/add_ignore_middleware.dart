@@ -13,11 +13,14 @@ ThunkAction<AppState> addIgnoreMiddleware({from = '', required int userId}) {
       if (from == 'userprofile') {
         store.dispatch(AddIgnoreAction());
       }
-      store.dispatch(ShowMessageAction(
+      store.dispatch(
+        ShowMessageAction(
           msg: data.message,
-          color: data.result == true ? MyTheme.success : MyTheme.failure));
+          color: data.result == true ? MyTheme.success : MyTheme.failure,
+        ),
+      );
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

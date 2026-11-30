@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:one_context/one_context.dart';
 import 'package:wesall_app/enums/enums.dart';
 import 'package:wesall_app/screens/app_navigation.dart';

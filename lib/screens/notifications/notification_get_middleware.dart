@@ -12,7 +12,7 @@ ThunkAction<AppState> notificationGetMiddleware() {
       var data = await NotificationRepository().fetchNotification(page: page);
       store.dispatch(StoreNotification(payload: data));
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       // store.dispatch(NotificationFailureAction(error: e.toString()));
       store.dispatch(NotificationFailureAction(error: 'Failed To Fetch Data.'));
       return;

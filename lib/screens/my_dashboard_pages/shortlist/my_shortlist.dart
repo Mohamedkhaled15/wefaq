@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/helpers/aiz_route.dart';
@@ -100,8 +100,7 @@ class _MyShortlistState extends State<MyShortlist> {
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: state.shortlistState!.shortlistData!.length + 1,
                     separatorBuilder:
-                        (BuildContext context, int index) =>
-                            Const.height15,
+                        (BuildContext context, int index) => Const.height15,
                     itemBuilder: (BuildContext context, int index) {
                       if (index < state.shortlistState!.shortlistData!.length) {
                         return GestureDetector(

@@ -1,12 +1,12 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/const/style.dart';
-import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
 import '../../components/common_widget.dart';
 
-class PP_SpiritualSocial extends StatelessWidget {
-  const PP_SpiritualSocial({super.key});
+class PpSpiritualSocial extends StatelessWidget {
+  const PpSpiritualSocial({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -83,6 +83,13 @@ class PP_SpiritualSocial extends StatelessWidget {
                             )!.manage_profile_family_value,
                         data:
                             "${state.publicProfileState!.spiritual.familyValueId ?? ''}",
+                      ),
+                      Const.height10,
+                      buildRow(
+                        context: context,
+                        localization_text: "Religious Level",
+                        data:
+                            "${state.publicProfileState!.spiritual.religiousLevel ?? ''}",
                       ),
                     ],
                   )

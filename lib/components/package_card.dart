@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../const/my_theme.dart';
@@ -35,7 +35,8 @@ class PackageCard extends StatelessWidget {
     double? packageCardHeight;
     if ((profilePicturePrivacy == true) && (galleryPicturePrivacy == true)) {
       packageCardHeight = 385.0;
-    } else if ((profilePicturePrivacy == false) && (galleryPicturePrivacy == false)) {
+    } else if ((profilePicturePrivacy == false) &&
+        (galleryPicturePrivacy == false)) {
       packageCardHeight = 325.0;
     } else {
       packageCardHeight = 355.0;
@@ -49,10 +50,14 @@ class PackageCard extends StatelessWidget {
               ? CommonWidget.circularIndicator
               : packageList!.isNotEmpty
               ? ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: Const.kPaddingHorizontal),
+                padding: EdgeInsets.symmetric(
+                  horizontal: Const.kPaddingHorizontal,
+                ),
                 scrollDirection: Axis.horizontal,
                 itemCount: packageList!.length,
-                separatorBuilder: (BuildContext context, int index) => const SizedBox(width: 20),
+                separatorBuilder:
+                    (BuildContext context, int index) =>
+                        const SizedBox(width: 20),
                 itemBuilder: (BuildContext context, int index) {
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -61,8 +66,13 @@ class PackageCard extends StatelessWidget {
                       Container(
                         width: 200,
                         decoration: BoxDecoration(
-                          color: packageList![index].price == 0 ? solitude : arsenic,
-                          borderRadius: const BorderRadius.all(Radius.circular(16)),
+                          color:
+                              packageList![index].price == 0
+                                  ? solitude
+                                  : arsenic,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(16),
+                          ),
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -71,7 +81,11 @@ class PackageCard extends StatelessWidget {
                             children: [
                               packageList![index].image == null
                                   ? const SizedBox(height: 40, width: 40)
-                                  : Image.network(packageList![index].image, height: 40, width: 40),
+                                  : Image.network(
+                                    packageList![index].image,
+                                    height: 40,
+                                    width: 40,
+                                  ),
                               const SizedBox(height: 7.3),
                               Text(
                                 packageList![index].price == 0
@@ -83,7 +97,10 @@ class PackageCard extends StatelessWidget {
                                         : Styles.bold_solitude_12,
                               ),
                               const SizedBox(height: 10.0),
-                              Text(packageList![index].name, style: Styles.bold_storm_grey_12),
+                              Text(
+                                packageList![index].name,
+                                style: Styles.bold_storm_grey_12,
+                              ),
                               const SizedBox(height: 15.0),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,7 +137,8 @@ class PackageCard extends StatelessWidget {
                                             style:
                                                 packageList![index].price == 0
                                                     ? Styles.regular_arsenic_12
-                                                    : Styles.regular_solitude_12,
+                                                    : Styles
+                                                        .regular_solitude_12,
                                           ),
                                           const SizedBox(height: 14.0),
                                         ],
@@ -134,7 +152,8 @@ class PackageCard extends StatelessWidget {
                                             style:
                                                 packageList![index].price == 0
                                                     ? Styles.regular_arsenic_12
-                                                    : Styles.regular_solitude_12,
+                                                    : Styles
+                                                        .regular_solitude_12,
                                           ),
                                           const SizedBox(height: 14.0),
                                         ],
@@ -145,11 +164,15 @@ class PackageCard extends StatelessWidget {
                                     style:
                                         packageList![index].price == 0
                                             ? Styles.regular_arsenic_12
-                                            : packageList![index].autoProfileMatch == 1
+                                            : packageList![index]
+                                                    .autoProfileMatch ==
+                                                1
                                             ? Styles.regular_solitude_12
                                             : packageList![index].price == 0
-                                            ? Styles.regular_solitude_12_line_through
-                                            : Styles.regular_white_12_line_through,
+                                            ? Styles
+                                                .regular_solitude_12_line_through
+                                            : Styles
+                                                .regular_white_12_line_through,
                                   ),
                                   const SizedBox(height: 14.0),
                                   Text(
@@ -172,18 +195,25 @@ class PackageCard extends StatelessWidget {
                                             begin: Alignment.topCenter,
                                             end: Alignment.bottomCenter,
                                           ),
-                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                          borderRadius: const BorderRadius.all(
+                                            Radius.circular(5),
+                                          ),
                                         )
                                         : BoxDecoration(
                                           color: color,
-                                          borderRadius: const BorderRadius.all(Radius.circular(5)),
+                                          borderRadius: const BorderRadius.all(
+                                            Radius.circular(5),
+                                          ),
                                         ),
                                 child: InkWell(
                                   onTap: () {
                                     // First, check if the user is logged in.
                                     if (SharedPref().isLoggedIn) {
                                       // If logged in, check if their account is approved.
-                                      if (!store.state.userVerifyState!.isApprove!) {
+                                      if (!store
+                                          .state
+                                          .userVerifyState!
+                                          .isApprove!) {
                                         store.dispatch(
                                           ShowMessageAction(
                                             msg: "Please verify your account",
@@ -191,14 +221,18 @@ class PackageCard extends StatelessWidget {
                                           ),
                                         );
                                       } else {
-                                        if (packageList![index].packageId != 1) {
+                                        if (packageList![index].packageId !=
+                                            1) {
                                           NavigatorPush.push(
                                             context,
                                             Payment(
                                               payment_type: "package_payment",
                                               title: "Package Payment",
-                                              amount: packageList![index].price.toDouble(),
-                                              package_id: packageList![index].packageId,
+                                              amount:
+                                                  packageList![index].price
+                                                      .toDouble(),
+                                              package_id:
+                                                  packageList![index].packageId,
                                             ),
                                           );
                                         }
@@ -211,11 +245,17 @@ class PackageCard extends StatelessWidget {
                                     child:
                                         packageList![index].packageId == 1
                                             ? Text(
-                                              AppLocalizations.of(context)!.common_get_started,
-                                              style: Styles.medium_arsenic_12_line_through,
+                                              AppLocalizations.of(
+                                                context,
+                                              )!.common_get_started,
+                                              style:
+                                                  Styles
+                                                      .medium_arsenic_12_line_through,
                                             )
                                             : Text(
-                                              AppLocalizations.of(context)!.common_purchase,
+                                              AppLocalizations.of(
+                                                context,
+                                              )!.common_purchase,
                                               style: Styles.medium_white_12,
                                             ),
                                   ),

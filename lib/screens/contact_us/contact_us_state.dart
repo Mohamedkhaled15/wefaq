@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class ContactUsState {
   bool isSubmit;
@@ -20,11 +20,11 @@ class ContactUsState {
   });
 
   ContactUsState.initialState()
-      : nameController = TextEditingController(text: ''),
-        isSubmit = false,
-        emailController = TextEditingController(text: ''),
-        subjectController = TextEditingController(text: ''),
-        isCaptchaShowing = false,
-        googleRecaptchaKey = "",
-        descriptionController = TextEditingController(text: '');
+    : nameController = TextEditingController(text: ''),
+      isSubmit = false,
+      emailController = TextEditingController(text: ''),
+      subjectController = TextEditingController(text: ''),
+      isCaptchaShowing = false,
+      googleRecaptchaKey = "",
+      descriptionController = TextEditingController(text: '');
 }

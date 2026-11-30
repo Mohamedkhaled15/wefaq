@@ -1,9 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/screens/auth/verify/verify_action.dart';
+
 import 'package:wesall_app/screens/auth/verify/verify_state.dart';
-import 'package:flutter/material.dart';
 
 UserVerifyState? userVerifyReducer(UserVerifyState state, dynamic action) {
   if (action is VerifyFormStoreAction) {

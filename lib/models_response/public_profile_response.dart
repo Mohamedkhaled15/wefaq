@@ -11,10 +11,7 @@ String publicProfileResponseToJson(PublicProfileResponse data) =>
     json.encode(data.toJson());
 
 class PublicProfileResponse {
-  PublicProfileResponse({
-    this.result,
-    this.data,
-  });
+  PublicProfileResponse({this.result, this.data});
 
   bool? result;
   Data? data;
@@ -25,36 +22,34 @@ class PublicProfileResponse {
         data: Data.fromJson(json["data"]),
       );
 
-  Map<String, dynamic> toJson() => {
-        "result": result,
-        "data": data!.toJson(),
-      };
+  Map<String, dynamic> toJson() => {"result": result, "data": data!.toJson()};
 }
 
 class Data {
-  Data(
-      {this.intoduction,
-      this.basicInfo,
-      this.presentAddress,
-      this.contactDetails,
-      this.education,
-      this.career,
-      this.physicalAttributes,
-      this.knownLanguages,
-      this.motherTongue,
-      this.hobbiesInterest,
-      this.attitudeBehavior,
-      this.residenceInfo,
-      this.spiritualBackgrounds,
-      this.lifestyles,
-      this.astrologies,
-      this.permanentAddress,
-      this.familiesInformation,
-      this.partnerExpectation,
-      this.photoGallery,
-      this.profileMatch,
-      this.viewContactCheck,
-      this.profilePicRequest});
+  Data({
+    this.intoduction,
+    this.basicInfo,
+    this.presentAddress,
+    this.contactDetails,
+    this.education,
+    this.career,
+    this.physicalAttributes,
+    this.knownLanguages,
+    this.motherTongue,
+    this.hobbiesInterest,
+    this.attitudeBehavior,
+    this.residenceInfo,
+    this.spiritualBackgrounds,
+    this.lifestyles,
+    this.astrologies,
+    this.permanentAddress,
+    this.familiesInformation,
+    this.partnerExpectation,
+    this.photoGallery,
+    this.profileMatch,
+    this.viewContactCheck,
+    this.profilePicRequest,
+  });
 
   Intoduction? intoduction;
   BasicInfo? basicInfo;
@@ -80,92 +75,110 @@ class Data {
   bool? profilePicRequest;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        intoduction: json["intoduction"] != null
+    intoduction:
+        json["intoduction"] != null
             ? Intoduction.fromJson(json["intoduction"])
             : json["intoduction"],
-        basicInfo: json["basic_info"] != null
+    basicInfo:
+        json["basic_info"] != null
             ? BasicInfo.fromJson(json["basic_info"])
             : json["basic_info"],
-        presentAddress: json["present_address"] != null
+    presentAddress:
+        json["present_address"] != null
             ? EntAddress.fromJson(json["present_address"])
             : json["present_address"],
-        contactDetails: json["contact_details"] != null
+    contactDetails:
+        json["contact_details"] != null
             ? ContactDetails.fromJson(json["contact_details"])
             : json["contact_details"],
-        education: List<Education>.from(
-            json["education"].map((x) => Education.fromJson(x))),
-        career:
-            List<Career>.from(json["career"].map((x) => Career.fromJson(x))),
-        physicalAttributes: json["physical_attributes"] != null
+    education: List<Education>.from(
+      json["education"].map((x) => Education.fromJson(x)),
+    ),
+    career: List<Career>.from(json["career"].map((x) => Career.fromJson(x))),
+    physicalAttributes:
+        json["physical_attributes"] != null
             ? PhysicalAttributes.fromJson(json["physical_attributes"])
             : json["physical_attributes"],
-        knownLanguages: json["known_languages"] != null
+    knownLanguages:
+        json["known_languages"] != null
             ? List<MotherTongue>.from(
-                json["known_languages"].map((x) => MotherTongue.fromJson(x)))
+              json["known_languages"].map((x) => MotherTongue.fromJson(x)),
+            )
             : json["known_languages"],
-        motherTongue: json["mother_tongue"] != null
+    motherTongue:
+        json["mother_tongue"] != null
             ? MotherTongue.fromJson(json["mother_tongue"])
             : json["mother_tongue"],
-        hobbiesInterest: json["hobbies_interest"] != null
+    hobbiesInterest:
+        json["hobbies_interest"] != null
             ? HobbiesInterest.fromJson(json["hobbies_interest"])
             : json["hobbies_interest"],
-        attitudeBehavior: json["attitude_behavior"] != null
+    attitudeBehavior:
+        json["attitude_behavior"] != null
             ? AttitudeBehavior.fromJson(json["attitude_behavior"])
             : json["attitude_behavior"],
-        residenceInfo: json["residence_info"] != null
+    residenceInfo:
+        json["residence_info"] != null
             ? ResidenceInfo.fromJson(json["residence_info"])
             : json["residence_info"],
-        spiritualBackgrounds: json["spiritual_backgrounds"] != null
+    spiritualBackgrounds:
+        json["spiritual_backgrounds"] != null
             ? SpiritualBackgrounds.fromJson(json["spiritual_backgrounds"])
             : json["spiritual_backgrounds"],
-        lifestyles: json["lifestyles"] != null
+    lifestyles:
+        json["lifestyles"] != null
             ? Lifestyles.fromJson(json["lifestyles"])
             : json["lifestyles"],
-        astrologies: json["astrologies"] != null
+    astrologies:
+        json["astrologies"] != null
             ? Astrologies.fromJson(json["astrologies"])
             : json["astrologies"],
-        permanentAddress: json["permanent_address"] != null
+    permanentAddress:
+        json["permanent_address"] != null
             ? EntAddress.fromJson(json["permanent_address"])
             : json["permanent_address"],
-        familiesInformation: json["families_information"] != null
+    familiesInformation:
+        json["families_information"] != null
             ? FamiliesInformation.fromJson(json["families_information"])
             : json["families_information"],
-        partnerExpectation: json["partner_expectation"] != null
+    partnerExpectation:
+        json["partner_expectation"] != null
             ? PartnerExpectation.fromJson(json["partner_expectation"])
             : json["partner_expectation"],
-        photoGallery: List<PhotoGallery>.from(
-            json["photo_gallery"].map((x) => PhotoGallery.fromJson(x))),
-        profileMatch: json["profile_match"],
-        viewContactCheck: json["view_contact_check"],
-        profilePicRequest: json["profile_pic_request"],
-      );
+    photoGallery: List<PhotoGallery>.from(
+      json["photo_gallery"].map((x) => PhotoGallery.fromJson(x)),
+    ),
+    profileMatch: json["profile_match"],
+    viewContactCheck: json["view_contact_check"],
+    profilePicRequest: json["profile_pic_request"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "intoduction": intoduction!.toJson(),
-        "basic_info": basicInfo!.toJson(),
-        "present_address": presentAddress.toJson(),
-        "contact_details": contactDetails!.toJson(),
-        "education": List<dynamic>.from(education!.map((x) => x.toJson())),
-        "career": List<dynamic>.from(career!.map((x) => x.toJson())),
-        "physical_attributes": physicalAttributes!.toJson(),
-        "known_languages":
-            List<dynamic>.from(knownLanguages!.map((x) => x.toJson())),
-        "mother_tongue": motherTongue!.toJson(),
-        "hobbies_interest": hobbiesInterest!.toJson(),
-        "attitude_behavior": attitudeBehavior!.toJson(),
-        "residence_info": residenceInfo.toJson(),
-        "spiritual_backgrounds": spiritualBackgrounds!.toJson(),
-        "lifestyles": lifestyles!.toJson(),
-        "astrologies": astrologies!.toJson(),
-        "permanent_address": permanentAddress.toJson(),
-        "families_information": familiesInformation!.toJson(),
-        "partner_expectation": partnerExpectation!.toJson(),
-        "photo_gallery":
-            List<dynamic>.from(photoGallery!.map((x) => x.toJson())),
-        "profile_match": profileMatch,
-        "view_contact_check": viewContactCheck,
-        "profile_pic_request": profilePicRequest,
-      };
+    "intoduction": intoduction!.toJson(),
+    "basic_info": basicInfo!.toJson(),
+    "present_address": presentAddress.toJson(),
+    "contact_details": contactDetails!.toJson(),
+    "education": List<dynamic>.from(education!.map((x) => x.toJson())),
+    "career": List<dynamic>.from(career!.map((x) => x.toJson())),
+    "physical_attributes": physicalAttributes!.toJson(),
+    "known_languages": List<dynamic>.from(
+      knownLanguages!.map((x) => x.toJson()),
+    ),
+    "mother_tongue": motherTongue!.toJson(),
+    "hobbies_interest": hobbiesInterest!.toJson(),
+    "attitude_behavior": attitudeBehavior!.toJson(),
+    "residence_info": residenceInfo.toJson(),
+    "spiritual_backgrounds": spiritualBackgrounds!.toJson(),
+    "lifestyles": lifestyles!.toJson(),
+    "astrologies": astrologies!.toJson(),
+    "permanent_address": permanentAddress.toJson(),
+    "families_information": familiesInformation!.toJson(),
+    "partner_expectation": partnerExpectation!.toJson(),
+    "photo_gallery": List<dynamic>.from(photoGallery!.map((x) => x.toJson())),
+    "profile_match": profileMatch,
+    "view_contact_check": viewContactCheck,
+    "profile_pic_request": profilePicRequest,
+  };
 }
 
 class Astrologies {
@@ -182,18 +195,18 @@ class Astrologies {
   String? cityOfBirth;
 
   factory Astrologies.fromJson(Map<String, dynamic> json) => Astrologies(
-        sunSign: json["sun_sign"],
-        moonSign: json["moon_sign"],
-        timeOfBirth: json["time_of_birth"],
-        cityOfBirth: json["city_of_birth"],
-      );
+    sunSign: json["sun_sign"],
+    moonSign: json["moon_sign"],
+    timeOfBirth: json["time_of_birth"],
+    cityOfBirth: json["city_of_birth"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "sun_sign": sunSign,
-        "moon_sign": moonSign,
-        "time_of_birth": timeOfBirth,
-        "city_of_birth": cityOfBirth,
-      };
+    "sun_sign": sunSign,
+    "moon_sign": moonSign,
+    "time_of_birth": timeOfBirth,
+    "city_of_birth": cityOfBirth,
+  };
 }
 
 class AttitudeBehavior {
@@ -218,11 +231,11 @@ class AttitudeBehavior {
       );
 
   Map<String, dynamic> toJson() => {
-        "affection": affection,
-        "humor": humor,
-        "political_views": politicalViews,
-        "religious_service": religiousService,
-      };
+    "affection": affection,
+    "humor": humor,
+    "political_views": politicalViews,
+    "religious_service": religiousService,
+  };
 }
 
 class BasicInfo {
@@ -240,6 +253,8 @@ class BasicInfo {
     this.phone,
     this.maritialStatus,
     this.photo,
+    this.mahrAmount,
+    this.mahrCurrency,
   });
 
   String? firsName;
@@ -255,58 +270,56 @@ class BasicInfo {
   String? phone;
   String? maritialStatus;
   String? photo;
+  dynamic mahrAmount;
+  String? mahrCurrency;
 
   factory BasicInfo.fromJson(Map<String, dynamic> json) => BasicInfo(
-        firsName: json["firs_name"],
-        lastName: json["last_name"],
-        code: json["code"],
-        age: json["age"],
-        religion: json["religion"],
-        caste: json["caste"],
-        dateOfBirth: DateTime.parse(json["date_of_birth"]),
-        onbehalf: MotherTongue.fromJson(json["onbehalf"]),
-        noOfChildren: json["no_of_children"],
-        gender: json["gender"],
-        phone: json["phone"],
-        maritialStatus: json["maritial_status"],
-        photo: json["photo"],
-      );
+    firsName: json["firs_name"],
+    lastName: json["last_name"],
+    code: json["code"],
+    age: json["age"],
+    religion: json["religion"],
+    caste: json["caste"],
+    dateOfBirth: DateTime.parse(json["date_of_birth"]),
+    onbehalf: MotherTongue.fromJson(json["onbehalf"]),
+    noOfChildren: json["no_of_children"],
+    gender: json["gender"],
+    phone: json["phone"],
+    maritialStatus: json["maritial_status"],
+    photo: json["photo"],
+    mahrAmount: json["mahr_amount"],
+    mahrCurrency: json["mahr_currency"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "firs_name": firsName,
-        "last_name": lastName,
-        "code": code,
-        "age": age,
-        "religion": religion,
-        "caste": caste,
-        "date_of_birth": dateOfBirth!.toIso8601String(),
-        "onbehalf": onbehalf!.toJson(),
-        "no_of_children": noOfChildren,
-        "gender": gender,
-        "phone": phone,
-        "maritial_status": maritialStatus,
-        "photo": photo,
-      };
+    "firs_name": firsName,
+    "last_name": lastName,
+    "code": code,
+    "age": age,
+    "religion": religion,
+    "caste": caste,
+    "date_of_birth": dateOfBirth!.toIso8601String(),
+    "onbehalf": onbehalf!.toJson(),
+    "no_of_children": noOfChildren,
+    "gender": gender,
+    "phone": phone,
+    "maritial_status": maritialStatus,
+    "photo": photo,
+    "mahr_amount": mahrAmount,
+    "mahr_currency": mahrCurrency,
+  };
 }
 
 class MotherTongue {
-  MotherTongue({
-    this.id,
-    this.name,
-  });
+  MotherTongue({this.id, this.name});
 
   var id;
   String? name;
 
-  factory MotherTongue.fromJson(Map<String, dynamic> json) => MotherTongue(
-        id: json["id"],
-        name: json["name"],
-      );
+  factory MotherTongue.fromJson(Map<String, dynamic> json) =>
+      MotherTongue(id: json["id"], name: json["name"]);
 
-  Map<String, dynamic> toJson() => {
-        "id": id,
-        "name": name,
-      };
+  Map<String, dynamic> toJson() => {"id": id, "name": name};
 }
 
 class Career {
@@ -327,42 +340,34 @@ class Career {
   bool? present;
 
   factory Career.fromJson(Map<String, dynamic> json) => Career(
-        id: json["id"],
-        designation: json["designation"],
-        company: json["company"],
-        start: json["start"],
-        end: json["end"],
-        present: json["present"],
-      );
+    id: json["id"],
+    designation: json["designation"],
+    company: json["company"],
+    start: json["start"],
+    end: json["end"],
+    present: json["present"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "designation": designation,
-        "company": company,
-        "start": start,
-        "end": end,
-        "present": present,
-      };
+    "id": id,
+    "designation": designation,
+    "company": company,
+    "start": start,
+    "end": end,
+    "present": present,
+  };
 }
 
 class ContactDetails {
-  ContactDetails({
-    this.email,
-    this.phone,
-  });
+  ContactDetails({this.email, this.phone});
 
   String? email;
   String? phone;
 
-  factory ContactDetails.fromJson(Map<String, dynamic> json) => ContactDetails(
-        email: json["email"],
-        phone: json["phone"],
-      );
+  factory ContactDetails.fromJson(Map<String, dynamic> json) =>
+      ContactDetails(email: json["email"], phone: json["phone"]);
 
-  Map<String, dynamic> toJson() => {
-        "email": email,
-        "phone": phone,
-      };
+  Map<String, dynamic> toJson() => {"email": email, "phone": phone};
 }
 
 class Education {
@@ -383,47 +388,75 @@ class Education {
   bool? present;
 
   factory Education.fromJson(Map<String, dynamic> json) => Education(
-        id: json["id"],
-        degree: json["degree"],
-        institution: json["institution"],
-        start: json["start"],
-        end: json["end"],
-        present: json["present"],
-      );
+    id: json["id"],
+    degree: json["degree"],
+    institution: json["institution"],
+    start: json["start"],
+    end: json["end"],
+    present: json["present"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "degree": degree,
-        "institution": institution,
-        "start": start,
-        "end": end,
-        "present": present,
-      };
+    "id": id,
+    "degree": degree,
+    "institution": institution,
+    "start": start,
+    "end": end,
+    "present": present,
+  };
 }
 
 class FamiliesInformation {
   FamiliesInformation({
     this.father,
+    this.fatherOccupation,
     this.mother,
+    this.motherOccupation,
     this.sibling,
+    this.noOfBrothers,
+    this.noOfSisters,
+    this.aboutParents,
+    this.aboutSiblings,
+    this.aboutRelatives,
   });
 
   String? father;
+  String? fatherOccupation;
   String? mother;
+  String? motherOccupation;
   String? sibling;
+  String? noOfBrothers;
+  String? noOfSisters;
+  String? aboutParents;
+  String? aboutSiblings;
+  String? aboutRelatives;
 
   factory FamiliesInformation.fromJson(Map<String, dynamic> json) =>
       FamiliesInformation(
         father: json["father"],
+        fatherOccupation: json["father_occupation"],
         mother: json["mother"],
+        motherOccupation: json["mother_occupation"],
         sibling: json["sibling"],
+        noOfBrothers: json["no_of_brothers"],
+        noOfSisters: json["no_of_sisters"],
+        aboutParents: json["about_parents"],
+        aboutSiblings: json["about_siblings"],
+        aboutRelatives: json["about_relatives"],
       );
 
   Map<String, dynamic> toJson() => {
-        "father": father,
-        "mother": mother,
-        "sibling": sibling,
-      };
+    "father": father,
+    "father_occupation": fatherOccupation,
+    "mother": mother,
+    "mother_occupation": motherOccupation,
+    "sibling": sibling,
+    "no_of_brothers": noOfBrothers,
+    "no_of_sisters": noOfSisters,
+    "about_parents": aboutParents,
+    "about_siblings": aboutSiblings,
+    "about_relatives": aboutRelatives,
+  };
 }
 
 class HobbiesInterest {
@@ -466,42 +499,32 @@ class HobbiesInterest {
       );
 
   Map<String, dynamic> toJson() => {
-        "hobbies": hobbies,
-        "interests": interests,
-        "music": music,
-        "books": books,
-        "movies": movies,
-        "tv_shows": tvShows,
-        "sports": sports,
-        "fitness_activities": fitnessActivities,
-        "cuisines": cuisines,
-        "dress_styles": dressStyles,
-      };
+    "hobbies": hobbies,
+    "interests": interests,
+    "music": music,
+    "books": books,
+    "movies": movies,
+    "tv_shows": tvShows,
+    "sports": sports,
+    "fitness_activities": fitnessActivities,
+    "cuisines": cuisines,
+    "dress_styles": dressStyles,
+  };
 }
 
 class Intoduction {
-  Intoduction({
-    this.introduction,
-  });
+  Intoduction({this.introduction});
 
   String? introduction;
 
-  factory Intoduction.fromJson(Map<String, dynamic> json) => Intoduction(
-        introduction: json["introduction"],
-      );
+  factory Intoduction.fromJson(Map<String, dynamic> json) =>
+      Intoduction(introduction: json["introduction"]);
 
-  Map<String, dynamic> toJson() => {
-        "introduction": introduction,
-      };
+  Map<String, dynamic> toJson() => {"introduction": introduction};
 }
 
 class Lifestyles {
-  Lifestyles({
-    this.diet,
-    this.drink,
-    this.smoke,
-    this.livingWith,
-  });
+  Lifestyles({this.diet, this.drink, this.smoke, this.livingWith});
 
   String? diet;
   String? drink;
@@ -509,18 +532,18 @@ class Lifestyles {
   String? livingWith;
 
   factory Lifestyles.fromJson(Map<String, dynamic> json) => Lifestyles(
-        diet: json["diet"],
-        drink: json["drink"],
-        smoke: json["smoke"],
-        livingWith: json["living_with"],
-      );
+    diet: json["diet"],
+    drink: json["drink"],
+    smoke: json["smoke"],
+    livingWith: json["living_with"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "diet": diet,
-        "drink": drink,
-        "smoke": smoke,
-        "living_with": livingWith,
-      };
+    "diet": diet,
+    "drink": drink,
+    "smoke": smoke,
+    "living_with": livingWith,
+  };
 }
 
 class PartnerExpectation {
@@ -599,38 +622,33 @@ class PartnerExpectation {
       );
 
   Map<String, dynamic> toJson() => {
-        "general": general,
-        "height": height,
-        "weight": weight,
-        "marital_status": maritalStatus,
-        "children_acceptable": childrenAcceptable,
-        "residence_country_id": residenceCountryId,
-        "religion_id": religionId,
-        "caste_id": casteId,
-        "sub_caste_id": subCasteId,
-        "education": education,
-        "profession": profession,
-        "smoking_acceptable": smokingAcceptable,
-        "drinking_acceptable": drinkingAcceptable,
-        "diet": diet,
-        "body_type": bodyType,
-        "personal_value": personalValue,
-        "manglik": manglik,
-        "language": language,
-        "family_value_id": familyValueId,
-        "preferred_country_id": preferredCountryId,
-        "preferred_state_id": preferredStateId,
-        "complexion": complexion,
-      };
+    "general": general,
+    "height": height,
+    "weight": weight,
+    "marital_status": maritalStatus,
+    "children_acceptable": childrenAcceptable,
+    "residence_country_id": residenceCountryId,
+    "religion_id": religionId,
+    "caste_id": casteId,
+    "sub_caste_id": subCasteId,
+    "education": education,
+    "profession": profession,
+    "smoking_acceptable": smokingAcceptable,
+    "drinking_acceptable": drinkingAcceptable,
+    "diet": diet,
+    "body_type": bodyType,
+    "personal_value": personalValue,
+    "manglik": manglik,
+    "language": language,
+    "family_value_id": familyValueId,
+    "preferred_country_id": preferredCountryId,
+    "preferred_state_id": preferredStateId,
+    "complexion": complexion,
+  };
 }
 
 class EntAddress {
-  EntAddress({
-    this.country,
-    this.state,
-    this.city,
-    this.postalCode,
-  });
+  EntAddress({this.country, this.state, this.city, this.postalCode});
 
   String? country;
   String? state;
@@ -638,34 +656,29 @@ class EntAddress {
   String? postalCode;
 
   factory EntAddress.fromJson(Map<String, dynamic> json) => EntAddress(
-        country: json["country"],
-        state: json["state"],
-        city: json["city"],
-        postalCode: json["postal_code"],
-      );
+    country: json["country"],
+    state: json["state"],
+    city: json["city"],
+    postalCode: json["postal_code"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "country": country,
-        "state": state,
-        "city": city,
-        "postal_code": postalCode,
-      };
+    "country": country,
+    "state": state,
+    "city": city,
+    "postal_code": postalCode,
+  };
 }
 
 class PhotoGallery {
-  PhotoGallery({
-    this.imagePath,
-  });
+  PhotoGallery({this.imagePath});
 
   String? imagePath;
 
-  factory PhotoGallery.fromJson(Map<String, dynamic> json) => PhotoGallery(
-        imagePath: json["image_path"],
-      );
+  factory PhotoGallery.fromJson(Map<String, dynamic> json) =>
+      PhotoGallery(imagePath: json["image_path"]);
 
-  Map<String, dynamic> toJson() => {
-        "image_path": imagePath,
-      };
+  Map<String, dynamic> toJson() => {"image_path": imagePath};
 }
 
 class PhysicalAttributes {
@@ -705,16 +718,16 @@ class PhysicalAttributes {
       );
 
   Map<String, dynamic> toJson() => {
-        "height": height,
-        "weight": weight,
-        "eye_color": eyeColor,
-        "hair_color": hairColor,
-        "complexion": complexion,
-        "blood_group": bloodGroup,
-        "body_type": bodyType,
-        "body_art": bodyArt,
-        "disability": disability,
-      };
+    "height": height,
+    "weight": weight,
+    "eye_color": eyeColor,
+    "hair_color": hairColor,
+    "complexion": complexion,
+    "blood_group": bloodGroup,
+    "body_type": bodyType,
+    "body_art": bodyArt,
+    "disability": disability,
+  };
 }
 
 class ResidenceInfo {
@@ -731,18 +744,18 @@ class ResidenceInfo {
   String? immigrationStatus;
 
   factory ResidenceInfo.fromJson(Map<String, dynamic> json) => ResidenceInfo(
-        birthCountry: json["birth_country"],
-        recidencyCountry: json["recidency_country"],
-        growupCountry: json["growup_country"],
-        immigrationStatus: json["immigration_status"],
-      );
+    birthCountry: json["birth_country"],
+    recidencyCountry: json["recidency_country"],
+    growupCountry: json["growup_country"],
+    immigrationStatus: json["immigration_status"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "birth_country": birthCountry,
-        "recidency_country": recidencyCountry,
-        "growup_country": growupCountry,
-        "immigration_status": immigrationStatus,
-      };
+    "birth_country": birthCountry,
+    "recidency_country": recidencyCountry,
+    "growup_country": growupCountry,
+    "immigration_status": immigrationStatus,
+  };
 }
 
 class SpiritualBackgrounds {
@@ -754,6 +767,7 @@ class SpiritualBackgrounds {
     this.personalValue,
     this.familyValueId,
     this.communityValue,
+    this.religiousLevel,
   });
 
   String? religionId;
@@ -763,6 +777,7 @@ class SpiritualBackgrounds {
   String? personalValue;
   String? familyValueId;
   String? communityValue;
+  String? religiousLevel;
 
   factory SpiritualBackgrounds.fromJson(Map<String, dynamic> json) =>
       SpiritualBackgrounds(
@@ -773,15 +788,17 @@ class SpiritualBackgrounds {
         personalValue: json["personal_value"],
         familyValueId: json["family_value_id"],
         communityValue: json["community_value"],
+        religiousLevel: json["religious_level"],
       );
 
   Map<String, dynamic> toJson() => {
-        "religion_id": religionId,
-        "caste_id": casteId,
-        "sub_caste_id": subCasteId,
-        "ethnicity": ethnicity,
-        "personal_value": personalValue,
-        "family_value_id": familyValueId,
-        "community_value": communityValue,
-      };
+    "religion_id": religionId,
+    "caste_id": casteId,
+    "sub_caste_id": subCasteId,
+    "ethnicity": ethnicity,
+    "personal_value": personalValue,
+    "family_value_id": familyValueId,
+    "community_value": communityValue,
+    "religious_level": religiousLevel,
+  };
 }

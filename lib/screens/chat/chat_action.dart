@@ -3,7 +3,6 @@ import 'package:wesall_app/models_response/chat/chat_response.dart';
 class ChatStoreAction {
   ChatResponse? payload;
 
-
   @override
   String toString() {
     return 'ChatStoreAction{payload: $payload}';

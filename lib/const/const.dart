@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class Const {
   static var kPaddingHorizontal = 20.0;
@@ -40,6 +40,6 @@ class Const {
 
   static var whiteDivider = Divider(
     thickness: 1,
-    color: Colors.white.withOpacity(.50),
+    color: Colors.white.withValues(alpha: .50),
   );
 }

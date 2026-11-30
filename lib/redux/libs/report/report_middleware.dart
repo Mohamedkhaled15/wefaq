@@ -8,13 +8,18 @@ import 'package:redux_thunk/redux_thunk.dart';
 ThunkAction<AppState> reportMiddleware({int? userId, dynamic reason}) {
   return (Store<AppState> store) async {
     try {
-      var data =
-          await ReportRepository().report(userId: userId, reason: reason);
-      store.dispatch(ShowMessageAction(
+      var data = await ReportRepository().report(
+        userId: userId,
+        reason: reason,
+      );
+      store.dispatch(
+        ShowMessageAction(
           msg: data.message,
-          color: data.result == true ? MyTheme.success : MyTheme.failure));
+          color: data.result == true ? MyTheme.success : MyTheme.failure,
+        ),
+      );
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };

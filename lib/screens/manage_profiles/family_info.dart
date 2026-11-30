@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
@@ -56,42 +56,121 @@ class _FamilyInformationState extends State<FamilyInformation> {
         GroupItemWithChild(
           title: AppLocalizations.of(context)!.manage_profile_father,
           child: TextFormField(
-            controller: state.manageProfileCombineState!.familyState!.fatherController!,
-            validator: (val) {
-              if (val == null || val.isEmpty) {
-                return "This field is required";
-              }
-              return null;
-            },
+            controller:
+                state.manageProfileCombineState!.familyState!.fatherController!,
             decoration: InputStyle.inputDecoration_text_field(hint: "Father"),
+          ),
+        ),
+        Const.height10,
+        GroupItemWithChild(
+          title: "Father Occupation",
+          child: TextFormField(
+            controller:
+                state
+                    .manageProfileCombineState!
+                    .familyState!
+                    .fatherOccupationController!,
+            decoration: InputStyle.inputDecoration_text_field(
+              hint: "Father Occupation",
+            ),
           ),
         ),
         Const.height20,
         GroupItemWithChild(
           title: AppLocalizations.of(context)!.manage_profile_mother,
           child: TextFormField(
-            controller: state.manageProfileCombineState!.familyState!.motherController!,
-            validator: (val) {
-              if (val == null || val.isEmpty) {
-                return "This field is required";
-              }
-              return null;
-            },
+            controller:
+                state.manageProfileCombineState!.familyState!.motherController!,
             decoration: InputStyle.inputDecoration_text_field(hint: "Mother"),
+          ),
+        ),
+        Const.height10,
+        GroupItemWithChild(
+          title: "Mother Occupation",
+          child: TextFormField(
+            controller:
+                state
+                    .manageProfileCombineState!
+                    .familyState!
+                    .motherOccupationController!,
+            decoration: InputStyle.inputDecoration_text_field(
+              hint: "Mother Occupation",
+            ),
           ),
         ),
         Const.height20,
         GroupItemWithChild(
-          title: AppLocalizations.of(context)!.manage_profile_sibling,
+          title: "No. of Brothers",
           child: TextFormField(
-            validator: (val) {
-              if (val == null || val.isEmpty) {
-                return "This field is required";
-              }
-              return null;
-            },
-            controller: state.manageProfileCombineState!.familyState!.siblingController!,
-            decoration: InputStyle.inputDecoration_text_field(hint: "Siblings"),
+            controller:
+                state
+                    .manageProfileCombineState!
+                    .familyState!
+                    .noOfBrothersController!,
+            keyboardType: TextInputType.number,
+            decoration: InputStyle.inputDecoration_text_field(
+              hint: "No. of Brothers",
+            ),
+          ),
+        ),
+        Const.height10,
+        GroupItemWithChild(
+          title: "No. of Sisters",
+          child: TextFormField(
+            controller:
+                state
+                    .manageProfileCombineState!
+                    .familyState!
+                    .noOfSistersController!,
+            keyboardType: TextInputType.number,
+            decoration: InputStyle.inputDecoration_text_field(
+              hint: "No. of Sisters",
+            ),
+          ),
+        ),
+        Const.height20,
+        GroupItemWithChild(
+          title: "About Parents",
+          child: TextFormField(
+            controller:
+                state
+                    .manageProfileCombineState!
+                    .familyState!
+                    .aboutParentsController!,
+            maxLines: 3,
+            decoration: InputStyle.inputDecoration_text_field(
+              hint: "About Parents",
+            ),
+          ),
+        ),
+        Const.height10,
+        GroupItemWithChild(
+          title: "About Siblings",
+          child: TextFormField(
+            controller:
+                state
+                    .manageProfileCombineState!
+                    .familyState!
+                    .aboutSiblingsController!,
+            maxLines: 3,
+            decoration: InputStyle.inputDecoration_text_field(
+              hint: "About Siblings",
+            ),
+          ),
+        ),
+        Const.height10,
+        GroupItemWithChild(
+          title: "About Relatives",
+          child: TextFormField(
+            controller:
+                state
+                    .manageProfileCombineState!
+                    .familyState!
+                    .aboutRelativesController!,
+            maxLines: 3,
+            decoration: InputStyle.inputDecoration_text_field(
+              hint: "About Relatives",
+            ),
           ),
         ),
         Const.height40,
@@ -110,7 +189,8 @@ class _FamilyInformationState extends State<FamilyInformation> {
             ),
             child: Center(
               child:
-                  state.manageProfileCombineState!.familyState!.pageloader == false
+                  state.manageProfileCombineState!.familyState!.pageloader ==
+                          false
                       ? Text(
                         AppLocalizations.of(context)!.save_change_btn_text,
                         style: Styles.bold_white_14,

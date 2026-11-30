@@ -10,7 +10,7 @@
 // import 'package:wesall_app/screens/auth/signin/signin_middleware.dart';
 // import 'package:wesall_app/screens/auth/signup/signup.dart';
 // import 'package:wesall_app/screens/core.dart';
-// import 'package:flutter/material.dart';
+// import 'package:wesall_app/core/ui/flutter_material.dart';
 // import 'package:wesall_app/l10n/app_localizations.dart';
 // import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 //
@@ -427,11 +427,11 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/my_gradient_container.dart';
 import 'package:wesall_app/const/style.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/main_helpers.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
@@ -516,9 +516,10 @@ class CustomPopUp {
                                           selectorType: PhoneInputSelectorType.DIALOG,
                                         ),
                                         // inputBorder: InputBorder.none,
-                                        inputDecoration: InputStyle.inputDecoration_text_field(
-                                          hint: "01XXX XXX XXX",
-                                        ),
+                                        // inputDecoration:
+                                        //     InputStyle.inputDecoration_text_field(
+                                        //       hint: "01XXX XXX XXX",
+                                        //     ),
                                       )
                                       : TextFormField(
                                         controller: _email,
@@ -536,9 +537,10 @@ class CustomPopUp {
                                           // the email is valid
                                           return null;
                                         },
-                                        decoration: InputStyle.inputDecoration_text_field(
-                                          hint: "johndoe@example.com",
-                                        ),
+                                        // decoration:
+                                        //     InputStyle.inputDecoration_text_field(
+                                        //       hint: "johndoe@example.com",
+                                        //     ),
                                       )
                                   : TextFormField(
                                     controller: _email,
@@ -556,9 +558,10 @@ class CustomPopUp {
                                       // the email is valid
                                       return null;
                                     },
-                                    decoration: InputStyle.inputDecoration_text_field(
-                                      hint: "johndoe@example.com",
-                                    ),
+                                    // decoration:
+                                    //     InputStyle.inputDecoration_text_field(
+                                    //       hint: "johndoe@example.com",
+                                    //     ),
                                   ),
                               itemSpacer(5, 0),
                               if (vm.isOtpSystem!)
@@ -652,7 +655,9 @@ class CustomPopUp {
                                     );
 
                                     Future.delayed(const Duration(seconds: 1), () {
-                                      Navigator.pop(context);
+                                      if (context.mounted) {
+                                        Navigator.pop(context);
+                                      }
                                     });
                                     // Navigator.pop(context);
                                   }

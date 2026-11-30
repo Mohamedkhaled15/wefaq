@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class ResetPasswordState {
   bool? passwordObscure;
@@ -19,10 +19,10 @@ class ResetPasswordState {
   });
 
   ResetPasswordState.initialState()
-      : passwordObscure = true,
-        rp_loader = false,
-        passwordController = TextEditingController(text: ''),
-        confirmPasswordController = TextEditingController(text: ''),
-        verifyController = TextEditingController(text: ''),
-        confirmPasswordObscure = true;
+    : passwordObscure = true,
+      rp_loader = false,
+      passwordController = TextEditingController(text: ''),
+      confirmPasswordController = TextEditingController(text: ''),
+      verifyController = TextEditingController(text: ''),
+      confirmPasswordObscure = true;
 }

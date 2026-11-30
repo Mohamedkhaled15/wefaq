@@ -34,7 +34,10 @@ LanguageState? language_reducer(LanguageState? state, dynamic action) {
   return state;
 }
 
-LanguageState language_get_response(LanguageState state, LanguageGetResponse action) {
+LanguageState language_get_response(
+  LanguageState state,
+  LanguageGetResponse action,
+) {
   state.languageGetResponse!.data = action.data;
   state.languageGetResponse!.result = action.result;
   return state;
@@ -45,7 +48,10 @@ LanguageState language_loader(LanguageState state, LanguageLoader action) {
   return state;
 }
 
-LanguageState language_save_changes_loader(LanguageState state, LanguageSaveChanges action) {
+LanguageState language_save_changes_loader(
+  LanguageState state,
+  LanguageSaveChanges action,
+) {
   state.saveChangesLoader = !state.saveChangesLoader!;
   return state;
 }

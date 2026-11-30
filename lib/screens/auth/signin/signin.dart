@@ -1,3 +1,6 @@
+import 'package:flutter_redux/flutter_redux.dart';
+import 'package:intl_phone_number_input/intl_phone_number_input.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/social_login_widget.dart';
 import 'package:wesall_app/const/const.dart';
@@ -5,16 +8,13 @@ import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/shared_pref.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/main.dart';
 import 'package:wesall_app/redux/app/app_state.dart';
 import 'package:wesall_app/redux/libs/feature/feature_check_middleware.dart';
 import 'package:wesall_app/screens/auth/signin/signin_action.dart';
 import 'package:wesall_app/screens/auth/signin/signin_reducer.dart';
 import 'package:wesall_app/screens/auth/signup/signup.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
-import 'package:flutter_redux/flutter_redux.dart';
-import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 
 import '../../../components/contact_faq_widget.dart';
 import '../../../components/group_item_with_child.dart';
@@ -343,7 +343,7 @@ class _LoginState extends State<Login> {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) =>  SignUp()),
+                  MaterialPageRoute(builder: (context) => SignUp()),
                 );
               },
               child: Text(

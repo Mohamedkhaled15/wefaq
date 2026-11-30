@@ -10,7 +10,7 @@ ThunkAction<AppState> matchedProfileFetchAction() {
       store.dispatch(MatchedProfileStoreAction(payload: data));
     } catch (e) {
       store.dispatch(MatchedProfileFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

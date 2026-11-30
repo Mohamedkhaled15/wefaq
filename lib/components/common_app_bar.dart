@@ -1,5 +1,5 @@
 import 'package:wesall_app/const/style.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class CommonAppBar {
   final String? text;
@@ -14,20 +14,13 @@ class CommonAppBar {
         },
         padding: EdgeInsets.zero,
         constraints: const BoxConstraints(),
-        icon: Image.asset(
-          'assets/icon/icon_pop.png',
-          height: 16,
-          width: 23,
-        ),
+        icon: Image.asset('assets/icon/icon_pop.png', height: 16, width: 23),
       ),
       titleSpacing: 0,
       elevation: 0.0,
       backgroundColor: Colors.white,
       iconTheme: const IconThemeData(color: Colors.black),
-      title: Text(
-        text!,
-        style: Styles.bold_app_accent_16,
-      ),
+      title: Text(text!, style: Styles.bold_app_accent_16),
     );
   }
 }

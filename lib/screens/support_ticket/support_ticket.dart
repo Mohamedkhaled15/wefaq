@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_summernote/flutter_summernote.dart';
@@ -13,6 +12,7 @@ import 'package:wesall_app/components/my_images.dart';
 import 'package:wesall_app/components/name_date_row.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/support_ticket/support_ticket_create_middleware.dart';
@@ -41,7 +41,7 @@ class _SupportTicketState extends State<SupportTicket> {
         StoreReplyImageAction(image: imageTemporay, image_name: imageTemporay.path.split('/').last),
       );
     } on PlatformException catch (e) {
-      print("Failed to pick Image: $e");
+      debugPrint("Failed to pick Image: $e");
     }
   }
 
@@ -255,7 +255,9 @@ class _SupportTicketState extends State<SupportTicket> {
                                         FocusManager.instance.primaryFocus?.unfocus();
                                         _replySummernoteKey.currentState?.setText('');
                                         store.dispatch(ResetReplyStateAction());
-                                        Navigator.pop(context, true);
+                                        if (context.mounted) {
+                                          Navigator.pop(context, true);
+                                        }
                                       }
                                     },
                                     child: Container(
@@ -314,7 +316,7 @@ class _SupportTicketState extends State<SupportTicket> {
                                               color:
                                                   isMyReply
                                                       ? MyTheme.app_accent_color
-                                                      : MyTheme.zircon.withOpacity(0.8),
+                                                      : MyTheme.zircon.withValues(alpha: 0.8),
                                               borderRadius: BorderRadius.only(
                                                 topLeft: const Radius.circular(16),
                                                 topRight: const Radius.circular(16),
@@ -569,7 +571,7 @@ class _CreateTicketFormState extends State<CreateTicketForm> {
         StoreImageAction(image: imageTemporay, image_name: imageTemporay.path.split('/').last),
       );
     } on PlatformException catch (e) {
-      print("Failed to pick Image: $e");
+      debugPrint("Failed to pick Image: $e");
     }
   }
 
@@ -725,6 +727,7 @@ class _CreateTicketFormState extends State<CreateTicketForm> {
                 FocusManager.instance.primaryFocus?.unfocus();
                 store.dispatch(ResetAction());
 
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               }
             },

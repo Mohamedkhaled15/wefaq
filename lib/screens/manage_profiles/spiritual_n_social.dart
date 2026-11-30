@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_app_bar_manageprofile.dart';
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/components/common_widget.dart';
@@ -152,6 +152,19 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
                   .family_val = element;
             }
           }
+
+          store
+              .state
+              .manageProfileCombineState!
+              .spiritualSocialState!
+              .religiousLevel = store
+                  .state
+                  .manageProfileCombineState!
+                  .spiritualSocialState!
+                  .spiritualSocialGetResponse!
+                  .data!
+                  .religiousLevel ??
+              '';
         }
       },
       builder:
@@ -178,107 +191,111 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
   }
 
   Widget build_body(BuildContext context, AppState state) {
-    return Container(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          build_title(context, state),
-          build_religion(context, state),
-          build_caste(context, state),
-          build_sub_caste(context, state),
-          build_ethnicity(context, state),
-          build_personal_value(context, state),
-          build_family_value(context, state),
-          build_community_value(context, state),
-          InkWell(
-            onTap: () {
-              FocusManager.instance.primaryFocus?.unfocus();
-              if (!_formKey.currentState!.validate()) {
-                // store.dispatch(ShowMessageAction(msg: "Form's not validated!"));
-              } else {
-                store.dispatch(
-                  spiritualSocialUpdateMiddleware(
-                    religion:
-                        state
-                            .manageProfileCombineState!
-                            .spiritualSocialState!
-                            .religion_val
-                            ?.id ??
-                        0,
-                    caste:
-                        state
-                            .manageProfileCombineState!
-                            .spiritualSocialState!
-                            .caste_val
-                            ?.id ??
-                        0,
-                    sub_caste:
-                        state
-                            .manageProfileCombineState!
-                            .spiritualSocialState!
-                            .sub_caste_val
-                            ?.id ??
-                        0,
-                    ethnicity:
-                        state
-                            .manageProfileCombineState!
-                            .spiritualSocialState!
-                            .ethnicityController
-                            .text,
-                    personal_value:
-                        state
-                            .manageProfileCombineState!
-                            .spiritualSocialState!
-                            .personalController
-                            .text,
-                    family_value:
-                        state
-                            .manageProfileCombineState!
-                            .spiritualSocialState!
-                            .family_val
-                            ?.id,
-                    community_value:
-                        state
-                            .manageProfileCombineState!
-                            .spiritualSocialState!
-                            .communityController
-                            .text,
-                  ),
-                );
-              }
-            },
-            child: Container(
-              height: 45,
-              width: DeviceInfo(context).width,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment(0.8, 1),
-                  colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        build_title(context, state),
+        build_religion(context, state),
+        build_caste(context, state),
+        build_sub_caste(context, state),
+        build_ethnicity(context, state),
+        build_personal_value(context, state),
+        build_family_value(context, state),
+        build_community_value(context, state),
+        build_religious_level(context, state),
+        InkWell(
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            if (!_formKey.currentState!.validate()) {
+              // store.dispatch(ShowMessageAction(msg: "Form's not validated!"));
+            } else {
+              store.dispatch(
+                spiritualSocialUpdateMiddleware(
+                  religion:
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .religion_val
+                          ?.id ??
+                      0,
+                  caste:
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .caste_val
+                          ?.id ??
+                      0,
+                  sub_caste:
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .sub_caste_val
+                          ?.id ??
+                      0,
+                  ethnicity:
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .ethnicityController
+                          .text,
+                  personal_value:
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .personalController
+                          .text,
+                  family_value:
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .family_val
+                          ?.id,
+                  community_value:
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .communityController
+                          .text,
+                  religiousLevel:
+                      state
+                          .manageProfileCombineState!
+                          .spiritualSocialState!
+                          .religiousLevel,
                 ),
-                borderRadius: BorderRadius.all(Radius.circular(6.0)),
+              );
+            }
+          },
+          child: Container(
+            height: 45,
+            width: DeviceInfo(context).width,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment(0.8, 1),
+                colors: [MyTheme.gradient_color_1, MyTheme.gradient_color_2],
               ),
-              child: Center(
-                child:
-                    state
-                                .manageProfileCombineState!
-                                .spiritualSocialState!
-                                .spSaveChanges ==
-                            false
-                        ? Text(
-                          AppLocalizations.of(context)!.save_change_btn_text,
-                          style: Styles.bold_white_14,
-                        )
-                        : Center(
-                          child: CircularProgressIndicator(
-                            color: MyTheme.storm_grey,
-                          ),
+              borderRadius: BorderRadius.all(Radius.circular(6.0)),
+            ),
+            child: Center(
+              child:
+                  state
+                              .manageProfileCombineState!
+                              .spiritualSocialState!
+                              .spSaveChanges ==
+                          false
+                      ? Text(
+                        AppLocalizations.of(context)!.save_change_btn_text,
+                        style: Styles.bold_white_14,
+                      )
+                      : Center(
+                        child: CircularProgressIndicator(
+                          color: MyTheme.storm_grey,
                         ),
-              ),
+                      ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -602,6 +619,64 @@ class _SpiritualSocialState extends State<SpiritualSocial> {
         ),
         const SizedBox(height: 20),
         const SizedBox(height: 40),
+      ],
+    );
+  }
+
+  Column build_religious_level(BuildContext context, AppState state) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text("Religious Level", style: Styles.bold_arsenic_12),
+        const SizedBox(height: 5),
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            color: MyTheme.solitude,
+          ),
+          height: 50,
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          child: DropdownButtonFormField<String>(
+            isExpanded: true,
+            iconSize: 0.0,
+            initialValue:
+                state
+                    .manageProfileCombineState!
+                    .spiritualSocialState!
+                    .religiousLevel,
+            decoration: InputDecoration(
+              hintText: "Select One",
+              isDense: true,
+              hintStyle: Styles.regular_gull_grey_12,
+              border: const OutlineInputBorder(borderSide: BorderSide.none),
+              suffixIcon: Icon(
+                Icons.keyboard_arrow_down,
+                color: MyTheme.gull_grey,
+              ),
+            ),
+            items:
+                state
+                    .manageProfileCombineState!
+                    .spiritualSocialState!
+                    .religiousLevelItems
+                    .map<DropdownMenuItem<String>>((e) {
+                      return DropdownMenuItem<String>(
+                        value: e,
+                        child: Text(
+                          e,
+                          style: Styles.regular_gull_grey_12.copyWith(
+                            color: MyTheme.black,
+                          ),
+                        ),
+                      );
+                    })
+                    .toList(),
+            onChanged: (String? newValue) {
+              store.dispatch(AddReligiousLevelAction(value: newValue));
+            },
+          ),
+        ),
+        const SizedBox(height: 20),
       ],
     );
   }

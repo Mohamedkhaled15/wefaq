@@ -35,12 +35,12 @@ class BasicSearchState {
   });
 
   BasicSearchState.initialState()
-      : casteResponse = CasteResponse.initialState(),
-        isFetching = true,
-        searchList = [],
-        error = '',
-        subcasteResponse = SubcasteResponse.initialState(),
-        search_loader = false,
-        stateResponse = StateResponse.initialState(),
-        cityResponse = CityResponse.initialState();
+    : casteResponse = CasteResponse.initialState(),
+      isFetching = true,
+      searchList = [],
+      error = '',
+      subcasteResponse = SubcasteResponse.initialState(),
+      search_loader = false,
+      stateResponse = StateResponse.initialState(),
+      cityResponse = CityResponse.initialState();
 }

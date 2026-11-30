@@ -1,6 +1,5 @@
-
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/models_response/account_response.dart';
-import 'package:flutter/material.dart';
 
 class AccountState {
   ProfileData? profileData;
@@ -16,14 +15,11 @@ class AccountState {
   });
 
   AccountState.initialState()
-      : profileData = null,
-        error = '',
-        matched_profile_controller = PageController(),
-        gridScrollController = ScrollController();
-  AccountState copyWith({
-    ProfileData? profileData,
-    String? error,
-  }) {
+    : profileData = null,
+      error = '',
+      matched_profile_controller = PageController(),
+      gridScrollController = ScrollController();
+  AccountState copyWith({ProfileData? profileData, String? error}) {
     return AccountState(
       profileData: profileData ?? this.profileData,
       error: error ?? this.error,

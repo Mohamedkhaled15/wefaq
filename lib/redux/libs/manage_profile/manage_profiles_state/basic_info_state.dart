@@ -1,15 +1,16 @@
 import 'dart:io';
 
+import 'package:image_picker/image_picker.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/models_response/common_models/ddown.dart';
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/basic_Info_get_response.dart';
-import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 
 class BasicInfoState {
   BasicInfoData? basicInfo;
   TextEditingController? f_nameController = TextEditingController();
   TextEditingController? l_nameController = TextEditingController();
   TextEditingController? no_childController = TextEditingController();
+  TextEditingController? mahrAmountController = TextEditingController();
 
   TextEditingController? phoneController = TextEditingController();
 
@@ -36,6 +37,7 @@ class BasicInfoState {
     this.f_nameController,
     this.l_nameController,
     this.no_childController,
+    this.mahrAmountController,
     this.phoneController,
     required this.date,
   });
@@ -45,6 +47,7 @@ class BasicInfoState {
       f_nameController = TextEditingController(text: ''),
       l_nameController = TextEditingController(text: ''),
       no_childController = TextEditingController(text: ''),
+      mahrAmountController = TextEditingController(text: ''),
       phoneController = TextEditingController(text: ''),
       date = DateTime.now();
 }

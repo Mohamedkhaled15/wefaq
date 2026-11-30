@@ -13,7 +13,7 @@ ThunkAction<AppState> myInterestMiddleware() {
       store.dispatch(MyInterestStoreAction(payload: data));
     } catch (e) {
       store.dispatch(MyInterestFailureAction(error: e.toString()));
-      //debugPrint(e.toString());
+      //print(e.toString());
 
       return;
     }

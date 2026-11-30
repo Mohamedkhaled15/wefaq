@@ -13,7 +13,7 @@ ThunkAction<AppState> galleryImageMiddleware() {
       var data = await GalleryRepository().fetchGalleryImage();
       store.dispatch(GalleryImageStoreAction(payload: data));
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       store.dispatch(GalleryImageFailureAction(error: e.toString()));
       return;
     }
@@ -26,14 +26,17 @@ ThunkAction<AppState> galleryImageDeleteMiddleware({id}) {
       var data = await GalleryRepository().deleteGalleryImage(id: id);
       data.result
           ? store.dispatch(
-              ShowMessageAction(msg: data.message, color: MyTheme.success))
+            ShowMessageAction(msg: data.message, color: MyTheme.success),
+          )
           : store.dispatch(
-              ShowMessageAction(msg: data.message, color: MyTheme.failure));
+            ShowMessageAction(msg: data.message, color: MyTheme.failure),
+          );
       store.dispatch(GalleryImageDeleteSuccessAction());
     } catch (e) {
-      //debugPrint(e.toString());
-      store.dispatch(ShowMessageAction(
-          msg: "Something went wrong.", color: MyTheme.failure));
+      //print(e.toString());
+      store.dispatch(
+        ShowMessageAction(msg: "Something went wrong.", color: MyTheme.failure),
+      );
       store.dispatch(GalleryImageDeleteFailedAction());
       return;
     }
@@ -50,12 +53,14 @@ ThunkAction<AppState> gallery_image_save({dynamic photo}) {
       store.dispatch(galleryImageMiddleware());
       store.dispatch(accountMiddleware());
       store.dispatch(
-          ShowMessageAction(msg: response.message, color: MyTheme.success));
+        ShowMessageAction(msg: response.message, color: MyTheme.success),
+      );
     } else {
       // store.dispatch(galleryImageMiddleware());
 
       store.dispatch(
-          ShowMessageAction(msg: response.message, color: MyTheme.failure));
+        ShowMessageAction(msg: response.message, color: MyTheme.failure),
+      );
     }
 
     store.dispatch(ImageLoader());

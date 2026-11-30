@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/user_pages/public_profile_action.dart';
 
@@ -26,7 +26,12 @@ class UserGallery extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: 24.0, left: 24.0, bottom: 10, top: 10.0),
+      padding: const EdgeInsets.only(
+        right: 24.0,
+        left: 24.0,
+        bottom: 10,
+        top: 10.0,
+      ),
       child:
           state.publicProfileState!.photogallery == null ||
                   state.publicProfileState!.photogallery!.isEmpty
@@ -48,12 +53,20 @@ class UserGallery extends StatelessWidget {
                       return GestureDetector(
                         onTap:
                             () => store.dispatch(
-                              ImageFullViewAction(contextPayload: context, indexPayload: index),
+                              ImageFullViewAction(
+                                contextPayload: context,
+                                indexPayload: index,
+                              ),
                             ),
                         child: ClipRRect(
-                          borderRadius: const BorderRadius.all(Radius.circular(16.0)),
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(16.0),
+                          ),
                           child: MyImages.normalImage(
-                            state.publicProfileState!.photogallery![index].imagePath,
+                            state
+                                .publicProfileState!
+                                .photogallery![index]
+                                .imagePath,
                           ),
                         ),
                       );
@@ -62,14 +75,25 @@ class UserGallery extends StatelessWidget {
                   settingIsActive("gallery_image_privacy", "only_me")
                       ? Container(
                         child:
-                            state.memberInfoState?.memberInfo?.galleryViewRequestStatus == null ||
-                                    state.memberInfoState!.memberInfo!.galleryViewRequestStatus! ||
-                                    state.publicProfileState!.photogallery!.isEmpty
+                            state
+                                            .memberInfoState
+                                            ?.memberInfo
+                                            ?.galleryViewRequestStatus ==
+                                        null ||
+                                    state
+                                        .memberInfoState!
+                                        .memberInfo!
+                                        .galleryViewRequestStatus! ||
+                                    state
+                                        .publicProfileState!
+                                        .photogallery!
+                                        .isEmpty
                                 ? Container()
                                 : Positioned.fill(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                     children: [
                                       Image.asset(
                                         'assets/icon/icon_lock.png',
@@ -93,36 +117,56 @@ class UserGallery extends StatelessWidget {
                                                         0
                                                 ? store.dispatch(
                                                   ShowMessageAction(
-                                                    msg: "Please Upgrade your Package",
+                                                    msg:
+                                                        "Please Upgrade your Package",
                                                   ),
                                                 )
                                                 : showDialog<void>(
                                                   context: context,
-                                                  builder: (BuildContext context) {
+                                                  builder: (
+                                                    BuildContext context,
+                                                  ) {
                                                     return AlertDialog(
                                                       title: Text(
                                                         'Gallery Image View',
-                                                        style: Styles.bold_arsenic_14,
+                                                        style:
+                                                            Styles
+                                                                .bold_arsenic_14,
                                                       ),
                                                       content: Column(
-                                                        mainAxisSize: MainAxisSize.min,
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
                                                         children: [
-                                                          const Divider(thickness: 1),
+                                                          const Divider(
+                                                            thickness: 1,
+                                                          ),
                                                           Text(
                                                             "Remaining Gallery Picture View: ${state.accountState!.profileData!.remainingGalleryImageView} times",
-                                                            textAlign: TextAlign.center,
-                                                            style: Styles.regular_gull_grey_12,
+                                                            textAlign:
+                                                                TextAlign
+                                                                    .center,
+                                                            style:
+                                                                Styles
+                                                                    .regular_gull_grey_12,
                                                           ),
-                                                          const SizedBox(height: 5),
+                                                          const SizedBox(
+                                                            height: 5,
+                                                          ),
                                                           const Text(
                                                             "N.B. Requesting to See This Member Gallery Picture Will Cost 1 From Remaining Gallery Picture View.",
                                                             style: TextStyle(
-                                                              color: Colors.redAccent,
+                                                              color:
+                                                                  Colors
+                                                                      .redAccent,
                                                               fontSize: 10,
                                                             ),
-                                                            textAlign: TextAlign.center,
+                                                            textAlign:
+                                                                TextAlign
+                                                                    .center,
                                                           ),
-                                                          const Divider(thickness: 1),
+                                                          const Divider(
+                                                            thickness: 1,
+                                                          ),
                                                         ],
                                                       ),
                                                       actions: <Widget>[
@@ -130,40 +174,60 @@ class UserGallery extends StatelessWidget {
                                                           style: TextButton.styleFrom(
                                                             textStyle:
                                                                 Theme.of(
-                                                                  context,
-                                                                ).textTheme.labelLarge,
-                                                            backgroundColor: MyTheme.zircon,
+                                                                      context,
+                                                                    )
+                                                                    .textTheme
+                                                                    .labelLarge,
+                                                            backgroundColor:
+                                                                MyTheme.zircon,
                                                           ),
                                                           child: const Text(
                                                             'Close',
-                                                            style: TextStyle(color: Colors.black),
+                                                            style: TextStyle(
+                                                              color:
+                                                                  Colors.black,
+                                                            ),
                                                           ),
                                                           onPressed: () {
-                                                            Navigator.of(context).pop();
+                                                            Navigator.of(
+                                                              context,
+                                                            ).pop();
                                                           },
                                                         ),
                                                         TextButton(
                                                           style: TextButton.styleFrom(
                                                             textStyle:
                                                                 Theme.of(
-                                                                  context,
-                                                                ).textTheme.labelLarge,
+                                                                      context,
+                                                                    )
+                                                                    .textTheme
+                                                                    .labelLarge,
                                                           ),
                                                           child: Container(
-                                                            padding: const EdgeInsets.all(10),
+                                                            padding:
+                                                                const EdgeInsets.all(
+                                                                  10,
+                                                                ),
                                                             decoration: BoxDecoration(
-                                                              borderRadius: BorderRadius.circular(
-                                                                4,
-                                                              ),
+                                                              borderRadius:
+                                                                  BorderRadius.circular(
+                                                                    4,
+                                                                  ),
                                                               gradient: Styles.buildLinearGradient(
-                                                                begin: Alignment.centerLeft,
-                                                                end: Alignment.centerRight,
+                                                                begin:
+                                                                    Alignment
+                                                                        .centerLeft,
+                                                                end:
+                                                                    Alignment
+                                                                        .centerRight,
                                                               ),
                                                             ),
                                                             child: const Text(
                                                               'Confirm',
                                                               style: TextStyle(
-                                                                color: MyTheme.white,
+                                                                color:
+                                                                    MyTheme
+                                                                        .white,
                                                               ),
                                                             ),
                                                           ),
@@ -174,7 +238,9 @@ class UserGallery extends StatelessWidget {
                                                                 id: userId,
                                                               ),
                                                             );
-                                                            Navigator.of(context).pop();
+                                                            Navigator.of(
+                                                              context,
+                                                            ).pop();
                                                           },
                                                         ),
                                                       ],
@@ -189,13 +255,17 @@ class UserGallery extends StatelessWidget {
                                             vertical: 10,
                                           ),
                                           decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(4),
+                                            borderRadius: BorderRadius.circular(
+                                              4,
+                                            ),
                                             color: MyTheme.light_grey,
                                             gradient:
                                                 !isAuthUser!
                                                     ? Styles.buildLinearGradient(
-                                                      begin: Alignment.centerLeft,
-                                                      end: Alignment.centerRight,
+                                                      begin:
+                                                          Alignment.centerLeft,
+                                                      end:
+                                                          Alignment.centerRight,
                                                     )
                                                     : null,
                                           ),

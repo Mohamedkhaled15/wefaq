@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/core.dart';
 
-class PP_ResidencyInfo extends StatelessWidget {
-  const PP_ResidencyInfo({super.key});
+class PpResidencyInfo extends StatelessWidget {
+  const PpResidencyInfo({super.key});
 
   @override
   Widget build(BuildContext context) {

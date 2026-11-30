@@ -16,7 +16,10 @@ class DropDownRepository {
 
     var response = await AizApi.get(
       Uri.parse(baseUrl),
-      headers: {"Accept": "application/json", "Content-Type": "application/json"},
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+      },
     );
 
     var data = onbehalfResponseFromJson(response.body);
@@ -24,7 +27,10 @@ class DropDownRepository {
     return data;
   }
 
-  Future<CasteResponse> fetchCaste(religion, {AppStates state = AppStates.manageProfile}) async {
+  Future<CasteResponse> fetchCaste(
+    religion, {
+    AppStates state = AppStates.manageProfile,
+  }) async {
     var baseUrl = "${AppConfig.BASE_URL}/member/casts/$religion";
     var accessToken = SharedPref().accessToken;
 
@@ -75,7 +81,10 @@ class DropDownRepository {
     return data;
   }
 
-  Future<StateResponse> fetchState(country, {AppStates state = AppStates.presentAddress}) async {
+  Future<StateResponse> fetchState(
+    country, {
+    AppStates state = AppStates.presentAddress,
+  }) async {
     var baseUrl = "${AppConfig.BASE_URL}/member/states/$country";
     var accessToken = SharedPref().accessToken;
 

@@ -54,7 +54,8 @@ class DefaultFirebaseOptions {
     appId: '1:44495767535:android:5fac5d3a4525cf595f981a',
     messagingSenderId: '44495767535',
     projectId: 'wesall',
-    databaseURL: 'https://wesall-default-rtdb.europe-west1.firebasedatabase.app',
+    databaseURL:
+        'https://wesall-default-rtdb.europe-west1.firebasedatabase.app',
     storageBucket: 'wesall.firebasestorage.app',
   );
 
@@ -63,10 +64,13 @@ class DefaultFirebaseOptions {
     appId: '1:44495767535:ios:79234ce90e36fc2d5f981a',
     messagingSenderId: '44495767535',
     projectId: 'wesall',
-    databaseURL: 'https://wesall-default-rtdb.europe-west1.firebasedatabase.app',
+    databaseURL:
+        'https://wesall-default-rtdb.europe-west1.firebasedatabase.app',
     storageBucket: 'wesall.firebasestorage.app',
-    androidClientId: '44495767535-ea7s9u5bnrue0s0523kk4tgoq6laeioa.apps.googleusercontent.com',
-    iosClientId: '44495767535-qj984hk1tu8pp3j68q3vq83fdr2ck6bo.apps.googleusercontent.com',
-    iosBundleId: 'com.elfnon.wesallApp',
+    androidClientId:
+        '44495767535-ea7s9u5bnrue0s0523kk4tgoq6laeioa.apps.googleusercontent.com',
+    iosClientId:
+        '44495767535-qj984hk1tu8pp3j68q3vq83fdr2ck6bo.apps.googleusercontent.com',
+    iosBundleId: 'com.elfnon.methaq',
   );
 }

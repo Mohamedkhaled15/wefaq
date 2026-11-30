@@ -3,7 +3,10 @@ import 'package:wesall_app/screens/notifications/notification_state.dart';
 
 import '../../enums/enums.dart';
 
-NotificationState? notification_reducer(NotificationState? state, dynamic action) {
+NotificationState? notification_reducer(
+  NotificationState? state,
+  dynamic action,
+) {
   if (action == Reset.notification) {
     return reset(state, action);
   }
@@ -17,7 +20,10 @@ NotificationState? notification_reducer(NotificationState? state, dynamic action
   return state;
 }
 
-NotificationState store_notification(NotificationState state, StoreNotification action) {
+NotificationState store_notification(
+  NotificationState state,
+  StoreNotification action,
+) {
   state.isFetching = false;
   if (action.payload!.meta!.lastPage != state.page) {
     state.page += 1;

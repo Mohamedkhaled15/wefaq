@@ -22,11 +22,16 @@ ThunkAction<AppState> supportTicketCreateMiddleware({
 
     if (response.result) {
       store.dispatch(getSupportTicketMiddleware());
-      store.dispatch(ShowMessageAction(
-          msg: "Information Successfully saved!", color: MyTheme.success));
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Information Successfully saved!",
+          color: MyTheme.success,
+        ),
+      );
     } else {
       store.dispatch(
-          ShowMessageAction(msg: "Something is wrong", color: MyTheme.failure));
+        ShowMessageAction(msg: "Something is wrong", color: MyTheme.failure),
+      );
     }
     store.dispatch(SupportLoader());
   };

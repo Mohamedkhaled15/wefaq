@@ -1,10 +1,10 @@
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
-class PP_PartnerExpectation extends StatelessWidget {
-  const PP_PartnerExpectation({super.key});
+class PpPartnerExpectation extends StatelessWidget {
+  const PpPartnerExpectation({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +51,7 @@ class PP_PartnerExpectation extends StatelessWidget {
                                   context,
                                 )!.public_profile_height,
                             data:
-                                "${state.publicProfileState!.partner.height.toString() ?? ''} ft",
+                                "${state.publicProfileState!.partner.height.toString()} ft",
                           ),
                           const SizedBox(height: 10),
                           buildRow(
@@ -62,8 +62,7 @@ class PP_PartnerExpectation extends StatelessWidget {
                                 )!.public_profile_weight,
                             data:
                                 state.publicProfileState!.partner.weight
-                                    .toString() ??
-                                '',
+                                    .toString(),
                           ),
                           const SizedBox(height: 10),
                           buildRow(

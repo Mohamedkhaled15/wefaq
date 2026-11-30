@@ -1,16 +1,16 @@
-
 import 'dart:async';
+
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/screens/chat/chat_middleware.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/notifications/notifications.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../components/chat_list_widget.dart';
-import '../../components/deactivate_Massage.dart';
+import '../../components/deactivate_message.dart';
 import '../../components/matched_profile_widget.dart';
 import '../../const/my_theme.dart';
 import '../../redux/libs/matched_profile/matched_profile_middleware.dart';
@@ -45,29 +45,25 @@ class _ChatListState extends State<ChatList> {
         ),
       );
     } else if (isDeactivated) {
-
     } else {
-
       store.dispatch(Reset.chatList);
       store.dispatch(chatMiddleware());
       store.dispatch(matchedProfileFetchAction());
       timer = Timer.periodic(
         const Duration(seconds: 20),
-            (Timer t) => store.dispatch(chatMiddleware()),
+        (Timer t) => store.dispatch(chatMiddleware()),
       );
     }
   }
 
   @override
   void dispose() {
-
     timer?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-
     final screenSize = MediaQuery.of(context).size;
 
     return StoreConnector<AppState, AppState>(
@@ -76,53 +72,60 @@ class _ChatListState extends State<ChatList> {
         final isDeactivated = state.authState?.userData?.deactivated == 1;
         return Scaffold(
           appBar: buildAppBar(context, screenSize),
-          body: isDeactivated
-              ? Center(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: screenSize.width * 0.07),
-              child: DeactivatedAccountMessage(),
-            ),
-          )
-              : SafeArea(
-            child: RefreshIndicator(
-              onRefresh: () async {
-                store.dispatch(chatMiddleware());
-              },
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  MatchedProfileWidget(
-                    matched_profile_controller:
-                    matched_profile_controller,
-                    state: state,
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-
-                      horizontal: screenSize.width * 0.07,
+          body:
+              isDeactivated
+                  ? Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: screenSize.width * 0.07,
+                      ),
+                      child: DeactivatedAccountMessage(),
                     ),
-                    child: Column(
-                      children: [
+                  )
+                  : SafeArea(
+                    child: RefreshIndicator(
+                      onRefresh: () async {
+                        store.dispatch(chatMiddleware());
+                      },
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          MatchedProfileWidget(
+                            matched_profile_controller:
+                                matched_profile_controller,
+                            state: state,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: screenSize.width * 0.07,
+                            ),
+                            child: Column(
+                              children: [
+                                SizedBox(height: screenSize.height * 0.015),
+                                Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.chat_list_messages,
 
-                        SizedBox(height: screenSize.height * 0.015),
-                        Text(
-                          AppLocalizations.of(context)!
-                              .chat_list_messages,
+                                  style: Styles.bold_app_accent_16.copyWith(
+                                    fontSize: screenSize.width * 0.045,
+                                  ),
+                                ),
+                                SizedBox(height: screenSize.height * 0.015),
+                              ],
+                            ),
+                          ),
 
-                          style: Styles.bold_app_accent_16.copyWith(
-                              fontSize: screenSize.width * 0.045),
-                        ),
-                        SizedBox(height: screenSize.height * 0.015),
-                      ],
+                          /// messages container
+                          buildListViewMessagesContainer(
+                            context,
+                            state,
+                            screenSize,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-
-                  /// messages container
-                  buildListViewMessagesContainer(context, state, screenSize),
-                ],
-              ),
-            ),
-          ),
         );
       },
     );
@@ -136,7 +139,9 @@ class _ChatListState extends State<ChatList> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-                'Your account is deactivated. Please reactivate it to use this feature.',textAlign: TextAlign.center,),
+              'Your account is deactivated. Please reactivate it to use this feature.',
+              textAlign: TextAlign.center,
+            ),
             backgroundColor: Colors.red,
             duration: Duration(seconds: 1),
           ),
@@ -145,6 +150,7 @@ class _ChatListState extends State<ChatList> {
         onActive();
       }
     }
+
     return AppBar(
       automaticallyImplyLeading: false,
       titleSpacing: 0,
@@ -154,7 +160,8 @@ class _ChatListState extends State<ChatList> {
       title: Padding(
         padding: EdgeInsets.symmetric(
           // Responsive change: Proportional padding
-            horizontal: screenSize.width * 0.07),
+          horizontal: screenSize.width * 0.07,
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -179,16 +186,17 @@ class _ChatListState extends State<ChatList> {
                 Text(
                   AppLocalizations.of(context)!.profile_screen_messages,
                   // Responsive change: Proportional font size
-                  style: Styles.bold_app_accent_16
-                      .copyWith(fontSize: screenSize.width * 0.045),
+                  style: Styles.bold_app_accent_16.copyWith(
+                    fontSize: screenSize.width * 0.045,
+                  ),
                 ),
               ],
             ),
             CommonWidget.social_button(
               onpressed: () {
-               handleRestrictedNavigation((){
-                 NavigatorPush.push(context, const Notifications());
-               });
+                handleRestrictedNavigation(() {
+                  NavigatorPush.push(context, const Notifications());
+                });
               },
               icon: "icon_bell.png",
               gradient: Styles.buildLinearGradient(
@@ -203,38 +211,41 @@ class _ChatListState extends State<ChatList> {
   }
 
   Widget buildListViewMessagesContainer(
-      BuildContext context, AppState state, Size screenSize) {
+    BuildContext context,
+    AppState state,
+    Size screenSize,
+  ) {
     return Expanded(
-      child: state.chatState!.isFetching!
-          ? CommonWidget.circularIndicator
-          : state.chatState!.chatList!.isNotEmpty
-          ? ListView.separated(
-        itemCount: state.chatState!.chatList!.length,
-        separatorBuilder: (BuildContext context, int index) {
-          // Responsive change: Proportional separator height
-          return SizedBox(height: screenSize.height * 0.02);
-        },
-        itemBuilder: (BuildContext context, int index) {
-          if (state.chatState!.chatList![index] == null) {
-            return const SizedBox.shrink();
-          }
+      child:
+          state.chatState!.isFetching!
+              ? CommonWidget.circularIndicator
+              : state.chatState!.chatList!.isNotEmpty
+              ? ListView.separated(
+                itemCount: state.chatState!.chatList!.length,
+                separatorBuilder: (BuildContext context, int index) {
+                  // Responsive change: Proportional separator height
+                  return SizedBox(height: screenSize.height * 0.02);
+                },
+                itemBuilder: (BuildContext context, int index) {
+                  if (state.chatState!.chatList![index] == null) {
+                    return const SizedBox.shrink();
+                  }
 
-          return ChatListWidget(
-            chatId: state.chatState!.chatList![index].id,
-            userId: state.chatState!.chatList![index].userId,
-            name: state.chatState!.chatList![index].memberName,
-            photo: state.chatState!.chatList![index].memberPhoto,
-            active: state.chatState!.chatList![index].active,
-            packageImage:
-            state.chatState!.chatList![index].memberPackage.image,
-            lastMessage:
-            state.chatState!.chatList![index].lastMessage,
-            unseenMessageCount: state
-                .chatState!.chatList![index].unseenMessageCount,
-          );
-        },
-      )
-          : CommonWidget.noData,
+                  return ChatListWidget(
+                    chatId: state.chatState!.chatList![index].id,
+                    userId: state.chatState!.chatList![index].userId,
+                    name: state.chatState!.chatList![index].memberName,
+                    photo: state.chatState!.chatList![index].memberPhoto,
+                    active: state.chatState!.chatList![index].active,
+                    packageImage:
+                        state.chatState!.chatList![index].memberPackage.image,
+                    lastMessage: state.chatState!.chatList![index].lastMessage,
+                    unseenMessageCount:
+                        state.chatState!.chatList![index].unseenMessageCount,
+                  );
+                },
+              )
+              : CommonWidget.noData,
     );
   }
 }

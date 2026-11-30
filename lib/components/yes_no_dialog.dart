@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:one_context/one_context.dart';
 import 'package:wesall_app/components/btn_padding_zero.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -15,14 +15,20 @@ class YesNoDialog {
           (context) => AlertDialog(
             title: Text(
               title,
-              style: const TextStyle(fontSize: 16, color: MyTheme.app_accent_color),
+              style: const TextStyle(
+                fontSize: 16,
+                color: MyTheme.app_accent_color,
+              ),
             ),
             content: Text(content ?? ""),
             actions: [
               ButtonPaddingZero(
                 background: MyTheme.gull_grey,
                 onPressed: () => Navigator.pop(context),
-                text: Text("NO", style: TextStyle(fontSize: 14, color: MyTheme.white)),
+                text: Text(
+                  "NO",
+                  style: TextStyle(fontSize: 14, color: MyTheme.white),
+                ),
               ),
               ButtonPaddingZero(
                 background: MyTheme.app_accent_color,

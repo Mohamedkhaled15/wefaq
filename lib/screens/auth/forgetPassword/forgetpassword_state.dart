@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class ForgetPasswordState {
   bool? fp_loader;
@@ -16,7 +16,7 @@ class ForgetPasswordState {
   });
 
   ForgetPasswordState.initialState()
-      : fp_loader = false,
-        valueChanger = true,
-        forgetpasswordController = TextEditingController(text: '');
+    : fp_loader = false,
+      valueChanger = true,
+      forgetpasswordController = TextEditingController(text: '');
 }

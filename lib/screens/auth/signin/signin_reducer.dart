@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/screens/auth/signin/signin_action.dart';
+
 import 'package:wesall_app/screens/auth/signin/signin_state.dart';
 
 import '../../core.dart';
@@ -18,8 +19,10 @@ SignInState? sign_in_reducer(SignInState? state, dynamic action) {
       state!.isPhone = !state.isPhone!;
     });
 
-    print('get setting values: ${store.state.addonState!.data?.otpSystem ?? false}');
-    print(state!.isPhone);
+    debugPrint(
+      'get setting values: ${store.state.addonState!.data?.otpSystem ?? false}',
+    );
+    debugPrint(state!.isPhone.toString());
     return state;
   }
   if (action is SetPhoneNumberAction) {
@@ -33,7 +36,7 @@ SignInState? sign_in_reducer(SignInState? state, dynamic action) {
   if (action is LoginRequest) {
     FocusManager.instance.primaryFocus?.unfocus();
 
-    print(state!.phoneNumber);
+    debugPrint(state!.phoneNumber);
     if (!requiredFieldVerification(state)) {
       return state;
     }
@@ -70,7 +73,7 @@ bool requiredFieldVerification(SignInState state) {
   bool isOtp = store.state.addonState!.data?.otpSystem ?? false;
 
   if (isOtp) {
-    if (state.isPhone! == "") {
+    if (state.isPhone! && (state.phoneNumber?.toString().isEmpty ?? true)) {
       state.emailErrorText = "Please enter mobile number";
       return false;
     }

@@ -32,9 +32,13 @@ class CareerRepository {
     if (responseBody.result == true) {
       store.dispatch(careerGetMiddleware());
 
-      store.dispatch(ShowMessageAction(msg: responseBody.message, color: MyTheme.success));
+      store.dispatch(
+        ShowMessageAction(msg: responseBody.message, color: MyTheme.success),
+      );
     } else {
-      store.dispatch(ShowMessageAction(msg: responseBody.message, color: MyTheme.failure));
+      store.dispatch(
+        ShowMessageAction(msg: responseBody.message, color: MyTheme.failure),
+      );
     }
 
     return responseBody;

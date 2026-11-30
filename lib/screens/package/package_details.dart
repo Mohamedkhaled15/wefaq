@@ -9,12 +9,12 @@ import 'package:wesall_app/helpers/navigator_push.dart';
 import 'package:wesall_app/screens/core.dart';
 import 'package:wesall_app/screens/package/package_middlewares.dart';
 import 'package:wesall_app/screens/package/premium_plans.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 class PackageDetails extends StatelessWidget {
-  int? packageId;
-  PackageDetails({super.key, this.packageId});
+  final int? packageId;
+  const PackageDetails({super.key, this.packageId});
 
   @override
   Widget build(BuildContext context) {

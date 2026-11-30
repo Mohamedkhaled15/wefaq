@@ -1,14 +1,14 @@
 import 'dart:io';
 
 import 'package:wesall_app/models_response/gallery_images_response.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class ImageLoader {}
 
-class getGalleryImageAction {
+class GetGalleryImageAction {
   var state;
 
-  getGalleryImageAction(this.state);
+  GetGalleryImageAction(this.state);
 
   @override
   String toString() {

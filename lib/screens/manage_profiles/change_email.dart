@@ -1,10 +1,14 @@
 import 'package:wesall_app/components/common_input.dart';
 import 'package:wesall_app/const/const.dart';
+
 import 'package:wesall_app/const/my_theme.dart';
+
 import 'package:wesall_app/const/style.dart';
+
 import 'package:wesall_app/helpers/device_info.dart';
-import 'package:email_validator/email_validator.dart';
-import 'package:flutter/material.dart';
+
+import 'package:wesall_app/core/ui/flutter_material.dart';
+
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../../components/common_app_bar_manageprofile.dart';
@@ -72,7 +76,6 @@ class _ChangeEmailState extends State<ChangeEmail> {
           const SizedBox(height: 40),
           InkWell(
             onTap: () {
-              var validated = EmailValidator.validate(value);
               // print(validated);
             },
             child: Container(

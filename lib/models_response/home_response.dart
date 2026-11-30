@@ -117,7 +117,8 @@
 import 'dart:convert';
 import 'package:wesall_app/models_response/common_models/member_data.dart';
 
-HomeResponse homeResponseFromJson(String str) => HomeResponse.fromJson(json.decode(str));
+HomeResponse homeResponseFromJson(String str) =>
+    HomeResponse.fromJson(json.decode(str));
 
 String homeResponseToJson(HomeResponse data) => json.encode(data.toJson());
 
@@ -131,7 +132,8 @@ class HomeResponse {
     if (json["data"] == null || json["data"] is! List) {
       return HomeResponse(data: [], result: json["result"]);
     }
-    var safeData = (json["data"] as List<dynamic>).where((item) => item != null).toList();
+    var safeData =
+        (json["data"] as List<dynamic>).where((item) => item != null).toList();
 
     return HomeResponse(
       data: List<MemberData>.from(safeData.map((x) => MemberData.fromJson(x))),

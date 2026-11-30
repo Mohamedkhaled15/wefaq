@@ -1,8 +1,8 @@
-import 'package:wesall_app/redux/app/app_state.dart';
-import 'package:wesall_app/repository/blog_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:redux/redux.dart';
 import 'package:redux_thunk/redux_thunk.dart';
+import 'package:wesall_app/redux/app/app_state.dart';
+import 'package:wesall_app/repository/blog_repository.dart';
 
 import 'blog_action.dart';
 

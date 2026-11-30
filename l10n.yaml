@@ -1,3 +1,8 @@
 arb-dir: lib/l10n
 template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
+# Prepended to every generated localization file. The app intentionally stays
+# on the SDK's flutter_localizations (third-party plugins still use SDK types),
+# so the SDK-cupertino deprecation hint on GlobalCupertinoLocalizations is
+# expected here and must survive regeneration.
+header: "// ignore_for_file: deprecated_member_use"

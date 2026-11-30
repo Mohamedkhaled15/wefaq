@@ -13,10 +13,7 @@ String premiumMembersResponseToJson(PremiumMembersResponse data) =>
     json.encode(data.toJson());
 
 class PremiumMembersResponse {
-  PremiumMembersResponse({
-    this.result,
-    this.data,
-  });
+  PremiumMembersResponse({this.result, this.data});
 
   bool? result;
   List<MemberData>? data;
@@ -24,13 +21,13 @@ class PremiumMembersResponse {
   factory PremiumMembersResponse.fromJson(Map<String, dynamic> json) =>
       PremiumMembersResponse(
         result: json["result"],
-        data: List<MemberData>.from(json["data"].map((x) => MemberData.fromJson(x))),
+        data: List<MemberData>.from(
+          json["data"].map((x) => MemberData.fromJson(x)),
+        ),
       );
 
   Map<String, dynamic> toJson() => {
-        "result": result,
-        "data": List<dynamic>.from(data!.map((x) => x.toJson())),
-      };
+    "result": result,
+    "data": List<dynamic>.from(data!.map((x) => x.toJson())),
+  };
 }
-
-

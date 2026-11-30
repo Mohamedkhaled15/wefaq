@@ -1,22 +1,24 @@
 import 'package:wesall_app/screens/auth/change_password/change_password_state.dart';
 
-enum obscure { oldpass, newpass, confirmpass }
+enum ObscureField { oldpass, newpass, confirmpass }
 
 ChangePasswordState? change_password_reducer(
-    ChangePasswordState? state, dynamic action) {
+  ChangePasswordState? state,
+  dynamic action,
+) {
   if (action is CpLoader) {
     return loader(state!, action);
   }
 
-  if (action == obscure.oldpass) {
+  if (action == ObscureField.oldpass) {
     state!.oldpass = !state.oldpass;
     return state;
   }
-  if (action == obscure.newpass) {
+  if (action == ObscureField.newpass) {
     state!.newpass = !state.newpass;
     return state;
   }
-  if (action == obscure.confirmpass) {
+  if (action == ObscureField.confirmpass) {
     state!.confirmpass = !state.confirmpass;
     return state;
   }

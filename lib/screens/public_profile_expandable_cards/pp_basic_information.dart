@@ -1,11 +1,11 @@
-import 'package:wesall_app/const/style.dart';
-import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
+import 'package:wesall_app/const/style.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
+import 'package:wesall_app/screens/core.dart';
 
-class PP_BasicInformation extends StatelessWidget {
-  const PP_BasicInformation({super.key});
+class PpBasicInformation extends StatelessWidget {
+  const PpBasicInformation({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -98,6 +98,15 @@ class PP_BasicInformation extends StatelessWidget {
                             )!.public_profile_marital_status,
                         data:
                             "${state.publicProfileState!.basic.maritialStatus ?? ''}",
+                      ),
+                      SizedBox(height: 10),
+                      buildRow(
+                        context: context,
+                        localization_text: "المهر (Mahr)",
+                        data:
+                            state.publicProfileState!.basic.mahrAmount != null
+                                ? "${state.publicProfileState!.basic.mahrAmount} ${state.publicProfileState!.basic.mahrCurrency ?? 'SAR'}"
+                                : "-",
                       ),
                     ],
                   )

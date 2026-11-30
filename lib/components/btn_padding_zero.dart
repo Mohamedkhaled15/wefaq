@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 // ignore: must_be_immutable
 class ButtonPaddingZero extends StatelessWidget {
@@ -11,7 +11,9 @@ class ButtonPaddingZero extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton(
       style: TextButton.styleFrom(
-          padding: EdgeInsets.zero, backgroundColor: background),
+        padding: EdgeInsets.zero,
+        backgroundColor: background,
+      ),
       onPressed: onPressed as void Function()?,
       child: text,
     );

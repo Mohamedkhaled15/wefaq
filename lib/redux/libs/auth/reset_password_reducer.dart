@@ -2,7 +2,10 @@ import 'package:wesall_app/redux/libs/auth/reset_password_state.dart';
 
 enum ResetPasswordActions { passwordObscure, confirmPasswordObscure }
 
-ResetPasswordState? reset_password_reducer(ResetPasswordState? state, dynamic action) {
+ResetPasswordState? reset_password_reducer(
+  ResetPasswordState? state,
+  dynamic action,
+) {
   if (action == ResetPasswordActions.passwordObscure) {
     return password_obscure(state!, action);
   }
@@ -30,7 +33,10 @@ ResetPasswordState password_obscure(ResetPasswordState state, dynamic action) {
   return state;
 }
 
-ResetPasswordState confirm_password_obscure(ResetPasswordState state, dynamic action) {
+ResetPasswordState confirm_password_obscure(
+  ResetPasswordState state,
+  dynamic action,
+) {
   state.confirmPasswordObscure = !state.confirmPasswordObscure!;
   return state;
 }

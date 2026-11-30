@@ -1,5 +1,5 @@
 import 'package:wesall_app/components/name_date_row.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 
 import '../const/style.dart';

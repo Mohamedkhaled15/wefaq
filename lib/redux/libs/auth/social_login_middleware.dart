@@ -1,3 +1,4 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
 import 'package:wesall_app/repository/auth_repository.dart';
@@ -5,7 +6,6 @@ import 'package:wesall_app/screens/app_navigation.dart';
 import 'package:wesall_app/screens/auth/signin/signin_action.dart';
 import 'package:wesall_app/screens/auth/signup_verify.dart';
 import 'package:wesall_app/screens/core.dart';
-import 'package:flutter/material.dart';
 
 import '../../../helpers/auth_helper.dart';
 
@@ -31,10 +31,14 @@ ThunkAction<AppState> socialLoginMiddleware({
         access_token: access_token,
       );
 
-      store.dispatch(ShowMessageAction(
+      store.dispatch(
+        ShowMessageAction(
           msg: data.message,
-          color: data.result == true ? MyTheme.success : MyTheme.failure));
+          color: data.result == true ? MyTheme.success : MyTheme.failure,
+        ),
+      );
 
+      if (!context.mounted) return;
       if (data.message == "Please verify your account") {
         NavigatorPush.push(context, SignupVerify());
       } else if (data.message == "Please wait for admin approval") {

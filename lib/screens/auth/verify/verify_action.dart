@@ -1,9 +1,11 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
+
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../app_config.dart';
 import '../../../helpers/main_helpers.dart';
@@ -112,7 +114,7 @@ ThunkAction<AppState> getFormDataAction() {
 
       store.dispatch(VerifyFormStoreAction(payload: data));
     } catch (e) {
-      //debugPrint(e.toString());
+      //print(e.toString());
       return;
     }
   };
@@ -172,15 +174,18 @@ Future<IsApprovedResponse> getResponse() async {
 ThunkAction<AppState> getVerifyImageAction(index) {
   return (Store<AppState> store) async {
     try {
-      final image = await store.state.manageProfileCombineState!.basicInfoState!.picker.pickImage(
-        source: ImageSource.gallery,
-      );
+      final image = await store
+          .state
+          .manageProfileCombineState!
+          .basicInfoState!
+          .picker
+          .pickImage(source: ImageSource.gallery);
       if (image == null) return;
       final tmpImage = File(image.path);
 
       store.dispatch(SetFileAction(index: index, payload: tmpImage));
     } on PlatformException catch (e) {
-      print("Failed to pick Image: $e");
+      debugPrint("Failed to pick Image: $e");
     }
   };
 }

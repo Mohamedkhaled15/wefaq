@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:one_context/one_context.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wesall_app/components/common_app_bar.dart';
@@ -16,12 +16,12 @@ import '../../helpers/main_helpers.dart';
 import '../../redux/libs/helpers/show_message_state.dart';
 
 class PaypalScreen extends StatefulWidget {
-  String? amount;
-  String? payment_type;
-  String? payment_method_key;
-  String? package_id;
+  final String? amount;
+  final String? payment_type;
+  final String? payment_method_key;
+  final String? package_id;
 
-  PaypalScreen({
+  const PaypalScreen({
     super.key,
     this.amount,
     this.payment_type,
@@ -89,13 +89,17 @@ class _PaypalScreenState extends State<PaypalScreen> {
     ));
 
     if (paypalUrlResponse.keys.toList()[0] == false) {
-      store.dispatch(ShowMessageAction(msg: paypalUrlResponse.keys.toList()[2]));
+      store.dispatch(
+        ShowMessageAction(msg: paypalUrlResponse.keys.toList()[2]),
+      );
 
+      if (!mounted) return;
       Navigator.of(context).pop();
       return;
     }
     paypalUrlResponse.values.toList();
     _initial_url = paypalUrlResponse.values.toList()[1];
+    if (!mounted) return;
     setState(() {});
     paypal();
   }
@@ -103,40 +107,49 @@ class _PaypalScreenState extends State<PaypalScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(text: AppLocalizations.of(context)!.paypal_screen_title).build(context),
+      appBar: CommonAppBar(
+        text: AppLocalizations.of(context)!.paypal_screen_title,
+      ).build(context),
       body: buildBody(),
     );
   }
 
   void getData() {
-    _webViewController.runJavaScriptReturningResult("document.body.innerText").then((data) {
-      var decodedJSON = jsonDecode(data as String);
-      Map<String, dynamic> responseJSON = jsonDecode(decodedJSON);
-      if (responseJSON["result"] == false) {
-        store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
-        Navigator.pop(context);
-      } else if (responseJSON["result"] == true) {
-        store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
-        if (widget.payment_type == "wallet_payment") {
-          OneContext().navigator.push(
-            MaterialPageRoute(builder: (context) => MyWallet(from_wallet: true)),
-          );
-        }
-        if (widget.payment_type == "package_payment") {
-          store.dispatch(accountMiddleware());
+    _webViewController
+        .runJavaScriptReturningResult("document.body.innerText")
+        .then((data) {
+          if (!mounted) return;
+          var decodedJSON = jsonDecode(data as String);
+          Map<String, dynamic> responseJSON = jsonDecode(decodedJSON);
+          if (responseJSON["result"] == false) {
+            store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
+            Navigator.pop(context);
+          } else if (responseJSON["result"] == true) {
+            store.dispatch(ShowMessageAction(msg: responseJSON["message"]));
+            if (widget.payment_type == "wallet_payment") {
+              OneContext().navigator.push(
+                MaterialPageRoute(
+                  builder: (context) => MyWallet(from_wallet: true),
+                ),
+              );
+            }
+            if (widget.payment_type == "package_payment") {
+              store.dispatch(accountMiddleware());
 
-          // OneContext().navigator.push(
-          //       MaterialPageRoute(
-          //         builder: (context) => PackageHistory(
-          //           from_package: true,
-          //         ),
-          //       ),
-          //     );
+              // OneContext().navigator.push(
+              //       MaterialPageRoute(
+              //         builder: (context) => PackageHistory(
+              //           from_package: true,
+              //         ),
+              //       ),
+              //     );
 
-          NavigatorPush.push_replace(page: PackageHistory(from_package: true));
-        }
-      }
-    });
+              NavigatorPush.push_replace(
+                page: PackageHistory(from_package: true),
+              );
+            }
+          }
+        });
   }
 
   Widget buildBody() {

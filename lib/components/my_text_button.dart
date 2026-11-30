@@ -1,5 +1,5 @@
 import 'package:wesall_app/const/my_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 
 class MyTextButton extends StatelessWidget {
   final color;
@@ -7,27 +7,31 @@ class MyTextButton extends StatelessWidget {
   final text;
   final horizontal;
   final vertical;
-  Function? onPressed;
+  final Function? onPressed;
 
-  MyTextButton(
-      {super.key,
-      this.horizontal = 10.0,
-      this.vertical = 0.0,
-      this.color,
-      this.route,
-      this.text,
-      this.onPressed});
+  const MyTextButton({
+    super.key,
+    this.horizontal = 10.0,
+    this.vertical = 0.0,
+    this.color,
+    this.route,
+    this.text,
+    this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
     return TextButton(
       style: TextButton.styleFrom(
-        padding:
-            EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical),
+        padding: EdgeInsets.symmetric(
+          horizontal: horizontal,
+          vertical: vertical,
+        ),
         backgroundColor: color,
         shape: RoundedRectangleBorder(
-            side: BorderSide(color: MyTheme.white),
-            borderRadius: BorderRadius.circular(30)),
+          side: BorderSide(color: MyTheme.white),
+          borderRadius: BorderRadius.circular(30),
+        ),
       ),
       onPressed: onPressed as void Function()?,
       child: text,

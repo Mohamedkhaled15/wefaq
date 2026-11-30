@@ -12,7 +12,7 @@ ThunkAction<AppState> happyStoriesMiddleware() {
       var data = await HappyStoryRepository().fetchHappyStories(page: page);
       store.dispatch(HappyStoriesStoreAction(payload: data));
     } catch (e) {
-      //debugPrint(e);
+      //print(e);
       store.dispatch(HappyStoriesFailureAction(error: e.toString()));
       return;
     }

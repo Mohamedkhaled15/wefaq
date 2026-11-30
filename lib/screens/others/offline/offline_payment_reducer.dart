@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
+import 'package:wesall_app/core/ui/flutter_cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:wesall_app/screens/others/offline/offline_payment_action.dart';
@@ -10,7 +10,10 @@ import '../../core.dart';
 import '../../my_dashboard_pages/wallet/wallet_recharge_middleware.dart';
 import 'offline_payment_middleware.dart';
 
-OfflinePaymentState? offlinePaymentReducer(OfflinePaymentState? state, dynamic action) {
+OfflinePaymentState? offlinePaymentReducer(
+  OfflinePaymentState? state,
+  dynamic action,
+) {
   if (action is SetImageName) {
     state!.image = action.image;
     state.imgName = action.imageName;

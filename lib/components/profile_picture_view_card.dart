@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:one_context/one_context.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/my_images.dart';
@@ -56,7 +56,12 @@ class ProfilePictureViewCard extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(top: 10.0, bottom: 10.0, left: 10.0, right: 10.0),
+              padding: const EdgeInsets.only(
+                top: 10.0,
+                bottom: 10.0,
+                left: 10.0,
+                right: 10.0,
+              ),
               child: SizedBox(
                 height: 65,
                 child: Row(
@@ -75,18 +80,25 @@ class ProfilePictureViewCard extends StatelessWidget {
                       children: [
                         status == 1
                             ? Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4),
                                 color: MyTheme.green,
                               ),
-                              child: Text('Accepted', style: Styles.bold_white_10),
+                              child: Text(
+                                'Accepted',
+                                style: Styles.bold_white_10,
+                              ),
                             )
                             : Row(
                               children: [
                                 GestureDetector(
                                   onTap: () {
-                                    store.state.pictureProfileViewState!.index = index;
+                                    store.state.pictureProfileViewState!.index =
+                                        index;
                                     profile_picture_accept_reject_show_dialog(
                                       context,
                                       isAcceptOrReject: true,
@@ -98,7 +110,9 @@ class ProfilePictureViewCard extends StatelessWidget {
                                     width: 30,
                                     decoration: const BoxDecoration(
                                       color: Color.fromRGBO(201, 227, 202, 1),
-                                      borderRadius: BorderRadius.all(Radius.circular(32.0)),
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(32.0),
+                                      ),
                                     ),
                                     child: const Center(
                                       child:
@@ -138,7 +152,9 @@ class ProfilePictureViewCard extends StatelessWidget {
                                     width: 30,
                                     decoration: const BoxDecoration(
                                       color: Color.fromRGBO(255, 221, 218, 1),
-                                      borderRadius: BorderRadius.all(Radius.circular(32.0)),
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(32.0),
+                                      ),
                                     ),
                                     child: const Center(
                                       child: Icon(
@@ -183,7 +199,9 @@ class ProfilePictureViewCard extends StatelessWidget {
           ),
           actions: <Widget>[
             TextButton(
-              style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
               child: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
@@ -197,7 +215,9 @@ class ProfilePictureViewCard extends StatelessWidget {
               },
             ),
             TextButton(
-              style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
               child: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
@@ -209,8 +229,12 @@ class ProfilePictureViewCard extends StatelessWidget {
               onPressed: () {
                 pleaseWaitDialog();
                 isAcceptOrReject
-                    ? store.dispatch(profilePictureViewRequestAcceptMiddleware(id: request_id))
-                    : store.dispatch(profilePictureViewRequestRejectMiddleware(id: request_id));
+                    ? store.dispatch(
+                      profilePictureViewRequestAcceptMiddleware(id: request_id),
+                    )
+                    : store.dispatch(
+                      profilePictureViewRequestRejectMiddleware(id: request_id),
+                    );
 
                 Navigator.of(context).pop();
               },

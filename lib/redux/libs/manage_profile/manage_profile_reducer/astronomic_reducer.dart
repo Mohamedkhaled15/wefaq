@@ -19,13 +19,19 @@ AstronomicState? astronomic_reducer(AstronomicState? state, dynamic action) {
   return state;
 }
 
-AstronomicState astro_get_response(AstronomicState state, AstronomicGetResponse action) {
+AstronomicState astro_get_response(
+  AstronomicState state,
+  AstronomicGetResponse action,
+) {
   state.astronomicGetResponse!.result = action.result;
   state.astronomicGetResponse!.data = action.data;
   return state;
 }
 
-AstronomicState astro_save_changes(AstronomicState state, AstroSaveChanges action) {
+AstronomicState astro_save_changes(
+  AstronomicState state,
+  AstroSaveChanges action,
+) {
   state.pageloader = !state.pageloader!;
   return state;
 }

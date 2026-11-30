@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:image_picker/image_picker.dart';
 
 class OfflinePaymentState {
   TextEditingController? idController = TextEditingController();
   TextEditingController? detailController = TextEditingController();
-// image
+  // image
   final ImagePicker picker = ImagePicker();
   File? image;
   String? imgName;
@@ -20,8 +20,8 @@ class OfflinePaymentState {
   });
 
   OfflinePaymentState.initialState()
-      : idController = TextEditingController(text: ''),
-        imgName = null,
-        isSubmit = false,
-        detailController = TextEditingController(text: '');
+    : idController = TextEditingController(text: ''),
+      imgName = null,
+      isSubmit = false,
+      detailController = TextEditingController(text: '');
 }

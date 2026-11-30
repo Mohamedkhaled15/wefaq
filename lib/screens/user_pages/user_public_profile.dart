@@ -1,3 +1,4 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/components/my_images.dart';
 import 'package:wesall_app/components/navigation_button.dart';
@@ -5,6 +6,7 @@ import 'package:wesall_app/components/user_profile_action_button.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
 import 'package:wesall_app/helpers/main_helpers.dart';
+import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/redux/libs/member_info/member_info.dart';
 import 'package:wesall_app/redux/libs/profile_picture_view_request/profile_picture_view_request_send.dart';
 import 'package:wesall_app/redux/libs/report/report_middleware.dart';
@@ -16,8 +18,6 @@ import 'package:wesall_app/screens/public_profile_expandable_cards/pp_pertner_ex
 import 'package:wesall_app/screens/user_pages/expandable_lists.dart';
 import 'package:wesall_app/screens/user_pages/public_profile_middleware.dart';
 import 'package:wesall_app/screens/user_pages/user_gallery.dart';
-import 'package:flutter/material.dart';
-import 'package:wesall_app/l10n/app_localizations.dart';
 
 class UserPublicProfile extends StatefulWidget {
   final int userId;
@@ -297,7 +297,7 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
                                 "member_partner_expectation_section",
                                 "on",
                               ))
-                                const PP_PartnerExpectation(),
+                                const PpPartnerExpectation(),
                               UserGallery(
                                 state: state,
                                 isAuthUser: isAuthUser,

@@ -11,7 +11,7 @@ ThunkAction<AppState> appInfoMiddleware() {
       store.dispatch(AppInfoStoreAction(data: data));
     } catch (e) {
       store.dispatch(AppInfoFailureAction(error: e.toString()));
-      //debugPrint(e);
+      //print(e);
       return;
     }
   };

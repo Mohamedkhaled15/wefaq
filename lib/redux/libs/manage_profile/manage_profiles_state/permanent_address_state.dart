@@ -1,5 +1,5 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/models_response/common_models/ddown.dart';
-import 'package:flutter/material.dart';
 
 import '../../../../models_response/drop_down/city.dart';
 import '../../../../models_response/drop_down/state.dart';
@@ -25,17 +25,18 @@ class PermanentAddressState {
         selected_city != null;
   }
 
-  PermanentAddressState(
-      {this.is_loading,
-      this.cityResponse,
-      this.stateResponse,
-      this.permanentGetResponse,
-      this.permanent_address_save_changes});
+  PermanentAddressState({
+    this.is_loading,
+    this.cityResponse,
+    this.stateResponse,
+    this.permanentGetResponse,
+    this.permanent_address_save_changes,
+  });
 
   PermanentAddressState.initialState()
-      : is_loading = false,
-        cityResponse = CityResponse.initialState(),
-        permanentGetResponse = PermanentGetResponse.initialState(),
-        stateResponse = StateResponse.initialState(),
-        permanent_address_save_changes = false;
+    : is_loading = false,
+      cityResponse = CityResponse.initialState(),
+      permanentGetResponse = PermanentGetResponse.initialState(),
+      stateResponse = StateResponse.initialState(),
+      permanent_address_save_changes = false;
 }

@@ -1,5 +1,5 @@
+import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/models_response/manage_profile/get_manage_profile/life_style_get_response.dart';
-import 'package:flutter/material.dart';
 
 class LifeStyleState {
   bool? isLoading;
@@ -15,7 +15,12 @@ class LifeStyleState {
 
   LifeStyleState({this.isLoading, this.saveChanges, this.lifeStyleGetResponse});
 
-  LifeStyleState update({lifeStyleUpdateResponse, isLoading, saveChanges, lifeStyleGetResponse}) {
+  LifeStyleState update({
+    lifeStyleUpdateResponse,
+    isLoading,
+    saveChanges,
+    lifeStyleGetResponse,
+  }) {
     return LifeStyleState(
       lifeStyleGetResponse: lifeStyleGetResponse ?? this.lifeStyleGetResponse,
       isLoading: isLoading ?? this.isLoading,
