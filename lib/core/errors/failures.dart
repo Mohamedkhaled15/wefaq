@@ -141,6 +141,13 @@ class ValidationFailure extends Failure {
     return value?.toString();
   }
 
+  /// Field-level message for a specific payload key.
+  String? fieldError(String field) {
+    final value = errors?[field];
+    if (value is List && value.isNotEmpty) return value.first?.toString();
+    return value?.toString();
+  }
+
   @override
   String get defaultMessage => ErrorStrings.validationError;
 
@@ -201,4 +208,40 @@ class UnVerifiedFailure extends Failure {
 
   @override
   String get defaultMessage => ErrorStrings.unVerified;
+}
+
+/// The contact (email / phone) is already attached to a registered account.
+///
+/// The global registration rule is to show "Account already exists" and send
+/// the member to the sign-in screen.
+class DuplicateAccountFailure extends Failure {
+  const DuplicateAccountFailure({
+    super.localMessage,
+    super.backendMessage,
+    super.statusCode = 409,
+    super.messageSource,
+  });
+
+  @override
+  String get defaultMessage => ErrorStrings.duplicateAccount;
+}
+
+/// The backend asked the client to back off (HTTP 429 / `retry_after`).
+class RateLimitFailure extends Failure {
+  const RateLimitFailure({
+    super.localMessage,
+    super.backendMessage,
+    this.retryAfter,
+    super.statusCode = 429,
+    super.messageSource,
+  });
+
+  /// Cooldown requested by the server, when it provided one.
+  final Duration? retryAfter;
+
+  @override
+  String get defaultMessage => ErrorStrings.rateLimit(retryAfter?.inSeconds);
+
+  @override
+  List<Object?> get props => [...super.props, retryAfter];
 }

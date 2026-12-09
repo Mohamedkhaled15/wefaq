@@ -18,6 +18,9 @@ class StepAbout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
+    final now = DateTime.now();
+    final earliestBirthDate = DateTime(now.year - 100, now.month, now.day);
+    final latestBirthDate = DateTime(now.year - 18, now.month, now.day);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -27,6 +30,50 @@ class StepAbout extends StatelessWidget {
           subtitle: l10n.wf_pb_step1_sub,
         ),
         const SizedBox(height: 20),
+        WizardTextField(
+          label: l10n.wf_reg_first_name,
+          isRequired: true,
+          value: draft.firstName,
+          hint: l10n.wf_first_name_hint,
+          onChanged: (value) => onChanged(draft.copyWith(firstName: value)),
+        ),
+        const SizedBox(height: 14),
+        WizardTextField(
+          label: l10n.wf_reg_last_name,
+          isRequired: true,
+          value: draft.lastName,
+          hint: l10n.wf_last_name_hint,
+          onChanged: (value) => onChanged(draft.copyWith(lastName: value)),
+        ),
+        const SizedBox(height: 18),
+        WizardChoiceGroup(
+          label: l10n.wf_reg_gender,
+          isRequired: true,
+          options: genderOptions(l10n),
+          selected: [draft.gender],
+          onChanged: (value) => onChanged(draft.copyWith(gender: value)),
+        ),
+        const SizedBox(height: 18),
+        WizardDateField(
+          label: l10n.wf_reg_dob,
+          isRequired: true,
+          value: draft.dateOfBirth,
+          firstDate: earliestBirthDate,
+          lastDate: latestBirthDate,
+          onChanged: (value) => onChanged(draft.copyWith(dateOfBirth: value)),
+        ),
+        const SizedBox(height: 18),
+        WizardChoiceGroup(
+          label: l10n.wf_reg_on_behalf,
+          isRequired: true,
+          options: onBehalfOptions(l10n),
+          selected: ['${draft.onBehalf}'],
+          onChanged:
+              (value) => onChanged(
+                draft.copyWith(onBehalf: int.tryParse(value) ?? draft.onBehalf),
+              ),
+        ),
+        const SizedBox(height: 22),
         WizardSelectField(
           label: l10n.wf_pb_nationality,
           isRequired: true,
@@ -40,7 +87,13 @@ class StepAbout extends StatelessWidget {
           isRequired: true,
           options: maritalStatusOptions(l10n),
           selected: [draft.maritalStatus],
-          onChanged: (value) => onChanged(draft.copyWith(maritalStatus: value)),
+          onChanged:
+              (value) => onChanged(
+                draft.copyWith(
+                  maritalStatus: value,
+                  maritalStatusId: maritalStatusIdFor(value),
+                ),
+              ),
         ),
         const SizedBox(height: 18),
         WizardSelectField(

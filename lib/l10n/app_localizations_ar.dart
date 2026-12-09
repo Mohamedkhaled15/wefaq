@@ -3395,4 +3395,85 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wf_edit_photos_review => 'قيد المراجعة';
+
+  @override
+  String get wf_reg_details_title => 'بيانات حسابك';
+
+  @override
+  String get wf_reg_details_sub => 'أكمل البيانات التالية لإنهاء إنشاء حسابك.';
+
+  @override
+  String get wf_reg_first_name => 'الاسم الأول';
+
+  @override
+  String get wf_reg_last_name => 'اسم العائلة';
+
+  @override
+  String get wf_reg_gender => 'الجنس';
+
+  @override
+  String get wf_reg_dob => 'تاريخ الميلاد';
+
+  @override
+  String get wf_reg_dob_placeholder => 'اختر تاريخ ميلادك';
+
+  @override
+  String get wf_reg_on_behalf => 'التسجيل نيابةً عن';
+
+  @override
+  String get wf_reg_password => 'كلمة المرور';
+
+  @override
+  String get wf_reg_password_confirm => 'تأكيد كلمة المرور';
+
+  @override
+  String get wf_reg_create_account => 'إنشاء الحساب';
+
+  @override
+  String get wf_reg_success => 'تم إنشاء حسابك بنجاح';
+
+  @override
+  String get wf_reg_required => 'هذا الحقل مطلوب';
+
+  @override
+  String get wf_reg_invalid_dob => 'اختر تاريخ ميلاد صحيحًا';
+
+  @override
+  String get wf_reg_password_short => 'استخدم ٨ أحرف على الأقل';
+
+  @override
+  String get wf_reg_password_mismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String wf_reg_age_min(int age) {
+    return 'يجب أن يكون عمرك $age عامًا على الأقل';
+  }
+
+  @override
+  String get wf_reg_on_behalf_myself => 'نفسي';
+
+  @override
+  String get wf_reg_on_behalf_son => 'ابني';
+
+  @override
+  String get wf_reg_on_behalf_daughter => 'ابنتي';
+
+  @override
+  String get wf_reg_on_behalf_sister => 'أختي';
+
+  @override
+  String get wf_reg_on_behalf_brother => 'أخي';
+
+  @override
+  String get wf_reg_on_behalf_relative => 'قريب';
+
+  @override
+  String get wf_reg_on_behalf_friend => 'صديق';
+
+  @override
+  String get wf_pb_status_rejection_reason => 'ملاحظات المراجعة';
+
+  @override
+  String get wf_pb_status_sync_failed =>
+      'تعذر تحديث أحدث حالة للملف من الخادم.';
 }

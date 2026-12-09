@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../domain/entities/profile_draft.dart';
+import '../../domain/entities/profile_status_info.dart';
 
 sealed class ProfileStatusState extends Equatable {
   const ProfileStatusState();
@@ -14,12 +15,23 @@ class ProfileStatusLoadingState extends ProfileStatusState {
 }
 
 class ProfileStatusLoadedState extends ProfileStatusState {
-  const ProfileStatusLoadedState(this.draft);
+  const ProfileStatusLoadedState({
+    required this.draft,
+    required this.status,
+    this.syncError,
+  });
 
   final ProfileDraft draft;
 
+  /// Server-side review state. Falls back to the local draft status when the
+  /// status call fails.
+  final ProfileStatusInfo status;
+
+  /// Non-blocking message shown when the remote status could not be refreshed.
+  final String? syncError;
+
   @override
-  List<Object?> get props => [draft];
+  List<Object?> get props => [draft, status, syncError];
 }
 
 class ProfileStatusFailureState extends ProfileStatusState {

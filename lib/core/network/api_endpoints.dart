@@ -24,6 +24,8 @@ abstract final class ApiEndpoints {
   static const String changePassword = 'member/change/password';
   static const String deactivateAccount = 'member/account/deactivate';
   static const String deleteAccount = 'member/account/delete';
+  static const String registrationOptions = 'registration/options';
+  static const String countries = 'countries';
   static const String registrationSendCode =
       'registration/verification-code-send';
   static const String registrationConfirmCode =
@@ -36,6 +38,12 @@ abstract final class ApiEndpoints {
 
   // ── Profile ─────────────────────────────────────────────────────────────
   static const String profile = 'member/profile';
+  static const String memberProfileStatus = 'member/profile/status';
+  static const String memberProfileSubmit = 'member/profile/submit';
+  static const String identityVerificationStatus =
+      'identity-verification/status';
+  static const String identityVerificationSubmit =
+      'identity-verification/submit';
   static const String publicProfile = 'member/public-profile';
   static const String gallery = 'member/gallery';
   static const String shortlist = 'member/shortlist';

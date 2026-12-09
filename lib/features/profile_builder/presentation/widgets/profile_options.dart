@@ -39,8 +39,33 @@ List<WizardOption> nationalityOptions(AppLocalizations l10n) => [
 
 List<WizardOption> maritalStatusOptions(AppLocalizations l10n) => [
   WizardOption('never', l10n.wf_opt_never),
+  WizardOption('married', l10n.wf_married),
   WizardOption('divorced', l10n.wf_divorced),
   WizardOption('widowed', l10n.wf_widowed),
+];
+
+/// Backend marital status ids from the live registration options.
+int maritalStatusIdFor(String code) => switch (code) {
+  'divorced' => 1,
+  'never' => 2,
+  'married' => 3,
+  'widowed' => 4,
+  _ => 0,
+};
+
+List<WizardOption> genderOptions(AppLocalizations l10n) => [
+  WizardOption('male', l10n.wf_male),
+  WizardOption('female', l10n.wf_female),
+];
+
+/// On-behalf ids from the live registration options (default is myself).
+List<WizardOption> onBehalfOptions(AppLocalizations l10n) => [
+  WizardOption('2', l10n.wf_reg_on_behalf_myself),
+  WizardOption('6', l10n.wf_reg_on_behalf_son),
+  WizardOption('4', l10n.wf_reg_on_behalf_sister),
+  WizardOption('5', l10n.wf_reg_on_behalf_brother),
+  WizardOption('1', l10n.wf_reg_on_behalf_relative),
+  WizardOption('8', l10n.wf_reg_on_behalf_friend),
 ];
 
 List<WizardOption> housingOptions(AppLocalizations l10n) => [

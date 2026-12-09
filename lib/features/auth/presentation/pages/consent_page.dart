@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
@@ -8,6 +9,10 @@ import '../../../../core/theme/global_theme_ext.dart';
 import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
+import '../../domain/entities/registration_policy.dart';
+import '../controllers/registration_cubit.dart';
+import '../controllers/registration_options_cubit.dart';
+import '../controllers/registration_options_state.dart';
 import '../widgets/auth_flow_widgets.dart';
 
 /// "Before we start" consent screen from Figma (`77:1113`).
@@ -33,6 +38,18 @@ class _ConsentPageState extends State<ConsentPage> {
       );
       return;
     }
+
+    final optionsState = context.read<RegistrationOptionsCubit>().state;
+    final policy =
+        optionsState is RegistrationOptionsLoadedState
+            ? optionsState.options.policy
+            : RegistrationPolicy.defaults;
+
+    context.read<RegistrationCubit>().acceptTermsAndPrivacy(
+      termsVersion: policy.termsVersion,
+      privacyVersion: policy.privacyVersion,
+      covenantVersion: policy.covenantVersion,
+    );
     context.push(AppRoutes.covenant);
   }
 

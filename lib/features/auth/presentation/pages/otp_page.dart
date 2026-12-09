@@ -15,7 +15,10 @@ import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
 import '../../domain/entities/registration_contact.dart';
+import '../../domain/entities/registration_policy.dart';
 import '../controllers/registration_cubit.dart';
+import '../controllers/registration_options_cubit.dart';
+import '../controllers/registration_options_state.dart';
 import '../controllers/registration_state.dart';
 import '../widgets/auth_flow_widgets.dart';
 
@@ -31,17 +34,22 @@ class OtpPage extends StatefulWidget {
 
 class _OtpPageState extends State<OtpPage> {
   static const int _codeLength = 6;
-  static const int _resendSeconds = 30;
 
   final _codeController = TextEditingController();
 
   Timer? _timer;
-  int _secondsLeft = _resendSeconds;
+  late final int _resendSeconds;
+  int _secondsLeft = 0;
   bool _isResending = false;
 
   @override
   void initState() {
     super.initState();
+    final optionsState = context.read<RegistrationOptionsCubit>().state;
+    _resendSeconds =
+        optionsState is RegistrationOptionsLoadedState
+            ? optionsState.options.policy.resendCooldownSeconds
+            : RegistrationPolicy.defaults.resendCooldownSeconds;
     _startTimer();
   }
 
@@ -69,7 +77,11 @@ class _OtpPageState extends State<OtpPage> {
     });
   }
 
-  String get _timerLabel => '00:${_secondsLeft.toString().padLeft(2, '0')}';
+  String get _timerLabel {
+    final minutes = (_secondsLeft ~/ 60).toString().padLeft(2, '0');
+    final seconds = (_secondsLeft % 60).toString().padLeft(2, '0');
+    return '$minutes:$seconds';
+  }
 
   Future<void> _verify([String? value]) async {
     final code = (value ?? _codeController.text).trim();
@@ -115,8 +127,16 @@ class _OtpPageState extends State<OtpPage> {
     final l10n = AppStrings.of(context);
 
     return BlocConsumer<RegistrationCubit, RegistrationState>(
-      listenWhen: (previous, current) => current is RegistrationErrorState,
+      listenWhen:
+          (previous, current) =>
+              current is RegistrationErrorState ||
+              current is RegistrationDuplicateAccountState,
       listener: (context, state) {
+        if (state is RegistrationDuplicateAccountState) {
+          AppToast.showError(context, message: state.message);
+          context.go(AppRoutes.login);
+          return;
+        }
         if (state is RegistrationErrorState) {
           AppToast.showError(context, message: state.message);
           context.read<RegistrationCubit>().clearError();

@@ -271,6 +271,116 @@ class WizardSelectField extends StatelessWidget {
   }
 }
 
+/// Tappable date field that stores the value as an ISO `yyyy-MM-dd` string.
+class WizardDateField extends StatelessWidget {
+  const WizardDateField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    this.isRequired = false,
+    this.isOptional = false,
+    this.placeholder,
+    this.firstDate,
+    this.lastDate,
+  });
+
+  final String label;
+
+  /// ISO `yyyy-MM-dd`, or an empty string when not set.
+  final String value;
+  final ValueChanged<String> onChanged;
+  final bool isRequired;
+  final bool isOptional;
+  final String? placeholder;
+  final DateTime? firstDate;
+  final DateTime? lastDate;
+
+  Future<void> _open(BuildContext context) async {
+    final now = DateTime.now();
+    final minDate = firstDate ?? DateTime(now.year - 100);
+    final maxDate = lastDate ?? now;
+    final parsed = DateTime.tryParse(value);
+    final initialDate =
+        parsed != null && !parsed.isBefore(minDate) && !parsed.isAfter(maxDate)
+            ? parsed
+            : maxDate;
+
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initialDate,
+      firstDate: minDate,
+      lastDate: maxDate,
+      helpText: label,
+    );
+
+    if (picked == null) return;
+    final month = picked.month.toString().padLeft(2, '0');
+    final day = picked.day.toString().padLeft(2, '0');
+    onChanged('${picked.year}-$month-$day');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final parsed = DateTime.tryParse(value);
+    final hasValue = parsed != null;
+    final display =
+        hasValue
+            ? MaterialLocalizations.of(context).formatMediumDate(parsed)
+            : (placeholder ?? AppStrings.of(context).wf_reg_dob_placeholder);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        WizardFieldLabel(
+          label: label,
+          isRequired: isRequired,
+          isOptional: isOptional,
+        ),
+        Material(
+          color: context.semanticColors.fieldFill,
+          borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => _open(context),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
+                border: Border.all(color: context.hairlineColor),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.calendar_today_outlined,
+                    size: 17,
+                    color: context.mutedColor,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      display,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: AppTypography.fontFamily,
+                        fontSize: 13.5,
+                        fontWeight:
+                            hasValue ? FontWeight.w600 : FontWeight.w400,
+                        color: hasValue ? context.inkColor : context.mutedColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Wrapping selectable pills for one or many values (chips like the Figma kit).
 class WizardChoiceGroup extends StatelessWidget {
   const WizardChoiceGroup({

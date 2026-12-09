@@ -29,6 +29,14 @@ class StepReview extends StatelessWidget {
 
     String text(String value) => value.trim().isEmpty ? notSet : value;
 
+    final parsedBirthDate = DateTime.tryParse(draft.dateOfBirth);
+    final birthDateText =
+        parsedBirthDate == null
+            ? notSet
+            : MaterialLocalizations.of(
+              context,
+            ).formatMediumDate(parsedBirthDate);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -73,6 +81,23 @@ class StepReview extends StatelessWidget {
           stepIndex: 0,
           onEdit: onEdit,
           children: [
+            WizardInfoRow(
+              label: l10n.wf_reg_first_name,
+              value: text(draft.firstName),
+            ),
+            WizardInfoRow(
+              label: l10n.wf_reg_last_name,
+              value: text(draft.lastName),
+            ),
+            WizardInfoRow(
+              label: l10n.wf_reg_gender,
+              value: label(genderOptions(l10n), draft.gender),
+            ),
+            WizardInfoRow(label: l10n.wf_reg_dob, value: birthDateText),
+            WizardInfoRow(
+              label: l10n.wf_reg_on_behalf,
+              value: label(onBehalfOptions(l10n), '${draft.onBehalf}'),
+            ),
             WizardInfoRow(
               label: l10n.wf_pb_nationality,
               value: label(nationalityOptions(l10n), draft.nationality),

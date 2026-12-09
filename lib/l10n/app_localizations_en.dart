@@ -3444,4 +3444,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wf_edit_photos_review => 'Under review';
+
+  @override
+  String get wf_reg_details_title => 'Your account details';
+
+  @override
+  String get wf_reg_details_sub =>
+      'Complete the details below to finish creating your account.';
+
+  @override
+  String get wf_reg_first_name => 'First name';
+
+  @override
+  String get wf_reg_last_name => 'Last name';
+
+  @override
+  String get wf_reg_gender => 'Gender';
+
+  @override
+  String get wf_reg_dob => 'Date of birth';
+
+  @override
+  String get wf_reg_dob_placeholder => 'Select your date of birth';
+
+  @override
+  String get wf_reg_on_behalf => 'Registering on behalf of';
+
+  @override
+  String get wf_reg_password => 'Password';
+
+  @override
+  String get wf_reg_password_confirm => 'Confirm password';
+
+  @override
+  String get wf_reg_create_account => 'Create account';
+
+  @override
+  String get wf_reg_success => 'Your account was created successfully';
+
+  @override
+  String get wf_reg_required => 'This field is required';
+
+  @override
+  String get wf_reg_invalid_dob => 'Select a valid date of birth';
+
+  @override
+  String get wf_reg_password_short => 'Use at least 8 characters';
+
+  @override
+  String get wf_reg_password_mismatch => 'Passwords do not match';
+
+  @override
+  String wf_reg_age_min(int age) {
+    return 'You must be at least $age years old';
+  }
+
+  @override
+  String get wf_reg_on_behalf_myself => 'Myself';
+
+  @override
+  String get wf_reg_on_behalf_son => 'My son';
+
+  @override
+  String get wf_reg_on_behalf_daughter => 'My daughter';
+
+  @override
+  String get wf_reg_on_behalf_sister => 'My sister';
+
+  @override
+  String get wf_reg_on_behalf_brother => 'My brother';
+
+  @override
+  String get wf_reg_on_behalf_relative => 'A relative';
+
+  @override
+  String get wf_reg_on_behalf_friend => 'A friend';
+
+  @override
+  String get wf_pb_status_rejection_reason => 'Reviewer note';
+
+  @override
+  String get wf_pb_status_sync_failed =>
+      'Could not refresh the latest status from the server.';
 }

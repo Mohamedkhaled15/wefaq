@@ -2,17 +2,18 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/errors/failures.dart';
 import '../entities/registration_contact.dart';
-import '../repositories/auth_repository.dart';
+import '../entities/registration_verification.dart';
+import '../repositories/registration_repository.dart';
 
 class ConfirmRegistrationCodeUseCase {
   const ConfirmRegistrationCodeUseCase(this._repository);
 
-  final AuthRepository _repository;
+  final RegistrationRepository _repository;
 
-  Future<Either<Failure, String>> call({
+  Future<Either<Failure, RegistrationVerification>> call({
     required RegistrationContact contact,
     required String code,
   }) {
-    return _repository.confirmRegistrationCode(contact: contact, code: code);
+    return _repository.confirmCode(contact: contact, code: code);
   }
 }

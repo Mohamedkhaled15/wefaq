@@ -4,6 +4,12 @@ import '../../domain/entities/profile_draft.dart';
 /// JSON representation of the locally persisted wizard answers.
 class ProfileDraftModel extends ProfileDraft {
   const ProfileDraftModel({
+    super.firstName,
+    super.lastName,
+    super.gender,
+    super.dateOfBirth,
+    super.onBehalf,
+    super.maritalStatusId,
     super.nationality,
     super.maritalStatus,
     super.housing,
@@ -62,6 +68,12 @@ class ProfileDraftModel extends ProfileDraft {
 
   factory ProfileDraftModel.fromJson(Map<String, dynamic> json) {
     return ProfileDraftModel(
+      firstName: json.getString(['firstName', 'first_name']),
+      lastName: json.getString(['lastName', 'last_name']),
+      gender: json.getString(['gender']),
+      dateOfBirth: json.getString(['dateOfBirth', 'date_of_birth']),
+      onBehalf: json.getInt(['onBehalf', 'on_behalf'], defaultValue: 2),
+      maritalStatusId: json.getInt(['maritalStatusId', 'marital_status_id']),
       nationality: json.getString(['nationality']),
       maritalStatus: json.getString(['maritalStatus']),
       housing: json.getString(['housing']),
@@ -125,6 +137,12 @@ class ProfileDraftModel extends ProfileDraft {
 
   factory ProfileDraftModel.fromEntity(ProfileDraft draft) {
     return ProfileDraftModel(
+      firstName: draft.firstName,
+      lastName: draft.lastName,
+      gender: draft.gender,
+      dateOfBirth: draft.dateOfBirth,
+      onBehalf: draft.onBehalf,
+      maritalStatusId: draft.maritalStatusId,
       nationality: draft.nationality,
       maritalStatus: draft.maritalStatus,
       housing: draft.housing,
@@ -183,6 +201,12 @@ class ProfileDraftModel extends ProfileDraft {
   }
 
   ProfileDraft toEntity() => ProfileDraft(
+    firstName: firstName,
+    lastName: lastName,
+    gender: gender,
+    dateOfBirth: dateOfBirth,
+    onBehalf: onBehalf,
+    maritalStatusId: maritalStatusId,
     nationality: nationality,
     maritalStatus: maritalStatus,
     housing: housing,
@@ -241,6 +265,12 @@ class ProfileDraftModel extends ProfileDraft {
 
   Map<String, dynamic> toJson() {
     return {
+      'firstName': firstName,
+      'lastName': lastName,
+      'gender': gender,
+      'dateOfBirth': dateOfBirth,
+      'onBehalf': onBehalf,
+      'maritalStatusId': maritalStatusId,
       'nationality': nationality,
       'maritalStatus': maritalStatus,
       'housing': housing,

@@ -1151,5 +1151,37 @@
   "wf_edit_partner_nationality": "الجنسية المفضلة",
   "wf_edit_partner_city": "المدينة المفضلة",
   "wf_edit_photos_count": "{count} من ٦ صور",
-  "wf_edit_photos_review": "قيد المراجعة"
+  "wf_edit_photos_review": "قيد المراجعة",
+
+  "wf_reg_details_title": "بيانات حسابك",
+  "wf_reg_details_sub": "أكمل البيانات التالية لإنهاء إنشاء حسابك.",
+  "wf_reg_first_name": "الاسم الأول",
+  "wf_reg_last_name": "اسم العائلة",
+  "wf_reg_gender": "الجنس",
+  "wf_reg_dob": "تاريخ الميلاد",
+  "wf_reg_dob_placeholder": "اختر تاريخ ميلادك",
+  "wf_reg_on_behalf": "التسجيل نيابةً عن",
+  "wf_reg_password": "كلمة المرور",
+  "wf_reg_password_confirm": "تأكيد كلمة المرور",
+  "wf_reg_create_account": "إنشاء الحساب",
+  "wf_reg_success": "تم إنشاء حسابك بنجاح",
+  "wf_reg_required": "هذا الحقل مطلوب",
+  "wf_reg_invalid_dob": "اختر تاريخ ميلاد صحيحًا",
+  "wf_reg_password_short": "استخدم ٨ أحرف على الأقل",
+  "wf_reg_password_mismatch": "كلمتا المرور غير متطابقتين",
+  "wf_reg_age_min": "يجب أن يكون عمرك {age} عامًا على الأقل",
+  "@wf_reg_age_min": {
+    "placeholders": {
+      "age": {"type": "int"}
+    }
+  },
+  "wf_reg_on_behalf_myself": "نفسي",
+  "wf_reg_on_behalf_son": "ابني",
+  "wf_reg_on_behalf_daughter": "ابنتي",
+  "wf_reg_on_behalf_sister": "أختي",
+  "wf_reg_on_behalf_brother": "أخي",
+  "wf_reg_on_behalf_relative": "قريب",
+  "wf_reg_on_behalf_friend": "صديق",
+  "wf_pb_status_rejection_reason": "ملاحظات المراجعة",
+  "wf_pb_status_sync_failed": "تعذر تحديث أحدث حالة للملف من الخادم."
 }

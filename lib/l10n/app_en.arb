@@ -1218,5 +1218,37 @@
       }
     }
   },
-  "wf_edit_photos_review": "Under review"
+  "wf_edit_photos_review": "Under review",
+
+  "wf_reg_details_title": "Your account details",
+  "wf_reg_details_sub": "Complete the details below to finish creating your account.",
+  "wf_reg_first_name": "First name",
+  "wf_reg_last_name": "Last name",
+  "wf_reg_gender": "Gender",
+  "wf_reg_dob": "Date of birth",
+  "wf_reg_dob_placeholder": "Select your date of birth",
+  "wf_reg_on_behalf": "Registering on behalf of",
+  "wf_reg_password": "Password",
+  "wf_reg_password_confirm": "Confirm password",
+  "wf_reg_create_account": "Create account",
+  "wf_reg_success": "Your account was created successfully",
+  "wf_reg_required": "This field is required",
+  "wf_reg_invalid_dob": "Select a valid date of birth",
+  "wf_reg_password_short": "Use at least 8 characters",
+  "wf_reg_password_mismatch": "Passwords do not match",
+  "wf_reg_age_min": "You must be at least {age} years old",
+  "@wf_reg_age_min": {
+    "placeholders": {
+      "age": {"type": "int"}
+    }
+  },
+  "wf_reg_on_behalf_myself": "Myself",
+  "wf_reg_on_behalf_son": "My son",
+  "wf_reg_on_behalf_daughter": "My daughter",
+  "wf_reg_on_behalf_sister": "My sister",
+  "wf_reg_on_behalf_brother": "My brother",
+  "wf_reg_on_behalf_relative": "A relative",
+  "wf_reg_on_behalf_friend": "A friend",
+  "wf_pb_status_rejection_reason": "Reviewer note",
+  "wf_pb_status_sync_failed": "Could not refresh the latest status from the server."
 }

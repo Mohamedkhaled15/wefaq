@@ -11,12 +11,14 @@ import '../../features/auth/presentation/controllers/auth_cubit.dart';
 import '../../features/auth/presentation/controllers/auth_state.dart';
 import '../../features/auth/presentation/controllers/forgot_password_cubit.dart';
 import '../../features/auth/presentation/controllers/registration_cubit.dart';
+import '../../features/auth/presentation/controllers/registration_options_cubit.dart';
 import '../../features/auth/presentation/controllers/reset_password_cubit.dart';
 import '../../features/auth/presentation/pages/consent_page.dart';
 import '../../features/auth/presentation/pages/covenant_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/otp_page.dart';
+import '../../features/auth/presentation/pages/registration_details_page.dart';
 import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/auth/presentation/pages/sign_up_page.dart';
 import '../../features/chat/domain/entities/chat_thread.dart';
@@ -93,13 +95,51 @@ abstract final class AppRouter {
           path: AppRoutes.login,
           builder: (context, state) => const LoginPage(),
         ),
-        GoRoute(
-          path: AppRoutes.register,
+        // The whole Phase 1 registration flow shares one cubit so the verified
+        // token and the recorded consent survive every step.
+        ShellRoute(
           builder:
-              (context, state) => BlocProvider(
-                create: (_) => sl<RegistrationCubit>(),
-                child: const SignUpPage(),
+              (context, state, child) => MultiBlocProvider(
+                providers: [
+                  BlocProvider(create: (_) => sl<RegistrationCubit>()),
+                  BlocProvider(
+                    create: (_) => sl<RegistrationOptionsCubit>()..ensureLoaded(),
+                  ),
+                ],
+                child: child,
               ),
+          routes: [
+            GoRoute(
+              path: AppRoutes.register,
+              builder: (context, state) => const SignUpPage(),
+            ),
+            GoRoute(
+              path: AppRoutes.verifyCode,
+              // The OTP screen needs the contact collected on the signup
+              // screen; deep links without it restart the flow.
+              redirect:
+                  (context, state) =>
+                      state.extra is RegistrationContact
+                          ? null
+                          : AppRoutes.register,
+              builder: (context, state) {
+                final contact = state.extra as RegistrationContact;
+                return OtpPage(contact: contact);
+              },
+            ),
+            GoRoute(
+              path: AppRoutes.consent,
+              builder: (context, state) => const ConsentPage(),
+            ),
+            GoRoute(
+              path: AppRoutes.covenant,
+              builder: (context, state) => const CovenantPage(),
+            ),
+            GoRoute(
+              path: AppRoutes.registrationDetails,
+              builder: (context, state) => const RegistrationDetailsPage(),
+            ),
+          ],
         ),
         GoRoute(
           path: AppRoutes.forgotPassword,
@@ -125,31 +165,6 @@ abstract final class AppRouter {
               child: ResetPasswordPage(args: args),
             );
           },
-        ),
-        GoRoute(
-          path: AppRoutes.verifyCode,
-          // The OTP screen needs the contact collected on the signup screen;
-          // deep links without it restart the flow.
-          redirect:
-              (context, state) =>
-                  state.extra is RegistrationContact
-                      ? null
-                      : AppRoutes.register,
-          builder: (context, state) {
-            final contact = state.extra as RegistrationContact;
-            return BlocProvider(
-              create: (_) => sl<RegistrationCubit>(),
-              child: OtpPage(contact: contact),
-            );
-          },
-        ),
-        GoRoute(
-          path: AppRoutes.consent,
-          builder: (context, state) => const ConsentPage(),
-        ),
-        GoRoute(
-          path: AppRoutes.covenant,
-          builder: (context, state) => const CovenantPage(),
         ),
         GoRoute(
           path: AppRoutes.changePassword,

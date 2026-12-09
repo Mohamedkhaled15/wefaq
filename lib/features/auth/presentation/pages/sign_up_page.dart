@@ -13,7 +13,10 @@ import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
 import '../../domain/entities/registration_channel.dart';
 import '../../domain/entities/registration_contact.dart';
+import '../../domain/entities/registration_country.dart';
 import '../controllers/registration_cubit.dart';
+import '../controllers/registration_options_cubit.dart';
+import '../controllers/registration_options_state.dart';
 import '../controllers/registration_state.dart';
 import '../widgets/auth_flow_widgets.dart';
 
@@ -26,25 +29,41 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
-  static const List<({String country, String dialCode})> _dialCodes = [
-    (country: 'SA', dialCode: '+966'),
-    (country: 'AE', dialCode: '+971'),
-    (country: 'KW', dialCode: '+965'),
-    (country: 'QA', dialCode: '+974'),
-    (country: 'BH', dialCode: '+973'),
-    (country: 'OM', dialCode: '+968'),
-    (country: 'JO', dialCode: '+962'),
-    (country: 'EG', dialCode: '+20'),
-  ];
-
   final _formKey = GlobalKey<FormState>();
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
 
   int _channelIndex = 0;
-  int _dialIndex = 0;
+  String _selectedIso = 'SA';
 
   bool get _isPhone => _channelIndex == 0;
+
+  /// Countries with a usable dial code, from the API list with the bundled
+  /// list as a fallback while options load (or when the backend is offline).
+  List<RegistrationCountry> _availableCountries() {
+    final optionsState = context.watch<RegistrationOptionsCubit>().state;
+    final source =
+        optionsState is RegistrationOptionsLoadedState &&
+                optionsState.options.hasCountries
+            ? optionsState.options.countries
+            : RegistrationCountry.demoList;
+
+    final countries =
+        source.where((country) => country.hasDialCode).toList();
+    return countries.isEmpty ? RegistrationCountry.demoList : countries;
+  }
+
+  RegistrationCountry _selectedCountry(List<RegistrationCountry> countries) {
+    for (final country in countries) {
+      if (country.isoCode.toUpperCase() == _selectedIso.toUpperCase()) {
+        return country;
+      }
+    }
+    for (final country in countries) {
+      if (country.isoCode.toUpperCase() == 'SA') return country;
+    }
+    return countries.first;
+  }
 
   @override
   void dispose() {
@@ -53,15 +72,14 @@ class _SignUpPageState extends State<SignUpPage> {
     super.dispose();
   }
 
-  RegistrationContact _buildContact() {
-    final dialCode = _dialCodes[_dialIndex].dialCode;
+  RegistrationContact _buildContact(RegistrationCountry country) {
     final national = _phoneController.text.replaceAll(RegExp(r'[^0-9]'), '');
     return RegistrationContact(
       channel: _isPhone ? RegistrationChannel.phone : RegistrationChannel.email,
       email: _emailController.text.trim(),
-      countryCode: _isPhone ? dialCode.replaceAll('+', '') : '',
+      countryCode: _isPhone ? country.countryCode : '',
       phoneNational: _isPhone ? national : '',
-      phoneFull: _isPhone ? '$dialCode$national' : '',
+      phoneFull: _isPhone ? '${country.phoneCode}$national' : '',
     );
   }
 
@@ -69,7 +87,19 @@ class _SignUpPageState extends State<SignUpPage> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     FocusScope.of(context).unfocus();
 
-    final contact = _buildContact();
+    final optionsState = context.read<RegistrationOptionsCubit>().state;
+    final countries =
+        optionsState is RegistrationOptionsLoadedState &&
+                optionsState.options.hasCountries
+            ? optionsState.options.countries
+                    .where((country) => country.hasDialCode)
+                    .toList()
+            : RegistrationCountry.demoList;
+    final country = _selectedCountry(
+      countries.isEmpty ? RegistrationCountry.demoList : countries,
+    );
+
+    final contact = _buildContact(country);
     final sent = await context.read<RegistrationCubit>().sendCode(contact);
     if (!mounted || !sent) return;
 
@@ -79,10 +109,20 @@ class _SignUpPageState extends State<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
+    final countries = _availableCountries();
+    final country = _selectedCountry(countries);
 
     return BlocConsumer<RegistrationCubit, RegistrationState>(
-      listenWhen: (previous, current) => current is RegistrationErrorState,
+      listenWhen:
+          (previous, current) =>
+              current is RegistrationErrorState ||
+              current is RegistrationDuplicateAccountState,
       listener: (context, state) {
+        if (state is RegistrationDuplicateAccountState) {
+          AppToast.showError(context, message: state.message);
+          context.go(AppRoutes.login);
+          return;
+        }
         if (state is RegistrationErrorState) {
           AppToast.showError(context, message: state.message);
           context.read<RegistrationCubit>().clearError();
@@ -161,12 +201,14 @@ class _SignUpPageState extends State<SignUpPage> {
                         label: l10n.wf_reg_phone_label,
                         hint: l10n.wf_reg_phone_hint,
                         controller: _phoneController,
-                        dialCodes: _dialCodes,
-                        dialIndex: _dialIndex,
-                        onDialChanged:
+                        countries: countries,
+                        selected: country,
+                        onCountryChanged:
                             isSubmitting
                                 ? null
-                                : (index) => setState(() => _dialIndex = index),
+                                : (next) => setState(
+                                  () => _selectedIso = next.isoCode,
+                                ),
                         validator: (value) {
                           final digits = (value ?? '').replaceAll(
                             RegExp(r'[^0-9]'),
@@ -277,19 +319,95 @@ class _PhoneField extends StatelessWidget {
     required this.label,
     required this.hint,
     required this.controller,
-    required this.dialCodes,
-    required this.dialIndex,
-    required this.onDialChanged,
+    required this.countries,
+    required this.selected,
+    required this.onCountryChanged,
     required this.validator,
   });
 
   final String label;
   final String hint;
   final TextEditingController controller;
-  final List<({String country, String dialCode})> dialCodes;
-  final int dialIndex;
-  final ValueChanged<int>? onDialChanged;
+  final List<RegistrationCountry> countries;
+  final RegistrationCountry selected;
+  final ValueChanged<RegistrationCountry>? onCountryChanged;
   final String? Function(String?) validator;
+
+  Future<void> _openCountryPicker(BuildContext context) async {
+    final picked = await showModalBottomSheet<RegistrationCountry>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      backgroundColor: context.cardColor,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) {
+        return ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.72,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 8),
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: context.hairlineColor,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
+              ),
+              Flexible(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.only(top: 8, bottom: 16),
+                  itemCount: countries.length,
+                  itemBuilder: (context, index) {
+                    final country = countries[index];
+                    final isSelected = country.isoCode == selected.isoCode;
+
+                    return ListTile(
+                      title: Text(
+                        country.label,
+                        style: TextStyle(
+                          fontFamily: AppTypography.fontFamily,
+                          fontSize: 13,
+                          fontWeight:
+                              isSelected ? FontWeight.w700 : FontWeight.w500,
+                          color:
+                              isSelected
+                                  ? context.colorScheme.primary
+                                  : context.inkColor,
+                        ),
+                      ),
+                      trailing: Text(
+                        country.phoneCode,
+                        style: TextStyle(
+                          fontFamily: AppTypography.fontFamily,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: context.mutedColor,
+                        ),
+                      ),
+                      onTap:
+                          () => Navigator.of(sheetContext).pop(country),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+
+    if (picked != null) onCountryChanged?.call(picked);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -320,25 +438,12 @@ class _PhoneField extends StatelessWidget {
           padding: const EdgeInsetsDirectional.only(start: 4, end: 14),
           child: Row(
             children: [
-              PopupMenuButton<int>(
-                enabled: onDialChanged != null,
-                initialValue: dialIndex,
-                onSelected: onDialChanged,
-                position: PopupMenuPosition.under,
-                itemBuilder:
-                    (context) => [
-                      for (var i = 0; i < dialCodes.length; i++)
-                        PopupMenuItem<int>(
-                          value: i,
-                          child: Text(
-                            '${dialCodes[i].country}  ${dialCodes[i].dialCode}',
-                            style: const TextStyle(
-                              fontFamily: AppTypography.fontFamily,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                    ],
+              InkWell(
+                onTap:
+                    onCountryChanged == null
+                        ? null
+                        : () => _openCountryPicker(context),
+                borderRadius: BorderRadius.circular(8),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 8,
@@ -348,7 +453,9 @@ class _PhoneField extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        dialCodes[dialIndex].dialCode,
+                        selected.phoneCode.isNotEmpty
+                            ? selected.phoneCode
+                            : selected.isoCode,
                         style: TextStyle(
                           fontFamily: AppTypography.fontFamily,
                           fontSize: 14,

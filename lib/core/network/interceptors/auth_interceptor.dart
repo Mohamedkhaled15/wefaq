@@ -17,6 +17,8 @@ class AuthInterceptor extends QueuedInterceptor {
       ApiEndpoints.forgotPassword,
       ApiEndpoints.resetPassword,
       ApiEndpoints.socialLogin,
+      ApiEndpoints.registrationOptions,
+      ApiEndpoints.countries,
       ApiEndpoints.registrationSendCode,
       ApiEndpoints.registrationConfirmCode,
     ],

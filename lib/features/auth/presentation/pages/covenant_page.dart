@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
@@ -8,6 +9,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/global_theme_ext.dart';
 import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
+import '../controllers/registration_cubit.dart';
 import '../widgets/auth_flow_widgets.dart';
 
 /// "The covenant of legitimate marriage" screen from Figma (`78:1257`).
@@ -15,7 +17,8 @@ class CovenantPage extends StatelessWidget {
   const CovenantPage({super.key});
 
   void _accept(BuildContext context) {
-    context.pushReplacement(AppRoutes.profileBuilder);
+    context.read<RegistrationCubit>().acceptCovenant();
+    context.pushReplacement(AppRoutes.registrationDetails);
   }
 
   @override

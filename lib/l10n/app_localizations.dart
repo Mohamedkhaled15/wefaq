@@ -6698,6 +6698,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Under review'**
   String get wf_edit_photos_review;
+
+  /// No description provided for @wf_reg_details_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account details'**
+  String get wf_reg_details_title;
+
+  /// No description provided for @wf_reg_details_sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the details below to finish creating your account.'**
+  String get wf_reg_details_sub;
+
+  /// No description provided for @wf_reg_first_name.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get wf_reg_first_name;
+
+  /// No description provided for @wf_reg_last_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get wf_reg_last_name;
+
+  /// No description provided for @wf_reg_gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get wf_reg_gender;
+
+  /// No description provided for @wf_reg_dob.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get wf_reg_dob;
+
+  /// No description provided for @wf_reg_dob_placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your date of birth'**
+  String get wf_reg_dob_placeholder;
+
+  /// No description provided for @wf_reg_on_behalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Registering on behalf of'**
+  String get wf_reg_on_behalf;
+
+  /// No description provided for @wf_reg_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get wf_reg_password;
+
+  /// No description provided for @wf_reg_password_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get wf_reg_password_confirm;
+
+  /// No description provided for @wf_reg_create_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get wf_reg_create_account;
+
+  /// No description provided for @wf_reg_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was created successfully'**
+  String get wf_reg_success;
+
+  /// No description provided for @wf_reg_required.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get wf_reg_required;
+
+  /// No description provided for @wf_reg_invalid_dob.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a valid date of birth'**
+  String get wf_reg_invalid_dob;
+
+  /// No description provided for @wf_reg_password_short.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters'**
+  String get wf_reg_password_short;
+
+  /// No description provided for @wf_reg_password_mismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get wf_reg_password_mismatch;
+
+  /// No description provided for @wf_reg_age_min.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be at least {age} years old'**
+  String wf_reg_age_min(int age);
+
+  /// No description provided for @wf_reg_on_behalf_myself.
+  ///
+  /// In en, this message translates to:
+  /// **'Myself'**
+  String get wf_reg_on_behalf_myself;
+
+  /// No description provided for @wf_reg_on_behalf_son.
+  ///
+  /// In en, this message translates to:
+  /// **'My son'**
+  String get wf_reg_on_behalf_son;
+
+  /// No description provided for @wf_reg_on_behalf_daughter.
+  ///
+  /// In en, this message translates to:
+  /// **'My daughter'**
+  String get wf_reg_on_behalf_daughter;
+
+  /// No description provided for @wf_reg_on_behalf_sister.
+  ///
+  /// In en, this message translates to:
+  /// **'My sister'**
+  String get wf_reg_on_behalf_sister;
+
+  /// No description provided for @wf_reg_on_behalf_brother.
+  ///
+  /// In en, this message translates to:
+  /// **'My brother'**
+  String get wf_reg_on_behalf_brother;
+
+  /// No description provided for @wf_reg_on_behalf_relative.
+  ///
+  /// In en, this message translates to:
+  /// **'A relative'**
+  String get wf_reg_on_behalf_relative;
+
+  /// No description provided for @wf_reg_on_behalf_friend.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend'**
+  String get wf_reg_on_behalf_friend;
+
+  /// No description provided for @wf_pb_status_rejection_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer note'**
+  String get wf_pb_status_rejection_reason;
+
+  /// No description provided for @wf_pb_status_sync_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh the latest status from the server.'**
+  String get wf_pb_status_sync_failed;
 }
 
 class _AppLocalizationsDelegate

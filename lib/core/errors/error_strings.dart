@@ -67,4 +67,35 @@ abstract final class ErrorStrings {
       AppLanguage.isArabic
           ? 'يرجى تأكيد حسابك للمتابعة'
           : 'Please verify your account to continue';
+
+  static String get duplicateAccount =>
+      AppLanguage.isArabic
+          ? 'يوجد حساب مسجل بهذه البيانات بالفعل، يرجى تسجيل الدخول'
+          : 'An account already exists with these details, please sign in';
+
+  static String get verificationRequired =>
+      AppLanguage.isArabic
+          ? 'انتهت جلسة التحقق، يرجى طلب رمز جديد'
+          : 'Your verification session has expired, please request a new code';
+
+  static String get profileNotCompleted =>
+      AppLanguage.isArabic
+          ? 'يرجى إكمال البيانات الأساسية للملف قبل الإرسال'
+          : 'Please complete the basic profile details before submitting';
+
+  static String get consentRequired =>
+      AppLanguage.isArabic
+          ? 'يرجى الموافقة على الشروط والعهد قبل إنشاء الحساب'
+          : 'Please accept the terms and covenant before creating your account';
+
+  static String rateLimit([int? seconds]) {
+    if (AppLanguage.isArabic) {
+      return seconds == null
+          ? 'عدد المحاولات كبير، يرجى المحاولة لاحقاً'
+          : 'عدد المحاولات كبير، يرجى المحاولة بعد $seconds ثانية';
+    }
+    return seconds == null
+        ? 'Too many attempts, please try again later'
+        : 'Too many attempts, please try again in $seconds seconds';
+  }
 }
