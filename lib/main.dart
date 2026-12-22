@@ -17,7 +17,7 @@ import 'features/auth/presentation/controllers/auth_state.dart';
 import 'helpers/shared_pref.dart';
 import 'legacy/legacy_bootstrap.dart';
 
-// Legacy screens still resolve `store` from this library while they are being
+// Legacy screens still resolve `store` from this library wh23ile they are being
 // migrated to BLoC.
 export 'legacy/legacy_store.dart';
 
@@ -48,7 +48,5 @@ Future<void> main() async {
     authCubit.expireSession();
   });
 
-  runApp(
-    App(authCubit: authCubit, themeCubit: themeCubit, localeCubit: localeCubit),
-  );
+  runApp(App(authCubit: authCubit, themeCubit: themeCubit, localeCubit: localeCubit));
 }

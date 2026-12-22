@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 import 'package:wesall_app/app_config.dart';
 import 'package:wesall_app/const/my_theme.dart';
@@ -86,10 +87,9 @@ class _HomeState extends State<Home> {
               body: SafeArea(
                 child:
                     vm.isAccountDataLoading
-                        ? Center(
-                          child: CircularProgressIndicator(
-                            color: MyTheme.app_accent_color,
-                          ),
+                        ? Padding(
+                          padding: EdgeInsets.all(Const.kPaddingHorizontal),
+                          child: const _HomeLoadingShimmer(),
                         )
                         : vm.isDeactivated
                         ? Center(
@@ -122,18 +122,16 @@ class _HomeState extends State<Home> {
                                 children: [
                                   if (vm.activeMembers == null ||
                                       vm.activeMembers!.isEmpty)
-                                    CircularProgressIndicator(
-                                      color: MyTheme.app_accent_color,
-                                    )
+                                    vm.isFetch == true
+                                        ? const Expanded(
+                                          child: _HomeLoadingShimmer(),
+                                        )
+                                        : Expanded(child: CommonWidget.noData)
                                   else
                                     vm.isFetch == false
                                         ? view_card(vm, context, screenWidth)
                                         : Expanded(
-                                          child: Center(
-                                            child: CircularProgressIndicator(
-                                              color: MyTheme.storm_grey,
-                                            ),
-                                          ),
+                                          child: const _HomeLoadingShimmer(),
                                         ),
                                 ],
                               ),
@@ -704,6 +702,85 @@ class _HomeState extends State<Home> {
           color: Colors.white,
         ),
       ],
+    );
+  }
+}
+
+class _HomeLoadingShimmer extends StatelessWidget {
+  const _HomeLoadingShimmer();
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final baseColor =
+        isDark ? const Color(0xFF2C203C) : const Color(0xFFE8DDEF);
+    final highlightColor =
+        isDark ? const Color(0xFF3A2C4C) : const Color(0xFFF5F0FA);
+
+    Widget bar(double width, double height, {double radius = 6}) {
+      return Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          color: highlightColor,
+          borderRadius: BorderRadius.circular(radius),
+        ),
+      );
+    }
+
+    Widget actionCircle() => bar(40, 40, radius: 20);
+
+    return Shimmer.fromColors(
+      baseColor: baseColor,
+      highlightColor: highlightColor,
+      child: Container(
+        width: double.infinity,
+        height: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: baseColor,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    bar(140, 18),
+                    const SizedBox(height: 12),
+                    bar(90, 12),
+                    const SizedBox(height: 8),
+                    bar(112, 12),
+                  ],
+                ),
+                bar(32, 32, radius: 16),
+              ],
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                actionCircle(),
+                Row(
+                  children: [
+                    actionCircle(),
+                    const SizedBox(width: 12),
+                    actionCircle(),
+                    const SizedBox(width: 12),
+                    actionCircle(),
+                  ],
+                ),
+                actionCircle(),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

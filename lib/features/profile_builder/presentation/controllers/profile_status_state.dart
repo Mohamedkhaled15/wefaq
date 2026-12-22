@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../../domain/entities/profile_draft.dart';
+import '../../domain/entities/profile_review_status.dart';
 
 sealed class ProfileStatusState extends Equatable {
   const ProfileStatusState();
@@ -14,12 +14,12 @@ class ProfileStatusLoadingState extends ProfileStatusState {
 }
 
 class ProfileStatusLoadedState extends ProfileStatusState {
-  const ProfileStatusLoadedState(this.draft);
+  const ProfileStatusLoadedState(this.reviewStatus);
 
-  final ProfileDraft draft;
+  final ProfileReviewStatus reviewStatus;
 
   @override
-  List<Object?> get props => [draft];
+  List<Object?> get props => [reviewStatus];
 }
 
 class ProfileStatusFailureState extends ProfileStatusState {

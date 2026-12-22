@@ -11,22 +11,13 @@ import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/errors/full_screen_error_widget.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
 import '../../domain/entities/profile_draft.dart';
+import '../../domain/entities/profile_review_status.dart';
 import '../controllers/profile_status_cubit.dart';
 import '../controllers/profile_status_state.dart';
 
-/// Profile status screen from the Figma frame `2008:2199`.
-///
-/// The published status comes from the locally persisted draft. The pills at
-/// the bottom are design previews only and never change the stored status.
-class ProfileStatusPage extends StatefulWidget {
+/// Profile review status screen backed by `GET member/profile/status`.
+class ProfileStatusPage extends StatelessWidget {
   const ProfileStatusPage({super.key});
-
-  @override
-  State<ProfileStatusPage> createState() => _ProfileStatusPageState();
-}
-
-class _ProfileStatusPageState extends State<ProfileStatusPage> {
-  ProfileDraftStatus? _preview;
 
   @override
   Widget build(BuildContext context) {
@@ -57,11 +48,11 @@ class _ProfileStatusPageState extends State<ProfileStatusPage> {
                       message: message,
                       onRetry: () => context.read<ProfileStatusCubit>().load(),
                     ),
-                  ProfileStatusLoadedState(:final draft) => _StatusContent(
-                    draft: draft,
-                    preview: _preview,
-                    onPreview: (status) => setState(() => _preview = status),
-                  ),
+                  ProfileStatusLoadedState(:final reviewStatus) =>
+                    RefreshIndicator(
+                      onRefresh: () => context.read<ProfileStatusCubit>().load(),
+                      child: _StatusContent(reviewStatus: reviewStatus),
+                    ),
                 },
               ),
             ],
@@ -73,26 +64,26 @@ class _ProfileStatusPageState extends State<ProfileStatusPage> {
 }
 
 class _StatusContent extends StatelessWidget {
-  const _StatusContent({
-    required this.draft,
-    required this.preview,
-    required this.onPreview,
-  });
+  const _StatusContent({required this.reviewStatus});
 
-  final ProfileDraft draft;
-  final ProfileDraftStatus? preview;
-  final ValueChanged<ProfileDraftStatus> onPreview;
+  final ProfileReviewStatus reviewStatus;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
-    final status = preview ?? draft.status;
+    final status = reviewStatus.status;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final canResume =
-        status == ProfileDraftStatus.draft ||
-        status == ProfileDraftStatus.rejected;
+        (status == ProfileDraftStatus.draft ||
+            status == ProfileDraftStatus.rejected) &&
+        reviewStatus.canEdit;
+    final rejectionReason =
+        status == ProfileDraftStatus.rejected && reviewStatus.hasRejectionReason
+            ? reviewStatus.rejectionReason
+            : null;
 
     return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(
         WefaqStyle.pagePadding,
         14,
@@ -102,7 +93,7 @@ class _StatusContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _StatusCard(status: status),
+          _StatusCard(status: status, rejectionReason: rejectionReason),
           const SizedBox(height: 22),
           _StatusTimeline(status: status),
           const SizedBox(height: 22),
@@ -120,75 +111,6 @@ class _StatusContent extends StatelessWidget {
               onPressed: () => context.push(AppRoutes.profileBuilder),
             ),
           ],
-          const SizedBox(height: 26),
-          Text(
-            l10n.wf_pb_status_preview,
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontSize: 10,
-              height: 1.5,
-              fontWeight: FontWeight.w500,
-              color: context.mutedColor,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: _PreviewPill(
-                  label: l10n.wf_pb_status_draft,
-                  selected: status == ProfileDraftStatus.draft,
-                  onTap: () => onPreview(ProfileDraftStatus.draft),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _PreviewPill(
-                  label: l10n.wf_pb_status_review,
-                  selected: status == ProfileDraftStatus.underReview,
-                  onTap: () => onPreview(ProfileDraftStatus.underReview),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: _PreviewPill(
-                  label: l10n.wf_pb_status_published,
-                  selected: status == ProfileDraftStatus.published,
-                  onTap: () => onPreview(ProfileDraftStatus.published),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _PreviewPill(
-                  label: l10n.wf_pb_status_rejected,
-                  selected: status == ProfileDraftStatus.rejected,
-                  onTap: () => onPreview(ProfileDraftStatus.rejected),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              color: AppColors.premium.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(WefaqStyle.tileRadius),
-            ),
-            child: Text(
-              l10n.wf_pb_status_demo_note,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: AppTypography.fontFamily,
-                fontSize: 9.5,
-                height: 1.6,
-                color: AppColors.goldInk,
-              ),
-            ),
-          ),
         ],
       ),
     );
@@ -196,9 +118,10 @@ class _StatusContent extends StatelessWidget {
 }
 
 class _StatusCard extends StatelessWidget {
-  const _StatusCard({required this.status});
+  const _StatusCard({required this.status, this.rejectionReason});
 
   final ProfileDraftStatus status;
+  final String? rejectionReason;
 
   @override
   Widget build(BuildContext context) {
@@ -270,6 +193,27 @@ class _StatusCard extends StatelessWidget {
               color: context.mutedColor,
             ),
           ),
+          if (rejectionReason != null) ...[
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: context.colorScheme.error.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(WefaqStyle.tileRadius),
+              ),
+              child: Text(
+                l10n.wf_pb_status_rejection_reason(rejectionReason!),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: AppTypography.fontFamily,
+                  fontSize: 10.5,
+                  height: 1.6,
+                  fontWeight: FontWeight.w500,
+                  color: context.colorScheme.error,
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -413,53 +357,6 @@ class _TimelineNode extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _PreviewPill extends StatelessWidget {
-  const _PreviewPill({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = context.colorScheme;
-
-    return Material(
-      color: selected ? scheme.primary : context.cardColor,
-      borderRadius: BorderRadius.circular(WefaqStyle.tileRadius),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(WefaqStyle.tileRadius),
-            border: selected ? null : Border.all(color: context.hairlineColor),
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontSize: 10.5,
-              height: 1.4,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              color: selected ? scheme.onPrimary : context.inkColor,
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

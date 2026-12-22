@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/errors/failures.dart';
 import '../entities/registration_contact.dart';
+import '../entities/registration_verification.dart';
 import '../repositories/auth_repository.dart';
 
 class ConfirmRegistrationCodeUseCase {
@@ -9,7 +10,7 @@ class ConfirmRegistrationCodeUseCase {
 
   final AuthRepository _repository;
 
-  Future<Either<Failure, String>> call({
+  Future<Either<Failure, RegistrationVerification>> call({
     required RegistrationContact contact,
     required String code,
   }) {

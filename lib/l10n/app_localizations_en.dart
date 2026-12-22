@@ -1855,14 +1855,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wf_stories_subtitle =>
-      'Demo journeys that began with clarity and respect';
+      'Real journeys that began with clarity and respect';
 
   @override
   String get wf_stories_disclaimer =>
-      'All stories below are demo content, not real testimonials.';
+      'Stories shared by members who found their partner through Wefaq.';
 
   @override
   String get wf_read_full_story => 'Read the full story';
+
+  @override
+  String get wf_stories_empty_title => 'No success stories yet';
+
+  @override
+  String get wf_stories_empty_message =>
+      'New stories will appear here once members share them.';
+
+  @override
+  String wf_stories_posted_on(String date) {
+    return 'Posted on $date';
+  }
 
   @override
   String get wf_account_title => 'My profile';
@@ -2878,6 +2890,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_reg_email_label => 'Email address';
 
   @override
+  String get wf_reg_gender_label => 'Gender';
+
+  @override
+  String get wf_reg_gender_hint =>
+      'This helps us show the right profile options and partner preferences.';
+
+  @override
+  String get wf_reg_gender_required => 'Select your gender';
+
+  @override
   String get wf_reg_continue => 'Continue';
 
   @override
@@ -2905,7 +2927,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_reg_send_failed => 'Could not send the verification code';
 
   @override
-  String get wf_otp_title => 'Verify the code';
+  String get wf_reg_rate_limited_male =>
+      'A code may already have been sent. Enter the latest code you received, or wait before requesting another.';
+
+  @override
+  String get wf_reg_rate_limited_female =>
+      'A code may already have been sent. Enter the latest code you received, or wait before requesting another.';
+
+  @override
+  String get wf_otp_title_male => 'Verify the code';
+
+  @override
+  String get wf_otp_title_female => 'Verify the code';
 
   @override
   String get wf_otp_subtitle => 'We sent a 6-digit code to';
@@ -2914,7 +2947,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_otp_change => 'Change';
 
   @override
-  String get wf_otp_verify => 'Verify and continue';
+  String get wf_otp_verify_male => 'Verify and continue';
+
+  @override
+  String get wf_otp_verify_female => 'Verify and continue';
 
   @override
   String get wf_otp_no_code => 'Didn\'t receive the code?';
@@ -2932,7 +2968,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The Wefaq team will never ask you to share this code.';
 
   @override
-  String get wf_otp_invalid => 'Enter the 6-digit code';
+  String get wf_otp_invalid_male => 'Enter the 6-digit code';
+
+  @override
+  String get wf_otp_invalid_female => 'Enter the 6-digit code';
 
   @override
   String get wf_otp_resend_done => 'A new code has been sent';
@@ -3121,6 +3160,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wf_pb_step5_sub =>
       'The qualities and intentions that matter to you.';
+
+  @override
+  String get wf_pb_children_plan => 'Readiness to have children';
 
   @override
   String get wf_pb_step6_title => 'Values and faith';
@@ -3438,10 +3480,82 @@ class AppLocalizationsEn extends AppLocalizations {
       'Statuses are shown to preview the design.';
 
   @override
+  String wf_pb_status_rejection_reason(String reason) {
+    return 'Reviewer note: $reason';
+  }
+
+  @override
   String wf_edit_photos_count(String count) {
     return '$count of 6 photos';
   }
 
   @override
   String get wf_edit_photos_review => 'Under review';
+
+  @override
+  String get wf_saved_searches_empty => 'No saved searches yet';
+
+  @override
+  String get wf_favorites_empty => 'No saved profiles yet';
+
+  @override
+  String get wf_interest_sent => 'Interest sent';
+
+  @override
+  String get wf_present => 'Present';
+
+  @override
+  String get wf_removed_from_saved => 'Removed from favorites';
+
+  @override
+  String get wf_view_contact => 'View contact details';
+
+  @override
+  String get wf_contact_unlocked => 'Contact details unlocked';
+
+  @override
+  String get wf_gallery_request => 'Request gallery view';
+
+  @override
+  String get wf_gallery_requested => 'Gallery view requested';
+
+  @override
+  String get wf_gallery_locked => 'Protected gallery';
+
+  @override
+  String get wf_block_confirm =>
+      'Block this member? You will no longer see their profile.';
+
+  @override
+  String get wf_blocked => 'Member blocked';
+
+  @override
+  String get wf_age => 'Age';
+
+  @override
+  String get wf_mahr => 'Mahr';
+
+  @override
+  String get wf_father_occupation => 'Father\'s occupation';
+
+  @override
+  String get wf_mother_occupation => 'Mother\'s occupation';
+
+  @override
+  String get wf_about_parents => 'About parents';
+
+  @override
+  String get wf_about_siblings => 'About siblings';
+
+  @override
+  String get wf_about_relatives => 'About relatives';
+
+  @override
+  String get wf_religious_level => 'Religious level';
+
+  @override
+  String get wf_brothers => 'Brothers';
+
+  @override
+  String get wf_sisters => 'Sisters';
 }

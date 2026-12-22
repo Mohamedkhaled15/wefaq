@@ -171,7 +171,7 @@ class StepReview extends StatelessWidget {
               value: label(readinessOptions(l10n), draft.readiness),
             ),
             WizardInfoRow(
-              label: l10n.wf_edit_partner_children,
+              label: l10n.wf_pb_children_plan,
               value: label(childrenOptions(l10n), draft.children),
             ),
           ],

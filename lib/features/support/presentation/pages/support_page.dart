@@ -1,81 +1,24 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:wesall_app/core/ui/flutter_material.dart';
-
-import '../../../../core/theme/global_theme_ext.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/global_theme_ext.dart';
+import '../../../../core/widgets/buttons/app_button.dart';
+import '../../../../core/widgets/errors/full_screen_error_widget.dart';
+import '../../../../core/widgets/states/empty_state_widget.dart';
+import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/support_entities.dart';
+import '../controllers/support_cubit.dart';
 
-/// Support conversation, rebuilt from the Figma "MainApp 78:25132" frame.
-///
-/// The conversation is demo-only, which the design states explicitly under the
-/// composer; wiring it to the support endpoint only replaces [_messages].
-class SupportPage extends StatefulWidget {
+/// Help and support tickets backed by `GET member/my-tickets`,
+/// `GET member/support-ticket/categories`, `POST member/support-ticket/store`
+/// and `POST member/ticket-reply`.
+class SupportPage extends StatelessWidget {
   const SupportPage({super.key});
-
-  @override
-  State<SupportPage> createState() => _SupportPageState();
-}
-
-class _SupportPageState extends State<SupportPage> {
-  final TextEditingController _controller = TextEditingController();
-  final ScrollController _scrollController = ScrollController();
-
-  late final List<_SupportMessage> _messages = [
-    _SupportMessage(text: '', time: '10:00', fromUser: false, isWelcome: true),
-    _SupportMessage(
-      text: '',
-      time: '10:02',
-      fromUser: true,
-      isDemoQuestion: true,
-    ),
-    _SupportMessage(
-      text: '',
-      time: '10:03',
-      fromUser: false,
-      isDemoReply: true,
-    ),
-  ];
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  String get _timeNow {
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    try {
-      return DateFormat.jm(locale).format(DateTime.now());
-    } on Object {
-      return DateFormat.jm().format(DateTime.now());
-    }
-  }
-
-  void _send() {
-    final text = _controller.text.trim();
-    if (text.isEmpty) return;
-
-    setState(() {
-      _messages.add(
-        _SupportMessage(text: text, time: _timeNow, fromUser: true),
-      );
-      _controller.clear();
-    });
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!_scrollController.hasClients) return;
-      _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 240),
-        curve: Curves.easeOut,
-      );
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,147 +27,425 @@ class _SupportPageState extends State<SupportPage> {
     return WefaqScaffold(
       child: Column(
         children: [
-          WefaqSubHeader(title: l10n.wf_support_title),
+          WefaqSubHeader(
+            title: l10n.wf_support_title,
+            actions: [
+              WefaqIconButton(
+                icon: Icons.add_rounded,
+                tooltip: l10n.support_ticket_create_ticket,
+                onPressed: () {
+                  final state = context.read<SupportCubit>().state;
+                  if (state is! SupportLoadedState) return;
+                  _showCreateTicketSheet(context, state.categories);
+                },
+              ),
+            ],
+          ),
           Divider(height: 1, color: context.hairlineColor),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              WefaqStyle.pagePadding,
-              14,
-              WefaqStyle.pagePadding,
-              10,
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                    color: context.tileColor,
-                    borderRadius: BorderRadius.circular(10),
+          Expanded(
+            child: BlocBuilder<SupportCubit, SupportState>(
+              builder: (context, state) {
+                if (state is SupportInitialState ||
+                    state is SupportLoadingState) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (state is SupportErrorState) {
+                  return FullScreenErrorWidget(
+                    message: state.message,
+                    onRetry: () => context.read<SupportCubit>().load(),
+                  );
+                }
+
+                final loaded = state as SupportLoadedState;
+                final cubit = context.read<SupportCubit>();
+
+                return RefreshIndicator(
+                  onRefresh: () async {
+                    final error = await cubit.refresh();
+                    if (!context.mounted || error == null) return;
+                    AppToast.showError(context, message: error);
+                  },
+                  child: ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(
+                      WefaqStyle.pagePadding,
+                      14,
+                      WefaqStyle.pagePadding,
+                      24,
+                    ),
+                    children: [
+                      if (loaded.tickets.isEmpty)
+                        EmptyStateWidget(
+                          title: l10n.common_no_data,
+                          message: '',
+                          icon: Icons.support_agent_rounded,
+                          action: AppButton(
+                            title: l10n.support_ticket_create_ticket,
+                            onPressed:
+                                () => _showCreateTicketSheet(
+                                  context,
+                                  loaded.categories,
+                                ),
+                          ),
+                        )
+                      else
+                        for (final ticket in loaded.tickets)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: _TicketCard(
+                              ticket: ticket,
+                              onTap: () => _showTicketSheet(context, ticket),
+                            ),
+                          ),
+                    ],
                   ),
-                  child: const Icon(
-                    Icons.support_agent_rounded,
-                    size: 16,
-                    color: AppColors.primary,
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _showCreateTicketSheet(
+    BuildContext context,
+    List<SupportCategory> categories,
+  ) async {
+    final l10n = AppStrings.of(context);
+    final subjectCtrl = TextEditingController();
+    final descCtrl = TextEditingController();
+    int? selectedCategoryId =
+        categories.isNotEmpty ? categories.first.id : null;
+    final cubit = context.read<SupportCubit>();
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: context.canvasColor,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder:
+          (sheetContext) => StatefulBuilder(
+            builder:
+                (sheetContext, setSheetState) => SafeArea(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      16,
+                      20,
+                      MediaQuery.viewInsetsOf(sheetContext).bottom + 20,
+                    ),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            l10n.support_ticket_create_ticket,
+                            style: TextStyle(
+                              fontFamily: AppTypography.fontFamily,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: sheetContext.inkColor,
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          TextField(
+                            controller: subjectCtrl,
+                            decoration: InputDecoration(
+                              labelText: l10n.support_ticket_subject,
+                            ),
+                          ),
+                          if (categories.isNotEmpty) ...[
+                            const SizedBox(height: 12),
+                            DropdownButtonFormField<int>(
+                              initialValue: selectedCategoryId,
+                              decoration: InputDecoration(
+                                labelText: l10n.support_ticket_category,
+                              ),
+                              items: [
+                                for (final category in categories)
+                                  DropdownMenuItem<int>(
+                                    value: category.id,
+                                    child: Text(category.name),
+                                  ),
+                              ],
+                              onChanged:
+                                  (val) => setSheetState(
+                                    () => selectedCategoryId = val,
+                                  ),
+                            ),
+                          ],
+                          const SizedBox(height: 12),
+                          TextField(
+                            controller: descCtrl,
+                            maxLines: 4,
+                            decoration: InputDecoration(
+                              labelText: l10n.support_ticket_details,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          AppButton(
+                            title: l10n.support_ticket_send,
+                            onPressed: () async {
+                              final subject = subjectCtrl.text.trim();
+                              final details = descCtrl.text.trim();
+                              if (subject.isEmpty ||
+                                  details.isEmpty ||
+                                  selectedCategoryId == null) {
+                                return;
+                              }
+                              Navigator.of(sheetContext).pop();
+                              final error = await cubit.createTicket(
+                                subject: subject,
+                                categoryId: selectedCategoryId!,
+                                description: details,
+                              );
+                              if (!context.mounted) return;
+                              if (error != null) {
+                                AppToast.showError(context, message: error);
+                              } else {
+                                AppToast.showSuccess(
+                                  context,
+                                  message: l10n.support_ticket_create_ticket,
+                                );
+                              }
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(width: 8),
+          ),
+    );
+
+    subjectCtrl.dispose();
+    descCtrl.dispose();
+  }
+
+  Future<void> _showTicketSheet(
+    BuildContext context,
+    SupportTicket ticket,
+  ) async {
+    final l10n = AppStrings.of(context);
+    final replyCtrl = TextEditingController();
+    final cubit = context.read<SupportCubit>();
+    final locale = Localizations.localeOf(context).toLanguageTag();
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: context.canvasColor,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder:
+          (sheetContext) => SafeArea(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                20,
+                16,
+                20,
+                MediaQuery.viewInsetsOf(sheetContext).bottom + 20,
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.78,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      ticket.subject,
+                      style: TextStyle(
+                        fontFamily: AppTypography.fontFamily,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: sheetContext.inkColor,
+                      ),
+                    ),
+                    if (ticket.ticketId.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        '#${ticket.ticketId}',
+                        style: TextStyle(
+                          fontFamily: AppTypography.fontFamily,
+                          fontSize: 10,
+                          color: sheetContext.mutedColor,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 12),
+                    Flexible(
+                      child: ListView(
+                        shrinkWrap: true,
+                        children: [
+                          if (ticket.description.trim().isNotEmpty)
+                            _ReplyBubble(
+                              text: ticket.description.trim(),
+                              time: _formatDate(ticket.createdAt, locale),
+                            ),
+                          for (final reply in ticket.replies)
+                            _ReplyBubble(
+                              text: reply.reply,
+                              time: _formatDate(reply.createdAt, locale),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: replyCtrl,
+                            decoration: InputDecoration(
+                              hintText: l10n.wf_message_hint,
+                              isDense: true,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton.filled(
+                          onPressed: () async {
+                            final text = replyCtrl.text.trim();
+                            if (text.isEmpty) return;
+                            Navigator.of(sheetContext).pop();
+                            final error = await cubit.reply(
+                              ticketId: ticket.id,
+                              replyText: text,
+                            );
+                            if (!context.mounted) return;
+                            if (error != null) {
+                              AppToast.showError(context, message: error);
+                            } else {
+                              AppToast.showSuccess(
+                                context,
+                                message: l10n.support_ticket_send,
+                              );
+                            }
+                          },
+                          icon: Transform.flip(
+                            flipX:
+                                Directionality.of(sheetContext) ==
+                                TextDirection.rtl,
+                            child: const Icon(Icons.send_rounded, size: 18),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+    );
+
+    replyCtrl.dispose();
+  }
+
+  static String _formatDate(DateTime? date, String locale) {
+    if (date == null) return '';
+    try {
+      return DateFormat.yMMMd(locale).add_jm().format(date.toLocal());
+    } on Object {
+      return date.toIso8601String();
+    }
+  }
+}
+
+class _TicketCard extends StatelessWidget {
+  const _TicketCard({required this.ticket, required this.onTap});
+
+  final SupportTicket ticket;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppStrings.of(context);
+    final meta = [
+      if (ticket.ticketId.isNotEmpty) '#${ticket.ticketId}',
+      if (ticket.categoryName.isNotEmpty) ticket.categoryName,
+    ].join(' · ');
+
+    return WefaqCard(
+      padding: const EdgeInsets.all(14),
+      onTap: onTap,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: context.tileColor,
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: const Icon(
+              Icons.support_agent_rounded,
+              size: 18,
+              color: AppColors.primary,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Text(
-                  l10n.wf_support_agent,
+                  ticket.subject,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: context.inkColor,
                   ),
                 ),
+                if (meta.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    meta,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: AppTypography.fontFamily,
+                      fontSize: 10,
+                      color: context.mutedColor,
+                    ),
+                  ),
+                ],
+                if (ticket.description.trim().isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    ticket.description.trim(),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: AppTypography.fontFamily,
+                      fontSize: 11,
+                      height: 1.5,
+                      color: context.mutedColor,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
-          Expanded(
-            child: ListView(
-              controller: _scrollController,
-              padding: const EdgeInsets.fromLTRB(
-                WefaqStyle.pagePadding,
-                0,
-                WefaqStyle.pagePadding,
-                12,
-              ),
-              children: [
-                for (final message in _messages)
-                  _MessageBubble(message: message, l10n: l10n),
-                const SizedBox(height: 4),
-                Text(
-                  l10n.wf_support_demo,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: AppTypography.fontFamily,
-                    fontSize: 7,
-                    height: 1.6,
-                    color: context.mutedColor,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              WefaqStyle.pagePadding,
-              6,
-              WefaqStyle.pagePadding,
-              10,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: SizedBox(
-                    height: 44,
-                    child: TextField(
-                      controller: _controller,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _send(),
-                      cursorColor: AppColors.primary,
-                      style: TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 11,
-                        height: 1.5,
-                        color: context.inkColor,
-                      ),
-                      decoration: InputDecoration(
-                        filled: true,
-                        fillColor: context.cardColor,
-                        isDense: true,
-                        hintText: l10n.wf_message_hint,
-                        hintStyle: TextStyle(
-                          fontFamily: AppTypography.fontFamily,
-                          fontSize: 11,
-                          color: context.mutedColor,
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 12,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: BorderSide(color: context.hairlineColor),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: BorderSide(color: context.hairlineColor),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          borderSide: BorderSide(
-                            color: AppColors.primary,
-                            width: 1.2,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                GestureDetector(
-                  onTap: _send,
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(13),
-                    ),
-                    child: Transform.flip(
-                      flipX: Directionality.of(context) == TextDirection.rtl,
-                      child: const Icon(
-                        Icons.send_rounded,
-                        size: 18,
-                        color: AppColors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+          const SizedBox(width: 8),
+          WefaqPill(
+            text:
+                ticket.isSolved
+                    ? l10n.support_ticket_view
+                    : l10n.support_ticket_status,
+            tone: ticket.isSolved ? WefaqPillTone.gold : WefaqPillTone.soft,
+            dense: true,
           ),
         ],
       ),
@@ -232,97 +453,43 @@ class _SupportPageState extends State<SupportPage> {
   }
 }
 
-class _SupportMessage {
-  const _SupportMessage({
-    required this.text,
-    required this.time,
-    required this.fromUser,
-    this.isWelcome = false,
-    this.isDemoQuestion = false,
-    this.isDemoReply = false,
-  });
+class _ReplyBubble extends StatelessWidget {
+  const _ReplyBubble({required this.text, required this.time});
 
   final String text;
   final String time;
-  final bool fromUser;
-  final bool isWelcome;
-  final bool isDemoQuestion;
-  final bool isDemoReply;
-
-  String resolve(AppLocalizations l10n) {
-    if (isWelcome) return l10n.wf_support_welcome;
-    if (isDemoQuestion) return l10n.wf_support_message_1;
-    if (isDemoReply) return l10n.wf_support_message_2;
-    return text;
-  }
-}
-
-class _MessageBubble extends StatelessWidget {
-  const _MessageBubble({required this.message, required this.l10n});
-
-  final _SupportMessage message;
-  final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
-    final fromUser = message.fromUser;
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: Align(
-        alignment:
-            fromUser
-                ? AlignmentDirectional.centerEnd
-                : AlignmentDirectional.centerStart,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width * 0.82,
-          ),
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 7),
-            decoration: BoxDecoration(
-              color: fromUser ? AppColors.primary : context.cardColor,
-              borderRadius: BorderRadiusDirectional.only(
-                topStart: const Radius.circular(14),
-                topEnd: const Radius.circular(14),
-                bottomStart: Radius.circular(fromUser ? 14 : 4),
-                bottomEnd: Radius.circular(fromUser ? 4 : 14),
+      child: WefaqCard(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              text,
+              style: TextStyle(
+                fontFamily: AppTypography.fontFamily,
+                fontSize: 12,
+                height: 1.6,
+                color: context.inkColor,
               ),
-              border:
-                  fromUser ? null : Border.all(color: context.hairlineColor),
-              boxShadow: fromUser ? null : WefaqStyle.cardShadow,
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  message.resolve(l10n),
-                  style: TextStyle(
-                    fontFamily: AppTypography.fontFamily,
-                    fontSize: 10,
-                    height: 1.8,
-                    fontWeight: FontWeight.w500,
-                    color: fromUser ? AppColors.white : context.inkColor,
-                  ),
+            if (time.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(
+                time,
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                  fontFamily: AppTypography.fontFamily,
+                  fontSize: 9,
+                  color: context.mutedColor,
                 ),
-                const SizedBox(height: 3),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: Text(
-                    message.time,
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 7,
-                      color:
-                          fromUser
-                              ? AppColors.white.withValues(alpha: 0.7)
-                              : context.mutedColor,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+              ),
+            ],
+          ],
         ),
       ),
     );

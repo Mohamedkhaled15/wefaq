@@ -6,6 +6,13 @@ import '../network/interceptors/auth_interceptor.dart';
 import '../network/interceptors/language_interceptor.dart';
 import '../network/network_info.dart';
 import '../storage/token_storage.dart';
+import '../../features/account/data/datasources/account_remote_data_source.dart';
+import '../../features/account/data/repositories/account_repository_impl.dart';
+import '../../features/account/domain/repositories/account_repository.dart';
+import '../../features/account/presentation/controllers/account_cubit.dart';
+import '../../features/account/presentation/controllers/invoices_cubit.dart';
+import '../../features/account/presentation/controllers/packages_cubit.dart';
+import '../../features/account/presentation/controllers/settings_cubit.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
@@ -24,6 +31,19 @@ import '../../features/chat/data/repositories/chat_repository_impl.dart';
 import '../../features/chat/domain/repositories/chat_repository.dart';
 import '../../features/chat/domain/usecases/get_chat_threads_usecase.dart';
 import '../../features/chat/presentation/controllers/chat_list_cubit.dart';
+import '../../features/discover/data/datasources/discover_remote_data_source.dart';
+import '../../features/discover/data/repositories/discover_repository_impl.dart';
+import '../../features/discover/domain/repositories/discover_repository.dart';
+import '../../features/discover/domain/usecases/discover_action_usecase.dart';
+import '../../features/discover/domain/usecases/get_discover_feed_usecase.dart';
+import '../../features/discover/domain/usecases/get_profile_detail_usecase.dart';
+import '../../features/discover/domain/usecases/get_shortlists_usecase.dart';
+import '../../features/discover/presentation/controllers/discover_cubit.dart';
+import '../../features/discover/presentation/controllers/profile_detail_cubit.dart';
+import '../../features/likes/data/datasources/likes_remote_data_source.dart';
+import '../../features/likes/data/repositories/likes_repository_impl.dart';
+import '../../features/likes/domain/repositories/likes_repository.dart';
+import '../../features/likes/presentation/controllers/likes_cubit.dart';
 import '../../features/startup/data/datasources/landing_remote_data_source.dart';
 import '../../features/startup/data/repositories/landing_repository_impl.dart';
 import '../../features/startup/domain/repositories/landing_repository.dart';
@@ -36,13 +56,24 @@ import '../../features/notifications/domain/usecases/get_notifications_usecase.d
 import '../../features/notifications/domain/usecases/mark_all_notifications_read_usecase.dart';
 import '../../features/notifications/presentation/controllers/notifications_cubit.dart';
 import '../../features/profile_builder/data/datasources/profile_draft_local_data_source.dart';
+import '../../features/profile_builder/data/datasources/profile_remote_data_source.dart';
 import '../../features/profile_builder/data/repositories/profile_draft_repository_impl.dart';
 import '../../features/profile_builder/domain/repositories/profile_draft_repository.dart';
+import '../../features/profile_builder/domain/usecases/get_profile_review_status_usecase.dart';
 import '../../features/profile_builder/domain/usecases/load_profile_draft_usecase.dart';
 import '../../features/profile_builder/domain/usecases/save_profile_draft_usecase.dart';
 import '../../features/profile_builder/domain/usecases/submit_profile_usecase.dart';
 import '../../features/profile_builder/presentation/controllers/profile_builder_cubit.dart';
 import '../../features/profile_builder/presentation/controllers/profile_status_cubit.dart';
+import '../../features/stories/data/datasources/stories_remote_data_source.dart';
+import '../../features/stories/data/repositories/stories_repository_impl.dart';
+import '../../features/stories/domain/repositories/stories_repository.dart';
+import '../../features/stories/domain/usecases/get_stories_usecase.dart';
+import '../../features/stories/presentation/controllers/stories_cubit.dart';
+import '../../features/support/data/datasources/support_remote_data_source.dart';
+import '../../features/support/data/repositories/support_repository_impl.dart';
+import '../../features/support/domain/repositories/support_repository.dart';
+import '../../features/support/presentation/controllers/support_cubit.dart';
 
 final GetIt sl = GetIt.instance;
 
@@ -81,6 +112,11 @@ Future<void> configureDependencies({void Function()? onSessionExpired}) async {
   _registerChatFeature();
   _registerNotificationsFeature();
   _registerProfileBuilderFeature();
+  _registerStoriesFeature();
+  _registerDiscoverFeature();
+  _registerLikesFeature();
+  _registerAccountFeature();
+  _registerSupportFeature();
 }
 
 void _registerStartupFeature() {
@@ -192,9 +228,14 @@ void _registerProfileBuilderFeature() {
   sl.registerLazySingleton<ProfileDraftLocalDataSource>(
     () => ProfileDraftLocalDataSourceImpl(),
   );
+  sl.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(sl<ApiClient>()),
+  );
   sl.registerLazySingleton<ProfileDraftRepository>(
     () => ProfileDraftRepositoryImpl(
       localDataSource: sl<ProfileDraftLocalDataSource>(),
+      remoteDataSource: sl<ProfileRemoteDataSource>(),
+      networkInfo: sl<NetworkInfo>(),
     ),
   );
   sl.registerFactory(
@@ -205,13 +246,116 @@ void _registerProfileBuilderFeature() {
   );
   sl.registerFactory(() => SubmitProfileUseCase(sl<ProfileDraftRepository>()));
   sl.registerFactory(
-    () => ProfileBuilderCubit(
+    () => GetProfileReviewStatusUseCase(sl<ProfileDraftRepository>()),
+  );
+  sl.registerFactoryParam<ProfileBuilderCubit, String?, void>(
+    (authorizationHeader, _) => ProfileBuilderCubit(
       loadDraft: sl<LoadProfileDraftUseCase>(),
       saveDraft: sl<SaveProfileDraftUseCase>(),
       submitProfile: sl<SubmitProfileUseCase>(),
+      authorizationHeader: authorizationHeader,
     ),
   );
   sl.registerFactory(
-    () => ProfileStatusCubit(loadDraft: sl<LoadProfileDraftUseCase>()),
+    () => ProfileStatusCubit(
+      getReviewStatus: sl<GetProfileReviewStatusUseCase>(),
+    ),
   );
+}
+
+void _registerStoriesFeature() {
+  if (sl.isRegistered<StoriesRepository>()) return;
+
+  sl.registerLazySingleton<StoriesRemoteDataSource>(
+    () => StoriesRemoteDataSourceImpl(sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<StoriesRepository>(
+    () => StoriesRepositoryImpl(
+      remoteDataSource: sl<StoriesRemoteDataSource>(),
+      networkInfo: sl<NetworkInfo>(),
+    ),
+  );
+  sl.registerFactory(() => GetStoriesUseCase(sl<StoriesRepository>()));
+  sl.registerFactory(
+    () => StoriesCubit(getStoriesUseCase: sl<GetStoriesUseCase>()),
+  );
+}
+
+void _registerDiscoverFeature() {
+  if (sl.isRegistered<DiscoverRepository>()) return;
+
+  sl.registerLazySingleton<DiscoverRemoteDataSource>(
+    () => DiscoverRemoteDataSourceImpl(sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<DiscoverRepository>(
+    () => DiscoverRepositoryImpl(
+      remoteDataSource: sl<DiscoverRemoteDataSource>(),
+      networkInfo: sl<NetworkInfo>(),
+    ),
+  );
+  sl.registerFactory(() => GetDiscoverFeedUseCase(sl<DiscoverRepository>()));
+  sl.registerFactory(() => GetShortlistsUseCase(sl<DiscoverRepository>()));
+  sl.registerFactory(() => GetProfileDetailUseCase(sl<DiscoverRepository>()));
+  sl.registerFactory(() => DiscoverActionUseCase(sl<DiscoverRepository>()));
+  sl.registerFactory(
+    () => DiscoverCubit(
+      getDiscoverFeed: sl<GetDiscoverFeedUseCase>(),
+      getShortlists: sl<GetShortlistsUseCase>(),
+      discoverAction: sl<DiscoverActionUseCase>(),
+    ),
+  );
+  sl.registerFactory(
+    () => ProfileDetailCubit(
+      getProfileDetailUseCase: sl<GetProfileDetailUseCase>(),
+      discoverActionUseCase: sl<DiscoverActionUseCase>(),
+    ),
+  );
+}
+
+void _registerLikesFeature() {
+  if (sl.isRegistered<LikesRepository>()) return;
+
+  sl.registerLazySingleton<LikesRemoteDataSource>(
+    () => LikesRemoteDataSourceImpl(sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<LikesRepository>(
+    () => LikesRepositoryImpl(
+      remoteDataSource: sl<LikesRemoteDataSource>(),
+      networkInfo: sl<NetworkInfo>(),
+    ),
+  );
+  sl.registerFactory(() => LikesCubit(repository: sl<LikesRepository>()));
+}
+
+void _registerAccountFeature() {
+  if (sl.isRegistered<AccountRepository>()) return;
+
+  sl.registerLazySingleton<AccountRemoteDataSource>(
+    () => AccountRemoteDataSourceImpl(sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<AccountRepository>(
+    () => AccountRepositoryImpl(
+      remoteDataSource: sl<AccountRemoteDataSource>(),
+      networkInfo: sl<NetworkInfo>(),
+    ),
+  );
+  sl.registerFactory(() => AccountCubit(repository: sl<AccountRepository>()));
+  sl.registerFactory(() => PackagesCubit(repository: sl<AccountRepository>()));
+  sl.registerFactory(() => InvoicesCubit(repository: sl<AccountRepository>()));
+  sl.registerFactory(() => SettingsCubit(repository: sl<AccountRepository>()));
+}
+
+void _registerSupportFeature() {
+  if (sl.isRegistered<SupportRepository>()) return;
+
+  sl.registerLazySingleton<SupportRemoteDataSource>(
+    () => SupportRemoteDataSourceImpl(sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<SupportRepository>(
+    () => SupportRepositoryImpl(
+      remoteDataSource: sl<SupportRemoteDataSource>(),
+      networkInfo: sl<NetworkInfo>(),
+    ),
+  );
+  sl.registerFactory(() => SupportCubit(repository: sl<SupportRepository>()));
 }

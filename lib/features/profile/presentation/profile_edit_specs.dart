@@ -614,57 +614,6 @@ List<ProfileSectionSpec> buildProfileEditSections(AppLocalizations l10n) {
   ];
 }
 
-/// The Figma persona, shown only while the member has never saved a draft.
-///
-/// Free-text answers use the localized demo copy so the review screen looks
-/// populated; every coded answer uses the same code the wizard persists.
-ProfileDraft buildProfileDraftSeed(AppLocalizations l10n) {
-  return ProfileDraft(
-    nationality: 'saudi',
-    maritalStatus: 'never',
-    housing: 'family',
-    contactOwner: 'mine',
-    contactPhone: '+966 55 123 4821',
-    degree: 'bachelor',
-    major: l10n.wf_demo_major,
-    university: l10n.wf_demo_university,
-    jobTitle: l10n.wf_interior_designer,
-    sector: 'private',
-    employment: 'employed',
-    height: 165,
-    weightMin: 55,
-    weightMax: 65,
-    build: 'average',
-    skinTone: 'wheat',
-    eyeColor: 'brown',
-    smoking: 'no',
-    hobbies: const <String>['sport', 'travel', 'reading'],
-    travel: 'sometimes',
-    sport: '3x',
-    traits: const <String>['faith', 'family', 'kind'],
-    communication: 'messages',
-    readiness: 'soon',
-    children: 'flexible',
-    familyInvolvement: 'fromStart',
-    religion: 'muslim',
-    sect: 'sunni',
-    partnerMaritalStatus: 'never',
-    partnerAgeMin: 29,
-    partnerAgeMax: 38,
-    partnerHeightMin: 170,
-    partnerHeightMax: 190,
-    partnerChildren: 'flexible',
-    partnerReadiness: 'soon',
-    hasGuardian: true,
-    guardianName: l10n.wf_demo_guardian_name,
-    guardianRelation: 'father',
-    guardianPhone: '+966 5X XXX 4821',
-    photoVisibility: 'blurred',
-    allowPhotoRequests: true,
-    showInPublic: true,
-  );
-}
-
 ProfileSectionSpec? findProfileSection(
   List<ProfileSectionSpec> sections,
   String id,

@@ -1,105 +1,222 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-import '../../../../core/theme/global_theme_ext.dart';
-
-import '../../../../core/localization/app_language.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/global_theme_ext.dart';
+import '../../../../core/widgets/errors/full_screen_error_widget.dart';
 import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
-import '../../domain/entities/discover_profile.dart';
+import '../../domain/entities/member_interaction.dart';
+import '../controllers/profile_detail_cubit.dart';
+import '../controllers/profile_detail_state.dart';
+import '../widgets/profile_detail_body.dart';
+import '../widgets/profile_detail_header.dart';
 
-/// Full member profile, rebuilt from the Figma "MainApp 78:12630" frame.
-class ProfileDetailPage extends StatelessWidget {
-  const ProfileDetailPage({super.key, required this.profile});
+/// Full member profile loaded from `GET member/public-profile/{userId}` and
+/// `GET member/member-info/{userId}`.
+class ProfileDetailPage extends StatefulWidget {
+  const ProfileDetailPage({super.key, required this.userId});
 
-  final DiscoverProfile profile;
+  final int userId;
+
+  @override
+  State<ProfileDetailPage> createState() => _ProfileDetailPageState();
+}
+
+class _ProfileDetailPageState extends State<ProfileDetailPage> {
+  bool _photoRequested = false;
+  bool _galleryRequested = false;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
-    final topInset = MediaQuery.paddingOf(context).top;
 
     return WefaqScaffold(
       safeArea: false,
-      child: Column(
-        children: [
-          Expanded(
-            child: Stack(
-              children: [
-                const Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: 430,
-                  child: _PhotoHeader(),
-                ),
-                Column(
-                  children: [
-                    const SizedBox(height: 356),
-                    Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: context.canvasColor,
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(28),
+      child: BlocBuilder<ProfileDetailCubit, ProfileDetailState>(
+        builder: (context, state) {
+          if (state is ProfileDetailInitialState ||
+              state is ProfileDetailLoadingState) {
+            return SafeArea(
+              child: Column(
+                children: [
+                  WefaqSubHeader(title: l10n.wf_tab_profile),
+                  const Expanded(
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          if (state is ProfileDetailErrorState) {
+            return SafeArea(
+              child: Column(
+                children: [
+                  WefaqSubHeader(title: l10n.wf_tab_profile),
+                  Expanded(
+                    child: FullScreenErrorWidget(
+                      message: state.message,
+                      onRetry:
+                          () => context.read<ProfileDetailCubit>().load(
+                            widget.userId,
                           ),
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(
-                            WefaqStyle.pagePadding,
-                            18,
-                            WefaqStyle.pagePadding,
-                            20,
-                          ),
-                          child: _ProfileBody(profile: profile),
-                        ),
-                      ),
                     ),
-                  ],
-                ),
-                Positioned(
-                  top: topInset + 10,
-                  left: WefaqStyle.pagePadding,
-                  right: WefaqStyle.pagePadding,
-                  child: Row(
-                    children: [
-                      WefaqIconButton(
-                        icon:
-                            Directionality.of(context) == TextDirection.rtl
-                                ? Icons.arrow_forward_rounded
-                                : Icons.arrow_back_rounded,
-                        tooltip: 'Back',
-                        onPressed: () => Navigator.of(context).maybePop(),
-                      ),
-                      const Spacer(),
-                      WefaqIconButton(
-                        icon: Icons.bookmark_border_rounded,
-                        tooltip: l10n.wf_save,
-                        onPressed:
-                            () => AppToast.showSuccess(
-                              context,
-                              message: l10n.wf_saved,
+                  ),
+                ],
+              ),
+            );
+          }
+
+          final loaded = state as ProfileDetailLoadedState;
+          final cubit = context.read<ProfileDetailCubit>();
+          final detail = loaded.detail;
+          final interaction = detail.interaction;
+
+          return Column(
+            children: [
+              Expanded(
+                child: RefreshIndicator(
+                  onRefresh: () async {
+                    final error = await cubit.refresh();
+                    if (!context.mounted || error == null) return;
+                    AppToast.showError(context, message: error);
+                  },
+                  child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          height: 430,
+                          child: ProfileDetailHeader(
+                            profile: detail.profile,
+                            interaction: interaction,
+                            isActionRunning: loaded.isActionRunning,
+                            onBack: () => Navigator.of(context).maybePop(),
+                            onToggleShortlist: () => _toggleShortlist(context),
+                            onMore: () => _showActions(context),
+                          ),
+                        ),
+                        Column(
+                          children: [
+                            const SizedBox(height: 356),
+                            Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: context.canvasColor,
+                                borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(28),
+                                ),
+                              ),
+                              clipBehavior: Clip.antiAlias,
+                              padding: const EdgeInsets.fromLTRB(
+                                WefaqStyle.pagePadding,
+                                18,
+                                WefaqStyle.pagePadding,
+                                28,
+                              ),
+                              child: ProfileDetailBody(
+                                detail: detail,
+                                isActionRunning: loaded.isActionRunning,
+                                photoRequested:
+                                    _photoRequested ||
+                                    interaction.profileViewRequestStatus,
+                                galleryRequested:
+                                    _galleryRequested ||
+                                    interaction.galleryViewRequestStatus,
+                                onRequestPhoto: () => _requestPhoto(context),
+                                onViewContact: () => _viewContact(context),
+                                onRequestGallery:
+                                    () => _requestGallery(context),
+                              ),
                             ),
-                      ),
-                      const SizedBox(width: 8),
-                      WefaqIconButton(
-                        icon: Icons.more_horiz_rounded,
-                        tooltip: l10n.wf_more,
-                        onPressed: () => _showActions(context),
-                      ),
-                    ],
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ],
-            ),
-          ),
-          const _BottomBar(),
-        ],
+              ),
+              _BottomBar(
+                interaction: interaction,
+                isActionRunning: loaded.isActionRunning,
+                onExpressInterest: () => _expressInterest(context),
+                onToggleShortlist: () => _toggleShortlist(context),
+              ),
+            ],
+          );
+        },
       ),
     );
+  }
+
+  Future<void> _expressInterest(BuildContext context) async {
+    final l10n = AppStrings.of(context);
+    final error = await context.read<ProfileDetailCubit>().expressInterest();
+    if (!context.mounted) return;
+    if (error != null) {
+      AppToast.showError(context, message: error);
+    } else {
+      AppToast.showSuccess(context, message: l10n.wf_interest_sent);
+    }
+  }
+
+  Future<void> _toggleShortlist(BuildContext context) async {
+    final l10n = AppStrings.of(context);
+    final state = context.read<ProfileDetailCubit>().state;
+    final wasShortlisted =
+        state is ProfileDetailLoadedState &&
+        state.detail.interaction.isShortlisted;
+    final error = await context.read<ProfileDetailCubit>().toggleShortlist();
+    if (!context.mounted) return;
+    if (error != null) {
+      AppToast.showError(context, message: error);
+    } else {
+      AppToast.showSuccess(
+        context,
+        message: wasShortlisted ? l10n.wf_removed_from_saved : l10n.wf_saved,
+      );
+    }
+  }
+
+  Future<void> _requestPhoto(BuildContext context) async {
+    final l10n = AppStrings.of(context);
+    final error = await context.read<ProfileDetailCubit>().requestPhoto();
+    if (!context.mounted) return;
+    if (error != null) {
+      AppToast.showError(context, message: error);
+    } else {
+      setState(() => _photoRequested = true);
+      AppToast.showSuccess(context, message: l10n.wf_photo_requested);
+    }
+  }
+
+  Future<void> _requestGallery(BuildContext context) async {
+    final l10n = AppStrings.of(context);
+    final error = await context.read<ProfileDetailCubit>().requestGallery();
+    if (!context.mounted) return;
+    if (error != null) {
+      AppToast.showError(context, message: error);
+    } else {
+      setState(() => _galleryRequested = true);
+      AppToast.showSuccess(context, message: l10n.wf_gallery_requested);
+    }
+  }
+
+  Future<void> _viewContact(BuildContext context) async {
+    final l10n = AppStrings.of(context);
+    final error = await context.read<ProfileDetailCubit>().viewContact();
+    if (!context.mounted) return;
+    if (error != null) {
+      AppToast.showError(context, message: error);
+    } else {
+      AppToast.showSuccess(context, message: l10n.wf_contact_unlocked);
+    }
   }
 
   void _showActions(BuildContext context) {
@@ -118,400 +235,119 @@ class ProfileDetailPage extends StatelessWidget {
                     color: AppColors.error,
                   ),
                   title: Text(l10n.wf_report),
-                  onTap: () => Navigator.of(sheetContext).pop(),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _showReportDialog(context);
+                  },
                 ),
                 ListTile(
                   leading: Icon(Icons.block_rounded, color: context.mutedColor),
                   title: Text(l10n.wf_block),
-                  onTap: () => Navigator.of(sheetContext).pop(),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _confirmBlock(context);
+                  },
                 ),
               ],
             ),
           ),
     );
   }
-}
 
-class _ProfileBody extends StatelessWidget {
-  const _ProfileBody({required this.profile});
-
-  final DiscoverProfile profile;
-
-  @override
-  Widget build(BuildContext context) {
+  Future<void> _showReportDialog(BuildContext context) async {
     final l10n = AppStrings.of(context);
-    final isArabic = AppLanguage.isArabic;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          l10n.wf_name_age(
-                            profile.name.resolve(isArabic),
-                            '${profile.age}',
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: AppTypography.fontFamily,
-                            fontSize: 22,
-                            height: 1.3,
-                            fontWeight: FontWeight.w700,
-                            color: context.inkColor,
-                          ),
-                        ),
-                      ),
-                      if (profile.isVerified) ...[
-                        const SizedBox(width: 6),
-                        const Icon(
-                          Icons.verified_rounded,
-                          size: 17,
-                          color: AppColors.accent,
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    profile.profession.resolve(isArabic),
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 10,
-                      color: context.mutedColor,
-                    ),
-                  ),
-                ],
+    final controller = TextEditingController();
+    final reason = await showDialog<String>(
+      context: context,
+      builder:
+          (dialogContext) => AlertDialog(
+            title: Text(l10n.common_report_member),
+            content: TextField(
+              controller: controller,
+              maxLines: 3,
+              decoration: InputDecoration(labelText: l10n.common_report_reason),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: Text(l10n.wf_cancel),
               ),
-            ),
-            const SizedBox(width: 8),
-            const _RequestPhotoButton(),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            if (profile.isVerified)
-              WefaqPill(
-                text: l10n.wf_verified,
-                tone: WefaqPillTone.gold,
-                icon: Icons.verified_outlined,
-                dense: true,
-              ),
-            WefaqPill(
-              text: profile.nationality.resolve(isArabic),
-              tone: WefaqPillTone.muted,
-              icon: Icons.public_rounded,
-              dense: true,
-            ),
-            WefaqPill(
-              text: profile.city.resolve(isArabic),
-              tone: WefaqPillTone.muted,
-              icon: Icons.place_outlined,
-              dense: true,
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        _CompatibilityCard(profile: profile),
-        const SizedBox(height: 20),
-        Text(
-          l10n.wf_about,
-          style: TextStyle(
-            fontFamily: AppTypography.fontFamily,
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            color: context.inkColor,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          l10n.wf_demo_bio,
-          style: TextStyle(
-            fontFamily: AppTypography.fontFamily,
-            fontSize: 12,
-            height: 1.9,
-            color: context.mutedColor,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _PhotoHeader extends StatelessWidget {
-  const _PhotoHeader();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppStrings.of(context);
-
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        const ProtectedPhoto(showSheen: false),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                context.inkColor.withValues(alpha: 0.18),
-                context.inkColor.withValues(alpha: 0.04),
-                context.inkColor.withValues(alpha: 0.32),
-              ],
-            ),
-          ),
-        ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 90,
-          child: Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: AppColors.white.withValues(alpha: 0.92),
-                borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.lock_outline_rounded,
-                    size: 12,
-                    color: AppColors.primary,
-                  ),
-                  const SizedBox(width: 5),
-                  Text(
-                    l10n.wf_protected_photo,
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _RequestPhotoButton extends StatelessWidget {
-  const _RequestPhotoButton();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppStrings.of(context);
-
-    return GestureDetector(
-      onTap:
-          () => AppToast.showSuccess(context, message: l10n.wf_photo_requested),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-        decoration: BoxDecoration(
-          color: context.cardColor,
-          borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
-          border: WefaqStyle.hairlineOf(context),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.image_outlined,
-              size: 13,
-              color: AppColors.primary,
-            ),
-            const SizedBox(width: 5),
-            Text(
-              l10n.wf_request_photo,
-              style: TextStyle(
-                fontFamily: AppTypography.fontFamily,
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-                color: AppColors.primary,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CompatibilityCard extends StatelessWidget {
-  const _CompatibilityCard({required this.profile});
-
-  final DiscoverProfile profile;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppStrings.of(context);
-
-    return WefaqCard(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 54,
-                height: 54,
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  shape: BoxShape.circle,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.star_rounded,
-                          size: 9,
-                          color: AppColors.premium,
-                        ),
-                        Icon(
-                          Icons.star_rounded,
-                          size: 9,
-                          color: AppColors.premium,
-                        ),
-                        Icon(
-                          Icons.star_rounded,
-                          size: 9,
-                          color: AppColors.premium,
-                        ),
-                      ],
-                    ),
-                    Text(
-                      '${profile.matchPercent}%',
-                      style: TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 13,
-                        height: 1.2,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.white,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.wf_strong_match,
-                      style: TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: context.inkColor,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.wf_match_basis,
-                      style: TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 9,
-                        height: 1.5,
-                        color: context.mutedColor,
-                      ),
-                    ),
-                  ],
-                ),
+              ElevatedButton(
+                onPressed: () {
+                  final text = controller.text.trim();
+                  if (text.isEmpty) return;
+                  Navigator.of(dialogContext).pop(text);
+                },
+                child: Text(l10n.common_report),
               ),
             ],
           ),
-          const SizedBox(height: 14),
-          _MatchBar(label: l10n.wf_values, value: 0.96),
-          const SizedBox(height: 10),
-          _MatchBar(label: l10n.wf_lifestyle, value: 0.88),
-          const SizedBox(height: 10),
-          _MatchBar(label: l10n.wf_marriage_goals, value: 0.93),
-        ],
-      ),
     );
+    controller.dispose();
+
+    if (reason == null || reason.isEmpty || !context.mounted) return;
+    final error = await context.read<ProfileDetailCubit>().report(reason);
+    if (!context.mounted) return;
+    if (error != null) {
+      AppToast.showError(context, message: error);
+    } else {
+      AppToast.showSuccess(context, message: l10n.common_report);
+    }
   }
-}
 
-class _MatchBar extends StatelessWidget {
-  const _MatchBar({required this.label, required this.value});
-
-  final String label;
-  final double value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        SizedBox(
-          width: 74,
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontSize: 9,
-              color: context.mutedColor,
-            ),
+  Future<void> _confirmBlock(BuildContext context) async {
+    final l10n = AppStrings.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder:
+          (dialogContext) => AlertDialog(
+            title: Text(l10n.wf_block),
+            content: Text(l10n.wf_block_confirm),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: Text(l10n.wf_cancel),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: Text(l10n.common_confirm),
+              ),
+            ],
           ),
-        ),
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: value,
-              minHeight: 6,
-              backgroundColor: AppColors.brandSand.withValues(alpha: 0.55),
-              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.accent),
-            ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        SizedBox(
-          width: 30,
-          child: Text(
-            '${(value * 100).round()}%',
-            textAlign: TextAlign.end,
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontSize: 9,
-              fontWeight: FontWeight.w600,
-              color: context.inkColor,
-            ),
-          ),
-        ),
-      ],
     );
+
+    if (confirmed != true || !context.mounted) return;
+    final error = await context.read<ProfileDetailCubit>().ignore();
+    if (!context.mounted) return;
+    if (error != null) {
+      AppToast.showError(context, message: error);
+    } else {
+      AppToast.showSuccess(context, message: l10n.wf_blocked);
+      Navigator.of(context).maybePop();
+    }
   }
 }
 
 class _BottomBar extends StatelessWidget {
-  const _BottomBar();
+  const _BottomBar({
+    required this.interaction,
+    required this.isActionRunning,
+    required this.onExpressInterest,
+    required this.onToggleShortlist,
+  });
+
+  final MemberInteraction interaction;
+  final bool isActionRunning;
+  final VoidCallback onExpressInterest;
+  final VoidCallback onToggleShortlist;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
+    final interestDisabled =
+        isActionRunning ||
+        interaction.interestSent ||
+        interaction.interestReceived;
 
     return Container(
       decoration: BoxDecoration(
@@ -534,11 +370,7 @@ class _BottomBar extends StatelessWidget {
                 child: SizedBox(
                   height: 48,
                   child: ElevatedButton.icon(
-                    onPressed:
-                        () => AppToast.showSuccess(
-                          context,
-                          message: l10n.wf_photo_requested,
-                        ),
+                    onPressed: interestDisabled ? null : onExpressInterest,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       foregroundColor: AppColors.white,
@@ -547,10 +379,19 @@ class _BottomBar extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    icon: const Icon(Icons.auto_awesome, size: 16),
+                    icon: Icon(
+                      interaction.interestSent
+                          ? Icons.check_rounded
+                          : Icons.auto_awesome,
+                      size: 16,
+                    ),
                     label: Text(
-                      l10n.wf_express_interest,
-                      style: TextStyle(
+                      interaction.interestSent
+                          ? l10n.wf_interest_sent
+                          : interaction.interestReceived
+                          ? l10n.wf_interested_in_you
+                          : l10n.wf_express_interest,
+                      style: const TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -564,11 +405,7 @@ class _BottomBar extends StatelessWidget {
                 child: SizedBox(
                   height: 48,
                   child: OutlinedButton.icon(
-                    onPressed:
-                        () => AppToast.showSuccess(
-                          context,
-                          message: l10n.wf_saved,
-                        ),
+                    onPressed: isActionRunning ? null : onToggleShortlist,
                     style: OutlinedButton.styleFrom(
                       backgroundColor: context.cardColor,
                       foregroundColor: AppColors.primary,
@@ -577,10 +414,17 @@ class _BottomBar extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    icon: const Icon(Icons.bookmark_border_rounded, size: 16),
+                    icon: Icon(
+                      interaction.isShortlisted
+                          ? Icons.bookmark_rounded
+                          : Icons.bookmark_border_rounded,
+                      size: 16,
+                    ),
                     label: Text(
-                      l10n.wf_save,
-                      style: TextStyle(
+                      interaction.isShortlisted
+                          ? l10n.wf_saved
+                          : l10n.wf_save,
+                      style: const TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,

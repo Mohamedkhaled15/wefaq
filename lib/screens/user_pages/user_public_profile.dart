@@ -5,6 +5,7 @@ import 'package:wesall_app/components/navigation_button.dart';
 import 'package:wesall_app/components/user_profile_action_button.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
+import 'package:wesall_app/helpers/check_user_is_verified_or_not.dart';
 import 'package:wesall_app/helpers/main_helpers.dart';
 import 'package:wesall_app/l10n/app_localizations.dart';
 import 'package:wesall_app/redux/libs/member_info/member_info.dart';
@@ -37,15 +38,7 @@ class _UserPublicProfileState extends State<UserPublicProfile> {
   @override
   void initState() {
     super.initState();
-    if (!store.state.userVerifyState!.isApprove!) {
-      OneContext().pop();
-      store.dispatch(
-        ShowMessageAction(
-          msg: "Please verify your account",
-          color: MyTheme.failure,
-        ),
-      );
-    } else {
+    if (ensureVerifiedUser(context)) {
       store.dispatch(Reset.publicProfile);
       store.dispatch(publicProfileMiddleware(userId: widget.userId));
       store.dispatch(Reset.memberInfo);

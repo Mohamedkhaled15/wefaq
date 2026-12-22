@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import '../../domain/entities/registration_verification.dart';
+
 /// Distinct states for the new-member registration flow (code + confirmation).
 sealed class RegistrationState extends Equatable {
   const RegistrationState();
@@ -7,6 +9,8 @@ sealed class RegistrationState extends Equatable {
   @override
   List<Object?> get props => [];
 }
+
+enum RegistrationCodeSendResult { sent, rateLimited, failed }
 
 class RegistrationInitialState extends RegistrationState {
   const RegistrationInitialState();
@@ -25,13 +29,22 @@ class RegistrationCodeSentState extends RegistrationState {
   List<Object?> get props => [message];
 }
 
-class RegistrationVerifiedState extends RegistrationState {
-  const RegistrationVerifiedState(this.message);
+class RegistrationRateLimitedState extends RegistrationState {
+  const RegistrationRateLimitedState(this.message);
 
   final String message;
 
   @override
   List<Object?> get props => [message];
+}
+
+class RegistrationVerifiedState extends RegistrationState {
+  const RegistrationVerifiedState(this.verification);
+
+  final RegistrationVerification verification;
+
+  @override
+  List<Object?> get props => [verification];
 }
 
 class RegistrationErrorState extends RegistrationState {

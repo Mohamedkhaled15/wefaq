@@ -5,6 +5,7 @@ import '../entities/auth_session.dart';
 import '../entities/auth_user.dart';
 import '../entities/password_reset_channel.dart';
 import '../entities/registration_contact.dart';
+import '../entities/registration_verification.dart';
 
 abstract interface class AuthRepository {
   Future<Either<Failure, AuthSession>> signIn({
@@ -37,7 +38,7 @@ abstract interface class AuthRepository {
   );
 
   /// Confirms the new-member verification code.
-  Future<Either<Failure, String>> confirmRegistrationCode({
+  Future<Either<Failure, RegistrationVerification>> confirmRegistrationCode({
     required RegistrationContact contact,
     required String code,
   });

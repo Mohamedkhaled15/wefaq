@@ -8,11 +8,15 @@ import '../../../../core/theme/global_theme_ext.dart';
 import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
+import '../../domain/entities/registration_start.dart';
 import '../widgets/auth_flow_widgets.dart';
 
 /// "Before we start" consent screen from Figma (`77:1113`).
 class ConsentPage extends StatefulWidget {
-  const ConsentPage({super.key});
+  const ConsentPage({super.key, this.start});
+
+  /// Registration data kept alive until the account is created.
+  final RegistrationStart? start;
 
   @override
   State<ConsentPage> createState() => _ConsentPageState();
@@ -33,7 +37,7 @@ class _ConsentPageState extends State<ConsentPage> {
       );
       return;
     }
-    context.push(AppRoutes.covenant);
+    context.push(AppRoutes.covenant, extra: widget.start);
   }
 
   @override

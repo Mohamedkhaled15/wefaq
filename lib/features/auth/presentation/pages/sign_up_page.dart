@@ -11,8 +11,10 @@ import '../../../../core/theme/global_theme_ext.dart';
 import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
+import '../../domain/entities/member_gender.dart';
 import '../../domain/entities/registration_channel.dart';
 import '../../domain/entities/registration_contact.dart';
+import '../../domain/entities/registration_start.dart';
 import '../controllers/registration_cubit.dart';
 import '../controllers/registration_state.dart';
 import '../widgets/auth_flow_widgets.dart';
@@ -43,6 +45,8 @@ class _SignUpPageState extends State<SignUpPage> {
 
   int _channelIndex = 0;
   int _dialIndex = 0;
+  MemberGender? _gender;
+  bool _showGenderError = false;
 
   bool get _isPhone => _channelIndex == 0;
 
@@ -66,14 +70,32 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
   Future<void> _submit() async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
+    final isValid = _formKey.currentState?.validate() ?? false;
+    final gender = _gender;
+    if (gender == null) {
+      setState(() => _showGenderError = true);
+    }
+    if (!isValid || gender == null) return;
+
     FocusScope.of(context).unfocus();
 
-    final contact = _buildContact();
-    final sent = await context.read<RegistrationCubit>().sendCode(contact);
-    if (!mounted || !sent) return;
+    final start = RegistrationStart(contact: _buildContact(), gender: gender);
+    final result = await context.read<RegistrationCubit>().sendCode(
+      start.contact,
+    );
+    if (!mounted || result == RegistrationCodeSendResult.failed) return;
 
-    context.push(AppRoutes.verifyCode, extra: contact);
+    if (result == RegistrationCodeSendResult.rateLimited) {
+      AppToast.showInfo(
+        context,
+        message:
+            gender == MemberGender.female
+                ? AppStrings.of(context).wf_reg_rate_limited_female
+                : AppStrings.of(context).wf_reg_rate_limited_male,
+      );
+    }
+
+    context.push(AppRoutes.verifyCode, extra: start);
   }
 
   @override
@@ -196,6 +218,18 @@ class _SignUpPageState extends State<SignUpPage> {
                           return null;
                         },
                       ),
+                    const SizedBox(height: 20),
+                    _GenderPicker(
+                      value: _gender,
+                      enabled: !isSubmitting,
+                      showError: _showGenderError,
+                      onChanged: (value) {
+                        setState(() {
+                          _gender = value;
+                          _showGenderError = false;
+                        });
+                      },
+                    ),
                     const SizedBox(height: 22),
                     AppButton(
                       title: l10n.wf_reg_continue,
@@ -405,6 +439,70 @@ class _PhoneField extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _GenderPicker extends StatelessWidget {
+  const _GenderPicker({
+    required this.value,
+    required this.enabled,
+    required this.showError,
+    required this.onChanged,
+  });
+
+  final MemberGender? value;
+  final bool enabled;
+  final bool showError;
+  final ValueChanged<MemberGender> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppStrings.of(context);
+    final noteColor =
+        showError ? context.colorScheme.error : context.mutedColor;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
+          child: Text(
+            l10n.wf_reg_gender_label,
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 12,
+              height: 1.4,
+              fontWeight: FontWeight.w600,
+              color: context.inkColor,
+            ),
+          ),
+        ),
+        WefaqSegment(
+          items: [
+            WefaqSegmentItem(label: l10n.wf_male, icon: Icons.male_rounded),
+            WefaqSegmentItem(label: l10n.wf_female, icon: Icons.female_rounded),
+          ],
+          index: value?.index ?? -1,
+          onChanged:
+              enabled
+                  ? (index) => onChanged(MemberGender.values[index])
+                  : (_) {},
+        ),
+        const SizedBox(height: 6),
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4),
+          child: Text(
+            showError ? l10n.wf_reg_gender_required : l10n.wf_reg_gender_hint,
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 10.5,
+              height: 1.5,
+              color: noteColor,
+            ),
           ),
         ),
       ],

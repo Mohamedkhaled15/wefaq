@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/registration_contact.dart';
+import '../../domain/entities/registration_verification.dart';
 import '../../domain/usecases/confirm_registration_code_usecase.dart';
 import '../../domain/usecases/send_registration_code_usecase.dart';
 import 'registration_state.dart';
@@ -17,43 +18,51 @@ class RegistrationCubit extends Cubit<RegistrationState> {
   final SendRegistrationCodeUseCase _sendRegistrationCode;
   final ConfirmRegistrationCodeUseCase _confirmRegistrationCode;
 
-  Future<bool> sendCode(RegistrationContact contact) async {
-    if (isClosed || state is RegistrationSubmittingState) return false;
+  Future<RegistrationCodeSendResult> sendCode(
+    RegistrationContact contact,
+  ) async {
+    if (isClosed || state is RegistrationSubmittingState) {
+      return RegistrationCodeSendResult.failed;
+    }
     emit(const RegistrationSubmittingState());
 
     final result = await _sendRegistrationCode(contact);
-    if (isClosed) return false;
+    if (isClosed) return RegistrationCodeSendResult.failed;
 
     return result.fold(
       (failure) {
+        if (failure.statusCode == 429) {
+          emit(RegistrationRateLimitedState(failure.message));
+          return RegistrationCodeSendResult.rateLimited;
+        }
         emit(RegistrationErrorState(failure.message));
-        return false;
+        return RegistrationCodeSendResult.failed;
       },
       (message) {
         emit(RegistrationCodeSentState(message));
-        return true;
+        return RegistrationCodeSendResult.sent;
       },
     );
   }
 
-  Future<bool> confirmCode({
+  Future<RegistrationVerification?> confirmCode({
     required RegistrationContact contact,
     required String code,
   }) async {
-    if (isClosed || state is RegistrationSubmittingState) return false;
+    if (isClosed || state is RegistrationSubmittingState) return null;
     emit(const RegistrationSubmittingState());
 
     final result = await _confirmRegistrationCode(contact: contact, code: code);
-    if (isClosed) return false;
+    if (isClosed) return null;
 
     return result.fold(
       (failure) {
         emit(RegistrationErrorState(failure.message));
-        return false;
+        return null;
       },
-      (message) {
-        emit(RegistrationVerifiedState(message));
-        return true;
+      (verification) {
+        emit(RegistrationVerifiedState(verification));
+        return verification;
       },
     );
   }

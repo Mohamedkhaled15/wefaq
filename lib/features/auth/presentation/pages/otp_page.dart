@@ -14,16 +14,17 @@ import '../../../../core/theme/global_theme_ext.dart';
 import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
-import '../../domain/entities/registration_contact.dart';
+import '../../domain/entities/member_gender.dart';
+import '../../domain/entities/registration_start.dart';
 import '../controllers/registration_cubit.dart';
 import '../controllers/registration_state.dart';
 import '../widgets/auth_flow_widgets.dart';
 
 /// Six-digit verification screen from Figma (`77:959`).
 class OtpPage extends StatefulWidget {
-  const OtpPage({super.key, required this.contact});
+  const OtpPage({super.key, required this.start});
 
-  final RegistrationContact contact;
+  final RegistrationStart start;
 
   @override
   State<OtpPage> createState() => _OtpPageState();
@@ -76,37 +77,51 @@ class _OtpPageState extends State<OtpPage> {
     if (code.length != _codeLength) {
       AppToast.showWarning(
         context,
-        message: AppStrings.of(context).wf_otp_invalid,
+        message:
+            widget.start.gender == MemberGender.female
+                ? AppStrings.of(context).wf_otp_invalid_female
+                : AppStrings.of(context).wf_otp_invalid_male,
       );
       return;
     }
     FocusScope.of(context).unfocus();
 
-    final verified = await context.read<RegistrationCubit>().confirmCode(
-      contact: widget.contact,
+    final verification = await context.read<RegistrationCubit>().confirmCode(
+      contact: widget.start.contact,
       code: code,
     );
-    if (!mounted || !verified) return;
+    if (!mounted || verification == null) return;
 
-    context.push(AppRoutes.consent);
+    context.push(
+      AppRoutes.consent,
+      extra: widget.start.copyWith(verification: verification),
+    );
   }
 
   Future<void> _resend() async {
     if (_isResending) return;
     setState(() => _isResending = true);
 
-    final sent = await context.read<RegistrationCubit>().sendCode(
-      widget.contact,
+    final result = await context.read<RegistrationCubit>().sendCode(
+      widget.start.contact,
     );
     if (!mounted) return;
 
     setState(() => _isResending = false);
-    if (sent) {
+    if (result == RegistrationCodeSendResult.sent) {
       AppToast.showSuccess(
         context,
         message: AppStrings.of(context).wf_otp_resend_done,
       );
       _startTimer();
+    } else if (result == RegistrationCodeSendResult.rateLimited) {
+      AppToast.showInfo(
+        context,
+        message:
+            widget.start.gender == MemberGender.female
+                ? AppStrings.of(context).wf_reg_rate_limited_female
+                : AppStrings.of(context).wf_reg_rate_limited_male,
+      );
     }
   }
 
@@ -125,6 +140,7 @@ class _OtpPageState extends State<OtpPage> {
       builder: (context, state) {
         final scheme = context.colorScheme;
         final isSubmitting = state is RegistrationSubmittingState;
+        final isFemale = widget.start.gender == MemberGender.female;
 
         final baseTheme = PinTheme(
           width: 46,
@@ -172,7 +188,9 @@ class _OtpPageState extends State<OtpPage> {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    l10n.wf_otp_title,
+                    isFemale
+                        ? l10n.wf_otp_title_female
+                        : l10n.wf_otp_title_male,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
@@ -198,7 +216,7 @@ class _OtpPageState extends State<OtpPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        widget.contact.maskedIdentifier,
+                        widget.start.contact.maskedIdentifier,
                         style: TextStyle(
                           fontFamily: AppTypography.fontFamily,
                           fontSize: 12.5,
@@ -260,7 +278,10 @@ class _OtpPageState extends State<OtpPage> {
                   ),
                   const SizedBox(height: 24),
                   AppButton(
-                    title: l10n.wf_otp_verify,
+                    title:
+                        isFemale
+                            ? l10n.wf_otp_verify_female
+                            : l10n.wf_otp_verify_male,
                     isLoading: isSubmitting,
                     onPressed: isSubmitting ? null : _verify,
                   ),

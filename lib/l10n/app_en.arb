@@ -623,9 +623,17 @@
   "wf_start_conversation": "Start a meaningful conversation",
   "wf_chats_locked": "Conversations unlock after mutual interest.",
   "wf_stories_title": "Success stories",
-  "wf_stories_subtitle": "Demo journeys that began with clarity and respect",
-  "wf_stories_disclaimer": "All stories below are demo content, not real testimonials.",
+  "wf_stories_subtitle": "Real journeys that began with clarity and respect",
+  "wf_stories_disclaimer": "Stories shared by members who found their partner through Wefaq.",
   "wf_read_full_story": "Read the full story",
+  "wf_stories_empty_title": "No success stories yet",
+  "wf_stories_empty_message": "New stories will appear here once members share them.",
+  "wf_stories_posted_on": "Posted on {date}",
+  "@wf_stories_posted_on": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
   "wf_account_title": "My profile",
   "wf_account_subtitle": "Clear details, closer matches",
   "wf_tab_profile": "Profile",
@@ -997,6 +1005,9 @@
   "wf_reg_phone_label": "Mobile number",
   "wf_reg_phone_hint": "5X XXX XXXX",
   "wf_reg_email_label": "Email address",
+  "wf_reg_gender_label": "Gender",
+  "wf_reg_gender_hint": "This helps us show the right profile options and partner preferences.",
+  "wf_reg_gender_required": "Select your gender",
   "wf_reg_continue": "Continue",
   "wf_reg_have_account": "Already have an account?",
   "wf_reg_sign_in_link": "Sign in",
@@ -1006,11 +1017,15 @@
   "wf_reg_invalid_email": "Enter a valid email address",
   "wf_reg_code_sent": "Verification code sent",
   "wf_reg_send_failed": "Could not send the verification code",
+  "wf_reg_rate_limited_male": "A code may already have been sent. Enter the latest code you received, or wait before requesting another.",
+  "wf_reg_rate_limited_female": "A code may already have been sent. Enter the latest code you received, or wait before requesting another.",
 
-  "wf_otp_title": "Verify the code",
+  "wf_otp_title_male": "Verify the code",
+  "wf_otp_title_female": "Verify the code",
   "wf_otp_subtitle": "We sent a 6-digit code to",
   "wf_otp_change": "Change",
-  "wf_otp_verify": "Verify and continue",
+  "wf_otp_verify_male": "Verify and continue",
+  "wf_otp_verify_female": "Verify and continue",
   "wf_otp_no_code": "Didn't receive the code?",
   "wf_otp_resend_in": "Resend in {time}",
   "@wf_otp_resend_in": {
@@ -1020,7 +1035,8 @@
   },
   "wf_otp_resend": "Resend the code",
   "wf_otp_privacy_note": "The Wefaq team will never ask you to share this code.",
-  "wf_otp_invalid": "Enter the 6-digit code",
+  "wf_otp_invalid_male": "Enter the 6-digit code",
+  "wf_otp_invalid_female": "Enter the 6-digit code",
   "wf_otp_resend_done": "A new code has been sent",
   "wf_otp_missing_args": "Start again from the sign-up screen",
 
@@ -1087,6 +1103,7 @@
   "wf_pb_step4_sub": "Habits and interests that shape your day.",
   "wf_pb_step5_title": "What sets you apart",
   "wf_pb_step5_sub": "The qualities and intentions that matter to you.",
+  "wf_pb_children_plan": "Readiness to have children",
   "wf_pb_step6_title": "Values and faith",
   "wf_pb_step6_sub": "Your personal choices stay private.",
   "wf_pb_step7_title": "Life partner preferences",
@@ -1196,6 +1213,12 @@
   "wf_pb_resume": "Continue my profile",
   "wf_pb_status_preview": "Status previews",
   "wf_pb_status_demo_note": "Statuses are shown to preview the design.",
+  "wf_pb_status_rejection_reason": "Reviewer note: {reason}",
+  "@wf_pb_status_rejection_reason": {
+    "placeholders": {
+      "reason": {"type": "String"}
+    }
+  },
 
   "wf_edit_contact_owner": "Contact number owner",
   "wf_edit_contact_phone": "Contact number",
@@ -1218,5 +1241,49 @@
       }
     }
   },
-  "wf_edit_photos_review": "Under review"
+  "wf_edit_photos_review": "Under review",
+
+  "wf_saved_searches_empty": "No saved searches yet",
+
+  "wf_favorites_empty": "No saved profiles yet",
+
+  "wf_interest_sent": "Interest sent",
+
+  "wf_present": "Present",
+
+  "wf_removed_from_saved": "Removed from favorites",
+
+  "wf_view_contact": "View contact details",
+
+  "wf_contact_unlocked": "Contact details unlocked",
+
+  "wf_gallery_request": "Request gallery view",
+
+  "wf_gallery_requested": "Gallery view requested",
+
+  "wf_gallery_locked": "Protected gallery",
+
+  "wf_block_confirm": "Block this member? You will no longer see their profile.",
+
+  "wf_blocked": "Member blocked",
+
+  "wf_age": "Age",
+
+  "wf_mahr": "Mahr",
+
+  "wf_father_occupation": "Father's occupation",
+
+  "wf_mother_occupation": "Mother's occupation",
+
+  "wf_about_parents": "About parents",
+
+  "wf_about_siblings": "About siblings",
+
+  "wf_about_relatives": "About relatives",
+
+  "wf_religious_level": "Religious level",
+
+  "wf_brothers": "Brothers",
+
+  "wf_sisters": "Sisters"
 }

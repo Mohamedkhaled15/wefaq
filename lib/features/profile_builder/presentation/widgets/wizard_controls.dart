@@ -9,11 +9,7 @@ import 'profile_options.dart';
 
 /// Big step heading with a one-line description.
 class WizardStepHeader extends StatelessWidget {
-  const WizardStepHeader({
-    super.key,
-    required this.title,
-    required this.subtitle,
-  });
+  const WizardStepHeader({super.key, required this.title, required this.subtitle});
 
   final String title;
   final String subtitle;
@@ -138,24 +134,22 @@ class WizardSelectField extends StatelessWidget {
       ),
       builder: (sheetContext) {
         return ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.7,
-          ),
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.7),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 8),
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: context.hairlineColor,
-                    borderRadius: BorderRadius.circular(99),
-                  ),
-                ),
-              ),
+              // Center(
+              //   child: Container(
+              //     width: 36,
+              //     height: 4,
+              //     decoration: BoxDecoration(
+              //       color: context.hairlineColor,
+              //       borderRadius: BorderRadius.circular(99),
+              //     ),
+              //   ),
+              // ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: Text(
@@ -182,12 +176,8 @@ class WizardSelectField extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: AppTypography.fontFamily,
                           fontSize: 13.5,
-                          fontWeight:
-                              isSelected ? FontWeight.w700 : FontWeight.w500,
-                          color:
-                              isSelected
-                                  ? context.colorScheme.primary
-                                  : context.inkColor,
+                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                          color: isSelected ? context.colorScheme.primary : context.inkColor,
                         ),
                       ),
                       trailing:
@@ -220,11 +210,7 @@ class WizardSelectField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        WizardFieldLabel(
-          label: label,
-          isRequired: isRequired,
-          isOptional: isOptional,
-        ),
+        WizardFieldLabel(label: label, isRequired: isRequired, isOptional: isOptional),
         Material(
           color: context.semanticColors.fieldFill,
           borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
@@ -243,24 +229,18 @@ class WizardSelectField extends StatelessWidget {
                     child: Text(
                       hasValue
                           ? selectedLabel
-                          : (placeholder ??
-                              AppStrings.of(context).wf_pb_select),
+                          : (placeholder ?? AppStrings.of(context).wf_pb_select),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 13.5,
-                        fontWeight:
-                            hasValue ? FontWeight.w600 : FontWeight.w400,
+                        fontWeight: hasValue ? FontWeight.w600 : FontWeight.w400,
                         color: hasValue ? context.inkColor : context.mutedColor,
                       ),
                     ),
                   ),
-                  Icon(
-                    Icons.keyboard_arrow_down_rounded,
-                    size: 20,
-                    color: context.mutedColor,
-                  ),
+                  Icon(Icons.keyboard_arrow_down_rounded, size: 20, color: context.mutedColor),
                 ],
               ),
             ),
@@ -299,11 +279,7 @@ class WizardChoiceGroup extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        WizardFieldLabel(
-          label: label,
-          isRequired: isRequired,
-          isOptional: isOptional,
-        ),
+        WizardFieldLabel(label: label, isRequired: isRequired, isOptional: isOptional),
         if (hint != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -335,11 +311,7 @@ class WizardChoiceGroup extends StatelessWidget {
 }
 
 class _WizardChoiceChip extends StatelessWidget {
-  const _WizardChoiceChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
+  const _WizardChoiceChip({required this.label, required this.selected, required this.onTap});
 
   final String label;
   final bool selected;
@@ -416,11 +388,7 @@ class WizardStepper extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        WizardFieldLabel(
-          label: label,
-          isRequired: isRequired,
-          isOptional: isOptional,
-        ),
+        WizardFieldLabel(label: label, isRequired: isRequired, isOptional: isOptional),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
           decoration: BoxDecoration(
@@ -461,11 +429,7 @@ class WizardStepper extends StatelessWidget {
 }
 
 class _StepButton extends StatelessWidget {
-  const _StepButton({
-    required this.icon,
-    required this.enabled,
-    required this.onPressed,
-  });
+  const _StepButton({required this.icon, required this.enabled, required this.onPressed});
 
   final IconData icon;
   final bool enabled;
@@ -486,9 +450,7 @@ class _StepButton extends StatelessWidget {
             icon,
             size: 18,
             color:
-                enabled
-                    ? context.colorScheme.primary
-                    : context.mutedColor.withValues(alpha: 0.5),
+                enabled ? context.colorScheme.primary : context.mutedColor.withValues(alpha: 0.5),
           ),
         ),
       ),
@@ -651,12 +613,7 @@ class _WizardTextFieldState extends State<WizardTextField> {
 
 /// Compact read-only info row used by the review / status screens.
 class WizardInfoRow extends StatelessWidget {
-  const WizardInfoRow({
-    super.key,
-    required this.label,
-    required this.value,
-    this.icon,
-  });
+  const WizardInfoRow({super.key, required this.label, required this.value, this.icon});
 
   final String label;
   final String value;

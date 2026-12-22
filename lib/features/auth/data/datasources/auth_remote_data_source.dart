@@ -6,6 +6,7 @@ import '../../../../core/network/api_response.dart';
 import '../../../../core/utils/safe_json_ext.dart';
 import '../../domain/entities/password_reset_channel.dart';
 import '../../domain/entities/registration_contact.dart';
+import '../models/registration_verification_model.dart';
 import '../models/auth_session_model.dart';
 import '../models/auth_user_model.dart';
 
@@ -34,7 +35,7 @@ abstract interface class AuthRemoteDataSource {
 
   Future<String> sendRegistrationCode(RegistrationContact contact);
 
-  Future<String> confirmRegistrationCode({
+  Future<RegistrationVerificationModel> confirmRegistrationCode({
     required RegistrationContact contact,
     required String code,
   });
@@ -157,7 +158,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<String> confirmRegistrationCode({
+  Future<RegistrationVerificationModel> confirmRegistrationCode({
     required RegistrationContact contact,
     required String code,
   }) async {
@@ -171,7 +172,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
     final json = _payload(response.data, response.statusCode);
     _ensureSuccess(json, response.statusCode);
-    return json.getNullableString(['message', 'msg']) ?? '';
+    return RegistrationVerificationModel.fromJson(
+      json,
+      statusCode: response.statusCode,
+    );
   }
 
   Map<String, dynamic> _payload(Map<String, dynamic>? data, int? statusCode) {

@@ -11,6 +11,7 @@ class ProfileBuilderCubit extends Cubit<ProfileBuilderState> {
     required LoadProfileDraftUseCase loadDraft,
     required SaveProfileDraftUseCase saveDraft,
     required SubmitProfileUseCase submitProfile,
+    this.authorizationHeader,
   }) : _loadDraft = loadDraft,
        _saveDraft = saveDraft,
        _submitProfile = submitProfile,
@@ -19,6 +20,7 @@ class ProfileBuilderCubit extends Cubit<ProfileBuilderState> {
   final LoadProfileDraftUseCase _loadDraft;
   final SaveProfileDraftUseCase _saveDraft;
   final SubmitProfileUseCase _submitProfile;
+  final String? authorizationHeader;
 
   Future<void> load() async {
     if (isClosed) return;
@@ -120,7 +122,10 @@ class ProfileBuilderCubit extends Cubit<ProfileBuilderState> {
 
     emit(current.copyWith(isSubmitting: true, clearError: true));
 
-    final result = await _submitProfile(current.draft);
+    final result = await _submitProfile(
+      current.draft,
+      authorizationHeader: authorizationHeader,
+    );
     if (isClosed) return null;
 
     return result.fold(

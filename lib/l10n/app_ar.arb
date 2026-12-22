@@ -606,9 +606,12 @@
   "wf_start_conversation": "ابدئي حواراً هادفاً",
   "wf_chats_locked": "المحادثات متاحة بعد الاهتمام المتبادل.",
   "wf_stories_title": "قصص النجاح",
-  "wf_stories_subtitle": "نماذج تجريبية لرحلات بدأت بالوضوح والاحترام",
-  "wf_stories_disclaimer": "جميع القصص أدناه محتوى تجريبي وليست شهادات حقيقية.",
+  "wf_stories_subtitle": "رحلات حقيقية بدأت بالوضوح والاحترام",
+  "wf_stories_disclaimer": "قصص يشاركها أعضاء وجدوا شريك حياتهم عبر وفاق.",
   "wf_read_full_story": "اقرأ القصة كاملة",
+  "wf_stories_empty_title": "لا توجد قصص نجاح بعد",
+  "wf_stories_empty_message": "ستظهر القصص الجديدة هنا بمجرد مشاركة الأعضاء لها.",
+  "wf_stories_posted_on": "نُشرت في {date}",
   "wf_account_title": "ملفي الشخصي",
   "wf_account_subtitle": "بيانات واضحة، فرص أكثر توافقًا",
   "wf_tab_profile": "ملفي",
@@ -937,21 +940,28 @@
   "wf_reg_phone_label": "رقم الجوال",
   "wf_reg_phone_hint": "5X XXX XXXX",
   "wf_reg_email_label": "البريد الإلكتروني",
+  "wf_reg_gender_label": "الجنس",
+  "wf_reg_gender_hint": "تساعد هذه المعلومة على عرض خيارات الملف وتفضيلات شريك الحياة المناسبة.",
+  "wf_reg_gender_required": "يرجى اختيار الجنس",
   "wf_reg_continue": "متابعة",
   "wf_reg_have_account": "لديك حساب بالفعل؟",
   "wf_reg_sign_in_link": "تسجيل الدخول",
   "wf_reg_google": "المتابعة بحساب Google",
   "wf_reg_apple": "المتابعة بحساب Apple",
-  "wf_reg_invalid_phone": "أدخل رقم جوال صحيح",
-  "wf_reg_invalid_email": "أدخل بريدًا إلكترونيًا صحيحًا",
+  "wf_reg_invalid_phone": "رقم الجوال غير صحيح",
+  "wf_reg_invalid_email": "البريد الإلكتروني غير صحيح",
   "wf_reg_code_sent": "تم إرسال رمز التحقق",
   "wf_reg_send_failed": "تعذّر إرسال رمز التحقق",
+  "wf_reg_rate_limited_male": "ربما أُرسل رمز بالفعل. أدخل أحدث رمز وصلك، أو انتظر قبل طلب رمز آخر.",
+  "wf_reg_rate_limited_female": "ربما أُرسل رمز بالفعل. أدخلي أحدث رمز وصلكِ، أو انتظري قبل طلب رمز آخر.",
 
-  "wf_otp_title": "تحققي من الرمز",
+  "wf_otp_title_male": "تحقق من الرمز",
+  "wf_otp_title_female": "تحققي من الرمز",
   "wf_otp_subtitle": "أرسلنا رمزًا من ٦ أرقام إلى",
   "wf_otp_change": "تغيير",
-  "wf_otp_verify": "تحقق والمتابعة",
-  "wf_otp_no_code": "لم يصلك الرمز؟",
+  "wf_otp_verify_male": "تحقق وتابع",
+  "wf_otp_verify_female": "تحققي وتابعي",
+  "wf_otp_no_code": "لم يصل رمز التحقق؟",
   "wf_otp_resend_in": "إعادة الإرسال خلال {time}",
   "@wf_otp_resend_in": {
     "placeholders": {
@@ -959,10 +969,11 @@
     }
   },
   "wf_otp_resend": "إعادة إرسال الرمز",
-  "wf_otp_privacy_note": "لن يطلب منك فريق وفاق مشاركة هذا الرمز أبدًا.",
-  "wf_otp_invalid": "أدخل رمز التحقق المكوّن من ٦ أرقام",
+  "wf_otp_privacy_note": "لن يطلب فريق وفاق مشاركة هذا الرمز أبدًا.",
+  "wf_otp_invalid_male": "أدخل رمز التحقق المكوّن من ٦ أرقام",
+  "wf_otp_invalid_female": "أدخلي رمز التحقق المكوّن من ٦ أرقام",
   "wf_otp_resend_done": "تم إرسال رمز جديد",
-  "wf_otp_missing_args": "ابدأ من جديد من شاشة إنشاء الحساب",
+  "wf_otp_missing_args": "يرجى البدء من شاشة إنشاء الحساب",
 
   "wf_consent_title": "قبل أن نبدأ",
   "wf_consent_subtitle": "يرتكز مجتمع وفاق على الوضوح والاحترام المتبادل.",
@@ -976,7 +987,7 @@
 
   "wf_covenant_title": "عهد وميثاق الزواج الشرعي",
   "wf_covenant_bismillah": "بسم الله الرحمن الرحيم",
-  "wf_covenant_intro": "أقسم بالله العظيم، وأعاهد الله على أن أكون صادقًا وأمينًا في جميع المعلومات والبيانات التي أقدمها من خلال هذا التطبيق، وأؤكد بأن هدفي من استخدام التطبيق هو البحث الجاد عن الزواج الشرعي، وفقًا لأحكام الشريعة الإسلامية، وبهدف بناء أسرة قائمة على المودة والرحمة والاحترام.",
+  "wf_covenant_intro": "أقسم بالله العظيم، وأعاهد الله على الصدق والأمانة في جميع المعلومات والبيانات التي أقدمها من خلال هذا التطبيق، وأؤكد بأن هدفي من استخدام التطبيق هو البحث الجاد عن الزواج الشرعي، وفقًا لأحكام الشريعة الإسلامية، وبهدف بناء أسرة قائمة على المودة والرحمة والاحترام.",
   "wf_covenant_commitments_title": "وأتعهد بما يلي:",
   "wf_covenant_point_1": "الالتزام بالصدق وعدم تقديم أي معلومات أو صور أو بيانات مضللة أو غير صحيحة.",
   "wf_covenant_point_2": "الجدية في التواصل، وعدم استخدام التطبيق للتسلية أو العبث أو استغلال الآخرين.",
@@ -1027,6 +1038,7 @@
   "wf_pb_step4_sub": "العادات والاهتمامات التي تشكّل يومك.",
   "wf_pb_step5_title": "ما يميزك",
   "wf_pb_step5_sub": "الصفات والنوايا التي تهمك.",
+  "wf_pb_children_plan": "الاستعداد لإنجاب أطفال",
   "wf_pb_step6_title": "القيم والدين",
   "wf_pb_step6_sub": "خياراتك الشخصية تبقى خاصة.",
   "wf_pb_step7_title": "مواصفات شريك الحياة",
@@ -1136,6 +1148,7 @@
   "wf_pb_resume": "متابعة ملفي",
   "wf_pb_status_preview": "معاينة الحالات",
   "wf_pb_status_demo_note": "هذه حالات توضيحية للنموذج ولا تمثل مراجعة حقيقية.",
+  "wf_pb_status_rejection_reason": "ملاحظة المراجع: {reason}",
 
   "wf_edit_contact_owner": "صاحب رقم التواصل",
   "wf_edit_contact_phone": "رقم التواصل",
@@ -1151,5 +1164,49 @@
   "wf_edit_partner_nationality": "الجنسية المفضلة",
   "wf_edit_partner_city": "المدينة المفضلة",
   "wf_edit_photos_count": "{count} من ٦ صور",
-  "wf_edit_photos_review": "قيد المراجعة"
+  "wf_edit_photos_review": "قيد المراجعة",
+
+  "wf_saved_searches_empty": "لا توجد عمليات بحث محفوظة بعد",
+
+  "wf_favorites_empty": "لا توجد ملفات محفوظة بعد",
+
+  "wf_interest_sent": "تم إرسال الاهتمام",
+
+  "wf_present": "حتى الآن",
+
+  "wf_removed_from_saved": "تمت الإزالة من المفضلة",
+
+  "wf_view_contact": "عرض بيانات التواصل",
+
+  "wf_contact_unlocked": "تم فتح بيانات التواصل",
+
+  "wf_gallery_request": "طلب عرض المعرض",
+
+  "wf_gallery_requested": "تم إرسال طلب عرض المعرض",
+
+  "wf_gallery_locked": "معرض محمي",
+
+  "wf_block_confirm": "حظر هذا العضو؟ لن يظهر ملفه لك مرة أخرى.",
+
+  "wf_blocked": "تم حظر العضو",
+
+  "wf_age": "العمر",
+
+  "wf_mahr": "المهر",
+
+  "wf_father_occupation": "مهنة الأب",
+
+  "wf_mother_occupation": "مهنة الأم",
+
+  "wf_about_parents": "عن الوالدين",
+
+  "wf_about_siblings": "عن الأشقاء",
+
+  "wf_about_relatives": "عن الأقارب",
+
+  "wf_religious_level": "الالتزام الديني",
+
+  "wf_brothers": "الإخوة",
+
+  "wf_sisters": "الأخوات"
 }

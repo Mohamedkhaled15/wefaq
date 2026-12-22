@@ -3696,13 +3696,13 @@ abstract class AppLocalizations {
   /// No description provided for @wf_stories_subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Demo journeys that began with clarity and respect'**
+  /// **'Real journeys that began with clarity and respect'**
   String get wf_stories_subtitle;
 
   /// No description provided for @wf_stories_disclaimer.
   ///
   /// In en, this message translates to:
-  /// **'All stories below are demo content, not real testimonials.'**
+  /// **'Stories shared by members who found their partner through Wefaq.'**
   String get wf_stories_disclaimer;
 
   /// No description provided for @wf_read_full_story.
@@ -3710,6 +3710,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read the full story'**
   String get wf_read_full_story;
+
+  /// No description provided for @wf_stories_empty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No success stories yet'**
+  String get wf_stories_empty_title;
+
+  /// No description provided for @wf_stories_empty_message.
+  ///
+  /// In en, this message translates to:
+  /// **'New stories will appear here once members share them.'**
+  String get wf_stories_empty_message;
+
+  /// No description provided for @wf_stories_posted_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted on {date}'**
+  String wf_stories_posted_on(String date);
 
   /// No description provided for @wf_account_title.
   ///
@@ -5643,6 +5661,24 @@ abstract class AppLocalizations {
   /// **'Email address'**
   String get wf_reg_email_label;
 
+  /// No description provided for @wf_reg_gender_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get wf_reg_gender_label;
+
+  /// No description provided for @wf_reg_gender_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'This helps us show the right profile options and partner preferences.'**
+  String get wf_reg_gender_hint;
+
+  /// No description provided for @wf_reg_gender_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your gender'**
+  String get wf_reg_gender_required;
+
   /// No description provided for @wf_reg_continue.
   ///
   /// In en, this message translates to:
@@ -5697,11 +5733,29 @@ abstract class AppLocalizations {
   /// **'Could not send the verification code'**
   String get wf_reg_send_failed;
 
-  /// No description provided for @wf_otp_title.
+  /// No description provided for @wf_reg_rate_limited_male.
+  ///
+  /// In en, this message translates to:
+  /// **'A code may already have been sent. Enter the latest code you received, or wait before requesting another.'**
+  String get wf_reg_rate_limited_male;
+
+  /// No description provided for @wf_reg_rate_limited_female.
+  ///
+  /// In en, this message translates to:
+  /// **'A code may already have been sent. Enter the latest code you received, or wait before requesting another.'**
+  String get wf_reg_rate_limited_female;
+
+  /// No description provided for @wf_otp_title_male.
   ///
   /// In en, this message translates to:
   /// **'Verify the code'**
-  String get wf_otp_title;
+  String get wf_otp_title_male;
+
+  /// No description provided for @wf_otp_title_female.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify the code'**
+  String get wf_otp_title_female;
 
   /// No description provided for @wf_otp_subtitle.
   ///
@@ -5715,11 +5769,17 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get wf_otp_change;
 
-  /// No description provided for @wf_otp_verify.
+  /// No description provided for @wf_otp_verify_male.
   ///
   /// In en, this message translates to:
   /// **'Verify and continue'**
-  String get wf_otp_verify;
+  String get wf_otp_verify_male;
+
+  /// No description provided for @wf_otp_verify_female.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify and continue'**
+  String get wf_otp_verify_female;
 
   /// No description provided for @wf_otp_no_code.
   ///
@@ -5745,11 +5805,17 @@ abstract class AppLocalizations {
   /// **'The Wefaq team will never ask you to share this code.'**
   String get wf_otp_privacy_note;
 
-  /// No description provided for @wf_otp_invalid.
+  /// No description provided for @wf_otp_invalid_male.
   ///
   /// In en, this message translates to:
   /// **'Enter the 6-digit code'**
-  String get wf_otp_invalid;
+  String get wf_otp_invalid_male;
+
+  /// No description provided for @wf_otp_invalid_female.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code'**
+  String get wf_otp_invalid_female;
 
   /// No description provided for @wf_otp_resend_done.
   ///
@@ -6086,6 +6152,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The qualities and intentions that matter to you.'**
   String get wf_pb_step5_sub;
+
+  /// No description provided for @wf_pb_children_plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Readiness to have children'**
+  String get wf_pb_children_plan;
 
   /// No description provided for @wf_pb_step6_title.
   ///
@@ -6687,6 +6759,12 @@ abstract class AppLocalizations {
   /// **'Statuses are shown to preview the design.'**
   String get wf_pb_status_demo_note;
 
+  /// No description provided for @wf_pb_status_rejection_reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer note: {reason}'**
+  String wf_pb_status_rejection_reason(String reason);
+
   /// No description provided for @wf_edit_photos_count.
   ///
   /// In en, this message translates to:
@@ -6698,6 +6776,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Under review'**
   String get wf_edit_photos_review;
+
+  /// No description provided for @wf_saved_searches_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved searches yet'**
+  String get wf_saved_searches_empty;
+
+  /// No description provided for @wf_favorites_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved profiles yet'**
+  String get wf_favorites_empty;
+
+  /// No description provided for @wf_interest_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest sent'**
+  String get wf_interest_sent;
+
+  /// No description provided for @wf_present.
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get wf_present;
+
+  /// No description provided for @wf_removed_from_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from favorites'**
+  String get wf_removed_from_saved;
+
+  /// No description provided for @wf_view_contact.
+  ///
+  /// In en, this message translates to:
+  /// **'View contact details'**
+  String get wf_view_contact;
+
+  /// No description provided for @wf_contact_unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact details unlocked'**
+  String get wf_contact_unlocked;
+
+  /// No description provided for @wf_gallery_request.
+  ///
+  /// In en, this message translates to:
+  /// **'Request gallery view'**
+  String get wf_gallery_request;
+
+  /// No description provided for @wf_gallery_requested.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery view requested'**
+  String get wf_gallery_requested;
+
+  /// No description provided for @wf_gallery_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected gallery'**
+  String get wf_gallery_locked;
+
+  /// No description provided for @wf_block_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this member? You will no longer see their profile.'**
+  String get wf_block_confirm;
+
+  /// No description provided for @wf_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Member blocked'**
+  String get wf_blocked;
+
+  /// No description provided for @wf_age.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get wf_age;
+
+  /// No description provided for @wf_mahr.
+  ///
+  /// In en, this message translates to:
+  /// **'Mahr'**
+  String get wf_mahr;
+
+  /// No description provided for @wf_father_occupation.
+  ///
+  /// In en, this message translates to:
+  /// **'Father\'s occupation'**
+  String get wf_father_occupation;
+
+  /// No description provided for @wf_mother_occupation.
+  ///
+  /// In en, this message translates to:
+  /// **'Mother\'s occupation'**
+  String get wf_mother_occupation;
+
+  /// No description provided for @wf_about_parents.
+  ///
+  /// In en, this message translates to:
+  /// **'About parents'**
+  String get wf_about_parents;
+
+  /// No description provided for @wf_about_siblings.
+  ///
+  /// In en, this message translates to:
+  /// **'About siblings'**
+  String get wf_about_siblings;
+
+  /// No description provided for @wf_about_relatives.
+  ///
+  /// In en, this message translates to:
+  /// **'About relatives'**
+  String get wf_about_relatives;
+
+  /// No description provided for @wf_religious_level.
+  ///
+  /// In en, this message translates to:
+  /// **'Religious level'**
+  String get wf_religious_level;
+
+  /// No description provided for @wf_brothers.
+  ///
+  /// In en, this message translates to:
+  /// **'Brothers'**
+  String get wf_brothers;
+
+  /// No description provided for @wf_sisters.
+  ///
+  /// In en, this message translates to:
+  /// **'Sisters'**
+  String get wf_sisters;
 }
 
 class _AppLocalizationsDelegate

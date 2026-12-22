@@ -4,6 +4,11 @@ Date: 2026-11-24
 Base URL: `https://beta.elfnon.com/api/` (`AppConfig.BASE_URL`)
 Registry under review: `lib/core/network/api_endpoints.dart` (39 endpoint constants)
 
+> **Update 2026-12-22:** The registry was reconciled with the WEFAQ API reference
+> and now covers all legacy-evidenced paths (see §10). The counts and tables in
+> §1–§5 describe the pre-reconciliation state from 2026-11-24 and are kept for
+> history.
+
 ## Scope and method
 
 There is no OpenAPI/Postman file for this backend inside the repository, so the
@@ -403,3 +408,37 @@ $paths | Sort-Object
 
 Compare that list with the string values in
 `lib/core/network/api_endpoints.dart`.
+
+## 10. Reconciliation update — 2026-12-22
+
+`lib/core/network/api_endpoints.dart` was rewritten after reconciling against
+the WEFAQ API reference and the legacy inventory above.
+
+- **Registry** — 143 constants / builder methods, grouped by feature. Every
+  legacy-evidenced path in §3 is represented (parameterised paths are builder
+  methods using `Uri.encodeComponent`, e.g. `careerItem(id)`,
+  `publicProfile(id)`, `chatView(id)`). The 13 guessed constants in §4 were
+  removed or corrected (`matchedProfile` is now `member/matched-profile`,
+  `wallet` is now `member/wallet`, `profile` is documented as the editable
+  snapshot, and the bare `home` / `explore` / `search` / `chat` /
+  `notifications` / `referral` / `gallery` / `shortlist` / `ignore` /
+  `interest` paths were dropped in favour of the real endpoints).
+- **New WEFAQ endpoints added** — `registration/options`,
+  `registration/consent`, `member/profile-options`, `member/profile/submit`,
+  `member/profile/status`.
+- **Wired in this pass**
+  - **Profile builder submit / status** — `ProfileRemoteDataSource` sends the
+    multipart `POST member/profile/submit` payload (`data` JSON string plus
+    `photos[]`, `identity_front`, `identity_selfie`) and reads
+    `GET member/profile/status`. `ProfileStatusCubit` / `ProfileStatusPage` now
+    render the server review status, `can_edit` gating and the rejection reason;
+    the `SharedPreferences` draft remains the offline cache.
+  - **Stories** — `StoriesRepository` / `StoriesCubit` / `SuccessStoriesPage`
+    load `GET happy-stories?page=` with skeleton loading, retry, empty state,
+    pull-to-refresh and infinite scroll; story cards and the detail sheet use
+    the server `title`, `details`, `date` and image fields.
+- **Still remaining** — every other row in §6 stays as documented: Discover,
+  Likes, Account dashboard, profile-detail actions, packages/invoices, support,
+  settings actions, manage-profile section saves, guardian, consultations and
+  the signup contract (`docs/REGISTER_FLOW_API.md` §5 lists the open product
+  decisions).

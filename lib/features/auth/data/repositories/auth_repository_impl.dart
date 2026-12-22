@@ -8,6 +8,7 @@ import '../../domain/entities/auth_session.dart';
 import '../../domain/entities/auth_user.dart';
 import '../../domain/entities/password_reset_channel.dart';
 import '../../domain/entities/registration_contact.dart';
+import '../../domain/entities/registration_verification.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_remote_data_source.dart';
 import '../models/auth_session_model.dart';
@@ -127,7 +128,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, String>> confirmRegistrationCode({
+  Future<Either<Failure, RegistrationVerification>> confirmRegistrationCode({
     required RegistrationContact contact,
     required String code,
   }) async {
@@ -135,11 +136,11 @@ class AuthRepositoryImpl implements AuthRepository {
       return const Left(NetworkFailure());
     }
     try {
-      final message = await _remote.confirmRegistrationCode(
+      final verification = await _remote.confirmRegistrationCode(
         contact: contact,
         code: code,
       );
-      return Right(message);
+      return Right(verification);
     } catch (error) {
       return Left(ErrorHandler.handle(error));
     }

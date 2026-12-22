@@ -12,7 +12,8 @@ import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/errors/full_screen_error_widget.dart';
 import '../../../../core/widgets/images/app_image.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
-import '../../../discover/domain/entities/discover_profile.dart';
+import '../../../auth/presentation/controllers/auth_cubit.dart';
+import '../../../auth/presentation/controllers/auth_state.dart';
 import '../../../profile_builder/domain/entities/profile_draft.dart';
 import '../controllers/edit_profile_cubit.dart';
 import '../controllers/edit_profile_state.dart';
@@ -46,10 +47,7 @@ class EditProfilePage extends StatelessWidget {
             child: FullScreenErrorWidget(
               message: state.message,
               buttonText: l10n.core_retry,
-              onRetry:
-                  () => context.read<EditProfileCubit>().load(
-                    seed: buildProfileDraftSeed(l10n),
-                  ),
+              onRetry: () => context.read<EditProfileCubit>().load(),
             ),
           );
         }
@@ -464,11 +462,15 @@ class _PreviewBar extends StatelessWidget {
                   title: l10n.wf_edit_preview,
                   icon: Icons.visibility_outlined,
                   height: 48,
-                  onPressed:
-                      () => context.push(
-                        AppRoutes.profileDetail,
-                        extra: demoDiscoverProfiles.first,
-                      ),
+                  onPressed: () {
+                    final authState = context.read<AuthCubit>().state;
+                    final userId =
+                        authState is AuthAuthenticatedState
+                            ? int.tryParse(authState.user.id) ?? 0
+                            : 0;
+                    if (userId <= 0) return;
+                    context.push(AppRoutes.profileDetail, extra: userId);
+                  },
                 ),
               ),
             ],

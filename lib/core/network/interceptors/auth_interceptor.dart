@@ -32,7 +32,10 @@ class AuthInterceptor extends QueuedInterceptor {
     RequestInterceptorHandler handler,
   ) async {
     final isPublic = publicPaths.any(options.path.contains);
-    if (!isPublic) {
+    final hasExplicitAuthorization = options.headers.keys.any(
+      (key) => key.toLowerCase() == 'authorization',
+    );
+    if (!isPublic && !hasExplicitAuthorization) {
       final token = await _tokenStorage.readAccessToken();
       if (token != null && token.isNotEmpty) {
         options.headers['Authorization'] = 'Bearer $token';
@@ -49,13 +52,13 @@ class AuthInterceptor extends QueuedInterceptor {
     final rejected = _rejectedAuthorization(err);
     if (rejected != null) {
       final current = await _tokenStorage.readAccessToken();
-      // A late 401 for a token that has already been replaced by a newer
-      // sign-in must not end the new session.
-      final isStale =
+      // Only a rejection of the current session token should end that session.
+      // A verification token used for registration is intentionally not stored.
+      final isCurrentSessionToken =
           current != null &&
           current.isNotEmpty &&
-          rejected != 'Bearer $current';
-      if (!isStale) {
+          rejected == 'Bearer $current';
+      if (isCurrentSessionToken) {
         // Drop the rejected token before notifying the app; the callback flips
         // the auth state, and GoRouter's redirect then shows the login screen.
         await _tokenStorage.clear();
