@@ -17,6 +17,20 @@ abstract final class ErrorHandler {
     if (error is Failure) return error;
     if (error is FailureException) return error.failure;
     if (error is ApiBusinessException) {
+      if (error.isRegistered || error.statusCode == 409) {
+        return DuplicateAccountFailure(
+          backendMessage: error.message,
+          statusCode: 409,
+          messageSource: MessageSource.preferBackend,
+        );
+      }
+      if (error.statusCode == 429 || error.retryAfter != null) {
+        return RateLimitFailure(
+          backendMessage: error.message,
+          retryAfter: error.retryAfter,
+          messageSource: MessageSource.preferBackend,
+        );
+      }
       return ServerFailure(
         backendMessage: error.message,
         statusCode: error.statusCode,
@@ -90,14 +104,37 @@ abstract final class ErrorHandler {
 
     String? backendMessage;
     Map<String, dynamic>? errors;
+    bool isRegistered = false;
+    Duration? retryAfter;
+
     if (data is Map) {
       final map = Map<String, dynamic>.from(data);
+      final nested =
+          map['data'] is Map
+              ? Map<String, dynamic>.from(map['data'] as Map)
+              : null;
+
       backendMessage =
-          map['message']?.toString() ??
-          map['error']?.toString() ??
-          map['msg']?.toString();
+          _firstText(map, const ['message', 'error', 'msg', 'reason']) ??
+          (nested == null
+              ? null
+              : _firstText(nested, const [
+                'message',
+                'error',
+                'msg',
+                'reason',
+              ]));
       if (map['errors'] is Map) {
         errors = Map<String, dynamic>.from(map['errors'] as Map);
+      }
+      isRegistered =
+          _resolveRegistered(map['is_registered']) ||
+          _resolveRegistered(nested?['is_registered']);
+      final retrySeconds =
+          _resolveRetryAfter(map['retry_after']) ??
+          _resolveRetryAfter(nested?['retry_after']);
+      if (retrySeconds != null) {
+        retryAfter = Duration(seconds: retrySeconds);
       }
 
       // Aiz-style business statuses returned with HTTP 200.
@@ -114,6 +151,28 @@ abstract final class ErrorHandler {
           messageSource: messageSource,
         );
       }
+    }
+
+    // The duplicate-contact rule wins over the status code: the contract
+    // allows either HTTP 409 or `is_registered: true` in the body.
+    if (statusCode == 409 || isRegistered) {
+      return DuplicateAccountFailure(
+        backendMessage: backendMessage,
+        messageSource: messageSource,
+      );
+    }
+
+    if (statusCode == 429) {
+      final headerSeconds = _resolveRetryAfter(
+        response?.headers.value('retry-after'),
+      );
+      return RateLimitFailure(
+        backendMessage: backendMessage,
+        retryAfter:
+            retryAfter ??
+            (headerSeconds == null ? null : Duration(seconds: headerSeconds)),
+        messageSource: messageSource,
+      );
     }
 
     switch (statusCode) {
@@ -162,6 +221,44 @@ abstract final class ErrorHandler {
           messageSource: messageSource,
         );
     }
+  }
+
+  /// First non-empty human-readable field among [keys].
+  static String? _firstText(Map<String, dynamic> map, List<String> keys) {
+    for (final key in keys) {
+      final value = map[key]?.toString().trim();
+      if (value != null && value.isNotEmpty) return value;
+    }
+    return null;
+  }
+
+  /// The contract may send `is_registered` as a bool, `"true"`/`"1"`, or
+  /// inside a nested body. Accepts every shape and defaults to false.
+  static bool _resolveRegistered(dynamic raw) {
+    if (raw == null) return false;
+    if (raw is bool) return raw;
+    if (raw is num) return raw != 0;
+    final text = raw.toString().trim().toLowerCase();
+    return text == 'true' || text == '1' || text == 'yes';
+  }
+
+  /// Converts `retry_after` (seconds or an ISO timestamp) into seconds.
+  static int? _resolveRetryAfter(dynamic raw) {
+    if (raw == null) return null;
+    if (raw is num) {
+      final seconds = raw.toInt();
+      return seconds > 0 ? seconds : null;
+    }
+    final text = raw.toString().trim();
+    if (text.isEmpty) return null;
+    final direct = int.tryParse(text);
+    if (direct != null) return direct > 0 ? direct : null;
+    final date = DateTime.tryParse(text);
+    if (date != null) {
+      final seconds = date.difference(DateTime.now()).inSeconds;
+      return seconds > 0 ? seconds : null;
+    }
+    return null;
   }
 
   /// Convenience for data sources that need to throw a typed exception

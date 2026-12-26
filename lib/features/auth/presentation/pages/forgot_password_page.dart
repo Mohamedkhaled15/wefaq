@@ -119,7 +119,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                               Directionality.of(context) == TextDirection.rtl
                                   ? Icons.arrow_forward_rounded
                                   : Icons.arrow_back_rounded,
-                          tooltip: l10n.wf_back,
+                          tooltip: 'Back',
                           onPressed: () {
                             if (context.canPop()) {
                               context.pop();

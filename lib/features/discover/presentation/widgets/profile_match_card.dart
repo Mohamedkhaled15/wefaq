@@ -1,87 +1,70 @@
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/theme/global_theme_ext.dart';
+
+import '../../../../core/localization/app_language.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/theme/global_theme_ext.dart';
-import '../../../../core/widgets/images/app_image.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
-import '../../domain/entities/member_card.dart';
+import '../../domain/entities/discover_profile.dart';
 
-/// The tall member card from the Discover feed backed by [MemberCard].
+/// The tall member card from the Discover feed.
 class ProfileMatchCard extends StatelessWidget {
   const ProfileMatchCard({
     super.key,
     required this.profile,
-    this.isBusy = false,
     this.onInterested,
     this.onNotInterested,
-    this.onToggleShortlist,
     this.onOpen,
   });
 
-  final MemberCard profile;
-  final bool isBusy;
+  final DiscoverProfile profile;
   final VoidCallback? onInterested;
   final VoidCallback? onNotInterested;
-  final VoidCallback? onToggleShortlist;
   final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
-
-    final traits = <String>[
-      if (profile.height.trim().isNotEmpty) profile.height.trim(),
-      if (profile.caste.trim().isNotEmpty) profile.caste.trim(),
-      if (profile.motherTongue.trim().isNotEmpty) profile.motherTongue.trim(),
-    ];
-
-    final interestAlreadyHandled =
-        profile.interestSent || profile.interestReceived;
+    final isArabic = AppLanguage.isArabic;
 
     return WefaqCard(
       padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _PhotoHeader(
-            profile: profile,
-            isBusy: isBusy,
-            onToggleShortlist: onToggleShortlist,
-            onOpen: onOpen,
-          ),
+          _PhotoHeader(profile: profile, onOpen: onOpen),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
             child: Row(
               children: [
-                if (profile.isPremium) ...[
+                if (profile.isVerified) ...[
                   WefaqPill(
-                    text: l10n.wf_premium,
+                    text: l10n.wf_verified,
                     tone: WefaqPillTone.gold,
-                    icon: Icons.workspace_premium_outlined,
-                    dense: true,
-                  ),
-                  const SizedBox(width: 6),
-                ] else ...[
-                  WefaqPill(
-                    text: l10n.wf_free_membership,
-                    tone: WefaqPillTone.muted,
-                    icon: Icons.person_outline_rounded,
+                    icon: Icons.verified_outlined,
                     dense: true,
                   ),
                   const SizedBox(width: 6),
                 ],
+                WefaqPill(
+                  text:
+                      profile.membership == 'Free'
+                          ? l10n.wf_free_membership
+                          : profile.membership,
+                  tone: WefaqPillTone.gold,
+                  icon: Icons.workspace_premium_outlined,
+                  dense: true,
+                ),
                 const Spacer(),
-                if (profile.matchPercent > 0) ...[
-                  WefaqPill(
-                    text: l10n.wf_match_percent('${profile.matchPercent}'),
-                    tone: WefaqPillTone.plum,
-                    icon: Icons.auto_awesome,
-                    dense: true,
-                  ),
-                  const SizedBox(width: 4),
-                ],
+                WefaqPill(
+                  text: l10n.wf_match_percent('${profile.matchPercent}'),
+                  tone: WefaqPillTone.plum,
+                  icon: Icons.auto_awesome,
+                  dense: true,
+                ),
+                const SizedBox(width: 4),
                 Icon(
                   Icons.chevron_right_rounded,
                   size: 16,
@@ -90,51 +73,79 @@ class ProfileMatchCard extends StatelessWidget {
               ],
             ),
           ),
-          if (traits.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
-              child: Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  for (final trait in traits)
-                    WefaqPill(
-                      text: trait,
-                      tone: WefaqPillTone.soft,
-                      dense: true,
-                    ),
-                ],
-              ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final trait in profile.traits)
+                  WefaqPill(
+                    text: trait.resolve(isArabic),
+                    tone: WefaqPillTone.soft,
+                    dense: true,
+                  ),
+              ],
             ),
-          if (profile.maritalStatus.trim().isNotEmpty ||
-              profile.religion.trim().isNotEmpty ||
-              profile.country.trim().isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 14, 12, 0),
-              child: _InfoStrip(profile: profile),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 14, 12, 0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _InfoColumn(
+                  label: l10n.wf_marital_status,
+                  value: profile.maritalStatus.resolve(isArabic),
+                ),
+                const _InfoDivider(),
+                _InfoColumn(
+                  label: l10n.wf_religion,
+                  value: profile.religion.resolve(isArabic),
+                ),
+                const _InfoDivider(),
+                _InfoColumn(
+                  label: l10n.wf_nationality,
+                  value: profile.nationality.resolve(isArabic),
+                  flag: _flagFor(profile.nationality.en),
+                ),
+              ],
             ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+            child: Row(
+              children: [
+                Container(
+                  width: 7,
+                  height: 7,
+                  decoration: BoxDecoration(
+                    color: AppColors.success,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  l10n.wf_active_now,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: context.inkColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
             child: Row(
               children: [
                 Expanded(
                   child: _ActionButton(
-                    label:
-                        profile.interestSent
-                            ? l10n.wf_interest_sent
-                            : profile.interestReceived
-                            ? l10n.wf_interested_in_you
-                            : l10n.wf_suitable,
-                    icon:
-                        profile.interestSent
-                            ? Icons.check_rounded
-                            : Icons.auto_awesome,
+                    label: l10n.wf_suitable,
+                    icon: Icons.auto_awesome,
                     filled: true,
-                    isBusy: isBusy,
-                    onTap:
-                        (isBusy || interestAlreadyHandled)
-                            ? null
-                            : onInterested,
+                    onTap: onInterested,
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -143,7 +154,7 @@ class ProfileMatchCard extends StatelessWidget {
                     label: l10n.wf_not_suitable,
                     icon: Icons.close_rounded,
                     filled: false,
-                    onTap: isBusy ? null : onNotInterested,
+                    onTap: onNotInterested,
                   ),
                 ),
               ],
@@ -153,60 +164,28 @@ class ProfileMatchCard extends StatelessWidget {
       ),
     );
   }
-}
 
-class _InfoStrip extends StatelessWidget {
-  const _InfoStrip({required this.profile});
-
-  final MemberCard profile;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppStrings.of(context);
-    final items = <({String label, String value})>[
-      if (profile.maritalStatus.trim().isNotEmpty)
-        (label: l10n.wf_marital_status, value: profile.maritalStatus.trim()),
-      if (profile.religion.trim().isNotEmpty)
-        (label: l10n.wf_religion, value: profile.religion.trim()),
-      if (profile.country.trim().isNotEmpty)
-        (label: l10n.wf_nationality, value: profile.country.trim()),
-    ];
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (var i = 0; i < items.length; i++) ...[
-          if (i > 0) const _InfoDivider(),
-          _InfoColumn(label: items[i].label, value: items[i].value),
-        ],
-      ],
-    );
+  static String? _flagFor(String nationality) {
+    return switch (nationality) {
+      'Saudi' => '🇸🇦',
+      'Emirati' => '🇦🇪',
+      'Egyptian' => '🇪🇬',
+      'Qatari' => '🇶🇦',
+      _ => null,
+    };
   }
 }
 
 class _PhotoHeader extends StatelessWidget {
-  const _PhotoHeader({
-    required this.profile,
-    required this.isBusy,
-    this.onToggleShortlist,
-    this.onOpen,
-  });
+  const _PhotoHeader({required this.profile, this.onOpen});
 
-  final MemberCard profile;
-  final bool isBusy;
-  final VoidCallback? onToggleShortlist;
+  final DiscoverProfile profile;
   final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
-    final showPhoto = profile.hasPhoto && !profile.profileViewRequestStatus;
-    final displayName =
-        profile.name.trim().isNotEmpty ? profile.name.trim() : profile.code;
-    final title =
-        profile.age > 0 && displayName.isNotEmpty
-            ? l10n.wf_name_age(displayName, '${profile.age}')
-            : displayName;
+    final isArabic = AppLanguage.isArabic;
 
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(
@@ -217,10 +196,7 @@ class _PhotoHeader extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            if (showPhoto)
-              AppImage(path: profile.photo, fit: BoxFit.cover)
-            else
-              const ProtectedPhoto(),
+            const ProtectedPhoto(),
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -233,66 +209,69 @@ class _PhotoHeader extends StatelessWidget {
                 ),
               ),
             ),
-            if (!showPhoto)
-              PositionedDirectional(
-                top: 12,
-                start: 12,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 9,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.white.withValues(alpha: 0.92),
-                    borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.lock_outline_rounded,
-                        size: 11,
-                        color: AppColors.primary,
+            PositionedDirectional(
+              top: 12,
+              start: 12,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.white.withValues(alpha: 0.92),
+                      borderRadius: BorderRadius.circular(
+                        WefaqStyle.pillRadius,
                       ),
-                      const SizedBox(width: 4),
-                      Text(
-                        l10n.wf_protected_photo,
-                        style: const TextStyle(
-                          fontFamily: AppTypography.fontFamily,
-                          fontSize: 9,
-                          fontWeight: FontWeight.w600,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.lock_outline_rounded,
+                          size: 11,
                           color: AppColors.primary,
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 4),
+                        Text(
+                          l10n.wf_protected_photo,
+                          style: TextStyle(
+                            fontFamily: AppTypography.fontFamily,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ),
-            Positioned.fill(
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(onTap: onOpen),
+                  if (profile.isNew) ...[
+                    const SizedBox(height: 6),
+                    WefaqPill(
+                      text: l10n.wf_new,
+                      tone: WefaqPillTone.peach,
+                      dense: true,
+                    ),
+                  ],
+                ],
               ),
             ),
             PositionedDirectional(
               top: 12,
               end: 12,
-              child: GestureDetector(
-                onTap: isBusy ? null : onToggleShortlist,
-                child: Container(
-                  width: 34,
-                  height: 34,
-                  decoration: BoxDecoration(
-                    color: AppColors.white.withValues(alpha: 0.94),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    profile.isShortlisted
-                        ? Icons.bookmark_rounded
-                        : Icons.bookmark_border_rounded,
-                    size: 18,
-                    color: AppColors.primary,
-                  ),
+              child: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: AppColors.white.withValues(alpha: 0.94),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.bookmark_border_rounded,
+                  size: 18,
+                  color: AppColors.primary,
                 ),
               ),
             ),
@@ -300,37 +279,78 @@ class _PhotoHeader extends StatelessWidget {
               start: 14,
               end: 14,
               bottom: 12,
-              child: IgnorePointer(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (title.isNotEmpty)
-                      Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontFamily: AppTypography.fontFamily,
-                          fontSize: 22,
-                          height: 1.2,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.white,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          l10n.wf_name_age(
+                            profile.name.resolve(isArabic),
+                            '${profile.age}',
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: AppTypography.fontFamily,
+                            fontSize: 22,
+                            height: 1.2,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.white,
+                          ),
                         ),
                       ),
-                    if (profile.code.trim().isNotEmpty) ...[
-                      const SizedBox(height: 2),
+                      if (profile.isVerified) ...[
+                        const SizedBox(width: 6),
+                        const Icon(
+                          Icons.verified_rounded,
+                          size: 17,
+                          color: AppColors.accent,
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    profile.profession.resolve(isArabic),
+                    style: TextStyle(
+                      fontFamily: AppTypography.fontFamily,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.white.withValues(alpha: 0.88),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Row(
+                    children: [
+                      Container(
+                        width: 5,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: AppColors.lightGrey,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
                       Text(
-                        '${l10n.common_screen_member_id}${profile.code.trim()}',
+                        l10n.wf_distance_km('${profile.distanceKm}'),
                         style: TextStyle(
                           fontFamily: AppTypography.fontFamily,
-                          fontSize: 10,
+                          fontSize: 8,
                           fontWeight: FontWeight.w500,
-                          color: AppColors.white.withValues(alpha: 0.88),
+                          color: AppColors.white.withValues(alpha: 0.82),
                         ),
                       ),
                     ],
-                  ],
-                ),
+                  ),
+                ],
+              ),
+            ),
+            Positioned.fill(
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(onTap: onOpen),
               ),
             ),
           ],
@@ -341,10 +361,11 @@ class _PhotoHeader extends StatelessWidget {
 }
 
 class _InfoColumn extends StatelessWidget {
-  const _InfoColumn({required this.label, required this.value});
+  const _InfoColumn({required this.label, required this.value, this.flag});
 
   final String label;
   final String value;
+  final String? flag;
 
   @override
   Widget build(BuildContext context) {
@@ -362,17 +383,27 @@ class _InfoColumn extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 2),
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontSize: 11,
-              height: 1.4,
-              fontWeight: FontWeight.w700,
-              color: context.inkColor,
-            ),
+          Row(
+            children: [
+              if (flag != null) ...[
+                Text(flag!, style: TextStyle(fontSize: 12)),
+                const SizedBox(width: 4),
+              ],
+              Flexible(
+                child: Text(
+                  value,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 11,
+                    height: 1.4,
+                    fontWeight: FontWeight.w700,
+                    color: context.inkColor,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -399,28 +430,20 @@ class _ActionButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.filled,
-    this.isBusy = false,
     this.onTap,
   });
 
   final String label;
   final IconData icon;
   final bool filled;
-  final bool isBusy;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final enabled = onTap != null;
-    final bgColor =
-        filled
-            ? AppColors.primary.withValues(alpha: enabled ? 1 : 0.6)
-            : context.cardColor;
-
     return SizedBox(
       height: 46,
       child: Material(
-        color: bgColor,
+        color: filled ? AppColors.primary : AppColors.white,
         borderRadius: BorderRadius.circular(12),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -433,21 +456,11 @@ class _ActionButton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (isBusy && filled)
-                  const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: AppColors.white,
-                    ),
-                  )
-                else
-                  Icon(
-                    icon,
-                    size: 16,
-                    color: filled ? AppColors.white : context.mutedColor,
-                  ),
+                Icon(
+                  icon,
+                  size: 16,
+                  color: filled ? AppColors.white : context.mutedColor,
+                ),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(

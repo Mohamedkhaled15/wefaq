@@ -29,7 +29,10 @@ class _StepIdentityState extends State<StepIdentity> {
   Future<void> _pick({required bool front}) async {
     final l10n = AppStrings.of(context);
     try {
-      final picked = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 85);
+      final picked = await _picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 85,
+      );
       if (!mounted || picked == null) return;
 
       widget.onChanged(
@@ -50,14 +53,19 @@ class _StepIdentityState extends State<StepIdentity> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        WizardStepHeader(title: l10n.wf_pb_step10_title, subtitle: l10n.wf_pb_step10_sub),
+        WizardStepHeader(
+          title: l10n.wf_pb_step10_title,
+          subtitle: l10n.wf_pb_step10_sub,
+        ),
         const SizedBox(height: 20),
         WizardSelectField(
           label: l10n.wf_pb_identity_type,
           isRequired: true,
           options: identityTypeOptions(l10n),
           value: widget.draft.identityType,
-          onChanged: (value) => widget.onChanged(widget.draft.copyWith(identityType: value)),
+          onChanged:
+              (value) =>
+                  widget.onChanged(widget.draft.copyWith(identityType: value)),
         ),
         const SizedBox(height: 18),
         WizardTextField(
@@ -65,7 +73,10 @@ class _StepIdentityState extends State<StepIdentity> {
           isRequired: true,
           value: widget.draft.identityNumber,
           keyboardType: TextInputType.number,
-          onChanged: (value) => widget.onChanged(widget.draft.copyWith(identityNumber: value)),
+          onChanged:
+              (value) => widget.onChanged(
+                widget.draft.copyWith(identityNumber: value),
+              ),
         ),
         const SizedBox(height: 20),
         _UploadCard(
@@ -92,7 +103,11 @@ class _StepIdentityState extends State<StepIdentity> {
           ),
           child: Row(
             children: [
-              Icon(Icons.lock_outline_rounded, size: 16, color: context.colorScheme.primary),
+              Icon(
+                Icons.lock_outline_rounded,
+                size: 16,
+                color: context.colorScheme.primary,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -154,7 +169,9 @@ class _UploadCard extends StatelessWidget {
                         fit: StackFit.expand,
                         children: [
                           ClipRRect(
-                            borderRadius: BorderRadius.circular(WefaqStyle.fieldRadius),
+                            borderRadius: BorderRadius.circular(
+                              WefaqStyle.fieldRadius,
+                            ),
                             child: Image.file(
                               File(path),
                               fit: BoxFit.cover,
@@ -172,11 +189,16 @@ class _UploadCard extends StatelessWidget {
                             bottom: 8,
                             end: 8,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
                                 color: context.cardColor,
                                 borderRadius: BorderRadius.circular(99),
-                                border: Border.all(color: context.hairlineColor),
+                                border: Border.all(
+                                  color: context.hairlineColor,
+                                ),
                               ),
                               child: Text(
                                 replaceLabel,
@@ -194,7 +216,6 @@ class _UploadCard extends StatelessWidget {
                       : Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          SizedBox(width: 100),
                           Icon(
                             Icons.upload_file_outlined,
                             size: 24,

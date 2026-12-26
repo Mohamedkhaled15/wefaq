@@ -7,11 +7,30 @@ enum ProfileDraftStatus {
   published,
   rejected;
 
+  /// Accepts both the local camelCase codes and the backend spellings.
   static ProfileDraftStatus fromCode(String? code) {
-    return switch (code) {
-      'underReview' => ProfileDraftStatus.underReview,
-      'published' => ProfileDraftStatus.published,
-      'rejected' => ProfileDraftStatus.rejected,
+    final normalized = (code ?? '')
+        .trim()
+        .toLowerCase()
+        .replaceAll('-', '_')
+        .replaceAll(' ', '_');
+
+    return switch (normalized) {
+      'underreview' ||
+      'under_review' ||
+      'pending' ||
+      'submitted' ||
+      'in_review' ||
+      'review' ||
+      'reviewing' => ProfileDraftStatus.underReview,
+      'published' ||
+      'approved' ||
+      'live' ||
+      'active' => ProfileDraftStatus.published,
+      'rejected' ||
+      'changes_requested' ||
+      'needs_changes' ||
+      'declined' => ProfileDraftStatus.rejected,
       _ => ProfileDraftStatus.draft,
     };
   }
@@ -23,6 +42,12 @@ enum ProfileDraftStatus {
 /// draft survives a language switch. Empty strings and zeros mean "not set".
 class ProfileDraft extends Equatable {
   const ProfileDraft({
+    this.firstName = '',
+    this.lastName = '',
+    this.gender = '',
+    this.dateOfBirth = '',
+    this.onBehalf = 2,
+    this.maritalStatusId = 0,
     this.nationality = '',
     this.maritalStatus = '',
     this.housing = '',
@@ -78,6 +103,22 @@ class ProfileDraft extends Equatable {
     this.status = ProfileDraftStatus.draft,
     this.updatedAt,
   });
+
+  /// Personal details required by `POST /member/profile/submit`.
+  final String firstName;
+  final String lastName;
+
+  /// `male` / `female` (wire values).
+  final String gender;
+
+  /// ISO `yyyy-MM-dd`, or an empty string when not set.
+  final String dateOfBirth;
+
+  /// Relationship of the registrant to the profile owner (default: myself).
+  final int onBehalf;
+
+  /// Backend marital status id (1 divorced, 2 single, 3 married, 4 widowed).
+  final int maritalStatusId;
 
   final String nationality;
   final String maritalStatus;
@@ -144,9 +185,34 @@ class ProfileDraft extends Equatable {
   final ProfileDraftStatus status;
   final DateTime? updatedAt;
 
+  /// Backend id for the selected marital status code.
+  int get resolvedMaritalStatusId {
+    if (maritalStatusId > 0) return maritalStatusId;
+    return switch (maritalStatus) {
+      'never' => 2,
+      'divorced' => 1,
+      'married' => 3,
+      'widowed' => 4,
+      _ => 0,
+    };
+  }
+
+  /// Whether the six fields required by the profile submit contract are set.
+  bool get hasBasics =>
+      firstName.trim().isNotEmpty &&
+      lastName.trim().isNotEmpty &&
+      gender.trim().isNotEmpty &&
+      dateOfBirth.trim().isNotEmpty &&
+      onBehalf > 0 &&
+      resolvedMaritalStatusId > 0;
+
   /// Percentage of the profile that is filled, shown in the wizard header.
   double get completion {
     final checks = <bool>[
+      firstName.isNotEmpty,
+      lastName.isNotEmpty,
+      gender.isNotEmpty,
+      dateOfBirth.isNotEmpty,
       nationality.isNotEmpty,
       maritalStatus.isNotEmpty,
       housing.isNotEmpty,
@@ -178,6 +244,12 @@ class ProfileDraft extends Equatable {
   int get completionPercent => (completion * 100).round();
 
   ProfileDraft copyWith({
+    String? firstName,
+    String? lastName,
+    String? gender,
+    String? dateOfBirth,
+    int? onBehalf,
+    int? maritalStatusId,
     String? nationality,
     String? maritalStatus,
     String? housing,
@@ -234,6 +306,12 @@ class ProfileDraft extends Equatable {
     DateTime? updatedAt,
   }) {
     return ProfileDraft(
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
+      gender: gender ?? this.gender,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      onBehalf: onBehalf ?? this.onBehalf,
+      maritalStatusId: maritalStatusId ?? this.maritalStatusId,
       nationality: nationality ?? this.nationality,
       maritalStatus: maritalStatus ?? this.maritalStatus,
       housing: housing ?? this.housing,
@@ -293,6 +371,12 @@ class ProfileDraft extends Equatable {
 
   @override
   List<Object?> get props => [
+    firstName,
+    lastName,
+    gender,
+    dateOfBirth,
+    onBehalf,
+    maritalStatusId,
     nationality,
     maritalStatus,
     housing,

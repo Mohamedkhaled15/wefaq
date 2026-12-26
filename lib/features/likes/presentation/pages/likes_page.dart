@@ -1,23 +1,16 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
+import '../../../../core/theme/global_theme_ext.dart';
+
+import '../../../../core/localization/app_language.dart';
 import '../../../../core/localization/app_strings.dart';
-import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/theme/global_theme_ext.dart';
-import '../../../../core/widgets/errors/full_screen_error_widget.dart';
-import '../../../../core/widgets/images/app_image.dart';
-import '../../../../core/widgets/states/empty_state_widget.dart';
 import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
-import '../../domain/entities/interest_member.dart';
-import '../controllers/likes_cubit.dart';
-import '../controllers/likes_state.dart';
+import '../../../discover/domain/entities/discover_profile.dart';
 
-/// People who showed interest (`GET member/interest-requests`) and interests
-/// sent by the signed-in member (`GET member/my-interests`).
+/// People who liked or viewed the member, from Figma "MainApp 78:19953".
 class LikesPage extends StatefulWidget {
   const LikesPage({super.key});
 
@@ -26,327 +19,116 @@ class LikesPage extends StatefulWidget {
 }
 
 class _LikesPageState extends State<LikesPage> {
-  final ScrollController _scrollController = ScrollController();
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController.addListener(_onScroll);
-  }
-
-  @override
-  void dispose() {
-    _scrollController
-      ..removeListener(_onScroll)
-      ..dispose();
-    super.dispose();
-  }
-
-  void _onScroll() {
-    if (!_scrollController.hasClients) return;
-    final position = _scrollController.position;
-    if (position.pixels >= position.maxScrollExtent - 200) {
-      context.read<LikesCubit>().loadNextPage();
-    }
-  }
+  int _segment = 0;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
+    final isArabic = AppLanguage.isArabic;
+    final profiles = demoDiscoverProfiles.take(3).toList();
 
     return WefaqScaffold(
-      child: BlocBuilder<LikesCubit, LikesState>(
-        builder: (context, state) {
-          if (state is LikesInitialState || state is LikesLoadingState) {
-            return Column(
-              children: [
-                WefaqPageHeader(
-                  title: l10n.wf_likes_title,
-                  subtitle: l10n.wf_likes_subtitle,
-                  showLogo: false,
+      child: ListView(
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [
+          WefaqPageHeader(
+            title: l10n.wf_likes_title,
+            subtitle: l10n.wf_likes_subtitle,
+            showLogo: false,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: WefaqStyle.pagePadding,
+            ),
+            child: WefaqSegment(
+              index: _segment,
+              layout: WefaqSegmentLayout.stacked,
+              onChanged: (value) => setState(() => _segment = value),
+              items: [
+                WefaqSegmentItem(
+                  label: l10n.wf_liked_me,
+                  icon: Icons.favorite_border_rounded,
                 ),
-                const Expanded(
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-              ],
-            );
-          }
-
-          if (state is LikesErrorState) {
-            return Column(
-              children: [
-                WefaqPageHeader(
-                  title: l10n.wf_likes_title,
-                  subtitle: l10n.wf_likes_subtitle,
-                  showLogo: false,
-                ),
-                Expanded(
-                  child: FullScreenErrorWidget(
-                    message: state.message,
-                    onRetry: () => context.read<LikesCubit>().load(),
-                  ),
+                WefaqSegmentItem(
+                  label: l10n.wf_viewed_me,
+                  icon: Icons.visibility_outlined,
                 ),
               ],
-            );
-          }
-
-          final loaded = state as LikesLoadedState;
-          final cubit = context.read<LikesCubit>();
-
-          return RefreshIndicator(
-            onRefresh: () async {
-              final error = await cubit.refresh();
-              if (!context.mounted || error == null) return;
-              AppToast.showError(context, message: error);
-            },
-            child: ListView(
-              controller: _scrollController,
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.only(bottom: 24),
-              children: [
-                WefaqPageHeader(
-                  title: l10n.wf_likes_title,
-                  subtitle: l10n.wf_likes_subtitle,
-                  showLogo: false,
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: WefaqStyle.pagePadding,
+            ),
+          ),
+          const SizedBox(height: 14),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
+            child: _WefaqPlusCard(),
+          ),
+          const SizedBox(height: 16),
+          for (final profile in profiles)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                WefaqStyle.pagePadding,
+                0,
+                WefaqStyle.pagePadding,
+                10,
+              ),
+              child: _LikeTile(profile: profile, isArabic: isArabic),
+            ),
+          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: WefaqStyle.pagePadding,
+            ),
+            child: WefaqCard(
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: context.tileColor,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(
+                      Icons.shield_outlined,
+                      size: 18,
+                      color: AppColors.primary,
+                    ),
                   ),
-                  child: WefaqSegment(
-                    index: loaded.segment,
-                    layout: WefaqSegmentLayout.stacked,
-                    onChanged: cubit.selectSegment,
-                    items: [
-                      WefaqSegmentItem(
-                        label: l10n.wf_liked_me,
-                        icon: Icons.favorite_border_rounded,
-                      ),
-                      WefaqSegmentItem(
-                        label: l10n.grid_my_interest,
-                        icon: Icons.send_outlined,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 14),
-                const Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: WefaqStyle.pagePadding,
-                  ),
-                  child: _WefaqPlusCard(),
-                ),
-                const SizedBox(height: 16),
-                if (loaded.segment == LikesLoadedState.receivedSegment)
-                  ..._buildReceived(context, loaded)
-                else
-                  ..._buildSent(context, loaded),
-                const SizedBox(height: 6),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: WefaqStyle.pagePadding,
-                  ),
-                  child: WefaqCard(
-                    padding: const EdgeInsets.all(14),
-                    child: Row(
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          width: 34,
-                          height: 34,
-                          decoration: BoxDecoration(
-                            color: context.tileColor,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: const Icon(
-                            Icons.shield_outlined,
-                            size: 18,
-                            color: AppColors.primary,
+                        Text(
+                          l10n.wf_safe_space_title,
+                          style: TextStyle(
+                            fontFamily: AppTypography.fontFamily,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: context.inkColor,
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n.wf_safe_space_title,
-                                style: TextStyle(
-                                  fontFamily: AppTypography.fontFamily,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: context.inkColor,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                l10n.wf_safe_space_body,
-                                style: TextStyle(
-                                  fontFamily: AppTypography.fontFamily,
-                                  fontSize: 10,
-                                  height: 1.6,
-                                  color: context.mutedColor,
-                                ),
-                              ),
-                            ],
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.wf_safe_space_body,
+                          style: TextStyle(
+                            fontFamily: AppTypography.fontFamily,
+                            fontSize: 10,
+                            height: 1.6,
+                            color: context.mutedColor,
                           ),
                         ),
                       ],
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          );
-        },
+          ),
+        ],
       ),
     );
-  }
-
-  List<Widget> _buildReceived(BuildContext context, LikesLoadedState state) {
-    final l10n = AppStrings.of(context);
-    final cubit = context.read<LikesCubit>();
-
-    if (state.received.isEmpty) {
-      return [
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: WefaqStyle.pagePadding,
-            vertical: 20,
-          ),
-          child: EmptyStateWidget(
-            title: l10n.common_no_data,
-            message: '',
-            icon: Icons.favorite_border_rounded,
-          ),
-        ),
-      ];
-    }
-
-    return [
-      for (final item in state.received)
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            WefaqStyle.pagePadding,
-            0,
-            WefaqStyle.pagePadding,
-            10,
-          ),
-          child: _ReceivedInterestTile(
-            member: item,
-            isBusy: state.actingInterestId == item.interestId,
-            onOpen: () => _openProfile(context, item.userId),
-            onAccept: () async {
-              final error = await cubit.accept(item.interestId);
-              if (!context.mounted) return;
-              if (error != null) {
-                AppToast.showError(context, message: error);
-              } else {
-                AppToast.showSuccess(context, message: l10n.wf_accept);
-              }
-            },
-            onReject: () async {
-              final error = await cubit.reject(item.interestId);
-              if (!context.mounted) return;
-              if (error != null) {
-                AppToast.showError(context, message: error);
-              } else {
-                AppToast.showSuccess(context, message: l10n.wf_reject);
-              }
-            },
-          ),
-        ),
-      if (state.receivedLoadingMore)
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 16),
-          child: Center(child: CircularProgressIndicator(strokeWidth: 2.4)),
-        )
-      else if (state.receivedErrorMessage != null)
-        Center(
-          child: TextButton(
-            onPressed: cubit.loadNextPage,
-            child: Text(l10n.core_retry),
-          ),
-        ),
-    ];
-  }
-
-  List<Widget> _buildSent(BuildContext context, LikesLoadedState state) {
-    final l10n = AppStrings.of(context);
-    final cubit = context.read<LikesCubit>();
-
-    if (state.sentLoading && state.sent.isEmpty) {
-      return const [
-        Padding(
-          padding: EdgeInsets.symmetric(vertical: 40),
-          child: Center(child: CircularProgressIndicator()),
-        ),
-      ];
-    }
-
-    if (state.sentErrorMessage != null && state.sent.isEmpty) {
-      return [
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: WefaqStyle.pagePadding,
-            vertical: 20,
-          ),
-          child: FullScreenErrorWidget(
-            message: state.sentErrorMessage!,
-            onRetry: cubit.loadSentFirstPage,
-          ),
-        ),
-      ];
-    }
-
-    if (state.sent.isEmpty) {
-      return [
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: WefaqStyle.pagePadding,
-            vertical: 20,
-          ),
-          child: EmptyStateWidget(
-            title: l10n.common_no_data,
-            message: '',
-            icon: Icons.send_outlined,
-          ),
-        ),
-      ];
-    }
-
-    return [
-      for (final item in state.sent)
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            WefaqStyle.pagePadding,
-            0,
-            WefaqStyle.pagePadding,
-            10,
-          ),
-          child: _SentInterestTile(
-            member: item,
-            onOpen: () => _openProfile(context, item.userId),
-          ),
-        ),
-      if (state.sentLoadingMore)
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 16),
-          child: Center(child: CircularProgressIndicator(strokeWidth: 2.4)),
-        )
-      else if (state.sentErrorMessage != null)
-        Center(
-          child: TextButton(
-            onPressed: cubit.loadNextPage,
-            child: Text(l10n.core_retry),
-          ),
-        ),
-    ];
-  }
-
-  void _openProfile(BuildContext context, int userId) {
-    if (userId <= 0) return;
-    context.push(AppRoutes.profileDetail, extra: userId);
   }
 }
 
@@ -357,263 +139,109 @@ class _WefaqPlusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
 
-    return GestureDetector(
-      onTap: () => context.go(AppRoutes.packages),
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          gradient: AppColors.plumGradient,
-          borderRadius: BorderRadius.circular(WefaqStyle.cardRadius),
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF6B3468), AppColors.primary],
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        l10n.wf_wefaq_plus,
-                        style: const TextStyle(
-                          fontFamily: AppTypography.fontFamily,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.white,
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.premium,
-                          borderRadius: BorderRadius.circular(
-                            WefaqStyle.pillRadius,
-                          ),
-                        ),
-                        child: const Icon(
-                          Icons.star_rounded,
-                          size: 9,
-                          color: AppColors.white,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.wf_wefaq_plus_desc,
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 10,
-                      height: 1.6,
-                      color: AppColors.white.withValues(alpha: 0.82),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            const Icon(
-              Icons.chevron_right_rounded,
-              size: 18,
-              color: AppColors.white,
-            ),
-          ],
-        ),
+        borderRadius: BorderRadius.circular(WefaqStyle.cardRadius),
       ),
-    );
-  }
-}
-
-class _ReceivedInterestTile extends StatelessWidget {
-  const _ReceivedInterestTile({
-    required this.member,
-    required this.isBusy,
-    required this.onOpen,
-    required this.onAccept,
-    required this.onReject,
-  });
-
-  final InterestMember member;
-  final bool isBusy;
-  final VoidCallback onOpen;
-  final VoidCallback onAccept;
-  final VoidCallback onReject;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppStrings.of(context);
-    final title =
-        member.age > 0 && member.name.trim().isNotEmpty
-            ? l10n.wf_name_age(member.name.trim(), '${member.age}')
-            : member.name.trim();
-    final subtitle = [
-      if (member.country.trim().isNotEmpty) member.country.trim(),
-      if (member.religion.trim().isNotEmpty) member.religion.trim(),
-    ].join(' · ');
-    final isApproved = member.status.trim().toLowerCase() == 'approved';
-
-    return WefaqCard(
-      padding: const EdgeInsets.all(10),
-      onTap: onOpen,
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: SizedBox(
-              width: 72,
-              height: 78,
-              child:
-                  member.hasPhoto
-                      ? AppImage(path: member.photo, fit: BoxFit.cover)
-                      : const ProtectedPhoto(showSheen: false),
-            ),
-          ),
-          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (title.isNotEmpty)
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: context.inkColor,
-                    ),
-                  ),
-                if (subtitle.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 9,
-                      color: context.mutedColor,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(width: 6),
-          if (isBusy)
-            const SizedBox(
-              width: 22,
-              height: 22,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          else if (isApproved)
-            WefaqPill(
-              text: l10n.wf_approved,
-              tone: WefaqPillTone.success,
-              icon: Icons.check_rounded,
-              dense: true,
-            )
-          else
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                GestureDetector(
-                  onTap: onAccept,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(
-                        WefaqStyle.pillRadius,
-                      ),
-                    ),
-                    child: Text(
-                      l10n.wf_accept,
-                      style: const TextStyle(
+                Row(
+                  children: [
+                    Text(
+                      l10n.wf_wefaq_plus,
+                      style: TextStyle(
                         fontFamily: AppTypography.fontFamily,
-                        fontSize: 9,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.white,
                       ),
                     ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.premium,
+                        borderRadius: BorderRadius.circular(
+                          WefaqStyle.pillRadius,
+                        ),
+                      ),
+                      child: const Icon(
+                        Icons.star_rounded,
+                        size: 9,
+                        color: AppColors.white,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.wf_wefaq_plus_desc,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 10,
+                    height: 1.6,
+                    color: AppColors.white.withValues(alpha: 0.82),
                   ),
                 ),
-                const SizedBox(height: 6),
-                GestureDetector(
-                  onTap: onReject,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: context.cardColor,
-                      borderRadius: BorderRadius.circular(
-                        WefaqStyle.pillRadius,
-                      ),
-                      border: WefaqStyle.hairlineOf(context),
-                    ),
-                    child: Text(
-                      l10n.wf_reject,
-                      style: TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w600,
-                        color: context.mutedColor,
-                      ),
-                    ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.wf_likes_quota('3', '5'),
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.premium,
                   ),
                 ),
               ],
             ),
+          ),
+          const SizedBox(width: 8),
+          const Icon(
+            Icons.chevron_right_rounded,
+            size: 18,
+            color: AppColors.white,
+          ),
         ],
       ),
     );
   }
 }
 
-class _SentInterestTile extends StatelessWidget {
-  const _SentInterestTile({required this.member, required this.onOpen});
+class _LikeTile extends StatelessWidget {
+  const _LikeTile({required this.profile, required this.isArabic});
 
-  final InterestMember member;
-  final VoidCallback onOpen;
+  final DiscoverProfile profile;
+  final bool isArabic;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
-    final title =
-        member.age > 0 && member.name.trim().isNotEmpty
-            ? l10n.wf_name_age(member.name.trim(), '${member.age}')
-            : member.name.trim();
-    final subtitle = [
-      if (member.country.trim().isNotEmpty) member.country.trim(),
-      if (member.religion.trim().isNotEmpty) member.religion.trim(),
-    ].join(' · ');
 
     return WefaqCard(
       padding: const EdgeInsets.all(10),
-      onTap: onOpen,
       child: Row(
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: SizedBox(
-              width: 68,
-              height: 68,
-              child:
-                  member.hasPhoto
-                      ? AppImage(path: member.photo, fit: BoxFit.cover)
-                      : const ProtectedPhoto(showSheen: false),
+            child: const SizedBox(
+              width: 76,
+              height: 84,
+              child: ProtectedPhoto(showSheen: false),
             ),
           ),
           const SizedBox(width: 10),
@@ -621,44 +249,65 @@ class _SentInterestTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (title.isNotEmpty)
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: context.inkColor,
-                    ),
+                Text(
+                  l10n.wf_name_age(
+                    profile.name.resolve(isArabic),
+                    '${profile.age}',
                   ),
-                if (subtitle.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 9,
-                      color: context.mutedColor,
-                    ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: context.inkColor,
                   ),
-                ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '${profile.city.resolve(isArabic)} · '
+                  '${l10n.wf_match_percent('${profile.matchPercent}')}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 9,
+                    color: context.mutedColor,
+                  ),
+                ),
                 const SizedBox(height: 6),
                 WefaqPill(
-                  text:
-                      member.status.trim().isNotEmpty
-                          ? member.status.trim()
-                          : l10n.wf_interest_sent,
-                  tone: WefaqPillTone.muted,
+                  text: l10n.wf_interested_in_you,
+                  tone: WefaqPillTone.soft,
                   dense: true,
                 ),
               ],
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: context.mutedColor),
+          const SizedBox(width: 8),
+          GestureDetector(
+            onTap:
+                () => AppToast.showSuccess(
+                  context,
+                  message: l10n.wf_express_interest,
+                ),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(WefaqStyle.pillRadius),
+              ),
+              child: Text(
+                l10n.wf_express_interest,
+                style: TextStyle(
+                  fontFamily: AppTypography.fontFamily,
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.white,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

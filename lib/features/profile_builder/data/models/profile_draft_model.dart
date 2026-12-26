@@ -4,6 +4,12 @@ import '../../domain/entities/profile_draft.dart';
 /// JSON representation of the locally persisted wizard answers.
 class ProfileDraftModel extends ProfileDraft {
   const ProfileDraftModel({
+    super.firstName,
+    super.lastName,
+    super.gender,
+    super.dateOfBirth,
+    super.onBehalf,
+    super.maritalStatusId,
     super.nationality,
     super.maritalStatus,
     super.housing,
@@ -62,6 +68,12 @@ class ProfileDraftModel extends ProfileDraft {
 
   factory ProfileDraftModel.fromJson(Map<String, dynamic> json) {
     return ProfileDraftModel(
+      firstName: json.getString(['firstName', 'first_name']),
+      lastName: json.getString(['lastName', 'last_name']),
+      gender: json.getString(['gender']),
+      dateOfBirth: json.getString(['dateOfBirth', 'date_of_birth']),
+      onBehalf: json.getInt(['onBehalf', 'on_behalf'], defaultValue: 2),
+      maritalStatusId: json.getInt(['maritalStatusId', 'marital_status_id']),
       nationality: json.getString(['nationality']),
       maritalStatus: json.getString(['maritalStatus']),
       housing: json.getString(['housing']),
@@ -125,6 +137,12 @@ class ProfileDraftModel extends ProfileDraft {
 
   factory ProfileDraftModel.fromEntity(ProfileDraft draft) {
     return ProfileDraftModel(
+      firstName: draft.firstName,
+      lastName: draft.lastName,
+      gender: draft.gender,
+      dateOfBirth: draft.dateOfBirth,
+      onBehalf: draft.onBehalf,
+      maritalStatusId: draft.maritalStatusId,
       nationality: draft.nationality,
       maritalStatus: draft.maritalStatus,
       housing: draft.housing,
@@ -183,6 +201,12 @@ class ProfileDraftModel extends ProfileDraft {
   }
 
   ProfileDraft toEntity() => ProfileDraft(
+    firstName: firstName,
+    lastName: lastName,
+    gender: gender,
+    dateOfBirth: dateOfBirth,
+    onBehalf: onBehalf,
+    maritalStatusId: maritalStatusId,
     nationality: nationality,
     maritalStatus: maritalStatus,
     housing: housing,
@@ -241,6 +265,12 @@ class ProfileDraftModel extends ProfileDraft {
 
   Map<String, dynamic> toJson() {
     return {
+      'firstName': firstName,
+      'lastName': lastName,
+      'gender': gender,
+      'dateOfBirth': dateOfBirth,
+      'onBehalf': onBehalf,
+      'maritalStatusId': maritalStatusId,
       'nationality': nationality,
       'maritalStatus': maritalStatus,
       'housing': housing,
@@ -295,66 +325,6 @@ class ProfileDraftModel extends ProfileDraft {
       'identitySelfiePath': identitySelfiePath,
       'status': status.name,
       'updatedAt': updatedAt?.toIso8601String(),
-    };
-  }
-
-  /// Text payload sent as the multipart `data` part of
-  /// `POST member/profile/submit`.
-  ///
-  /// Keys follow the backend contract (`docs/REGISTER_FLOW_API.md` §5); file
-  /// parts (`photos[]`, `identity_front`, `identity_selfie`) are attached by
-  /// the remote data source.
-  Map<String, dynamic> toSubmitData() {
-    return {
-      'nationality': nationality,
-      'marital_status': maritalStatus,
-      'housing': housing,
-      'contact_owner': contactOwner,
-      'contact_phone': contactPhone,
-      'health_note': healthNote,
-      'degree': degree,
-      'major': major,
-      'university': university,
-      'job_title': jobTitle,
-      'sector': sector,
-      'employment': employment,
-      'height_cm': height,
-      'weight_min_kg': weightMin,
-      'weight_max_kg': weightMax,
-      'build': build,
-      'skin_tone': skinTone,
-      'eye_color': eyeColor,
-      'smoking': smoking,
-      'hobbies': hobbies,
-      'travel': travel,
-      'sport': sport,
-      'daily_routine': routine,
-      'traits': traits,
-      'communication': communication,
-      'readiness': readiness,
-      'children_plan': children,
-      'family_involvement': familyInvolvement,
-      'religion': religion,
-      'show_sect': showSect,
-      'sect': sect,
-      'partner_marital_status': partnerMaritalStatus,
-      'partner_children': partnerChildren,
-      'partner_readiness': partnerReadiness,
-      'partner_age_min': partnerAgeMin,
-      'partner_age_max': partnerAgeMax,
-      'partner_height_min': partnerHeightMin,
-      'partner_height_max': partnerHeightMax,
-      'partner_nationality': partnerNationality,
-      'partner_city': partnerCity,
-      'has_guardian': hasGuardian,
-      'guardian_name': guardianName,
-      'guardian_relation': guardianRelation,
-      'guardian_phone': guardianPhone,
-      'photo_visibility': photoVisibility,
-      'allow_photo_requests': allowPhotoRequests,
-      'show_in_public': showInPublic,
-      'identity_type': identityType,
-      'identity_number': identityNumber,
     };
   }
 }

@@ -1,46 +1,45 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../profile_builder/domain/entities/profile_draft.dart';
-import '../../../profile_builder/domain/repositories/profile_draft_repository.dart';
+import '../../../profile_builder/domain/usecases/load_profile_draft_usecase.dart';
 import '../../../profile_builder/domain/usecases/save_profile_draft_usecase.dart';
-import '../../../profile_builder/domain/usecases/submit_profile_usecase.dart';
 import 'edit_profile_state.dart';
 
-/// Owns the editable profile state for the edit-profile flow.
+/// Owns the editable draft of the edit-profile flow.
 ///
-/// Loads from `GET member/profile` first (with the local draft as an offline
-/// cache), and saves updates both locally and to `POST member/profile/submit`.
+/// It reads and writes the same locally persisted [ProfileDraft] as the signup
+/// wizard, through the shared use cases, so both flows are one source of truth.
+/// A single instance is provided above the hub and the section editors, which
+/// is why a saved section shows up on the hub without a reload.
 class EditProfileCubit extends Cubit<EditProfileState> {
   EditProfileCubit({
-    required ProfileDraftRepository repository,
+    required LoadProfileDraftUseCase loadDraft,
     required SaveProfileDraftUseCase saveDraft,
-    required SubmitProfileUseCase submitProfile,
-  }) : _repository = repository,
+  }) : _loadDraft = loadDraft,
        _saveDraft = saveDraft,
-       _submitProfile = submitProfile,
        super(const EditProfileLoadingState());
 
-  final ProfileDraftRepository _repository;
+  final LoadProfileDraftUseCase _loadDraft;
   final SaveProfileDraftUseCase _saveDraft;
-  final SubmitProfileUseCase _submitProfile;
 
-  /// Loads the editable profile from the server (with local cache fallback).
-  Future<void> load() async {
+  /// Loads the stored draft, falling back to [seed] while the member has never
+  /// saved one (first run, or an install that predates the wizard).
+  Future<void> load({ProfileDraft? seed}) async {
     if (isClosed) return;
     emit(const EditProfileLoadingState());
 
-    final result = await _repository.fetchEditableProfile();
+    final result = await _loadDraft();
     if (isClosed) return;
 
     result.fold(
       (failure) => emit(EditProfileFailureState(failure.message)),
       (draft) => emit(
-        EditProfileReadyState(draft: draft ?? const ProfileDraft()),
+        EditProfileReadyState(draft: draft ?? seed ?? const ProfileDraft()),
       ),
     );
   }
 
-  /// Applies an edit in place and stamps the draft.
+  /// Applies an edit in place and stamps the draft, exactly like the wizard.
   void update(ProfileDraft Function(ProfileDraft draft) transform) {
     final current = state;
     if (isClosed || current is! EditProfileReadyState) return;
@@ -52,37 +51,26 @@ class EditProfileCubit extends Cubit<EditProfileState> {
     );
   }
 
-  /// Restores a snapshot when a save fails.
+  /// Restores a persisted snapshot, used when a save fails so the in-memory
+  /// draft never diverges from what is on the device.
   void revert(ProfileDraft draft) {
     final current = state;
     if (isClosed || current is! EditProfileReadyState) return;
     emit(current.copyWith(draft: draft));
   }
 
-  /// Persists the draft locally and submits it to the server.
-  /// Returns `null` on success, or the failure message.
+  /// Persists the draft. Returns `null` on success, or the failure message so
+  /// the page can show it as a toast without holding error state of its own.
   Future<String?> save() async {
     final current = state;
     if (isClosed || current is! EditProfileReadyState) return null;
 
     emit(current.copyWith(isSaving: true));
 
-    final localResult = await _saveDraft(current.draft);
+    final result = await _saveDraft(current.draft);
     if (isClosed) return null;
 
-    final localError = localResult.fold((f) => f.message, (_) => null);
-    if (localError != null) {
-      final latest = state;
-      if (latest is EditProfileReadyState) {
-        emit(latest.copyWith(isSaving: false));
-      }
-      return localError;
-    }
-
-    final remoteResult = await _submitProfile(current.draft);
-    if (isClosed) return null;
-
-    return remoteResult.fold(
+    return result.fold(
       (failure) {
         final latest = state;
         if (latest is EditProfileReadyState) {
@@ -90,16 +78,10 @@ class EditProfileCubit extends Cubit<EditProfileState> {
         }
         return failure.message;
       },
-      (submitted) {
+      (_) {
         final latest = state;
         if (latest is EditProfileReadyState) {
-          emit(
-            latest.copyWith(
-              draft: submitted,
-              isSaving: false,
-              savedAt: DateTime.now(),
-            ),
-          );
+          emit(latest.copyWith(isSaving: false, savedAt: DateTime.now()));
         }
         return null;
       },

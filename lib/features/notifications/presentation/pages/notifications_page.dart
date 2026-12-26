@@ -29,6 +29,7 @@ class NotificationsPage extends StatefulWidget {
 
 class _NotificationsPageState extends State<NotificationsPage> {
   final ScrollController _scrollController = ScrollController();
+  final List<bool> _preferences = [true, true, true, true, true];
 
   int _segment = 0;
   bool _requiresVerification = false;
@@ -357,6 +358,106 @@ class _NotificationsPageState extends State<NotificationsPage> {
                 ],
               ),
             ),
+          const SizedBox(height: 20),
+          Text(
+            l10n.wf_notif_prefs,
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: context.inkColor,
+            ),
+          ),
+          const SizedBox(height: 10),
+          WefaqCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                _PreferenceRow(
+                  label: l10n.wf_notif_matches,
+                  value: _preferences[0],
+                  onChanged: (value) => _setPreference(0, value),
+                ),
+                _PreferenceRow(
+                  label: l10n.wf_notif_messages,
+                  value: _preferences[1],
+                  showDivider: true,
+                  onChanged: (value) => _setPreference(1, value),
+                ),
+                _PreferenceRow(
+                  label: l10n.wf_notif_views,
+                  value: _preferences[2],
+                  showDivider: true,
+                  onChanged: (value) => _setPreference(2, value),
+                ),
+                _PreferenceRow(
+                  label: l10n.wf_notif_safety,
+                  value: _preferences[3],
+                  showDivider: true,
+                  onChanged: (value) => _setPreference(3, value),
+                ),
+                _PreferenceRow(
+                  label: l10n.wf_notif_weekly,
+                  value: _preferences[4],
+                  showDivider: true,
+                  onChanged: (value) => _setPreference(4, value),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _setPreference(int index, bool value) {
+    setState(() => _preferences[index] = value);
+  }
+}
+
+class _PreferenceRow extends StatelessWidget {
+  const _PreferenceRow({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    this.showDivider = false,
+  });
+
+  final String label;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  final bool showDivider;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        border:
+            showDivider
+                ? Border(top: BorderSide(color: context.hairlineColor))
+                : null,
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 2,
+              style: TextStyle(
+                fontFamily: AppTypography.fontFamily,
+                fontSize: 11,
+                height: 1.6,
+                fontWeight: FontWeight.w500,
+                color: context.inkColor,
+              ),
+            ),
+          ),
+          Switch.adaptive(
+            value: value,
+            activeThumbColor: AppColors.primary,
+            onChanged: onChanged,
+          ),
         ],
       ),
     );

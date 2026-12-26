@@ -2,7 +2,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/errors/failures.dart';
 import '../entities/profile_draft.dart';
-import '../entities/profile_review_status.dart';
+import '../entities/profile_status_info.dart';
 
 abstract interface class ProfileDraftRepository {
   /// Reads the locally saved draft, or `null` when the member has not started.
@@ -10,16 +10,10 @@ abstract interface class ProfileDraftRepository {
 
   Future<Either<Failure, void>> saveDraft(ProfileDraft draft);
 
-  /// Uploads the profile for review and persists the returned status locally.
-  Future<Either<Failure, ProfileDraft>> submitForReview(
-    ProfileDraft draft, {
-    String? authorizationHeader,
-  });
+  /// Sends the draft to `POST /member/profile/submit` and persists the new
+  /// review status locally.
+  Future<Either<Failure, ProfileDraft>> submitForReview(ProfileDraft draft);
 
-  /// Reads the review status from the server (source of truth after submit).
-  Future<Either<Failure, ProfileReviewStatus>> fetchReviewStatus();
-
-  /// Reads the editable profile snapshot from the server (`GET member/profile`),
-  /// falling back to the local cache when unavailable.
-  Future<Either<Failure, ProfileDraft?>> fetchEditableProfile();
+  /// Reads the server-side review state of the profile.
+  Future<Either<Failure, ProfileStatusInfo>> fetchStatus();
 }

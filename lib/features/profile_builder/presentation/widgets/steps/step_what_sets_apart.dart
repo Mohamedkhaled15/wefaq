@@ -68,7 +68,7 @@ class StepWhatSetsApart extends StatelessWidget {
         ),
         const SizedBox(height: 18),
         WizardSelectField(
-          label: l10n.wf_pb_children_plan,
+          label: l10n.wf_edit_partner_children,
           options: childrenOptions(l10n),
           value: draft.children,
           onChanged: (value) => onChanged(draft.copyWith(children: value)),

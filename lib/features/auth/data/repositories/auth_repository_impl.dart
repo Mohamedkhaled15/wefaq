@@ -6,10 +6,7 @@ import '../../../../core/network/network_info.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../../domain/entities/auth_session.dart';
 import '../../domain/entities/auth_user.dart';
-import '../../domain/entities/country_dial_code.dart';
 import '../../domain/entities/password_reset_channel.dart';
-import '../../domain/entities/registration_contact.dart';
-import '../../domain/entities/registration_verification.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_remote_data_source.dart';
 import '../models/auth_session_model.dart';
@@ -108,53 +105,6 @@ class AuthRepositoryImpl implements AuthRepository {
         passwordConfirmation: passwordConfirmation,
       );
       return Right(message);
-    } catch (error) {
-      return Left(ErrorHandler.handle(error));
-    }
-  }
-
-  @override
-  Future<Either<Failure, String>> sendRegistrationCode(
-    RegistrationContact contact,
-  ) async {
-    if (!await _networkInfo.isConnected) {
-      return const Left(NetworkFailure());
-    }
-    try {
-      final message = await _remote.sendRegistrationCode(contact);
-      return Right(message);
-    } catch (error) {
-      return Left(ErrorHandler.handle(error));
-    }
-  }
-
-  @override
-  Future<Either<Failure, RegistrationVerification>> confirmRegistrationCode({
-    required RegistrationContact contact,
-    required String code,
-  }) async {
-    if (!await _networkInfo.isConnected) {
-      return const Left(NetworkFailure());
-    }
-    try {
-      final verification = await _remote.confirmRegistrationCode(
-        contact: contact,
-        code: code,
-      );
-      return Right(verification);
-    } catch (error) {
-      return Left(ErrorHandler.handle(error));
-    }
-  }
-
-  @override
-  Future<Either<Failure, List<CountryDialCode>>> fetchCountryDialCodes() async {
-    if (!await _networkInfo.isConnected) {
-      return const Left(NetworkFailure());
-    }
-    try {
-      final models = await _remote.fetchCountryDialCodes();
-      return Right(models.map((model) => model.toEntity()).toList());
     } catch (error) {
       return Left(ErrorHandler.handle(error));
     }

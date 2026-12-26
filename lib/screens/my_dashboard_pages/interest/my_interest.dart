@@ -2,7 +2,6 @@ import 'package:wesall_app/components/common_app_bar.dart';
 import 'package:wesall_app/components/common_widget.dart';
 import 'package:wesall_app/const/my_theme.dart';
 import 'package:wesall_app/const/style.dart';
-import 'package:wesall_app/helpers/check_user_is_verified_or_not.dart';
 import 'package:wesall_app/helpers/device_info.dart';
 import 'package:wesall_app/helpers/navigator_push.dart';
 import 'package:wesall_app/screens/core.dart';
@@ -29,7 +28,15 @@ class _MyInterestState extends State<MyInterest> {
   @override
   void initState() {
     super.initState();
-    if (ensureVerifiedUser(context)) {
+    if (!store.state.userVerifyState!.isApprove!) {
+      OneContext().pop();
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
+    } else {
       store.dispatch(Reset.myInterestList);
       store.dispatch(myInterestMiddleware());
     }

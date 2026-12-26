@@ -112,12 +112,25 @@ class ApiResponse<T> {
 
 /// Raised when the backend answers with `result: false` or an error status.
 class ApiBusinessException implements Exception {
-  const ApiBusinessException({this.message, this.statusCode, this.errors});
+  const ApiBusinessException({
+    this.message,
+    this.statusCode,
+    this.errors,
+    this.isRegistered = false,
+    this.retryAfter,
+  });
 
   final String? message;
   final int? statusCode;
   final Map<String, dynamic>? errors;
 
+  /// Duplicate-contact marker: HTTP 409 or `is_registered: true`.
+  final bool isRegistered;
+
+  /// Cooldown requested by the backend (`retry_after`), when present.
+  final Duration? retryAfter;
+
   @override
-  String toString() => 'ApiBusinessException($statusCode): $message';
+  String toString() =>
+      'ApiBusinessException($statusCode, registered=$isRegistered): $message';
 }

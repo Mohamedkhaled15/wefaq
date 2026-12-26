@@ -1,16 +1,15 @@
 import 'package:equatable/equatable.dart';
 
-import '../../domain/entities/registration_verification.dart';
+import '../../domain/entities/auth_session.dart';
 
-/// Distinct states for the new-member registration flow (code + confirmation).
+/// Distinct states for the new-member registration flow: contact verification,
+/// consent and the account creation request.
 sealed class RegistrationState extends Equatable {
   const RegistrationState();
 
   @override
   List<Object?> get props => [];
 }
-
-enum RegistrationCodeSendResult { sent, rateLimited, failed }
 
 class RegistrationInitialState extends RegistrationState {
   const RegistrationInitialState();
@@ -29,8 +28,8 @@ class RegistrationCodeSentState extends RegistrationState {
   List<Object?> get props => [message];
 }
 
-class RegistrationRateLimitedState extends RegistrationState {
-  const RegistrationRateLimitedState(this.message);
+class RegistrationVerifiedState extends RegistrationState {
+  const RegistrationVerifiedState(this.message);
 
   final String message;
 
@@ -38,13 +37,28 @@ class RegistrationRateLimitedState extends RegistrationState {
   List<Object?> get props => [message];
 }
 
-class RegistrationVerifiedState extends RegistrationState {
-  const RegistrationVerifiedState(this.verification);
+/// The contact already belongs to an account (`is_registered` / HTTP 409).
+class RegistrationDuplicateAccountState extends RegistrationState {
+  const RegistrationDuplicateAccountState(this.message);
 
-  final RegistrationVerification verification;
+  final String message;
 
   @override
-  List<Object?> get props => [verification];
+  List<Object?> get props => [message];
+}
+
+/// `POST /signup` succeeded; a session is present when the backend signs the
+/// new member in immediately.
+class RegistrationCompletedState extends RegistrationState {
+  const RegistrationCompletedState({required this.message, this.session});
+
+  final String message;
+  final AuthSession? session;
+
+  bool get canAdoptSession => session != null;
+
+  @override
+  List<Object?> get props => [message, session];
 }
 
 class RegistrationErrorState extends RegistrationState {

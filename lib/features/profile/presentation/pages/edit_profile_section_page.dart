@@ -207,7 +207,10 @@ class _EditProfileSectionPageState extends State<EditProfileSectionPage> {
           child: FullScreenErrorWidget(
             message: state.message,
             buttonText: l10n.core_retry,
-            onRetry: () => context.read<EditProfileCubit>().load(),
+            onRetry:
+                () => context.read<EditProfileCubit>().load(
+                  seed: buildProfileDraftSeed(l10n),
+                ),
           ),
         );
       }

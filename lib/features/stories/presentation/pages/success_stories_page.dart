@@ -1,64 +1,56 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:skeletonizer/skeletonizer.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:wesall_app/core/ui/flutter_material.dart';
+
+import '../../../../core/theme/global_theme_ext.dart';
 
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/theme/global_theme_ext.dart';
 import '../../../../core/widgets/buttons/app_button.dart';
-import '../../../../core/widgets/errors/full_screen_error_widget.dart';
-import '../../../../core/widgets/images/app_image.dart';
-import '../../../../core/widgets/states/empty_state_widget.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
-import '../../domain/entities/success_story.dart';
-import '../controllers/stories_cubit.dart';
-import '../controllers/stories_state.dart';
-import '../widgets/story_card.dart';
 
 /// Success stories tab, rebuilt from the Figma "MainApp 78:21641" frame.
 ///
-/// Lists the published stories from `GET happy-stories` with pull-to-refresh
-/// and pagination.
-class SuccessStoriesPage extends StatefulWidget {
+/// The Figma prototype ships three demo journeys; they are rendered from
+/// localised copy until the stories endpoint is available.
+class SuccessStoriesPage extends StatelessWidget {
   const SuccessStoriesPage({super.key});
-
-  @override
-  State<SuccessStoriesPage> createState() => _SuccessStoriesPageState();
-}
-
-class _SuccessStoriesPageState extends State<SuccessStoriesPage> {
-  final ScrollController _scrollController = ScrollController();
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController.addListener(_onScroll);
-    context.read<StoriesCubit>().loadFirstPage();
-  }
-
-  @override
-  void dispose() {
-    _scrollController
-      ..removeListener(_onScroll)
-      ..dispose();
-    super.dispose();
-  }
-
-  void _onScroll() {
-    if (!_scrollController.hasClients) return;
-    final position = _scrollController.position;
-    if (position.pixels >= position.maxScrollExtent - 200) {
-      context.read<StoriesCubit>().loadNextPage();
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
+    final yearFormat = NumberFormat(
+      '0',
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+
+    final stories = [
+      _StoryData(
+        number: '01',
+        title: l10n.wf_story_1_title,
+        place: l10n.wf_saudi,
+        year: yearFormat.format(2024),
+        body: l10n.wf_story_1_body,
+      ),
+      _StoryData(
+        number: '02',
+        title: l10n.wf_story_2_title,
+        place: l10n.wf_uae,
+        year: yearFormat.format(2023),
+        body: l10n.wf_story_2_body,
+      ),
+      _StoryData(
+        number: '03',
+        title: l10n.wf_story_3_title,
+        place: l10n.wf_jordan,
+        year: yearFormat.format(2025),
+        body: l10n.wf_story_3_body,
+      ),
+    ];
 
     return WefaqScaffold(
-      child: Column(
+      child: ListView(
+        padding: const EdgeInsets.only(bottom: 28),
         children: [
           WefaqPageHeader(
             title: l10n.wf_stories_title,
@@ -102,143 +94,28 @@ class _SuccessStoriesPageState extends State<SuccessStoriesPage> {
               ),
             ),
           ),
-          Expanded(
-            child: BlocBuilder<StoriesCubit, StoriesState>(
-              builder: (context, state) {
-                if (state is StoriesInitialState) {
-                  return const SizedBox.shrink();
-                }
-
-                if (state is StoriesLoadingState) {
-                  return _buildSkeleton(state.demoItems);
-                }
-
-                if (state is StoriesErrorState) {
-                  return FullScreenErrorWidget(
-                    message: state.message,
-                    onRetry: () => context.read<StoriesCubit>().loadFirstPage(),
-                  );
-                }
-
-                if (state is StoriesLoadedState) {
-                  return _buildList(state);
-                }
-
-                return const SizedBox.shrink();
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSkeleton(List<SuccessStory> demoItems) {
-    return Skeletonizer(
-      enabled: true,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          WefaqStyle.pagePadding,
-          4,
-          WefaqStyle.pagePadding,
-          24,
-        ),
-        physics: const NeverScrollableScrollPhysics(),
-        children: [
-          for (var i = 0; i < demoItems.length; i++)
+          const SizedBox(height: 8),
+          for (final story in stories) ...[
             Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: StoryCard(
-                story: demoItems[i],
-                number: _storyNumber(i),
-                onRead: () {},
+              padding: const EdgeInsets.fromLTRB(
+                WefaqStyle.pagePadding,
+                0,
+                WefaqStyle.pagePadding,
+                12,
+              ),
+              child: _StoryCard(
+                story: story,
+                onRead: () => _showStory(context, story),
               ),
             ),
+          ],
         ],
       ),
     );
   }
 
-  Widget _buildList(StoriesLoadedState state) {
+  void _showStory(BuildContext context, _StoryData story) {
     final l10n = AppStrings.of(context);
-    final cubit = context.read<StoriesCubit>();
-
-    return RefreshIndicator(
-      onRefresh: cubit.refresh,
-      child: ListView(
-        controller: _scrollController,
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(
-          WefaqStyle.pagePadding,
-          4,
-          WefaqStyle.pagePadding,
-          28,
-        ),
-        children: [
-          if (state.items.isEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 20),
-              child: EmptyStateWidget(
-                title: l10n.wf_stories_empty_title,
-                message: l10n.wf_stories_empty_message,
-                icon: Icons.auto_stories_outlined,
-              ),
-            )
-          else
-            for (var i = 0; i < state.items.length; i++)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: StoryCard(
-                  story: state.items[i],
-                  number: _storyNumber(i),
-                  onRead: () => _showStory(state.items[i]),
-                ),
-              ),
-          if (state.isLoadingMore)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 18),
-              child: Center(
-                child: SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2.4),
-                ),
-              ),
-            )
-          else if (state.paginationErrorMessage != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: Text(
-                      state.paginationErrorMessage!,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 10,
-                        color: AppColors.error,
-                      ),
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: cubit.loadNextPage,
-                    child: Text(l10n.core_retry),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  String _storyNumber(int index) => (index + 1).toString().padLeft(2, '0');
-
-  void _showStory(SuccessStory story) {
-    final l10n = AppStrings.of(context);
-    final imageUrl = story.imageUrl;
 
     showModalBottomSheet<void>(
       context: context,
@@ -249,7 +126,7 @@ class _SuccessStoriesPageState extends State<SuccessStoriesPage> {
       ),
       builder:
           (sheetContext) => SafeArea(
-            child: SingleChildScrollView(
+            child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -266,16 +143,6 @@ class _SuccessStoriesPageState extends State<SuccessStoriesPage> {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  if (imageUrl.isNotEmpty) ...[
-                    AspectRatio(
-                      aspectRatio: 16 / 9,
-                      child: AppImage(
-                        path: imageUrl,
-                        borderRadius: WefaqStyle.tileRadius,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                  ],
                   Text(
                     story.title,
                     style: TextStyle(
@@ -285,20 +152,18 @@ class _SuccessStoriesPageState extends State<SuccessStoriesPage> {
                       color: context.inkColor,
                     ),
                   ),
-                  if (story.date.trim().isNotEmpty) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      l10n.wf_stories_posted_on(story.date),
-                      style: TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 10,
-                        color: context.mutedColor,
-                      ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.wf_story_place_year(story.place, story.year),
+                    style: TextStyle(
+                      fontFamily: AppTypography.fontFamily,
+                      fontSize: 10,
+                      color: context.mutedColor,
                     ),
-                  ],
+                  ),
                   const SizedBox(height: 14),
                   Text(
-                    story.details,
+                    story.body,
                     style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 12,
@@ -328,6 +193,133 @@ class _SuccessStoriesPageState extends State<SuccessStoriesPage> {
               ),
             ),
           ),
+    );
+  }
+}
+
+class _StoryData {
+  const _StoryData({
+    required this.number,
+    required this.title,
+    required this.place,
+    required this.year,
+    required this.body,
+  });
+
+  final String number;
+  final String title;
+  final String place;
+  final String year;
+  final String body;
+}
+
+class _StoryCard extends StatelessWidget {
+  const _StoryCard({required this.story, required this.onRead});
+
+  final _StoryData story;
+  final VoidCallback onRead;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppStrings.of(context);
+
+    return WefaqCard(
+      padding: const EdgeInsets.all(14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: context.tileColor,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Text(
+              story.number,
+              style: TextStyle(
+                fontFamily: AppTypography.fontFamily,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  story.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 14,
+                    height: 1.4,
+                    fontWeight: FontWeight.w700,
+                    color: context.inkColor,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  l10n.wf_story_place_year(story.place, story.year),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w500,
+                    color: context.mutedColor,
+                  ),
+                ),
+                const SizedBox(height: 7),
+                Text(
+                  story.body,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 10,
+                    height: 1.75,
+                    color: context.mutedColor,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                GestureDetector(
+                  onTap: onRead,
+                  behavior: HitTestBehavior.opaque,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l10n.wf_read_full_story,
+                          style: TextStyle(
+                            fontFamily: AppTypography.fontFamily,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.accent,
+                          ),
+                        ),
+                        const SizedBox(width: 5),
+                        Icon(
+                          Directionality.of(context) == TextDirection.rtl
+                              ? Icons.arrow_back_rounded
+                              : Icons.arrow_forward_rounded,
+                          size: 13,
+                          color: AppColors.accent,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

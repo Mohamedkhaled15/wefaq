@@ -34,10 +34,7 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
-	<key>GIDClientID</key>
-	<string>44495767535-qj984hk1tu8pp3j68q3vq83fdr2ck6bo.apps.googleusercontent.com</string>
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
+	
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>fbapi</string>
@@ -46,14 +43,12 @@
 		<string>fbshareextension</string>
 		<string>sms</string>
 		<string>tel</string>
-		<string>ppemerchantsdkv1</string>
-		<string>ppemerchantsdkv2</string>
-		<string>ppemerchantsdkv3</string>
-		<string>paytmmp</string>
-		<string>gpay</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Scan your card to add it automatically</string>
+	<key>NSCameraUsageDescription
+        &lt;string&gt;To scan cards&lt;/string&gt;</key>
+	<string>To scan cards</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Allow contact access to select your contacts for adding in SOS</string> 
 	<key>NSMicrophoneUsageDescription</key>
@@ -76,27 +71,6 @@
 	
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>UIApplicationSceneManifest</key>
-	<dict>
-		<key>UIApplicationSupportsMultipleScenes</key>
-		<false/>
-		<key>UISceneConfigurations</key>
-		<dict>
-			<key>UIWindowSceneSessionRoleApplication</key>
-			<array>
-				<dict>
-					<key>UISceneClassName</key>
-					<string>UIWindowScene</string>
-					<key>UISceneConfigurationName</key>
-					<string>flutter</string>
-					<key>UISceneDelegateClassName</key>
-					<string>FlutterSceneDelegate</string>
-					<key>UISceneStoryboardFile</key>
-					<string>Main</string>
-				</dict>
-			</array>
-		</dict>
-	</dict>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
@@ -118,6 +92,14 @@
 	<false/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>ppemerchantsdkv1</string>
+        <string>ppemerchantsdkv2</string>
+        <string>ppemerchantsdkv3</string>
+        <string>paytmmp</string>
+        <string>gpay</string>
+    </array>
 
 </dict>
 </plist>

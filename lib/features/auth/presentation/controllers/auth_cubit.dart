@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/storage/token_storage.dart';
+import '../../domain/entities/auth_session.dart';
 import '../../domain/entities/auth_user.dart';
 import '../../domain/usecases/get_current_user_usecase.dart';
 import '../../domain/usecases/sign_in_usecase.dart';
@@ -85,6 +86,18 @@ class AuthCubit extends Cubit<AuthState> {
         return true;
       },
     );
+  }
+
+  /// Adopts the session returned by `POST /signup`.
+  ///
+  /// The registration repository has already persisted the access token, so
+  /// flipping the auth state is enough for the router to treat the new member
+  /// as signed in.
+  void adoptSession(AuthSession session) {
+    if (isClosed) return;
+    _lastUser = session.user;
+    _sessionExpired = false;
+    emit(AuthAuthenticatedState(session.user));
   }
 
   Future<void> signOut() async {

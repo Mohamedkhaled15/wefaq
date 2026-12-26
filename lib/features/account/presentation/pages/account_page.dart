@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
 import '../../../../core/localization/app_strings.dart';
@@ -7,15 +8,16 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/global_theme_ext.dart';
-import '../../../../core/widgets/errors/full_screen_error_widget.dart';
 import '../../../../core/widgets/toasts/app_toast.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
 import '../../../auth/presentation/controllers/auth_cubit.dart';
 import '../../../auth/presentation/controllers/auth_state.dart';
-import '../../domain/entities/account_entities.dart';
-import '../controllers/account_cubit.dart';
+import '../../../discover/domain/entities/discover_profile.dart';
 
-/// Account tab backed by `GET member/dashboard`.
+/// Account tab, rebuilt from the Figma "MainApp 78:21887" frame.
+///
+/// Colors come from the active theme, so the same layout works on the cream
+/// canvas and on the dark plum canvas.
 class AccountPage extends StatelessWidget {
   const AccountPage({super.key});
 
@@ -25,156 +27,116 @@ class AccountPage extends StatelessWidget {
     final authState = context.watch<AuthCubit>().state;
     final user = authState is AuthAuthenticatedState ? authState.user : null;
 
+    final name =
+        (user?.displayName.trim().isNotEmpty ?? false)
+            ? user!.displayName.trim()
+            : l10n.wf_guest_member;
+    final membership =
+        (user?.membership.trim().isNotEmpty ?? false)
+            ? user!.membership
+            : l10n.wf_free_plan;
+    final email = user?.email ?? '';
+
+    final numberFormat = NumberFormat.decimalPattern(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+
     return WefaqScaffold(
-      child: BlocBuilder<AccountCubit, AccountState>(
-        builder: (context, state) {
-          if (state is AccountInitialState || state is AccountLoadingState) {
-            return Column(
+      child: ListView(
+        padding: const EdgeInsets.only(bottom: 28),
+        children: [
+          WefaqPageHeader(
+            title: l10n.wf_account_title,
+            subtitle: l10n.wf_account_subtitle,
+          ),
+          const WefaqAccountTabs(current: WefaqAccountTab.profile),
+          const SizedBox(height: 14),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: WefaqStyle.pagePadding,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                WefaqPageHeader(
-                  title: l10n.wf_account_title,
-                  subtitle: l10n.wf_account_subtitle,
+                _ProfileCard(
+                  name: name,
+                  email: email,
+                  avatar: user?.avatar ?? '',
+                  membership: membership,
+                  location: l10n.wf_riyadh,
+                  profession: l10n.wf_interior_designer,
                 ),
-                const WefaqAccountTabs(current: WefaqAccountTab.profile),
-                const Expanded(
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-              ],
-            );
-          }
-
-          if (state is AccountErrorState) {
-            return Column(
-              children: [
-                WefaqPageHeader(
-                  title: l10n.wf_account_title,
-                  subtitle: l10n.wf_account_subtitle,
-                ),
-                const WefaqAccountTabs(current: WefaqAccountTab.profile),
-                Expanded(
-                  child: FullScreenErrorWidget(
-                    message: state.message,
-                    onRetry: () => context.read<AccountCubit>().load(),
-                  ),
-                ),
-              ],
-            );
-          }
-
-          final dashboard = (state as AccountLoadedState).dashboard;
-          final name =
-              dashboard.memberName.trim().isNotEmpty
-                  ? dashboard.memberName.trim()
-                  : ((user?.displayName.trim().isNotEmpty ?? false)
-                      ? user!.displayName.trim()
-                      : l10n.wf_guest_member);
-          final email =
-              dashboard.memberEmail.trim().isNotEmpty
-                  ? dashboard.memberEmail.trim()
-                  : (user?.email ?? '');
-          final avatar =
-              dashboard.memberPhoto.trim().isNotEmpty
-                  ? dashboard.memberPhoto.trim()
-                  : (user?.avatar ?? '');
-          final membership =
-              dashboard.packageName.trim().isNotEmpty
-                  ? dashboard.packageName.trim()
-                  : ((user?.membership.trim().isNotEmpty ?? false)
-                      ? user!.membership
-                      : l10n.wf_free_plan);
-          final userId = int.tryParse(user?.id ?? '') ?? 0;
-
-          return RefreshIndicator(
-            onRefresh: () async {
-              final error = await context.read<AccountCubit>().refresh();
-              if (!context.mounted || error == null) return;
-              AppToast.showError(context, message: error);
-            },
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.only(bottom: 28),
-              children: [
-                WefaqPageHeader(
-                  title: l10n.wf_account_title,
-                  subtitle: l10n.wf_account_subtitle,
-                ),
-                const WefaqAccountTabs(current: WefaqAccountTab.profile),
+                const SizedBox(height: 12),
+                _StatsCard(numberFormat: numberFormat),
+                const SizedBox(height: 12),
+                _CompletionCard(),
                 const SizedBox(height: 14),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: WefaqStyle.pagePadding,
+                _MembershipCard(membership: membership),
+                const SizedBox(height: 20),
+                WefaqSectionTitle(
+                  title: l10n.wf_services_title,
+                  subtitle: l10n.wf_services_subtitle,
+                ),
+                _ServiceCard(
+                  icon: Icons.volunteer_activism_outlined,
+                  title: l10n.wf_service_vip,
+                  description: l10n.wf_service_vip_desc,
+                ),
+                const SizedBox(height: 10),
+                _ServiceCard(
+                  icon: Icons.trending_up_rounded,
+                  title: l10n.wf_service_boost,
+                  description: l10n.wf_service_boost_desc,
+                ),
+                const SizedBox(height: 10),
+                _ServiceCard(
+                  icon: Icons.visibility_off_outlined,
+                  title: l10n.wf_service_offline,
+                  description: l10n.wf_service_offline_desc,
+                ),
+                const SizedBox(height: 22),
+                Text(
+                  l10n.wf_tab_profile,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: context.inkColor,
                   ),
+                ),
+                const SizedBox(height: 10),
+                WefaqCard(
+                  padding: EdgeInsets.zero,
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _ProfileCard(
-                        name: name,
-                        email: email,
-                        avatar: avatar,
-                        membership: membership,
-                        approved: user?.approved ?? false,
+                      _LinkRow(
+                        icon: Icons.badge_outlined,
+                        label: l10n.wf_account_info_photos,
+                        onTap: () => context.push(AppRoutes.editProfile),
                       ),
-                      const SizedBox(height: 12),
-                      Text(
-                        l10n.wf_tab_profile,
-                        style: TextStyle(
-                          fontFamily: AppTypography.fontFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: context.inkColor,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      WefaqCard(
-                        padding: EdgeInsets.zero,
-                        child: Column(
-                          children: [
-                            _LinkRow(
-                              icon: Icons.badge_outlined,
-                              label: l10n.wf_account_info_photos,
-                              onTap: () => context.push(AppRoutes.editProfile),
+                      _LinkRow(
+                        icon: Icons.visibility_outlined,
+                        label: l10n.wf_preview_profile,
+                        showDivider: true,
+                        onTap:
+                            () => context.push(
+                              AppRoutes.profileDetail,
+                              extra: demoDiscoverProfiles.first,
                             ),
-                            if (userId > 0)
-                              _LinkRow(
-                                icon: Icons.visibility_outlined,
-                                label: l10n.wf_preview_profile,
-                                showDivider: true,
-                                onTap:
-                                    () => context.push(
-                                      AppRoutes.profileDetail,
-                                      extra: userId,
-                                    ),
-                              ),
-                            _LinkRow(
-                              icon: Icons.receipt_long_outlined,
-                              label: l10n.wf_invoices_payments,
-                              showDivider: true,
-                              onTap: () => context.push(AppRoutes.invoices),
-                            ),
-                            _LinkRow(
-                              icon: Icons.favorite_border_rounded,
-                              label: l10n.grid_my_interest,
-                              showDivider: true,
-                              onTap: () => context.go(AppRoutes.likes),
-                            ),
-                          ],
-                        ),
                       ),
-                      const SizedBox(height: 14),
-                      _StatsCard(dashboard: dashboard),
-                      const SizedBox(height: 14),
-                      _MembershipCard(
-                        membership: membership,
-                        expiry: dashboard.packageExpiry,
+                      _LinkRow(
+                        icon: Icons.receipt_long_outlined,
+                        label: l10n.wf_invoices_payments,
+                        showDivider: true,
+                        onTap: () => context.push(AppRoutes.invoices),
                       ),
-                      const SizedBox(height: 22),
                     ],
                   ),
                 ),
               ],
             ),
-          );
-        },
+          ),
+        ],
       ),
     );
   }
@@ -186,14 +148,16 @@ class _ProfileCard extends StatelessWidget {
     required this.email,
     required this.avatar,
     required this.membership,
-    required this.approved,
+    required this.location,
+    required this.profession,
   });
 
   final String name;
   final String email;
   final String avatar;
   final String membership;
-  final bool approved;
+  final String location;
+  final String profession;
 
   @override
   Widget build(BuildContext context) {
@@ -204,7 +168,13 @@ class _ProfileCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          WefaqAvatar(imageUrl: avatar, name: name, size: 60, ring: true),
+          WefaqAvatar(
+            imageUrl: avatar,
+            name: name,
+            size: 60,
+            ring: true,
+            isOnline: true,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -222,36 +192,38 @@ class _ProfileCard extends StatelessWidget {
                     color: context.inkColor,
                   ),
                 ),
-                if (email.isNotEmpty) ...[
-                  const SizedBox(height: 3),
-                  Text(
-                    email,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 10,
-                      height: 1.5,
-                      fontWeight: FontWeight.w500,
-                      color: context.mutedColor,
-                    ),
+                const SizedBox(height: 3),
+                Text(
+                  '🇸🇦 $location · $profession',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 9,
+                    height: 1.5,
+                    fontWeight: FontWeight.w500,
+                    color: context.mutedColor,
                   ),
-                ],
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 5,
                   runSpacing: 5,
                   children: [
-                    if (approved)
-                      WefaqPill(
-                        text: l10n.wf_verified,
-                        tone: WefaqPillTone.gold,
-                        icon: Icons.verified_outlined,
-                        dense: true,
-                      ),
                     WefaqPill(
-                      text: membership,
+                      text: l10n.wf_verified,
+                      tone: WefaqPillTone.gold,
+                      icon: Icons.verified_outlined,
+                      dense: true,
+                    ),
+                    WefaqPill(
+                      text: membership.toUpperCase(),
                       tone: WefaqPillTone.plum,
+                      dense: true,
+                    ),
+                    WefaqPill(
+                      text: l10n.wf_under_review,
+                      tone: WefaqPillTone.peach,
                       dense: true,
                     ),
                   ],
@@ -283,41 +255,26 @@ class _ProfileCard extends StatelessWidget {
 }
 
 class _StatsCard extends StatelessWidget {
-  const _StatsCard({required this.dashboard});
+  const _StatsCard({required this.numberFormat});
 
-  final AccountDashboard dashboard;
+  final NumberFormat numberFormat;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
-    final items = <({String value, String label})>[
-      if (dashboard.remainingInterest.isNotEmpty)
-        (
-          value: dashboard.remainingInterest,
-          label: l10n.profile_screen_r_interest,
-        ),
-      if (dashboard.remainingContactView.isNotEmpty)
-        (
-          value: dashboard.remainingContactView,
-          label: l10n.profile_screen_r_contact_view,
-        ),
-      if (dashboard.remainingPhotoGallery.isNotEmpty)
-        (
-          value: dashboard.remainingPhotoGallery,
-          label: l10n.profile_screen_r_gallery_image_upload,
-        ),
-    ];
-
-    if (items.isEmpty) return const SizedBox.shrink();
 
     return WefaqCard(
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+      padding: const EdgeInsets.symmetric(vertical: 14),
       child: Row(
         children: [
-          for (var i = 0; i < items.length; i++) ...[
-            if (i > 0) const _StatDivider(),
-            _Stat(value: items[i].value, label: items[i].label),
-          ],
+          _Stat(value: numberFormat.format(18), label: l10n.wf_stat_likes),
+          const _StatDivider(),
+          _Stat(value: numberFormat.format(126), label: l10n.wf_stat_views),
+          const _StatDivider(),
+          _Stat(
+            value: '${numberFormat.format(84)}%',
+            label: l10n.wf_stat_completion,
+          ),
         ],
       ),
     );
@@ -349,8 +306,7 @@ class _Stat extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             label,
-            maxLines: 2,
-            textAlign: TextAlign.center,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontFamily: AppTypography.fontFamily,
@@ -374,11 +330,73 @@ class _StatDivider extends StatelessWidget {
   }
 }
 
+class _CompletionCard extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppStrings.of(context);
+
+    return WefaqCard(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.wf_complete_profile_title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: context.inkColor,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '84%',
+                style: TextStyle(
+                  fontFamily: AppTypography.fontFamily,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: context.colorScheme.primary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: 0.84,
+              minHeight: 6,
+              backgroundColor: context.tileColor,
+              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.accent),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l10n.wf_complete_profile_body,
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 8,
+              height: 1.6,
+              color: context.mutedColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _MembershipCard extends StatelessWidget {
-  const _MembershipCard({required this.membership, required this.expiry});
+  const _MembershipCard({required this.membership});
 
   final String membership;
-  final String expiry;
 
   @override
   Widget build(BuildContext context) {
@@ -392,7 +410,11 @@ class _MembershipCard extends StatelessWidget {
         onTap: () => context.go(AppRoutes.packages),
         child: Ink(
           decoration: BoxDecoration(
-            gradient: AppColors.plumGradient,
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF6B3468), AppColors.primary],
+            ),
             borderRadius: BorderRadius.circular(WefaqStyle.cardRadius),
           ),
           child: Padding(
@@ -436,16 +458,15 @@ class _MembershipCard extends StatelessWidget {
                           color: AppColors.white,
                         ),
                       ),
-                      if (expiry.trim().isNotEmpty)
-                        Text(
-                          expiry.trim(),
-                          style: TextStyle(
-                            fontFamily: AppTypography.fontFamily,
-                            fontSize: 9,
-                            height: 1.5,
-                            color: AppColors.white.withValues(alpha: 0.72),
-                          ),
+                      Text(
+                        l10n.wf_free_membership_desc,
+                        style: TextStyle(
+                          fontFamily: AppTypography.fontFamily,
+                          fontSize: 8,
+                          height: 1.5,
+                          color: AppColors.white.withValues(alpha: 0.72),
                         ),
+                      ),
                     ],
                   ),
                 ),
@@ -458,6 +479,80 @@ class _MembershipCard extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ServiceCard extends StatelessWidget {
+  const _ServiceCard({
+    required this.icon,
+    required this.title,
+    required this.description,
+  });
+
+  final IconData icon;
+  final String title;
+  final String description;
+
+  @override
+  Widget build(BuildContext context) {
+    return WefaqCard(
+      padding: const EdgeInsets.all(12),
+      onTap:
+          () => AppToast.showInfo(
+            context,
+            message: AppStrings.of(context).wf_coming_soon,
+          ),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: context.tileColor,
+              borderRadius: BorderRadius.circular(13),
+            ),
+            child: Icon(icon, size: 18, color: context.colorScheme.primary),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 11,
+                    height: 1.5,
+                    fontWeight: FontWeight.w700,
+                    color: context.inkColor,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 8,
+                    height: 1.6,
+                    color: context.mutedColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            Icons.chevron_right_rounded,
+            size: 18,
+            color: context.mutedColor,
+          ),
+        ],
       ),
     );
   }

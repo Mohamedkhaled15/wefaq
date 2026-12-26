@@ -2,36 +2,31 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
-import '../../features/account/presentation/controllers/account_cubit.dart';
-import '../../features/account/presentation/controllers/invoices_cubit.dart';
-import '../../features/account/presentation/controllers/packages_cubit.dart';
-import '../../features/account/presentation/controllers/settings_cubit.dart';
 import '../../features/account/presentation/pages/account_page.dart';
 import '../../features/account/presentation/pages/invoices_page.dart';
 import '../../features/account/presentation/pages/packages_page.dart';
 import '../../features/account/presentation/pages/settings_page.dart';
-import '../../features/auth/domain/entities/registration_start.dart';
+import '../../features/auth/domain/entities/registration_contact.dart';
 import '../../features/auth/presentation/controllers/auth_cubit.dart';
 import '../../features/auth/presentation/controllers/auth_state.dart';
-import '../../features/auth/presentation/controllers/country_dial_codes_cubit.dart';
 import '../../features/auth/presentation/controllers/forgot_password_cubit.dart';
 import '../../features/auth/presentation/controllers/registration_cubit.dart';
+import '../../features/auth/presentation/controllers/registration_options_cubit.dart';
 import '../../features/auth/presentation/controllers/reset_password_cubit.dart';
 import '../../features/auth/presentation/pages/consent_page.dart';
 import '../../features/auth/presentation/pages/covenant_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/otp_page.dart';
+import '../../features/auth/presentation/pages/registration_details_page.dart';
 import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/auth/presentation/pages/sign_up_page.dart';
 import '../../features/chat/domain/entities/chat_thread.dart';
 import '../../features/chat/presentation/controllers/chat_list_cubit.dart';
 import '../../features/chat/presentation/pages/chat_list_page.dart';
-import '../../features/discover/presentation/controllers/discover_cubit.dart';
-import '../../features/discover/presentation/controllers/profile_detail_cubit.dart';
+import '../../features/discover/domain/entities/discover_profile.dart';
 import '../../features/discover/presentation/pages/discover_page.dart';
 import '../../features/discover/presentation/pages/profile_detail_page.dart';
-import '../../features/likes/presentation/controllers/likes_cubit.dart';
 import '../../features/likes/presentation/pages/likes_page.dart';
 import '../../features/notifications/presentation/controllers/notifications_cubit.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
@@ -39,9 +34,9 @@ import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/controllers/edit_profile_cubit.dart';
 import '../../features/profile/presentation/pages/edit_profile_page.dart';
 import '../../features/profile/presentation/pages/edit_profile_section_page.dart';
-import '../../features/profile_builder/domain/repositories/profile_draft_repository.dart';
+import '../../features/profile/presentation/profile_edit_specs.dart';
+import '../../features/profile_builder/domain/usecases/load_profile_draft_usecase.dart';
 import '../../features/profile_builder/domain/usecases/save_profile_draft_usecase.dart';
-import '../../features/profile_builder/domain/usecases/submit_profile_usecase.dart';
 import '../../features/profile_builder/presentation/controllers/profile_builder_cubit.dart';
 import '../../features/profile_builder/presentation/controllers/profile_status_cubit.dart';
 import '../../features/profile_builder/presentation/pages/profile_builder_page.dart';
@@ -49,9 +44,7 @@ import '../../features/profile_builder/presentation/pages/profile_status_page.da
 import '../../features/startup/presentation/controllers/landing_cubit.dart';
 import '../../features/startup/presentation/pages/landing_page.dart';
 import '../../features/startup/presentation/pages/splash_page.dart';
-import '../../features/stories/presentation/controllers/stories_cubit.dart';
 import '../../features/stories/presentation/pages/success_stories_page.dart';
-import '../../features/support/presentation/controllers/support_cubit.dart';
 import '../../features/support/presentation/pages/support_page.dart';
 import '../../screens/auth/change_password/change_password.dart';
 import '../../screens/chat/chat.dart';
@@ -59,6 +52,7 @@ import '../../screens/my_dashboard_pages/interest/my_interest.dart';
 import '../../screens/my_dashboard_pages/interest_request/interest_requests.dart';
 import '../../screens/profile_and_gallery_picure_rqst/gallery_picture_view_rqst.dart';
 import '../../screens/profile_and_gallery_picure_rqst/profile_picture_view_rqst.dart';
+import '../../screens/user_pages/user_public_profile.dart';
 import '../di/injector.dart';
 import '../localization/app_strings.dart';
 import '../widgets/errors/full_screen_error_widget.dart';
@@ -101,9 +95,51 @@ abstract final class AppRouter {
           path: AppRoutes.login,
           builder: (context, state) => const LoginPage(),
         ),
-        GoRoute(
-          path: AppRoutes.register,
-          builder: (context, state) => _buildSignUpScreen(),
+        // The whole Phase 1 registration flow shares one cubit so the verified
+        // token and the recorded consent survive every step.
+        ShellRoute(
+          builder:
+              (context, state, child) => MultiBlocProvider(
+                providers: [
+                  BlocProvider(create: (_) => sl<RegistrationCubit>()),
+                  BlocProvider(
+                    create: (_) => sl<RegistrationOptionsCubit>()..ensureLoaded(),
+                  ),
+                ],
+                child: child,
+              ),
+          routes: [
+            GoRoute(
+              path: AppRoutes.register,
+              builder: (context, state) => const SignUpPage(),
+            ),
+            GoRoute(
+              path: AppRoutes.verifyCode,
+              // The OTP screen needs the contact collected on the signup
+              // screen; deep links without it restart the flow.
+              redirect:
+                  (context, state) =>
+                      state.extra is RegistrationContact
+                          ? null
+                          : AppRoutes.register,
+              builder: (context, state) {
+                final contact = state.extra as RegistrationContact;
+                return OtpPage(contact: contact);
+              },
+            ),
+            GoRoute(
+              path: AppRoutes.consent,
+              builder: (context, state) => const ConsentPage(),
+            ),
+            GoRoute(
+              path: AppRoutes.covenant,
+              builder: (context, state) => const CovenantPage(),
+            ),
+            GoRoute(
+              path: AppRoutes.registrationDetails,
+              builder: (context, state) => const RegistrationDetailsPage(),
+            ),
+          ],
         ),
         GoRoute(
           path: AppRoutes.forgotPassword,
@@ -131,55 +167,16 @@ abstract final class AppRouter {
           },
         ),
         GoRoute(
-          path: AppRoutes.verifyCode,
-          // The OTP screen needs the contact and gender collected on the
-          // signup screen; deep links without them restart the flow.
-          redirect:
-              (context, state) =>
-                  state.extra is RegistrationStart ? null : AppRoutes.register,
-          builder: (context, state) {
-            final extra = state.extra;
-            if (extra is! RegistrationStart) {
-              return _buildSignUpScreen();
-            }
-            return BlocProvider(
-              create: (_) => sl<RegistrationCubit>(),
-              child: OtpPage(start: extra),
-            );
-          },
-        ),
-        GoRoute(
-          path: AppRoutes.consent,
-          builder:
-              (context, state) =>
-                  ConsentPage(start: state.extra as RegistrationStart?),
-        ),
-        GoRoute(
-          path: AppRoutes.covenant,
-          builder:
-              (context, state) =>
-                  CovenantPage(start: state.extra as RegistrationStart?),
-        ),
-        GoRoute(
           path: AppRoutes.changePassword,
           builder: (context, state) => ChangePassword(),
         ),
         GoRoute(
           path: AppRoutes.profileBuilder,
-          builder: (context, state) {
-            final extra = state.extra;
-            final authorizationHeader =
-                extra is RegistrationStart
-                    ? extra.verification?.authorizationHeader
-                    : null;
-            return BlocProvider(
-              create:
-                  (_) =>
-                      sl<ProfileBuilderCubit>(param1: authorizationHeader)
-                        ..load(),
-              child: const ProfileBuilderPage(),
-            );
-          },
+          builder:
+              (context, state) => BlocProvider(
+                create: (_) => sl<ProfileBuilderCubit>()..load(),
+                child: const ProfileBuilderPage(),
+              ),
         ),
         GoRoute(
           path: AppRoutes.profileStatus,
@@ -203,17 +200,13 @@ abstract final class AppRouter {
 
         GoRoute(
           path: AppRoutes.profileDetail,
-          // The member profile needs its member id; deep links without it
-          // fall back to the feed.
+          // The member profile needs its entity; deep links without it fall
+          // back to the feed.
           redirect:
               (context, state) =>
-                  state.extra is int ? null : AppRoutes.discover,
+                  state.extra is DiscoverProfile ? null : AppRoutes.discover,
           builder: (context, state) {
-            final userId = state.extra as int;
-            return BlocProvider(
-              create: (_) => sl<ProfileDetailCubit>()..load(userId),
-              child: ProfileDetailPage(userId: userId),
-            );
+            return ProfileDetailPage(profile: state.extra as DiscoverProfile);
           },
         ),
         GoRoute(
@@ -234,17 +227,9 @@ abstract final class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.publicProfile,
-          redirect:
-              (context, state) =>
-                  int.tryParse(state.pathParameters['id'] ?? '') == null
-                      ? AppRoutes.discover
-                      : null,
           builder: (context, state) {
             final userId = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
-            return BlocProvider(
-              create: (_) => sl<ProfileDetailCubit>()..load(userId),
-              child: ProfileDetailPage(userId: userId),
-            );
+            return UserPublicProfile(userId: userId);
           },
         ),
         GoRoute(
@@ -271,10 +256,11 @@ abstract final class AppRouter {
               (context, state, child) => BlocProvider(
                 create:
                     (_) => EditProfileCubit(
-                      repository: sl<ProfileDraftRepository>(),
+                      loadDraft: sl<LoadProfileDraftUseCase>(),
                       saveDraft: sl<SaveProfileDraftUseCase>(),
-                      submitProfile: sl<SubmitProfileUseCase>(),
-                    )..load(),
+                    )..load(
+                      seed: buildProfileDraftSeed(AppStrings.of(context)),
+                    ),
                 child: child,
               ),
           routes: [
@@ -300,11 +286,7 @@ abstract final class AppRouter {
               routes: [
                 GoRoute(
                   path: AppRoutes.discover,
-                  builder:
-                      (context, state) => BlocProvider(
-                        create: (_) => sl<DiscoverCubit>()..load(),
-                        child: const DiscoverPage(),
-                      ),
+                  builder: (context, state) => const DiscoverPage(),
                 ),
               ],
             ),
@@ -312,11 +294,7 @@ abstract final class AppRouter {
               routes: [
                 GoRoute(
                   path: AppRoutes.likes,
-                  builder:
-                      (context, state) => BlocProvider(
-                        create: (_) => sl<LikesCubit>()..load(),
-                        child: const LikesPage(),
-                      ),
+                  builder: (context, state) => const LikesPage(),
                 ),
               ],
             ),
@@ -336,11 +314,7 @@ abstract final class AppRouter {
               routes: [
                 GoRoute(
                   path: AppRoutes.stories,
-                  builder:
-                      (context, state) => BlocProvider(
-                        create: (_) => sl<StoriesCubit>(),
-                        child: const SuccessStoriesPage(),
-                      ),
+                  builder: (context, state) => const SuccessStoriesPage(),
                 ),
               ],
             ),
@@ -348,11 +322,7 @@ abstract final class AppRouter {
               routes: [
                 GoRoute(
                   path: AppRoutes.account,
-                  builder:
-                      (context, state) => BlocProvider(
-                        create: (_) => sl<AccountCubit>()..load(),
-                        child: const AccountPage(),
-                      ),
+                  builder: (context, state) => const AccountPage(),
                 ),
                 GoRoute(
                   path: AppRoutes.notifications,
@@ -364,35 +334,19 @@ abstract final class AppRouter {
                 ),
                 GoRoute(
                   path: AppRoutes.packages,
-                  builder:
-                      (context, state) => BlocProvider(
-                        create: (_) => sl<PackagesCubit>()..load(),
-                        child: const PackagesPage(),
-                      ),
+                  builder: (context, state) => const PackagesPage(),
                 ),
                 GoRoute(
                   path: AppRoutes.invoices,
-                  builder:
-                      (context, state) => BlocProvider(
-                        create: (_) => sl<InvoicesCubit>()..loadFirstPage(),
-                        child: const InvoicesPage(),
-                      ),
+                  builder: (context, state) => const InvoicesPage(),
                 ),
                 GoRoute(
                   path: AppRoutes.settings,
-                  builder:
-                      (context, state) => BlocProvider(
-                        create: (_) => sl<SettingsCubit>(),
-                        child: const SettingsPage(),
-                      ),
+                  builder: (context, state) => const SettingsPage(),
                 ),
                 GoRoute(
                   path: AppRoutes.support,
-                  builder:
-                      (context, state) => BlocProvider(
-                        create: (_) => sl<SupportCubit>()..load(),
-                        child: const SupportPage(),
-                      ),
+                  builder: (context, state) => const SupportPage(),
                 ),
               ],
             ),
@@ -410,16 +364,6 @@ abstract final class AppRouter {
           ),
         );
       },
-    );
-  }
-
-  static Widget _buildSignUpScreen() {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => sl<RegistrationCubit>()),
-        BlocProvider(create: (_) => sl<CountryDialCodesCubit>()),
-      ],
-      child: const SignUpPage(),
     );
   }
 

@@ -8,7 +8,6 @@ import 'package:wesall_app/screens/profile_and_gallery_picure_rqst/gallery_pictu
 import 'package:wesall_app/screens/profile_and_gallery_picure_rqst/gallery_picture_view_reducer.dart';
 import 'package:wesall_app/screens/profile_and_gallery_picure_rqst/gallery_picture_view_state.dart';
 
-import '../../helpers/check_user_is_verified_or_not.dart';
 import '../../helpers/device_info.dart';
 
 class GalleryProfileViewRqst extends StatefulWidget {
@@ -25,7 +24,15 @@ class _GalleryProfileViewRqstState extends State<GalleryProfileViewRqst> {
   @override
   void initState() {
     super.initState();
-    if (ensureVerifiedUser(context)) {
+    if (!store.state.userVerifyState!.isApprove!) {
+      OneContext().pop();
+      store.dispatch(
+        ShowMessageAction(
+          msg: "Please verify your account",
+          color: MyTheme.failure,
+        ),
+      );
+    } else {
       store.dispatch(GalleryPictureViewReset());
       store.dispatch(getGalleryPictureViewRequestMiddleware());
     }

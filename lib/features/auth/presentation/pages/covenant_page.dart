@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wesall_app/core/ui/flutter_material.dart';
 
@@ -8,20 +9,16 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/global_theme_ext.dart';
 import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
-import '../../domain/entities/registration_start.dart';
+import '../controllers/registration_cubit.dart';
 import '../widgets/auth_flow_widgets.dart';
 
 /// "The covenant of legitimate marriage" screen from Figma (`78:1257`).
 class CovenantPage extends StatelessWidget {
-  const CovenantPage({super.key, this.start});
-
-  /// Registration data kept alive until the account is created.
-  final RegistrationStart? start;
+  const CovenantPage({super.key});
 
   void _accept(BuildContext context) {
-    // `start` (verified contact + gender) stays available here for the
-    // account-creation call that will run before the profile builder.
-    context.pushReplacement(AppRoutes.profileBuilder, extra: start);
+    context.read<RegistrationCubit>().acceptCovenant();
+    context.pushReplacement(AppRoutes.registrationDetails);
   }
 
   @override

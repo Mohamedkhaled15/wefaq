@@ -11,11 +11,14 @@ import '../../../../core/widgets/buttons/app_button.dart';
 import '../../../../core/widgets/errors/full_screen_error_widget.dart';
 import '../../../../core/widgets/wefaq/wefaq.dart';
 import '../../domain/entities/profile_draft.dart';
-import '../../domain/entities/profile_review_status.dart';
+import '../../domain/entities/profile_status_info.dart';
 import '../controllers/profile_status_cubit.dart';
 import '../controllers/profile_status_state.dart';
 
-/// Profile review status screen backed by `GET member/profile/status`.
+/// Profile status screen from the Figma frame `2008:2199`.
+///
+/// The review state comes from `GET /member/profile/status`; when that call
+/// fails the locally persisted draft status is shown with a small notice.
 class ProfileStatusPage extends StatelessWidget {
   const ProfileStatusPage({super.key});
 
@@ -48,10 +51,17 @@ class ProfileStatusPage extends StatelessWidget {
                       message: message,
                       onRetry: () => context.read<ProfileStatusCubit>().load(),
                     ),
-                  ProfileStatusLoadedState(:final reviewStatus) =>
-                    RefreshIndicator(
-                      onRefresh: () => context.read<ProfileStatusCubit>().load(),
-                      child: _StatusContent(reviewStatus: reviewStatus),
+                  ProfileStatusLoadedState(
+                    :final draft,
+                    :final status,
+                    :final syncError,
+                  ) =>
+                    _StatusContent(
+                      draft: draft,
+                      status: status,
+                      syncError: syncError,
+                      onRefresh:
+                          () => context.read<ProfileStatusCubit>().load(),
                     ),
                 },
               ),
@@ -64,26 +74,29 @@ class ProfileStatusPage extends StatelessWidget {
 }
 
 class _StatusContent extends StatelessWidget {
-  const _StatusContent({required this.reviewStatus});
+  const _StatusContent({
+    required this.draft,
+    required this.status,
+    required this.syncError,
+    required this.onRefresh,
+  });
 
-  final ProfileReviewStatus reviewStatus;
+  final ProfileDraft draft;
+  final ProfileStatusInfo status;
+  final String? syncError;
+  final VoidCallback onRefresh;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppStrings.of(context);
-    final status = reviewStatus.status;
+    final current = status.status;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final canResume =
-        (status == ProfileDraftStatus.draft ||
-            status == ProfileDraftStatus.rejected) &&
-        reviewStatus.canEdit;
-    final rejectionReason =
-        status == ProfileDraftStatus.rejected && reviewStatus.hasRejectionReason
-            ? reviewStatus.rejectionReason
-            : null;
+
+    // The backend completion wins; the local draft is the offline fallback.
+    final completion =
+        status.completion > 0 ? status.completion : draft.completionPercent;
 
     return SingleChildScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(
         WefaqStyle.pagePadding,
         14,
@@ -93,9 +106,20 @@ class _StatusContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _StatusCard(status: status, rejectionReason: rejectionReason),
+          if (syncError != null) ...[
+            _SyncNotice(message: syncError!, onRetry: onRefresh),
+            const SizedBox(height: 14),
+          ],
+          _StatusCard(status: current),
+          const SizedBox(height: 16),
+          _CompletionCard(percent: completion),
           const SizedBox(height: 22),
-          _StatusTimeline(status: status),
+          _StatusTimeline(status: current),
+          if (current == ProfileDraftStatus.rejected &&
+              status.rejectionReason.trim().isNotEmpty) ...[
+            const SizedBox(height: 18),
+            _RejectionNote(reason: status.rejectionReason.trim()),
+          ],
           const SizedBox(height: 22),
           AppButton(
             title: l10n.wf_pb_explore_app,
@@ -103,7 +127,7 @@ class _StatusContent extends StatelessWidget {
                 isRtl ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded,
             onPressed: () => context.go(AppRoutes.discover),
           ),
-          if (canResume) ...[
+          if (status.canResume) ...[
             const SizedBox(height: 10),
             AppButton(
               title: l10n.wf_pb_resume,
@@ -117,11 +141,57 @@ class _StatusContent extends StatelessWidget {
   }
 }
 
+class _SyncNotice extends StatelessWidget {
+  const _SyncNotice({required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+      decoration: BoxDecoration(
+        color: AppColors.premium.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(WefaqStyle.tileRadius),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.cloud_off_rounded, size: 17, color: AppColors.goldInk),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                fontFamily: AppTypography.fontFamily,
+                fontSize: 10.5,
+                height: 1.6,
+                color: AppColors.goldInk,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: onRetry,
+            child: Text(
+              AppStrings.of(context).core_retry,
+              style: TextStyle(
+                fontFamily: AppTypography.fontFamily,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: context.colorScheme.primary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _StatusCard extends StatelessWidget {
-  const _StatusCard({required this.status, this.rejectionReason});
+  const _StatusCard({required this.status});
 
   final ProfileDraftStatus status;
-  final String? rejectionReason;
 
   @override
   Widget build(BuildContext context) {
@@ -193,27 +263,112 @@ class _StatusCard extends StatelessWidget {
               color: context.mutedColor,
             ),
           ),
-          if (rejectionReason != null) ...[
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                color: context.colorScheme.error.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(WefaqStyle.tileRadius),
-              ),
-              child: Text(
-                l10n.wf_pb_status_rejection_reason(rejectionReason!),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: AppTypography.fontFamily,
-                  fontSize: 10.5,
-                  height: 1.6,
-                  fontWeight: FontWeight.w500,
-                  color: context.colorScheme.error,
+        ],
+      ),
+    );
+  }
+}
+
+class _CompletionCard extends StatelessWidget {
+  const _CompletionCard({required this.percent});
+
+  final int percent;
+
+  @override
+  Widget build(BuildContext context) {
+    final clamped = percent.clamp(0, 100);
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      decoration: WefaqStyle.cardOf(context),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  AppStrings.of(context).wf_pb_completion,
+                  style: TextStyle(
+                    fontFamily: AppTypography.fontFamily,
+                    fontSize: 12,
+                    height: 1.5,
+                    fontWeight: FontWeight.w700,
+                    color: context.inkColor,
+                  ),
                 ),
               ),
+              Text(
+                '$clamped%',
+                style: TextStyle(
+                  fontFamily: AppTypography.fontFamily,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: context.colorScheme.primary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(99),
+            child: LinearProgressIndicator(
+              value: clamped / 100,
+              minHeight: 6,
+              backgroundColor: context.hairlineColor,
+              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.accent),
             ),
-          ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RejectionNote extends StatelessWidget {
+  const _RejectionNote({required this.reason});
+
+  final String reason;
+
+  @override
+  Widget build(BuildContext context) {
+    final error = context.colorScheme.error;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: error.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(WefaqStyle.tileRadius),
+        border: Border.all(color: error.withValues(alpha: 0.25)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.info_outline_rounded, size: 16, color: error),
+              const SizedBox(width: 6),
+              Text(
+                AppStrings.of(context).wf_pb_status_rejection_reason,
+                style: TextStyle(
+                  fontFamily: AppTypography.fontFamily,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: error,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            reason,
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 11.5,
+              height: 1.7,
+              color: context.inkColor,
+            ),
+          ),
         ],
       ),
     );

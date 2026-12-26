@@ -1602,10 +1602,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_cancel => 'إلغاء';
 
   @override
+  String get wf_continue => 'متابعة';
+
+  @override
+  String get wf_retry => 'حاول مرة أخرى';
+
+  @override
   String get wf_start_journey => 'ابدأ رحلتك';
 
   @override
+  String get wf_get_started => 'ابدأ الآن';
+
+  @override
   String get wf_verified => 'موثّق';
+
+  @override
+  String get wf_unverified => 'غير موثّق';
 
   @override
   String get wf_free_membership => 'عضوية مجانية';
@@ -1614,7 +1626,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_free_plan => 'مجاني';
 
   @override
+  String get wf_new => 'جديد';
+
+  @override
+  String get wf_active_now => 'نشط الآن';
+
+  @override
   String get wf_protected_photo => 'صورة محمية';
+
+  @override
+  String get wf_view_profile => 'عرض الملف';
+
+  @override
+  String get wf_search => 'بحث';
 
   @override
   String get wf_close => 'إغلاق';
@@ -1654,6 +1678,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wf_sign_up => 'إنشاء حساب';
+
+  @override
+  String get wf_browse_app => 'استعراض التطبيق';
+
+  @override
+  String get wf_demo_only => 'للعرض التجريبي فقط';
 
   @override
   String get wf_terms_consent => 'بمتابعتك، أنت توافق على الشروط و الخصوصية';
@@ -1729,6 +1759,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_new_members => 'أعضاء جدد';
 
   @override
+  String get wf_no_profiles => 'لا توجد ملفات جديدة الآن';
+
+  @override
+  String get wf_single => 'أعزب';
+
+  @override
+  String get wf_married => 'متزوج';
+
+  @override
   String get wf_divorced => 'مطلق';
 
   @override
@@ -1745,6 +1784,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wf_liked_me => 'من أعجب بي';
+
+  @override
+  String get wf_viewed_me => 'من شاهد ملفي';
 
   @override
   String get wf_wefaq_plus => 'وفاق بلس';
@@ -1766,9 +1808,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_accept => 'قبول';
 
   @override
-  String get wf_approved => 'مقبول';
-
-  @override
   String get wf_safe_space_title => 'مساحة آمنة للتعارف الجاد';
 
   @override
@@ -1784,6 +1823,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_search_chats => 'ابحث في المحادثات';
 
   @override
+  String get wf_typing => 'يكتب الآن...';
+
+  @override
+  String get wf_yesterday => 'أمس';
+
+  @override
   String get wf_start_conversation => 'ابدئي حواراً هادفاً';
 
   @override
@@ -1793,26 +1838,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_stories_title => 'قصص النجاح';
 
   @override
-  String get wf_stories_subtitle => 'رحلات حقيقية بدأت بالوضوح والاحترام';
+  String get wf_stories_subtitle =>
+      'نماذج تجريبية لرحلات بدأت بالوضوح والاحترام';
 
   @override
   String get wf_stories_disclaimer =>
-      'قصص يشاركها أعضاء وجدوا شريك حياتهم عبر وفاق.';
+      'جميع القصص أدناه محتوى تجريبي وليست شهادات حقيقية.';
 
   @override
   String get wf_read_full_story => 'اقرأ القصة كاملة';
-
-  @override
-  String get wf_stories_empty_title => 'لا توجد قصص نجاح بعد';
-
-  @override
-  String get wf_stories_empty_message =>
-      'ستظهر القصص الجديدة هنا بمجرد مشاركة الأعضاء لها.';
-
-  @override
-  String wf_stories_posted_on(String date) {
-    return 'نُشرت في $date';
-  }
 
   @override
   String get wf_account_title => 'ملفي الشخصي';
@@ -1833,6 +1867,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_tab_settings => 'الإعدادات';
 
   @override
+  String get wf_stat_likes => 'إعجابات';
+
+  @override
+  String get wf_stat_views => 'مشاهدة';
+
+  @override
+  String get wf_stat_completion => 'اكتمال الملف';
+
+  @override
+  String get wf_complete_profile_title => 'أكملي ملفك لفرص أفضل';
+
+  @override
+  String get wf_complete_profile_body => 'أضيفي نبذة عن رؤيتك للحياة الزوجية.';
+
+  @override
+  String get wf_free_membership_desc => 'افتحي الرسائل والبحث المتقدم والمزيد.';
+
+  @override
+  String get wf_services_title => 'خدمات وفاق المميزة';
+
+  @override
+  String get wf_services_subtitle =>
+      'خدمات إضافية تساعدك في رحلة البحث عن شريك الحياة';
+
+  @override
+  String get wf_service_vip => 'خدمة الخاطبة VIP';
+
+  @override
+  String get wf_service_vip_desc => 'مساعدة شخصية للبحث عن شريك مناسب';
+
+  @override
+  String get wf_service_boost => 'تعزيز الظهور المميز';
+
+  @override
+  String get wf_service_boost_desc => 'عزّز ظهور ملفك في دولة أو أكثر';
+
+  @override
+  String get wf_edit_profile => 'تعديل الملف';
+
+  @override
   String get wf_notifications_title => 'مركز التنبيهات';
 
   @override
@@ -1848,13 +1922,55 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_mark_all_read => 'تحديد الكل كمقروء';
 
   @override
+  String get wf_notif_prefs => 'تفضيلات التنبيهات';
+
+  @override
+  String get wf_notif_matches => 'توافقات وإعجابات جديدة';
+
+  @override
+  String get wf_notif_messages => 'الرسائل والاهتمامات';
+
+  @override
+  String get wf_notif_views => 'مشاهدات الملف';
+
+  @override
+  String get wf_notif_safety => 'نصائح الأمان والتوافق';
+
+  @override
+  String get wf_notif_weekly => 'ملخص أسبوعي بالبريد';
+
+  @override
   String get wf_packages_title => 'العضوية والباقات';
 
   @override
   String get wf_packages_subtitle => 'اختاري التجربة المناسبة لرحلتك';
 
   @override
+  String get wf_monthly => 'شهري';
+
+  @override
+  String get wf_yearly => 'سنوي';
+
+  @override
+  String get wf_save_25 => 'وفر ٢٥٪';
+
+  @override
+  String get wf_current_plan => 'باقتك الحالية';
+
+  @override
   String get wf_premium => 'بريميوم';
+
+  @override
+  String get wf_vip => 'VIP';
+
+  @override
+  String get wf_choose_premium => 'اختيار بريميوم';
+
+  @override
+  String get wf_choose_vip => 'اختيار VIP';
+
+  @override
+  String get wf_most_chosen => 'الأكثر اختياراً';
 
   @override
   String get wf_invoice_history => 'عرض سجل الفواتير';
@@ -1863,7 +1979,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_secure_payment => 'دفع آمن ويمكنك الإلغاء في أي وقت.';
 
   @override
-  String get wf_transaction_id_hint => 'رقم العملية';
+  String get wf_per_month => '/ شهر';
 
   @override
   String get wf_invoices_title => 'سجل الفواتير';
@@ -1875,6 +1991,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_back_to_packages => 'العودة إلى الباقات';
 
   @override
+  String get wf_total_paid => 'إجمالي المدفوعات';
+
+  @override
   String get wf_paid => 'مدفوعة';
 
   @override
@@ -1882,6 +2001,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wf_invoice_help => 'تحتاجين مساعدة في دفعة؟ تواصلي مع الدعم.';
+
+  @override
+  String get wf_no_invoices => 'لا توجد فواتير بعد';
 
   @override
   String get wf_settings_title => 'الإعدادات';
@@ -1908,13 +2030,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_account_data => 'بيانات الحساب';
 
   @override
+  String get wf_devices_sessions => 'الأجهزة والجلسات';
+
+  @override
+  String get wf_devices_two => 'جهازان';
+
+  @override
   String get wf_change_password => 'تغيير كلمة المرور';
 
   @override
   String get wf_about_wefaq => 'حول وفاق';
 
   @override
+  String get wf_explore_features => 'اكتشف مميزات وفاق';
+
+  @override
   String get wf_help_support => 'المساعدة والدعم';
+
+  @override
+  String get wf_invite_friends => 'دعوة الأصدقاء';
+
+  @override
+  String get wf_rate_app => 'تقييم التطبيق';
 
   @override
   String get wf_privacy_policy => 'سياسة الخصوصية';
@@ -1926,13 +2063,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_logout => 'تسجيل الخروج';
 
   @override
+  String get wf_account_secured => 'حسابك موثّق ومحمي بالمصادقة الثنائية.';
+
+  @override
   String get wf_delete_account => 'حذف حسابي';
 
   @override
   String get wf_support_title => 'المساعدة والدعم';
 
   @override
+  String get wf_support_agent => 'دعم وفاق';
+
+  @override
+  String get wf_support_welcome =>
+      'أهلًا بك في دعم وفاق، اكتب استفسارك وسيتواصل معك فريق الدعم في أقرب وقت.';
+
+  @override
   String get wf_message_hint => 'اكتب رسالتك...';
+
+  @override
+  String get wf_support_demo =>
+      'محادثة تجريبية فقط — لا يتم إرسال رسائل حقيقية.';
 
   @override
   String wf_greeting(String name) {
@@ -1947,6 +2098,31 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String wf_name_age(String name, String age) {
     return '$name، $age';
+  }
+
+  @override
+  String wf_distance_km(String km) {
+    return 'يبعد عنك $km كم';
+  }
+
+  @override
+  String wf_likes_quota(String remaining, String total) {
+    return 'متبقي $remaining من $total إعجابات اليوم';
+  }
+
+  @override
+  String wf_price(String price) {
+    return '$price ر.س';
+  }
+
+  @override
+  String wf_story_place_year(String place, String year) {
+    return '$place · $year';
+  }
+
+  @override
+  String wf_unread_count(String count) {
+    return '$count جديد';
   }
 
   @override
@@ -1965,7 +2141,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_lifestyle => 'نمط الحياة';
 
   @override
+  String get wf_marriage_goals => 'أهداف الزواج';
+
+  @override
   String get wf_about => 'نبذة';
+
+  @override
+  String get wf_demo_bio =>
+      'أؤمن أن المودة تبدأ بالوضوح والاحترام، والعائلة جزء أساسي من الطريق.';
 
   @override
   String get wf_photo_requested => 'تم إرسال طلب إظهار الصورة';
@@ -1983,10 +2166,121 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_block => 'حظر';
 
   @override
+  String get wf_notification_match => 'لديك توافق جديد بنسبة ٩٤٪';
+
+  @override
+  String get wf_notification_like => 'شخص جديد أبدى اهتمامه بملفك';
+
+  @override
+  String get wf_notification_photo => 'تم قبول طلب إظهار الصورة';
+
+  @override
+  String get wf_notification_safety => 'نصيحة أمان: أبقي التواصل داخل وفاق';
+
+  @override
+  String get wf_time_12m => 'منذ ١٢ دقيقة';
+
+  @override
+  String get wf_time_1h => 'منذ ساعة';
+
+  @override
+  String get wf_time_2d => 'منذ يومين';
+
+  @override
+  String get wf_feat_likes_5 => '٥ إعجابات يومياً';
+
+  @override
+  String get wf_feat_basic_search => 'بحث أساسي';
+
+  @override
+  String get wf_feat_no_messages => 'بدون رسائل';
+
+  @override
+  String get wf_feat_likes_50 => '٥٠ إعجاباً يومياً';
+
+  @override
+  String get wf_feat_messages => 'الرسائل';
+
+  @override
+  String get wf_feat_advanced_search => 'بحث متقدم';
+
+  @override
+  String get wf_feat_views_likes => 'من شاهدني أو أعجب بي';
+
+  @override
   String get wf_feat_compat_score => 'درجة التوافق';
 
   @override
+  String get wf_feat_incognito => 'التصفح الخفي';
+
+  @override
+  String get wf_feat_unlimited_likes => 'إعجابات غير محدودة';
+
+  @override
+  String get wf_feat_priority_search => 'أولوية في البحث';
+
+  @override
+  String get wf_feat_vip_badge => 'شارة VIP';
+
+  @override
+  String get wf_feat_priority_support => 'دعم ذو أولوية';
+
+  @override
+  String get wf_feat_consult_discount => 'خصم على الاستشارات';
+
+  @override
+  String get wf_feat_analytics => 'تحليلات مفصلة';
+
+  @override
+  String get wf_feat_match_expert => 'خبير توافق شخصي';
+
+  @override
+  String get wf_invoice_count => 'فاتورتان مدفوعتان';
+
+  @override
+  String get wf_story_1_title => 'نورة وعبدالله';
+
+  @override
+  String get wf_story_1_body =>
+      'بدأ التعارف بقيم مشتركة وحديث واضح عن الأسرة والمستقبل.';
+
+  @override
+  String get wf_story_2_title => 'ريم وعمر';
+
+  @override
+  String get wf_story_2_body =>
+      'جمعتهما الجدية في الزواج وتقدير الحوار الهادئ والصريح.';
+
+  @override
+  String get wf_story_3_title => 'سارة ويوسف';
+
+  @override
+  String get wf_story_3_body =>
+      'تحوّل توافقهما في القيم إلى رحلة تعارف محترمة وواضحة.';
+
+  @override
+  String get wf_chat_opening => 'أهلاً سارة، سررت بالتوافق معك';
+
+  @override
+  String get wf_chat_thanks => 'شكراً على صراحتك ووضوحك';
+
+  @override
+  String get wf_support_message_1 => 'مرحبًا، لدي استفسار عن إعدادات الخصوصية.';
+
+  @override
+  String get wf_support_message_2 => 'بالتأكيد، اكتب تفاصيل استفسارك وسنساعدك.';
+
+  @override
+  String get wf_demo_content => 'محتوى تجريبي';
+
+  @override
   String get wf_coming_soon => 'قريباً';
+
+  @override
+  String get wf_learn_more => 'اعرف المزيد';
+
+  @override
+  String get wf_under_review => 'قيد المراجعة';
 
   @override
   String get wf_current_membership => 'عضويتك الحالية';
@@ -2001,13 +2295,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_invoices_payments => 'الفواتير والمدفوعات';
 
   @override
+  String get wf_service_offline => 'خدمة الظهور أوفلاين';
+
+  @override
+  String get wf_service_offline_desc => 'استخدم التطبيق دون إظهار حالة اتصالك';
+
+  @override
+  String get wf_saudi => 'السعودية';
+
+  @override
   String get wf_uae => 'الإمارات';
+
+  @override
+  String get wf_jordan => 'الأردن';
+
+  @override
+  String get wf_price_unit => 'ر.س / شهر';
+
+  @override
+  String get wf_download_invoice => 'تحميل الفاتورة';
+
+  @override
+  String get wf_invoice_downloaded => 'تم تحميل الفاتورة';
+
+  @override
+  String get wf_view_all => 'عرض الكل';
 
   @override
   String get wf_account_review_note => 'حسابك موثّق ومحمي بالمصادقة الثنائية.';
 
   @override
   String get wf_english => 'الإنجليزية';
+
+  @override
+  String get wf_riyadh => 'الرياض';
+
+  @override
+  String get wf_interior_designer => 'مصممة داخلية';
 
   @override
   String get wf_chat_message_hint => 'اكتب رسالتك هنا…';
@@ -2476,6 +2800,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_opt_photo_hidden => 'مخفية';
 
   @override
+  String get wf_demo_major => 'التصميم الداخلي';
+
+  @override
+  String get wf_demo_university => 'جامعة الملك سعود';
+
+  @override
+  String get wf_demo_guardian_name => 'محمد العتيبي';
+
+  @override
   String get wf_unit_cm => 'سم';
 
   @override
@@ -2509,16 +2842,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_reg_email_label => 'البريد الإلكتروني';
 
   @override
-  String get wf_reg_gender_label => 'الجنس';
-
-  @override
-  String get wf_reg_gender_hint =>
-      'تساعد هذه المعلومة على عرض خيارات الملف وتفضيلات شريك الحياة المناسبة.';
-
-  @override
-  String get wf_reg_gender_required => 'يرجى اختيار الجنس';
-
-  @override
   String get wf_reg_continue => 'متابعة';
 
   @override
@@ -2534,24 +2857,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_reg_apple => 'المتابعة بحساب Apple';
 
   @override
-  String get wf_reg_invalid_phone => 'رقم الجوال غير صحيح';
+  String get wf_reg_invalid_phone => 'أدخل رقم جوال صحيح';
 
   @override
-  String get wf_reg_invalid_email => 'البريد الإلكتروني غير صحيح';
+  String get wf_reg_invalid_email => 'أدخل بريدًا إلكترونيًا صحيحًا';
 
   @override
-  String get wf_reg_rate_limited_male =>
-      'ربما أُرسل رمز بالفعل. أدخل أحدث رمز وصلك، أو انتظر قبل طلب رمز آخر.';
+  String get wf_reg_code_sent => 'تم إرسال رمز التحقق';
 
   @override
-  String get wf_reg_rate_limited_female =>
-      'ربما أُرسل رمز بالفعل. أدخلي أحدث رمز وصلكِ، أو انتظري قبل طلب رمز آخر.';
+  String get wf_reg_send_failed => 'تعذّر إرسال رمز التحقق';
 
   @override
-  String get wf_otp_title_male => 'تحقق من الرمز';
-
-  @override
-  String get wf_otp_title_female => 'تحققي من الرمز';
+  String get wf_otp_title => 'تحققي من الرمز';
 
   @override
   String get wf_otp_subtitle => 'أرسلنا رمزًا من ٦ أرقام إلى';
@@ -2560,13 +2878,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_otp_change => 'تغيير';
 
   @override
-  String get wf_otp_verify_male => 'تحقق وتابع';
+  String get wf_otp_verify => 'تحقق والمتابعة';
 
   @override
-  String get wf_otp_verify_female => 'تحققي وتابعي';
-
-  @override
-  String get wf_otp_no_code => 'لم يصل رمز التحقق؟';
+  String get wf_otp_no_code => 'لم يصلك الرمز؟';
 
   @override
   String wf_otp_resend_in(String time) {
@@ -2577,16 +2892,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_otp_resend => 'إعادة إرسال الرمز';
 
   @override
-  String get wf_otp_privacy_note => 'لن يطلب فريق وفاق مشاركة هذا الرمز أبدًا.';
+  String get wf_otp_privacy_note =>
+      'لن يطلب منك فريق وفاق مشاركة هذا الرمز أبدًا.';
 
   @override
-  String get wf_otp_invalid_male => 'أدخل رمز التحقق المكوّن من ٦ أرقام';
-
-  @override
-  String get wf_otp_invalid_female => 'أدخلي رمز التحقق المكوّن من ٦ أرقام';
+  String get wf_otp_invalid => 'أدخل رمز التحقق المكوّن من ٦ أرقام';
 
   @override
   String get wf_otp_resend_done => 'تم إرسال رمز جديد';
+
+  @override
+  String get wf_otp_missing_args => 'ابدأ من جديد من شاشة إنشاء الحساب';
 
   @override
   String get wf_consent_title => 'قبل أن نبدأ';
@@ -2625,7 +2941,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wf_covenant_intro =>
-      'أقسم بالله العظيم، وأعاهد الله على الصدق والأمانة في جميع المعلومات والبيانات التي أقدمها من خلال هذا التطبيق، وأؤكد بأن هدفي من استخدام التطبيق هو البحث الجاد عن الزواج الشرعي، وفقًا لأحكام الشريعة الإسلامية، وبهدف بناء أسرة قائمة على المودة والرحمة والاحترام.';
+      'أقسم بالله العظيم، وأعاهد الله على أن أكون صادقًا وأمينًا في جميع المعلومات والبيانات التي أقدمها من خلال هذا التطبيق، وأؤكد بأن هدفي من استخدام التطبيق هو البحث الجاد عن الزواج الشرعي، وفقًا لأحكام الشريعة الإسلامية، وبهدف بناء أسرة قائمة على المودة والرحمة والاحترام.';
 
   @override
   String get wf_covenant_commitments_title => 'وأتعهد بما يلي:';
@@ -2666,6 +2982,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_covenant_accept => 'أوافق وأتعهد';
 
   @override
+  String get wf_covenant_must_accept => 'يلزمك الموافقة على الميثاق للمتابعة';
+
+  @override
   String wf_pb_step_of(String current, String total) {
     return 'الخطوة $current من $total';
   }
@@ -2683,6 +3002,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_pb_completion_hint => 'يتم التحديث مع تقدمك';
 
   @override
+  String get wf_pb_finish => 'مراجعة الملف';
+
+  @override
+  String get wf_pb_publish => 'نشر ملفي';
+
+  @override
   String get wf_pb_send_for_review => 'إرسال للمراجعة';
 
   @override
@@ -2692,10 +3017,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_pb_published => 'تم إرسال ملفك للمراجعة';
 
   @override
+  String get wf_pb_save_failed => 'تعذّر حفظ المسودة';
+
+  @override
+  String get wf_pb_required => 'هذا الحقل مطلوب';
+
+  @override
   String get wf_pb_optional => 'اختياري';
 
   @override
   String get wf_pb_select => 'اختر';
+
+  @override
+  String get wf_pb_clear => 'مسح';
 
   @override
   String get wf_pb_any => 'لا تفضيل';
@@ -2705,6 +3039,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wf_pb_to => 'إلى';
+
+  @override
+  String get wf_pb_add_later => 'أضف لاحقًا';
 
   @override
   String get wf_pb_edit => 'تعديل';
@@ -2742,9 +3079,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wf_pb_step5_sub => 'الصفات والنوايا التي تهمك.';
-
-  @override
-  String get wf_pb_children_plan => 'الاستعداد لإنجاب أطفال';
 
   @override
   String get wf_pb_step6_title => 'القيم والدين';
@@ -2933,6 +3267,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_pb_photo_remove => 'إزالة';
 
   @override
+  String get wf_pb_photo_permission =>
+      'نحتاج صلاحية الوصول لمكتبة الصور لإضافة الصور.';
+
+  @override
   String get wf_pb_photo_failed => 'تعذّرت إضافة الصورة';
 
   @override
@@ -3035,15 +3373,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_pb_status_decision => 'القرار';
 
   @override
+  String get wf_pb_timeline => 'المراحل';
+
+  @override
   String get wf_pb_explore_app => 'استكشف التطبيق';
 
   @override
   String get wf_pb_resume => 'متابعة ملفي';
 
   @override
-  String wf_pb_status_rejection_reason(String reason) {
-    return 'ملاحظة المراجع: $reason';
-  }
+  String get wf_pb_status_preview => 'معاينة الحالات';
+
+  @override
+  String get wf_pb_status_demo_note =>
+      'هذه حالات توضيحية للنموذج ولا تمثل مراجعة حقيقية.';
 
   @override
   String wf_edit_photos_count(String count) {
@@ -3054,68 +3397,83 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wf_edit_photos_review => 'قيد المراجعة';
 
   @override
-  String get wf_saved_searches_empty => 'لا توجد عمليات بحث محفوظة بعد';
+  String get wf_reg_details_title => 'بيانات حسابك';
 
   @override
-  String get wf_favorites_empty => 'لا توجد ملفات محفوظة بعد';
+  String get wf_reg_details_sub => 'أكمل البيانات التالية لإنهاء إنشاء حسابك.';
 
   @override
-  String get wf_interest_sent => 'تم إرسال الاهتمام';
+  String get wf_reg_first_name => 'الاسم الأول';
 
   @override
-  String get wf_present => 'حتى الآن';
+  String get wf_reg_last_name => 'اسم العائلة';
 
   @override
-  String get wf_removed_from_saved => 'تمت الإزالة من المفضلة';
+  String get wf_reg_gender => 'الجنس';
 
   @override
-  String get wf_view_contact => 'عرض بيانات التواصل';
+  String get wf_reg_dob => 'تاريخ الميلاد';
 
   @override
-  String get wf_contact_unlocked => 'تم فتح بيانات التواصل';
+  String get wf_reg_dob_placeholder => 'اختر تاريخ ميلادك';
 
   @override
-  String get wf_gallery_request => 'طلب عرض المعرض';
+  String get wf_reg_on_behalf => 'التسجيل نيابةً عن';
 
   @override
-  String get wf_gallery_requested => 'تم إرسال طلب عرض المعرض';
+  String get wf_reg_password => 'كلمة المرور';
 
   @override
-  String get wf_gallery_locked => 'معرض محمي';
+  String get wf_reg_password_confirm => 'تأكيد كلمة المرور';
 
   @override
-  String get wf_block_confirm => 'حظر هذا العضو؟ لن يظهر ملفه لك مرة أخرى.';
+  String get wf_reg_create_account => 'إنشاء الحساب';
 
   @override
-  String get wf_blocked => 'تم حظر العضو';
+  String get wf_reg_success => 'تم إنشاء حسابك بنجاح';
 
   @override
-  String get wf_age => 'العمر';
+  String get wf_reg_required => 'هذا الحقل مطلوب';
 
   @override
-  String get wf_mahr => 'المهر';
+  String get wf_reg_invalid_dob => 'اختر تاريخ ميلاد صحيحًا';
 
   @override
-  String get wf_father_occupation => 'مهنة الأب';
+  String get wf_reg_password_short => 'استخدم ٨ أحرف على الأقل';
 
   @override
-  String get wf_mother_occupation => 'مهنة الأم';
+  String get wf_reg_password_mismatch => 'كلمتا المرور غير متطابقتين';
 
   @override
-  String get wf_about_parents => 'عن الوالدين';
+  String wf_reg_age_min(int age) {
+    return 'يجب أن يكون عمرك $age عامًا على الأقل';
+  }
 
   @override
-  String get wf_about_siblings => 'عن الأشقاء';
+  String get wf_reg_on_behalf_myself => 'نفسي';
 
   @override
-  String get wf_about_relatives => 'عن الأقارب';
+  String get wf_reg_on_behalf_son => 'ابني';
 
   @override
-  String get wf_religious_level => 'الالتزام الديني';
+  String get wf_reg_on_behalf_daughter => 'ابنتي';
 
   @override
-  String get wf_brothers => 'الإخوة';
+  String get wf_reg_on_behalf_sister => 'أختي';
 
   @override
-  String get wf_sisters => 'الأخوات';
+  String get wf_reg_on_behalf_brother => 'أخي';
+
+  @override
+  String get wf_reg_on_behalf_relative => 'قريب';
+
+  @override
+  String get wf_reg_on_behalf_friend => 'صديق';
+
+  @override
+  String get wf_pb_status_rejection_reason => 'ملاحظات المراجعة';
+
+  @override
+  String get wf_pb_status_sync_failed =>
+      'تعذر تحديث أحدث حالة للملف من الخادم.';
 }

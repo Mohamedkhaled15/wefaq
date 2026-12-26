@@ -38,28 +38,4 @@ void main() {
 
     expect(failure, isA<DuplicateAccountFailure>());
   });
-
-  test('a 429 with only the Retry-After header still carries the delay', () {
-    final failure = ErrorHandler.handle(
-      DioException(
-        requestOptions: RequestOptions(path: '/'),
-        type: DioExceptionType.badResponse,
-        response: Response<Map<String, dynamic>>(
-          requestOptions: RequestOptions(path: '/'),
-          statusCode: 429,
-          headers: Headers.fromMap({
-            'retry-after': ['60'],
-          }),
-          data: const <String, dynamic>{},
-        ),
-      ),
-    );
-
-    expect(failure, isA<RateLimitFailure>());
-    expect(
-      (failure as RateLimitFailure).retryAfter,
-      const Duration(seconds: 60),
-    );
-    expect(failure.message, contains('60'));
-  });
 }

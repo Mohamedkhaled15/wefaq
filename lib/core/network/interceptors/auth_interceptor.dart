@@ -17,6 +17,8 @@ class AuthInterceptor extends QueuedInterceptor {
       ApiEndpoints.forgotPassword,
       ApiEndpoints.resetPassword,
       ApiEndpoints.socialLogin,
+      ApiEndpoints.registrationOptions,
+      ApiEndpoints.countries,
       ApiEndpoints.registrationSendCode,
       ApiEndpoints.registrationConfirmCode,
     ],
@@ -32,10 +34,7 @@ class AuthInterceptor extends QueuedInterceptor {
     RequestInterceptorHandler handler,
   ) async {
     final isPublic = publicPaths.any(options.path.contains);
-    final hasExplicitAuthorization = options.headers.keys.any(
-      (key) => key.toLowerCase() == 'authorization',
-    );
-    if (!isPublic && !hasExplicitAuthorization) {
+    if (!isPublic) {
       final token = await _tokenStorage.readAccessToken();
       if (token != null && token.isNotEmpty) {
         options.headers['Authorization'] = 'Bearer $token';
@@ -52,13 +51,13 @@ class AuthInterceptor extends QueuedInterceptor {
     final rejected = _rejectedAuthorization(err);
     if (rejected != null) {
       final current = await _tokenStorage.readAccessToken();
-      // Only a rejection of the current session token should end that session.
-      // A verification token used for registration is intentionally not stored.
-      final isCurrentSessionToken =
+      // A late 401 for a token that has already been replaced by a newer
+      // sign-in must not end the new session.
+      final isStale =
           current != null &&
           current.isNotEmpty &&
-          rejected == 'Bearer $current';
-      if (isCurrentSessionToken) {
+          rejected != 'Bearer $current';
+      if (!isStale) {
         // Drop the rejected token before notifying the app; the callback flips
         // the auth state, and GoRouter's redirect then shows the login screen.
         await _tokenStorage.clear();

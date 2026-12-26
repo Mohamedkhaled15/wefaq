@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.elfnon.wefaq.app"
+    namespace = "com.elfnon.methaq"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -19,7 +19,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.elfnon.wefaq.app"
+        applicationId = "com.elfnon.methaq"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = flutter.versionCode

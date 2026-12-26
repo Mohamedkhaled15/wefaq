@@ -9,13 +9,7 @@ class SubmitProfileUseCase {
 
   final ProfileDraftRepository _repository;
 
-  Future<Either<Failure, ProfileDraft>> call(
-    ProfileDraft draft, {
-    String? authorizationHeader,
-  }) {
-    return _repository.submitForReview(
-      draft,
-      authorizationHeader: authorizationHeader,
-    );
+  Future<Either<Failure, ProfileDraft>> call(ProfileDraft draft) {
+    return _repository.submitForReview(draft);
   }
 }

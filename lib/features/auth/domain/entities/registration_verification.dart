@@ -1,44 +1,24 @@
 import 'package:equatable/equatable.dart';
 
+/// Result of `POST /registration/verification-code-confirmation`.
+///
+/// The `verification_token` is single-use and must be forwarded to
+/// `POST /signup`.
 class RegistrationVerification extends Equatable {
   const RegistrationVerification({
-    required this.verificationToken,
-    this.tokenType = 'Bearer',
-    this.expiresIn,
-    this.expiresAt,
-    this.verifiedContact,
+    required this.message,
+    required this.token,
     this.isRegistered = false,
-    this.message = '',
   });
 
-  final String verificationToken;
-  final String tokenType;
-  final int? expiresIn;
-  final DateTime? expiresAt;
-  final VerifiedRegistrationContact? verifiedContact;
-  final bool isRegistered;
   final String message;
+  final String token;
 
-  String get authorizationHeader => '$tokenType $verificationToken';
+  /// `is_registered: true` means the contact already has an account.
+  final bool isRegistered;
 
-  @override
-  List<Object?> get props => [
-    verificationToken,
-    tokenType,
-    expiresIn,
-    expiresAt,
-    verifiedContact,
-    isRegistered,
-    message,
-  ];
-}
-
-class VerifiedRegistrationContact extends Equatable {
-  const VerifiedRegistrationContact({required this.type, required this.value});
-
-  final String type;
-  final String value;
+  bool get hasToken => token.trim().isNotEmpty;
 
   @override
-  List<Object?> get props => [type, value];
+  List<Object?> get props => [message, token, isRegistered];
 }
