@@ -31,9 +31,14 @@ class AccountPage extends StatelessWidget {
           if (state is AccountInitialState || state is AccountLoadingState) {
             return Column(
               children: [
-                WefaqPageHeader(title: l10n.wf_account_title, subtitle: l10n.wf_account_subtitle),
+                WefaqPageHeader(
+                  title: l10n.wf_account_title,
+                  subtitle: l10n.wf_account_subtitle,
+                ),
                 const WefaqAccountTabs(current: WefaqAccountTab.profile),
-                const Expanded(child: Center(child: CircularProgressIndicator())),
+                const Expanded(
+                  child: Center(child: CircularProgressIndicator()),
+                ),
               ],
             );
           }
@@ -41,7 +46,10 @@ class AccountPage extends StatelessWidget {
           if (state is AccountErrorState) {
             return Column(
               children: [
-                WefaqPageHeader(title: l10n.wf_account_title, subtitle: l10n.wf_account_subtitle),
+                WefaqPageHeader(
+                  title: l10n.wf_account_title,
+                  subtitle: l10n.wf_account_subtitle,
+                ),
                 const WefaqAccountTabs(current: WefaqAccountTab.profile),
                 Expanded(
                   child: FullScreenErrorWidget(
@@ -86,11 +94,16 @@ class AccountPage extends StatelessWidget {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.only(bottom: 28),
               children: [
-                WefaqPageHeader(title: l10n.wf_account_title, subtitle: l10n.wf_account_subtitle),
+                WefaqPageHeader(
+                  title: l10n.wf_account_title,
+                  subtitle: l10n.wf_account_subtitle,
+                ),
                 const WefaqAccountTabs(current: WefaqAccountTab.profile),
                 const SizedBox(height: 14),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: WefaqStyle.pagePadding),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: WefaqStyle.pagePadding,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -126,7 +139,11 @@ class AccountPage extends StatelessWidget {
                                 icon: Icons.visibility_outlined,
                                 label: l10n.wf_preview_profile,
                                 showDivider: true,
-                                onTap: () => context.push(AppRoutes.profileDetail, extra: userId),
+                                onTap:
+                                    () => context.push(
+                                      AppRoutes.profileDetail,
+                                      extra: userId,
+                                    ),
                               ),
                             _LinkRow(
                               icon: Icons.receipt_long_outlined,
@@ -146,7 +163,10 @@ class AccountPage extends StatelessWidget {
                       const SizedBox(height: 14),
                       _StatsCard(dashboard: dashboard),
                       const SizedBox(height: 14),
-                      _MembershipCard(membership: membership, expiry: dashboard.packageExpiry),
+                      _MembershipCard(
+                        membership: membership,
+                        expiry: dashboard.packageExpiry,
+                      ),
                       const SizedBox(height: 22),
                     ],
                   ),
@@ -229,7 +249,11 @@ class _ProfileCard extends StatelessWidget {
                         icon: Icons.verified_outlined,
                         dense: true,
                       ),
-                    WefaqPill(text: membership, tone: WefaqPillTone.plum, dense: true),
+                    WefaqPill(
+                      text: membership,
+                      tone: WefaqPillTone.plum,
+                      dense: true,
+                    ),
                   ],
                 ),
               ],
@@ -245,7 +269,11 @@ class _ProfileCard extends StatelessWidget {
                 color: context.tileColor,
                 borderRadius: BorderRadius.circular(13),
               ),
-              child: Icon(Icons.edit_outlined, size: 17, color: context.colorScheme.primary),
+              child: Icon(
+                Icons.edit_outlined,
+                size: 17,
+                color: context.colorScheme.primary,
+              ),
             ),
           ),
         ],
@@ -264,11 +292,20 @@ class _StatsCard extends StatelessWidget {
     final l10n = AppStrings.of(context);
     final items = <({String value, String label})>[
       if (dashboard.remainingInterest.isNotEmpty)
-        (value: dashboard.remainingInterest, label: l10n.profile_screen_r_interest),
+        (
+          value: dashboard.remainingInterest,
+          label: l10n.profile_screen_r_interest,
+        ),
       if (dashboard.remainingContactView.isNotEmpty)
-        (value: dashboard.remainingContactView, label: l10n.profile_screen_r_contact_view),
+        (
+          value: dashboard.remainingContactView,
+          label: l10n.profile_screen_r_contact_view,
+        ),
       if (dashboard.remainingPhotoGallery.isNotEmpty)
-        (value: dashboard.remainingPhotoGallery, label: l10n.profile_screen_r_gallery_image_upload),
+        (
+          value: dashboard.remainingPhotoGallery,
+          label: l10n.profile_screen_r_gallery_image_upload,
+        ),
     ];
 
     if (items.isEmpty) return const SizedBox.shrink();
@@ -355,11 +392,7 @@ class _MembershipCard extends StatelessWidget {
         onTap: () => context.go(AppRoutes.packages),
         child: Ink(
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF6B3468), AppColors.primary],
-            ),
+            gradient: AppColors.plumGradient,
             borderRadius: BorderRadius.circular(WefaqStyle.cardRadius),
           ),
           child: Padding(
@@ -373,7 +406,11 @@ class _MembershipCard extends StatelessWidget {
                     color: AppColors.white.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(13),
                   ),
-                  child: const Icon(Icons.auto_awesome, size: 18, color: AppColors.premium),
+                  child: const Icon(
+                    Icons.auto_awesome,
+                    size: 18,
+                    color: AppColors.premium,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -412,7 +449,11 @@ class _MembershipCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.white),
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  size: 20,
+                  color: AppColors.white,
+                ),
               ],
             ),
           ),
@@ -443,7 +484,10 @@ class _LinkRow extends StatelessWidget {
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            border: showDivider ? Border(top: BorderSide(color: context.hairlineColor)) : null,
+            border:
+                showDivider
+                    ? Border(top: BorderSide(color: context.hairlineColor))
+                    : null,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
           child: Row(
@@ -471,7 +515,11 @@ class _LinkRow extends StatelessWidget {
                   ),
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, size: 17, color: context.mutedColor),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 17,
+                color: context.mutedColor,
+              ),
             ],
           ),
         ),

@@ -13,6 +13,7 @@ import '../../features/account/presentation/pages/settings_page.dart';
 import '../../features/auth/domain/entities/registration_start.dart';
 import '../../features/auth/presentation/controllers/auth_cubit.dart';
 import '../../features/auth/presentation/controllers/auth_state.dart';
+import '../../features/auth/presentation/controllers/country_dial_codes_cubit.dart';
 import '../../features/auth/presentation/controllers/forgot_password_cubit.dart';
 import '../../features/auth/presentation/controllers/registration_cubit.dart';
 import '../../features/auth/presentation/controllers/reset_password_cubit.dart';
@@ -102,11 +103,7 @@ abstract final class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.register,
-          builder:
-              (context, state) => BlocProvider(
-                create: (_) => sl<RegistrationCubit>(),
-                child: const SignUpPage(),
-              ),
+          builder: (context, state) => _buildSignUpScreen(),
         ),
         GoRoute(
           path: AppRoutes.forgotPassword,
@@ -143,10 +140,7 @@ abstract final class AppRouter {
           builder: (context, state) {
             final extra = state.extra;
             if (extra is! RegistrationStart) {
-              return BlocProvider(
-                create: (_) => sl<RegistrationCubit>(),
-                child: const SignUpPage(),
-              );
+              return _buildSignUpScreen();
             }
             return BlocProvider(
               create: (_) => sl<RegistrationCubit>(),
@@ -416,6 +410,16 @@ abstract final class AppRouter {
           ),
         );
       },
+    );
+  }
+
+  static Widget _buildSignUpScreen() {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => sl<RegistrationCubit>()),
+        BlocProvider(create: (_) => sl<CountryDialCodesCubit>()),
+      ],
+      child: const SignUpPage(),
     );
   }
 

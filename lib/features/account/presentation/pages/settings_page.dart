@@ -172,10 +172,10 @@ class SettingsPage extends StatelessWidget {
             ],
           ),
           if (settingsState.isBusy)
-            const Positioned.fill(
+            Positioned.fill(
               child: ColoredBox(
-                color: Color(0x33000000),
-                child: Center(child: CircularProgressIndicator()),
+                color: AppColors.black.withValues(alpha: 0.2),
+                child: const Center(child: CircularProgressIndicator()),
               ),
             ),
         ],

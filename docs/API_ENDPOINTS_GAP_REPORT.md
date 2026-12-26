@@ -301,43 +301,48 @@ referenced; see section 7.
 
 ## 6. Feature readiness matrix
 
+> Updated 2026-12-22. The sections below §10 reflect the current wired state;
+> §1–§5 remain the historical pre-reconciliation snapshot.
+
 | Screen / flow | Route | Data today | Endpoints it still needs |
 | --- | --- | --- | --- |
 | Splash / session restore | `/` | `user-by-token` wired | `app-check`, `app-info` (parity, optional) |
-| Onboarding | `/onboarding` | local flag | — |
+| Onboarding | `/onboarding` | local flag + bundled brand artwork | — (brand content, not data) |
 | Landing | `/landing` | `home/slider` wired | — |
 | Login | `/auth/login` | `signin` wired | — |
-| Sign up | `/auth/register` | verification-code send only | **`signup`** (account creation), `countries`, `google-recaptcha`, `on-behalf` |
+| Sign up | `/auth/register` | verification-code send + `GET countries` dial codes wired | **`signup`** (account creation), `google-recaptcha`, `on-behalf` |
 | OTP | `/auth/verify` | verification-code confirmation wired | — |
-| Consent / covenant | `/auth/consent`, `/auth/covenant` | local | — |
-| Profile builder (11 steps) | `/profile-builder` | local draft, submit only flips status | 3.2 endpoints (or one consolidated submit contract — see §7) |
-| Edit profile | `/account/edit-profile` | local draft | same as builder + `member/gallery-image*` |
-| Discover | `/discover` | `demoDiscoverProfiles` | `member/home-with-login`, `member/new-members`, `member/profile-dropdown`, `member/member-listing` |
-| Profile detail sheet | `/profile` | demo entity passed as `extra` | `member/public-profile/{id}`, `member/member-info/{id}`, `express-interest`, `add-to-shortlist`, `report-member`, `view-contact-store` |
-| Likes | `/likes` | `demoDiscoverProfiles` | `member/interest-requests`, `member/my-interests`, shortlist actions. **"Viewed me" has no endpoint in the contract.** |
-| Stories | `/stories` | hard-coded demo journeys | `happy-stories`, `member/check-happy-story`, `member/happy-story` |
-| Account | `/account` | demo membership/stats | `member/dashboard` |
-| Packages | `/packages` | static plan cards | `packages`, `package-details`, `payment-types`, `member/package-purchase` |
-| Invoices | `/invoices` | static rows | `member/package-purchase-history` |
+| Consent / covenant | `/auth/consent`, `/auth/covenant` | local copy; consent endpoint declared | — (see `REGISTER_FLOW_API.md`) |
+| Profile builder (11 steps) | `/profile-builder` | draft cache + `POST member/profile/submit`, `GET member/profile/status` wired | code-compatible options bundle (see §7.6) |
+| Edit profile | `/account/edit-profile` | `GET member/profile` + draft cache; submits through builder contract | per-section endpoints if backend wants granular saves |
+| Discover | `/discover` | `member/home-with-login`, `member/new-members`, `member/my-shortlists` + actions wired | saved searches have no endpoint (empty state) |
+| Profile detail | `/profile`, `/user/:id` | `member/public-profile/{id}`, `member/member-info/{id}`, express-interest, shortlist, report, block, picture/gallery request, view-contact wired | — |
+| Likes | `/likes` | `member/interest-requests`, `member/my-interests`, accept/reject wired | **"Viewed me" has no endpoint in the contract.** |
+| Stories | `/stories` | `happy-stories` wired | — |
+| Account | `/account` | `member/dashboard` wired | — |
+| Packages | `/packages` | `packages`, `payment-types`, `member/package-purchase` wired | package highlight flag (currently a local index heuristic) |
+| Invoices | `/invoices` | `member/package-purchase-history` wired | — |
 | Wallet | `/wallet` — **no route registered** | — | `member/my-wallet-balance`, `member/wallet`, `member/wallet-recharge`, referral endpoints |
-| Settings | `/settings` | placeholders + legacy change-password | `member/change/password`, `member/account/deactivate`, `member/account/delete`, `static-page`, `contact-us` |
-| Support | `/support` | demo conversation | `member/my-tickets`, `member/support-ticket/*`, `member/ticket-reply` |
-| Notifications | `/notifications` | wired | — |
-| Chat inbox | `/chat` | wired | — |
+| Settings | `/settings` | `static-page`, `member/account/deactivate`, `member/account/delete` wired; locale/theme/sign-out local | `member/change/password` (legacy bridge), `contact-us` (not wired) |
+| Support | `/support` | `member/my-tickets`, categories, `member/support-ticket`, `member/ticket-reply` wired | ticket attachment upload |
+| Notifications | `/notifications` | `member/notifications`, `member/mark-all-as-read` wired | notification preferences endpoint (local toggles removed) |
+| Chat inbox | `/chat` | `member/chat-list` wired | — |
 | Chat conversation | `/chat/:chatId` | legacy Redux | `member/chat-view/{id}`, `member/chat-reply` (declared) |
-| Interests (bridge) | `/interests`, `/interests/requests` | legacy screens | `member/my-interests`, `member/interest-requests`, accept/reject |
-| Picture requests (bridge) | `/profile/picture-requests`, `/gallery/picture-requests` | legacy screens | `member/*-view-request*` |
-| Public profile (bridge) | `/user/:id` | legacy screen | `member/public-profile/{id}`, `member/member-info/{id}` |
+| Picture requests (bridge) | `/profile/picture-requests`, `/gallery/picture-requests` | legacy screens | `member/*-view-request*` (declared) |
 | Change password (bridge) | `/auth/change-password` | legacy screen | `member/change/password` (declared) |
+
+`/interests` and `/interests/requests` still exist as legacy bridge routes for
+notification deep links, although the new `/likes` tab already consumes
+`member/interest-requests`, `member/my-interests`, accept and reject.
+`/user/:id` now renders the new `ProfileDetailPage`.
 
 ## 7. Functional gaps that are not just missing constants
 
-1. **Account creation is never called.** `SignUpPage` collects only a
-   phone/email, sends a verification code and moves to consent; `ApiEndpoints.signUp`
-   is never invoked. The legacy `signup` call also sends `first_name`,
-   `last_name`, `on_behalf`, `gender`, `date_of_birth`, `password`,
-   `password_confirmation`, `referral_code` and `g-recaptcha-response`, none of
-   which the new flow collects. Registration currently cannot create an account.
+1. **Account creation is still open.** `SignUpPage` collects phone/email and
+   gender, loads dial codes from `GET countries`, sends a verification code and
+   moves to consent; `ApiEndpoints.signUp` is not invoked because the create
+   account payload (`signup` vs. post-verification creation) is still an open
+   product decision documented in `docs/REGISTER_FLOW_API.md` §5.
 2. **Social sign-in is presentational.** `social-login` is only in the
    interceptor skip-list.
 3. **`app-check` is not wired into the new client.** Force-update/maintenance
@@ -346,23 +351,27 @@ referenced; see section 7.
    calls `app-info`, `addon-check` or `feature-check`.
 5. **Push token registration is legacy-only** (`update-device-token` is called
    from `PushNotificationService` through the old repository).
-6. **Profile submission is local.** `SubmitProfileUseCase` only sets the draft to
-   `underReview`; no endpoint is called, and no Wefaq publish contract exists.
-7. **Profile save is local.** `EditProfileCubit` writes the same
-   `SharedPreferences` draft; no section endpoint is called.
-8. **Profile-detail actions are toasts.** Save, report and the interest actions
-   show feedback without calling anything.
-9. **Two dead links.** `AppRoutes.search` is pushed by the Discover filter button
-   but has no route, and `AppRoutes.wallet` has a constant but no route. Both
-   fall into the router's 404 screen.
-10. **"Viewed me" has no contract.** The Likes second tab cannot be backed by the
-    legacy API (the only picture-related endpoints are privacy requests).
-11. **`/verify/code` is unused by the new flow** while its constants remain in
-    the registry; confirm which verification flow the backend expects.
+6. **Profile options API contract is incompatible.** The wizard and edit
+   sections keep localized enum option lists in `profile_options.dart` (codes
+   like `saudi`, `never`, `divorced`) because live `GET registration/options`
+   returns legacy numeric-ID lists with mostly Arabic labels that cover only
+   part of the wizard fields, `GET member/profile-options` does not exist (HTML
+   redirect), and `GET member/profile-dropdown` requires auth with legacy typo
+   keys (`maritial_status`). `profile/submit` expects the stable string codes, so
+   switching to numeric IDs would break drafts and submission.
+7. **Granular profile section endpoints are not wired.** Edit profile reads the
+   `GET member/profile` snapshot and writes the shared draft; publishing goes
+   through `POST member/profile/submit` with photos and identity files.
+8. **"Viewed me" and saved searches have no contract.** The Likes "Viewed me"
+   tab and Discover "Saved searches" tab show empty states instead of demo data.
+9. **Picture/gallery-view request screens remain legacy bridges.**
+10. **Change password remains a legacy bridge.**
+11. **Support attachments are read-only.** The entity has an `attachments`
+    field, but create/reply does not upload files yet.
 12. **No verb/body documentation in the registry.** `ApiEndpoints` is paths-only,
-    so the PATCH/POST/PUT/DELETE choice and multipart fields live in the legacy
-    repositories. Consider documenting verb + key fields per constant (or a small
-    `ApiRequest` record) before the legacy tree is deleted.
+    so the PATCH/POST/PUT/DELETE choice and multipart fields live in the feature
+    data sources and legacy repositories. Consider documenting verb + key fields
+    per constant before the legacy tree is deleted.
 
 ## 8. Suggested order of work
 
@@ -427,18 +436,54 @@ the WEFAQ API reference and the legacy inventory above.
   `registration/consent`, `member/profile-options`, `member/profile/submit`,
   `member/profile/status`.
 - **Wired in this pass**
-  - **Profile builder submit / status** — `ProfileRemoteDataSource` sends the
-    multipart `POST member/profile/submit` payload (`data` JSON string plus
-    `photos[]`, `identity_front`, `identity_selfie`) and reads
-    `GET member/profile/status`. `ProfileStatusCubit` / `ProfileStatusPage` now
-    render the server review status, `can_edit` gating and the rejection reason;
-    the `SharedPreferences` draft remains the offline cache.
+  - **Discover** — `DiscoverRemoteDataSource` / `DiscoverRepositoryImpl` /
+    `DiscoverCubit` feed the Latest, Saved searches and Favorites segments from
+    `GET member/home-with-login`, `GET member/new-members` and
+    `GET member/my-shortlists` with pagination and pull-to-refresh.
+    `ProfileDetailCubit` / `ProfileDetailPage` load
+    `GET member/public-profile/{id}` and `GET member/member-info/{id}` and call
+    express-interest, shortlist add/remove, report, block, profile-picture and
+    gallery-image view requests and `view-contact-store`.
+  - **Likes** — `LikesRemoteDataSource` / `LikesRepositoryImpl` / `LikesCubit`
+    load `GET member/interest-requests` (received) and `GET member/my-interests`
+    (sent) with pagination; accept/reject call the interest endpoints. Approved
+    received requests render the status pill only (matching the legacy rule) and
+    are no longer given accept/reject buttons.
+  - **Account, Packages, Invoices, Settings** —
+    `GET member/dashboard`, `GET packages`, `GET payment-types`,
+    `POST member/package-purchase`, `GET member/package-purchase-history`,
+    `GET static-page`, `POST member/account/deactivate` and
+    `POST member/account/delete` are wired through the account feature slice.
+    Settings rows without an endpoint (devices, invite friends, rate app) were
+    removed; live locale/theme/sign-out stay local.
+  - **Support** — `GET member/my-tickets`, ticket categories,
+    `POST member/support-ticket`, ticket detail/replies and `POST member/ticket-reply`
+    are wired through `SupportCubit` / `SupportPage`.
   - **Stories** — `StoriesRepository` / `StoriesCubit` / `SuccessStoriesPage`
     load `GET happy-stories?page=` with skeleton loading, retry, empty state,
     pull-to-refresh and infinite scroll; story cards and the detail sheet use
     the server `title`, `details`, `date` and image fields.
-- **Still remaining** — every other row in §6 stays as documented: Discover,
-  Likes, Account dashboard, profile-detail actions, packages/invoices, support,
-  settings actions, manage-profile section saves, guardian, consultations and
-  the signup contract (`docs/REGISTER_FLOW_API.md` §5 lists the open product
-  decisions).
+  - **Profile builder submit / status** — `ProfileRemoteDataSource` sends the
+    multipart `POST member/profile/submit` payload (`data` JSON string plus
+    `photos[]`, `identity_front`, `identity_selfie`), reads
+    `GET member/profile/status` and `GET member/profile`. `ProfileStatusCubit` /
+    `ProfileStatusPage` render the server review status, `can_edit` gating and
+    the rejection reason; the `SharedPreferences` draft remains the offline
+    cache.
+  - **Sign-up dial codes** — `SignUpPage` now loads the phone picker from
+    `GET countries` through `CountryDialCodesCubit`, with loading/error/retry
+    states, instead of the previous eight hardcoded dial codes.
+  - **Notifications** — `GET member/notifications` and
+    `POST member/mark-all-as-read` were already wired. The local-only
+    "notification preferences" switches were removed because no endpoint
+    persists them.
+  - **Dead links / demo content** — `AppRoutes.search` is no longer pushed by
+    Discover (saved searches render an empty state), and the unused `wf_*` demo
+    translation keys were removed from both ARBs.
+- **Still remaining** — the account-creation contract (`signup` payload /
+  consent, `docs/REGISTER_FLOW_API.md` §5), a code-compatible profile options
+  bundle (`GET registration/options` currently returns a legacy numeric-ID shape
+  and `member/profile-options` does not exist), `viewed me` / saved-search
+  endpoints, push token + `app-check`/`app-info` parity, granular profile section
+  endpoints, picture/gallery request UI, change password, support attachment
+  upload, and the wallet/consultations/referral scope decision.

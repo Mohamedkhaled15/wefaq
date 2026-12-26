@@ -50,33 +50,4 @@ class AuthUserModel extends AuthUser {
     blocked: blocked,
     deactivated: deactivated,
   );
-
-  factory AuthUserModel.demo() => const AuthUserModel(
-    id: '1',
-    name: 'مستخدم تجريبي',
-    email: 'user@example.com',
-    phone: '+201000000000',
-    avatar:
-        'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400',
-    membership: 'free',
-    emailVerified: true,
-    approved: true,
-  );
-
-  static List<AuthUserModel> demoList([int count = 4]) {
-    return List.generate(
-      count,
-      (index) => AuthUserModel(
-        id: '${index + 1}',
-        name: 'مستخدم تجريبي ${index + 1}',
-        email: 'user${index + 1}@example.com',
-        phone: '+20100000000$index',
-        avatar:
-            'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400',
-        membership: index.isEven ? 'free' : 'premium',
-        emailVerified: true,
-        approved: true,
-      ),
-    );
-  }
 }

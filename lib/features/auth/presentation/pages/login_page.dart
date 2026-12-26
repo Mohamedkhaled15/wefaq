@@ -223,6 +223,7 @@ class _BackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppStrings.of(context);
     final hasHistory = Navigator.of(context).canPop();
     if (!hasHistory) return const SizedBox(height: 44);
 
@@ -231,7 +232,7 @@ class _BackButton extends StatelessWidget {
           Directionality.of(context) == TextDirection.rtl
               ? Icons.arrow_forward_rounded
               : Icons.arrow_back_rounded,
-      tooltip: 'Back',
+      tooltip: l10n.wf_back,
       onPressed: () => Navigator.of(context).maybePop(),
     );
   }

@@ -103,8 +103,7 @@ class PackagesPage extends StatelessWidget {
                             numberFormat: numberFormat,
                             highlighted: i == 1,
                             isSubmitting: loaded.isSubmitting,
-                            onSelect:
-                                () => _openCheckout(context, packages[i]),
+                            onSelect: () => _openCheckout(context, packages[i]),
                           ),
                           const SizedBox(height: 14),
                         ],
@@ -245,7 +244,7 @@ class PackagesPage extends StatelessWidget {
                               controller: txController,
                               decoration: InputDecoration(
                                 labelText: l10n.common_confirm,
-                                hintText: 'Transaction ID',
+                                hintText: l10n.wf_transaction_id_hint,
                               ),
                             ),
                             const SizedBox(height: 10),
@@ -431,7 +430,9 @@ class _PackageCard extends StatelessWidget {
           const SizedBox(height: 12),
           for (var i = 0; i < features.length; i++)
             Padding(
-              padding: EdgeInsets.only(bottom: i == features.length - 1 ? 0 : 8),
+              padding: EdgeInsets.only(
+                bottom: i == features.length - 1 ? 0 : 8,
+              ),
               child: Row(
                 children: [
                   Icon(

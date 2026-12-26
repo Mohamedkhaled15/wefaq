@@ -71,6 +71,13 @@ abstract final class AppColors {
     colors: [primary, accent],
   );
 
+  /// Deep plum gradient used by premium membership banners.
+  static const LinearGradient plumGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF6B3468), primary],
+  );
+
   static const LinearGradient softGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,

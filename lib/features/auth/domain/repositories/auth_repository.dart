@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import '../../../../core/errors/failures.dart';
 import '../entities/auth_session.dart';
 import '../entities/auth_user.dart';
+import '../entities/country_dial_code.dart';
 import '../entities/password_reset_channel.dart';
 import '../entities/registration_contact.dart';
 import '../entities/registration_verification.dart';
@@ -42,4 +43,7 @@ abstract interface class AuthRepository {
     required RegistrationContact contact,
     required String code,
   });
+
+  /// Loads the country dial codes for the sign-up phone picker.
+  Future<Either<Failure, List<CountryDialCode>>> fetchCountryDialCodes();
 }

@@ -1613,22 +1613,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_cancel => 'Cancel';
 
   @override
-  String get wf_continue => 'Continue';
-
-  @override
-  String get wf_retry => 'Try again';
-
-  @override
   String get wf_start_journey => 'Start your journey';
 
   @override
-  String get wf_get_started => 'Get started';
-
-  @override
   String get wf_verified => 'Verified';
-
-  @override
-  String get wf_unverified => 'Unverified';
 
   @override
   String get wf_free_membership => 'Free membership';
@@ -1637,19 +1625,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_free_plan => 'Free';
 
   @override
-  String get wf_new => 'New';
-
-  @override
-  String get wf_active_now => 'Active now';
-
-  @override
   String get wf_protected_photo => 'Protected photo';
-
-  @override
-  String get wf_view_profile => 'View profile';
-
-  @override
-  String get wf_search => 'Search';
 
   @override
   String get wf_close => 'Close';
@@ -1690,12 +1666,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wf_sign_up => 'Sign up';
-
-  @override
-  String get wf_browse_app => 'Browse the app';
-
-  @override
-  String get wf_demo_only => 'Demo only';
 
   @override
   String get wf_terms_consent =>
@@ -1773,15 +1743,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_new_members => 'New members';
 
   @override
-  String get wf_no_profiles => 'No new profiles right now';
-
-  @override
-  String get wf_single => 'Single';
-
-  @override
-  String get wf_married => 'Married';
-
-  @override
   String get wf_divorced => 'Divorced';
 
   @override
@@ -1799,9 +1760,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wf_liked_me => 'Liked me';
-
-  @override
-  String get wf_viewed_me => 'Viewed my profile';
 
   @override
   String get wf_wefaq_plus => 'Wefaq Plus';
@@ -1823,6 +1781,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_accept => 'Accept';
 
   @override
+  String get wf_approved => 'Approved';
+
+  @override
   String get wf_safe_space_title => 'A safe space for serious introductions';
 
   @override
@@ -1837,12 +1798,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wf_search_chats => 'Search chats';
-
-  @override
-  String get wf_typing => 'typing…';
-
-  @override
-  String get wf_yesterday => 'Yesterday';
 
   @override
   String get wf_start_conversation => 'Start a meaningful conversation';
@@ -1895,50 +1850,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_tab_settings => 'Settings';
 
   @override
-  String get wf_stat_likes => 'Likes';
-
-  @override
-  String get wf_stat_views => 'Views';
-
-  @override
-  String get wf_stat_completion => 'Profile complete';
-
-  @override
-  String get wf_complete_profile_title =>
-      'Complete your profile for better matches';
-
-  @override
-  String get wf_complete_profile_body =>
-      'Add a note about your vision for married life.';
-
-  @override
-  String get wf_free_membership_desc =>
-      'Unlock messages, advanced search and more.';
-
-  @override
-  String get wf_services_title => 'Wefaq premium services';
-
-  @override
-  String get wf_services_subtitle =>
-      'Extra services that support your search for a life partner';
-
-  @override
-  String get wf_service_vip => 'VIP matchmaking service';
-
-  @override
-  String get wf_service_vip_desc => 'Personal help finding the right partner';
-
-  @override
-  String get wf_service_boost => 'Premium visibility boost';
-
-  @override
-  String get wf_service_boost_desc =>
-      'Boost your profile in one or more countries';
-
-  @override
-  String get wf_edit_profile => 'Edit profile';
-
-  @override
   String get wf_notifications_title => 'Notification center';
 
   @override
@@ -1955,24 +1866,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_mark_all_read => 'Mark all as read';
 
   @override
-  String get wf_notif_prefs => 'Notification preferences';
-
-  @override
-  String get wf_notif_matches => 'New matches and likes';
-
-  @override
-  String get wf_notif_messages => 'Messages and interests';
-
-  @override
-  String get wf_notif_views => 'Profile views';
-
-  @override
-  String get wf_notif_safety => 'Safety and match tips';
-
-  @override
-  String get wf_notif_weekly => 'Weekly email summary';
-
-  @override
   String get wf_packages_title => 'Membership and plans';
 
   @override
@@ -1980,31 +1873,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick the experience that fits your journey';
 
   @override
-  String get wf_monthly => 'Monthly';
-
-  @override
-  String get wf_yearly => 'Yearly';
-
-  @override
-  String get wf_save_25 => 'Save 25%';
-
-  @override
-  String get wf_current_plan => 'Your current plan';
-
-  @override
   String get wf_premium => 'Premium';
-
-  @override
-  String get wf_vip => 'VIP';
-
-  @override
-  String get wf_choose_premium => 'Choose Premium';
-
-  @override
-  String get wf_choose_vip => 'Choose VIP';
-
-  @override
-  String get wf_most_chosen => 'Most chosen';
 
   @override
   String get wf_invoice_history => 'View invoice history';
@@ -2013,7 +1882,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_secure_payment => 'Secure payment, cancel anytime.';
 
   @override
-  String get wf_per_month => '/ month';
+  String get wf_transaction_id_hint => 'Transaction ID';
 
   @override
   String get wf_invoices_title => 'Invoice history';
@@ -2025,9 +1894,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_back_to_packages => 'Back to plans';
 
   @override
-  String get wf_total_paid => 'Total paid';
-
-  @override
   String get wf_paid => 'Paid';
 
   @override
@@ -2035,9 +1901,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wf_invoice_help => 'Need help with a payment? Contact support.';
-
-  @override
-  String get wf_no_invoices => 'No invoices yet';
 
   @override
   String get wf_settings_title => 'Settings';
@@ -2064,28 +1927,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_account_data => 'Account details';
 
   @override
-  String get wf_devices_sessions => 'Devices and sessions';
-
-  @override
-  String get wf_devices_two => 'Two devices';
-
-  @override
   String get wf_change_password => 'Change password';
 
   @override
   String get wf_about_wefaq => 'About Wefaq';
 
   @override
-  String get wf_explore_features => 'Explore Wefaq features';
-
-  @override
   String get wf_help_support => 'Help and support';
-
-  @override
-  String get wf_invite_friends => 'Invite friends';
-
-  @override
-  String get wf_rate_app => 'Rate the app';
 
   @override
   String get wf_privacy_policy => 'Privacy policy';
@@ -2097,28 +1945,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_logout => 'Sign out';
 
   @override
-  String get wf_account_secured =>
-      'Your account is verified and protected with two-factor authentication.';
-
-  @override
   String get wf_delete_account => 'Delete my account';
 
   @override
   String get wf_support_title => 'Help and support';
 
   @override
-  String get wf_support_agent => 'Wefaq support';
-
-  @override
-  String get wf_support_welcome =>
-      'Welcome to Wefaq support. Write your question and our team will reply shortly.';
-
-  @override
   String get wf_message_hint => 'Write your message…';
-
-  @override
-  String get wf_support_demo =>
-      'Demo conversation only — no real messages are sent.';
 
   @override
   String wf_greeting(String name) {
@@ -2133,31 +1966,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String wf_name_age(String name, String age) {
     return '$name, $age';
-  }
-
-  @override
-  String wf_distance_km(String km) {
-    return '$km km away';
-  }
-
-  @override
-  String wf_likes_quota(String remaining, String total) {
-    return '$remaining of $total likes left today';
-  }
-
-  @override
-  String wf_price(String price) {
-    return '$price SAR';
-  }
-
-  @override
-  String wf_story_place_year(String place, String year) {
-    return '$place · $year';
-  }
-
-  @override
-  String wf_unread_count(String count) {
-    return '$count new';
   }
 
   @override
@@ -2176,14 +1984,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_lifestyle => 'Lifestyle';
 
   @override
-  String get wf_marriage_goals => 'Marriage goals';
-
-  @override
   String get wf_about => 'About';
-
-  @override
-  String get wf_demo_bio =>
-      'I believe affection starts with clarity and respect, and that family is an essential part of the journey.';
 
   @override
   String get wf_photo_requested => 'Photo reveal requested';
@@ -2201,126 +2002,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_block => 'Block';
 
   @override
-  String get wf_notification_match => 'You have a new 94% match';
-
-  @override
-  String get wf_notification_like =>
-      'Someone new showed interest in your profile';
-
-  @override
-  String get wf_notification_photo => 'Your photo reveal request was accepted';
-
-  @override
-  String get wf_notification_safety =>
-      'Safety tip: keep the conversation inside Wefaq';
-
-  @override
-  String get wf_time_12m => '12 minutes ago';
-
-  @override
-  String get wf_time_1h => '1 hour ago';
-
-  @override
-  String get wf_time_2d => '2 days ago';
-
-  @override
-  String get wf_feat_likes_5 => '5 likes per day';
-
-  @override
-  String get wf_feat_basic_search => 'Basic search';
-
-  @override
-  String get wf_feat_no_messages => 'No messages';
-
-  @override
-  String get wf_feat_likes_50 => '50 likes per day';
-
-  @override
-  String get wf_feat_messages => 'Messages';
-
-  @override
-  String get wf_feat_advanced_search => 'Advanced search';
-
-  @override
-  String get wf_feat_views_likes => 'Who viewed or liked me';
-
-  @override
   String get wf_feat_compat_score => 'Compatibility score';
 
   @override
-  String get wf_feat_incognito => 'Incognito browsing';
-
-  @override
-  String get wf_feat_unlimited_likes => 'Unlimited likes';
-
-  @override
-  String get wf_feat_priority_search => 'Priority in search';
-
-  @override
-  String get wf_feat_vip_badge => 'VIP badge';
-
-  @override
-  String get wf_feat_priority_support => 'Priority support';
-
-  @override
-  String get wf_feat_consult_discount => 'Discount on consultations';
-
-  @override
-  String get wf_feat_analytics => 'Detailed analytics';
-
-  @override
-  String get wf_feat_match_expert => 'Personal match expert';
-
-  @override
-  String get wf_invoice_count => 'Two paid invoices';
-
-  @override
-  String get wf_story_1_title => 'Noura & Abdullah';
-
-  @override
-  String get wf_story_1_body =>
-      'They started with shared values and an open conversation about family and the future.';
-
-  @override
-  String get wf_story_2_title => 'Reem & Omar';
-
-  @override
-  String get wf_story_2_body =>
-      'Serious intentions brought them together, along with a calm and honest conversation.';
-
-  @override
-  String get wf_story_3_title => 'Sara & Youssef';
-
-  @override
-  String get wf_story_3_body =>
-      'Their shared values turned into a respectful and clear journey of getting to know each other.';
-
-  @override
-  String get wf_chat_opening =>
-      'Hello Sara, it was a pleasure to match with you';
-
-  @override
-  String get wf_chat_thanks => 'Thank you for your honesty and clarity';
-
-  @override
-  String get wf_support_message_1 =>
-      'Hello, I have a question about privacy settings.';
-
-  @override
-  String get wf_support_message_2 =>
-      'Of course — share the details and we will help you.';
-
-  @override
-  String get wf_demo_content => 'Demo content';
-
-  @override
   String get wf_coming_soon => 'Coming soon';
-
-  @override
-  String get wf_learn_more => 'Learn more';
-
-  @override
-  String get wf_under_review => 'Under review';
 
   @override
   String get wf_current_membership => 'Current membership';
@@ -2335,32 +2020,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_invoices_payments => 'Invoices and payments';
 
   @override
-  String get wf_service_offline => 'Offline visibility service';
-
-  @override
-  String get wf_service_offline_desc =>
-      'Use the app without showing your online status';
-
-  @override
-  String get wf_saudi => 'Saudi Arabia';
-
-  @override
   String get wf_uae => 'United Arab Emirates';
-
-  @override
-  String get wf_jordan => 'Jordan';
-
-  @override
-  String get wf_price_unit => 'SAR / month';
-
-  @override
-  String get wf_download_invoice => 'Download invoice';
-
-  @override
-  String get wf_invoice_downloaded => 'Invoice downloaded';
-
-  @override
-  String get wf_view_all => 'View all';
 
   @override
   String get wf_account_review_note =>
@@ -2368,12 +2028,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wf_english => 'English';
-
-  @override
-  String get wf_riyadh => 'Riyadh';
-
-  @override
-  String get wf_interior_designer => 'Interior designer';
 
   @override
   String get wf_chat_message_hint => 'Type your message here…';
@@ -2847,15 +2501,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_opt_photo_hidden => 'Hidden';
 
   @override
-  String get wf_demo_major => 'Interior design';
-
-  @override
-  String get wf_demo_university => 'King Saud University';
-
-  @override
-  String get wf_demo_guardian_name => 'Mohammed Alotaibi';
-
-  @override
   String get wf_unit_cm => 'cm';
 
   @override
@@ -2921,12 +2566,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_reg_invalid_email => 'Enter a valid email address';
 
   @override
-  String get wf_reg_code_sent => 'Verification code sent';
-
-  @override
-  String get wf_reg_send_failed => 'Could not send the verification code';
-
-  @override
   String get wf_reg_rate_limited_male =>
       'A code may already have been sent. Enter the latest code you received, or wait before requesting another.';
 
@@ -2975,9 +2614,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wf_otp_resend_done => 'A new code has been sent';
-
-  @override
-  String get wf_otp_missing_args => 'Start again from the sign-up screen';
 
   @override
   String get wf_consent_title => 'Before we start';
@@ -3060,10 +2696,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_covenant_accept => 'I agree and commit';
 
   @override
-  String get wf_covenant_must_accept =>
-      'You need to agree to the covenant to continue';
-
-  @override
   String wf_pb_step_of(String current, String total) {
     return 'Step $current of $total';
   }
@@ -3081,12 +2713,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_pb_completion_hint => 'Updates as you progress';
 
   @override
-  String get wf_pb_finish => 'Review profile';
-
-  @override
-  String get wf_pb_publish => 'Publish my profile';
-
-  @override
   String get wf_pb_send_for_review => 'Send for review';
 
   @override
@@ -3097,19 +2723,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_pb_published => 'Your profile was sent for review';
 
   @override
-  String get wf_pb_save_failed => 'Could not save the draft';
-
-  @override
-  String get wf_pb_required => 'This field is required';
-
-  @override
   String get wf_pb_optional => 'Optional';
 
   @override
   String get wf_pb_select => 'Select';
-
-  @override
-  String get wf_pb_clear => 'Clear';
 
   @override
   String get wf_pb_any => 'No preference';
@@ -3119,9 +2736,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wf_pb_to => 'To';
-
-  @override
-  String get wf_pb_add_later => 'Add later';
 
   @override
   String get wf_pb_edit => 'Edit';
@@ -3355,10 +2969,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_pb_photo_remove => 'Remove';
 
   @override
-  String get wf_pb_photo_permission =>
-      'Photo library access is needed to add photos.';
-
-  @override
   String get wf_pb_photo_failed => 'Could not add the photo';
 
   @override
@@ -3464,20 +3074,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wf_pb_status_decision => 'Decision';
 
   @override
-  String get wf_pb_timeline => 'Timeline';
-
-  @override
   String get wf_pb_explore_app => 'Explore the app';
 
   @override
   String get wf_pb_resume => 'Continue my profile';
-
-  @override
-  String get wf_pb_status_preview => 'Status previews';
-
-  @override
-  String get wf_pb_status_demo_note =>
-      'Statuses are shown to preview the design.';
 
   @override
   String wf_pb_status_rejection_reason(String reason) {

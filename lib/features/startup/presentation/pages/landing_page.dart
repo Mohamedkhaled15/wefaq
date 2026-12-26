@@ -124,11 +124,7 @@ class _LandingHero extends StatelessWidget {
                   width: 104,
                   height: 104,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFF6B3468), AppColors.primary],
-                    ),
+                    gradient: AppColors.plumGradient,
                     borderRadius: BorderRadius.circular(28),
                     boxShadow: [
                       BoxShadow(

@@ -362,11 +362,7 @@ class _WefaqPlusCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF6B3468), AppColors.primary],
-          ),
+          gradient: AppColors.plumGradient,
           borderRadius: BorderRadius.circular(WefaqStyle.cardRadius),
         ),
         child: Row(
@@ -459,6 +455,7 @@ class _ReceivedInterestTile extends StatelessWidget {
       if (member.country.trim().isNotEmpty) member.country.trim(),
       if (member.religion.trim().isNotEmpty) member.religion.trim(),
     ].join(' · ');
+    final isApproved = member.status.trim().toLowerCase() == 'approved';
 
     return WefaqCard(
       padding: const EdgeInsets.all(10),
@@ -506,15 +503,6 @@ class _ReceivedInterestTile extends StatelessWidget {
                     ),
                   ),
                 ],
-                const SizedBox(height: 6),
-                WefaqPill(
-                  text:
-                      member.status.trim().isNotEmpty
-                          ? member.status.trim()
-                          : l10n.wf_interested_in_you,
-                  tone: WefaqPillTone.soft,
-                  dense: true,
-                ),
               ],
             ),
           ),
@@ -524,6 +512,13 @@ class _ReceivedInterestTile extends StatelessWidget {
               width: 22,
               height: 22,
               child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          else if (isApproved)
+            WefaqPill(
+              text: l10n.wf_approved,
+              tone: WefaqPillTone.success,
+              icon: Icons.check_rounded,
+              dense: true,
             )
           else
             Column(

@@ -27,10 +27,4 @@ class AuthSessionModel extends AuthSession {
     tokenType: tokenType,
     user: (user as AuthUserModel).toEntity(),
   );
-
-  factory AuthSessionModel.demo() => AuthSessionModel(
-    accessToken: 'demo_token',
-    tokenType: 'Bearer',
-    user: AuthUserModel.demo(),
-  );
 }

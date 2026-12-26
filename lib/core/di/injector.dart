@@ -16,6 +16,7 @@ import '../../features/account/presentation/controllers/settings_cubit.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/get_country_dial_codes_usecase.dart';
 import '../../features/auth/domain/usecases/get_current_user_usecase.dart';
 import '../../features/auth/domain/usecases/confirm_registration_code_usecase.dart';
 import '../../features/auth/domain/usecases/request_password_reset_usecase.dart';
@@ -23,6 +24,7 @@ import '../../features/auth/domain/usecases/reset_password_usecase.dart';
 import '../../features/auth/domain/usecases/send_registration_code_usecase.dart';
 import '../../features/auth/domain/usecases/sign_in_usecase.dart';
 import '../../features/auth/domain/usecases/sign_out_usecase.dart';
+import '../../features/auth/presentation/controllers/country_dial_codes_cubit.dart';
 import '../../features/auth/presentation/controllers/forgot_password_cubit.dart';
 import '../../features/auth/presentation/controllers/registration_cubit.dart';
 import '../../features/auth/presentation/controllers/reset_password_cubit.dart';
@@ -159,10 +161,16 @@ void _registerAuthFeature() {
   sl.registerFactory(
     () => ConfirmRegistrationCodeUseCase(sl<AuthRepository>()),
   );
+  sl.registerFactory(() => GetCountryDialCodesUseCase(sl<AuthRepository>()));
   sl.registerFactory(
     () => RegistrationCubit(
       sendRegistrationCode: sl<SendRegistrationCodeUseCase>(),
       confirmRegistrationCode: sl<ConfirmRegistrationCodeUseCase>(),
+    ),
+  );
+  sl.registerFactory(
+    () => CountryDialCodesCubit(
+      getCountryDialCodes: sl<GetCountryDialCodesUseCase>(),
     ),
   );
   sl.registerFactory(

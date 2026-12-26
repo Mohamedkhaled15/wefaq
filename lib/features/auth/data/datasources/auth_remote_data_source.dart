@@ -6,6 +6,7 @@ import '../../../../core/network/api_response.dart';
 import '../../../../core/utils/safe_json_ext.dart';
 import '../../domain/entities/password_reset_channel.dart';
 import '../../domain/entities/registration_contact.dart';
+import '../models/country_dial_code_model.dart';
 import '../models/registration_verification_model.dart';
 import '../models/auth_session_model.dart';
 import '../models/auth_user_model.dart';
@@ -39,6 +40,9 @@ abstract interface class AuthRemoteDataSource {
     required RegistrationContact contact,
     required String code,
   });
+
+  /// Fetches the country dial codes shown by the sign-up phone picker.
+  Future<List<CountryDialCodeModel>> fetchCountryDialCodes();
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -176,6 +180,23 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       json,
       statusCode: response.statusCode,
     );
+  }
+
+  @override
+  Future<List<CountryDialCodeModel>> fetchCountryDialCodes() async {
+    final response = await _client.get<Map<String, dynamic>>(
+      ApiEndpoints.countries,
+    );
+
+    final json = _payload(response.data, response.statusCode);
+    _ensureSuccess(json, response.statusCode);
+    return json
+        .getListAs<CountryDialCodeModel>([
+          'data',
+          'countries',
+        ], CountryDialCodeModel.fromJson)
+        .where((country) => country.dialCode.trim().isNotEmpty)
+        .toList();
   }
 
   Map<String, dynamic> _payload(Map<String, dynamic>? data, int? statusCode) {

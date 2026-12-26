@@ -667,14 +667,23 @@ Auth: none
 }
 ```
 
-`code` is the dial code digits without `+`. The app currently hardcodes eight
-dial codes in `SignUpPage` (`SA`, `AE`, `KW`, `QA`, `BH`, `OM`, `JO`, `EG`).
-Using this endpoint is a recommended follow-up, not a blocker for the first
-release.
+`code` is the dial code digits without `+`. `SignUpPage` now loads the phone
+picker from this endpoint through `CountryDialCodesCubit` (with loading, error
+and retry states); the old hardcoded eight-country list is gone. If the endpoint
+fails, the email channel remains usable.
 
 ---
 
 ### 4.9 Gender-aware selections — one aggregate lookup (new)
+
+> **Status (2026-12-22):** the live `GET registration/options` endpoint exists
+> but returns a legacy numeric-ID payload (`{id, name}` lists, mostly Arabic
+> labels, covering only part of the wizard fields), not the contract below.
+> `GET member/profile-options` is missing, and the wizard draft/submit contract
+> uses the stable string codes documented in §5. The app therefore still ships
+> localized enum option lists in `profile_options.dart`; adopting this endpoint
+> requires the backend to return code-compatible options (or a server-side
+> mapping from these codes).
 
 The create-account flow now collects gender, and the wizard has **26 hardcoded
 option sets** in
@@ -837,7 +846,7 @@ Notes:
 | --- | --- | --- |
 | All registration selection content, ranges and gender policies | `GET registration/options?gender=` | **new — recommended, one call** |
 | Same payload for profile editing | `GET member/profile-options` (Bearer) | **new — same schema** |
-| Country dial codes | `GET countries` | exists; app still hardcodes 8 |
+| Country dial codes | `GET countries` | exists; wired into `SignUpPage` (`CountryDialCodesCubit`) |
 | States / cities | `GET member/states/{country}`, `GET member/cities/{state}` | exists; not used by the wizard |
 | Legacy dropdowns (marital, religion, language, family values, on-behalf, countries) | `GET member/profile-dropdown` | exists but partial; extend or deprecate |
 | Minimum age / feature flags | `GET feature-check` (also exposed by `app-info`) | exists; fold the relevant values into the options bundle |

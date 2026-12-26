@@ -6,6 +6,7 @@ import '../../../../core/network/network_info.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../../domain/entities/auth_session.dart';
 import '../../domain/entities/auth_user.dart';
+import '../../domain/entities/country_dial_code.dart';
 import '../../domain/entities/password_reset_channel.dart';
 import '../../domain/entities/registration_contact.dart';
 import '../../domain/entities/registration_verification.dart';
@@ -141,6 +142,19 @@ class AuthRepositoryImpl implements AuthRepository {
         code: code,
       );
       return Right(verification);
+    } catch (error) {
+      return Left(ErrorHandler.handle(error));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<CountryDialCode>>> fetchCountryDialCodes() async {
+    if (!await _networkInfo.isConnected) {
+      return const Left(NetworkFailure());
+    }
+    try {
+      final models = await _remote.fetchCountryDialCodes();
+      return Right(models.map((model) => model.toEntity()).toList());
     } catch (error) {
       return Left(ErrorHandler.handle(error));
     }
